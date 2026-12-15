@@ -66,8 +66,10 @@
       "title": "She giggles, he gallops",
       "publisher": "The Pudding",
       "url": "https://pudding.cool/2017/08/screen-direction",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/pudding-screen-direction.json"
     },
     {
       "id": "pudding-film-dialogue",
@@ -262,5 +264,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "ft.com"
+  "last_site": "pudding.cool"
 }
