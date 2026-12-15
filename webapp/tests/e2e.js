@@ -62,53 +62,62 @@ async function shot(page, name) {
     await shot(page, "01-upload");
     await page.click("#make");
     await page.waitForURL(/#\/sb\/\w+/);
-    await page.waitForSelector(".frame");
+    await page.waitForSelector(".paper .fig");
     const sbUrl = page.url();
     const sid = sbUrl.match(/#\/sb\/(\w+)/)[1];
-    ok(await page.locator(".vartabs [data-v]").count() === 3, "three variations offered");
-    ok(await page.locator(".frame svg").count() >= 3, "frames show sketches");
-    ok((await page.textContent("body")).includes("On hand: portrait of Aminah"), "the asset on hand is matched to a frame");
-    // Reference examples: a dropdown of up to three per suggested visual.
-    const sel = page.locator(".exsel").first();
-    const nOpts = (await sel.locator("option").count()) - 1;
-    ok(nOpts >= 1 && nOpts <= 3, `a visual offers ${nOpts} reference examples in a dropdown`);
-    ok((await page.locator(".expanel:visible").count()) === 0, "examples stay closed until picked");
-    await sel.selectOption("0");
-    const panel = page.locator(".examples").first().locator('.expanel[data-ex="0"]');
-    await panel.waitFor({ state: "visible" });
-    ok((await panel.textContent()).includes("Why this one"), "picking an example shows it and why it was chosen");
-    if (MEDIA) {
-      const withImg = page.locator(".expanel:has(img)").first();
-      const box = withImg.locator("xpath=..");
-      await box.locator(".exsel").selectOption(await withImg.getAttribute("data-ex"));
-      await withImg.waitFor({ state: "visible" });
-      await page.waitForFunction(() => [...document.querySelectorAll(".expanel:not([hidden]) img")].some((i) => i.complete && i.naturalWidth > 0));
-      ok(true, "an example shows its screenshot from the reference media");
-      ok((await page.locator(".expanel video").count()) > 0, "examples of moving visuals carry their clip");
-    }
+    ok(await page.locator(".controls [data-v]").count() === 3, "three versions offered");
+    ok(await page.locator(".controls [data-mode]").count() === 3, "changes, proposed and original views");
+    ok(await page.locator(".paper .ap").count() >= 9, "the article reads as one column of paragraphs");
+    ok(await page.locator(".paper .fig svg").count() >= 3, "visuals sit inline with sketches");
+    ok((await page.textContent(".counts")).includes("No changes to your text"), "A says it changes no text");
+    ok(await page.locator(".paper .ins, .paper .del").count() === 0, "A has no added or cut text");
+    ok((await page.textContent("body")).includes("On hand: portrait of Aminah"), "the asset on hand is matched to a visual");
+    // Options: switching swaps the sketch.
+    const fig1 = page.locator(".fig").first();
+    ok((await fig1.locator(".chip").count()) >= 2, "a visual offers other kinds that fit");
+    const before = await fig1.locator(".sk svg").innerHTML();
+    await fig1.locator(".chip").nth(1).click();
+    await page.waitForFunction(() => document.querySelector(".fig .chip.on") && [...document.querySelectorAll(".fig")][0].querySelectorAll(".chip")[1].classList.contains("on"));
+    ok((await page.locator(".fig").first().locator(".sk svg").innerHTML()) !== before, "choosing another option redraws the sketch");
+    // Examples open in a lightbox.
+    await page.locator(".fig").first().locator("[data-det]").click();
+    await page.waitForSelector(".fig .exgrid .ex");
+    ok((await page.locator(".fig .exgrid .ex").count()) >= 1, "why and examples opens the library examples");
+    await page.locator(".fig .exgrid .ex").first().click();
+    await page.waitForSelector(".lightbox");
+    ok((await page.textContent(".lightbox")).includes("Open the article"), "an example opens in a lightbox with its article link");
+    if (MEDIA) ok((await page.locator(".lightbox img, .lightbox video").count()) === 1, "the lightbox shows the screenshot or clip");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".lightbox", { state: "detached" });
+    ok(true, "Esc closes the lightbox");
     await shot(page, "02-storyboard-A");
 
-    // ---- Accept and reject suggestions; look at B's diff; choose C.
-    const acc = page.locator(".vis .dec .acc").first();
-    await acc.click();
-    await page.waitForSelector(".vis.accepted");
-    ok(await page.locator(".vis.accepted").count() === 1, "accepting a visual marks it");
-    await page.locator(".vis .dec .rej").nth(1).click();
-    await page.waitForSelector(".vis.rejected");
-    ok(await page.locator(".vis.rejected").count() === 1, "rejecting a visual marks it");
-    await page.locator(".guide + .dec .acc").first().click();
-    await page.waitForSelector(".guide.accepted");
-    ok(true, "a text change can be accepted");
-    await page.click('.vartabs [data-v="B"]');
-    await page.waitForSelector('.varblock[data-var="B"]');
-    ok(await page.locator(".varblock table").count() >= 1 || (await page.textContent(".varblock")).includes("No text moves"), "B shows its text-order diff");
-    await page.click('.vartabs [data-v="C"]');
-    await page.waitForSelector('.varblock[data-var="C"]');
-    ok((await page.textContent(".varblock")).includes("central visual"), "C is built around a central visual");
+    // ---- Accept and reject suggestions; look at B and C; choose C.
+    await page.locator('.fig [data-s="accepted"]').first().click();
+    await page.waitForSelector(".fig.accepted");
+    ok(await page.locator(".fig.accepted").count() === 1, "accepting a visual marks it");
+    await page.locator('.fig [data-s="rejected"]').nth(1).click();
+    await page.waitForSelector(".figrej select.why");
+    ok(await page.locator(".figrej").count() === 1, "rejecting a visual folds it and asks why");
+    await page.selectOption(".figrej select.why", "not needed here");
+    await page.waitForFunction(() => document.querySelector(".figrej")?.textContent.includes("not needed here"));
+    await page.click('[data-mode="proposed"]');
+    ok(await page.locator(".figrej").count() === 0, "the proposed view leaves out a rejected visual");
+    await page.click('[data-mode="changes"]');
+    await page.click('.controls [data-v="B"]');
+    await page.waitForSelector('.version[data-var="B"]');
+    ok((await page.textContent(".counts")).match(/move|No changes/), "B says what it does to the text");
+    await page.click('.controls [data-v="C"]');
+    await page.waitForSelector('.version[data-var="C"] .step');
+    ok(await page.locator(".fig.central").count() === 1 && (await page.locator(".step").count()) >= 3, "C is rebuilt around one central visual with steps");
+    ok(await page.locator(".step .ins").count() >= 3 && (await page.locator(".stepsrc .del").count()) >= 3, "C shows drafted captions and the text they replace");
     await shot(page, "03-storyboard-C");
+    await page.click('[data-mode="original"]');
+    ok(await page.locator(".step, .fig").count() === 0, "my original shows the text alone");
+    await page.click('[data-mode="changes"]');
     await page.click("#choose");
     await page.waitForSelector(".chosen");
-    ok((await page.textContent(".vartabs")).includes("chosen"), "C chosen as the plan");
+    ok((await page.textContent(".controls")).includes("chosen"), "C chosen as the plan");
 
     // ---- Style feedback from a sketch goes to the queue.
     await page.locator(".fb").first().click();
@@ -125,10 +134,10 @@ async function shot(page, name) {
     ok(/#\/s\/[\w-]+/.test(shareUrl), "share link created");
     const reader = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
     await reader.goto(shareUrl);
-    await reader.waitForSelector(".frame");
-    ok((await reader.textContent("h1")) === "The last ferry to Pulau Kecil", "share link opens the storyboard");
-    ok(await reader.locator(".dec button").count() === 0, "shared view is read only");
-    ok((await reader.textContent(".vartabs")).includes("chosen") && (await reader.locator('.varblock[data-var="C"]').count()) === 1, "shared view opens on the chosen plan");
+    await reader.waitForSelector(".paper");
+    ok((await reader.textContent(".atitle")) === "The last ferry to Pulau Kecil", "share link opens the storyboard");
+    ok(await reader.locator("[data-dec]").count() === 0, "shared view is read only");
+    ok((await reader.textContent(".controls")).includes("chosen") && (await reader.locator('.version[data-var="C"]').count()) === 1, "shared view opens on the chosen plan");
     await shot(reader, "04-shared");
 
     // ---- Exports.
@@ -140,9 +149,9 @@ async function shot(page, name) {
     const pp = await ctx.newPage();
     await pp.addInitScript(() => (window.print = () => (window.__printed = true)));
     await pp.goto(`${BASE}/#/sb/${sid}/print`);
-    await pp.waitForSelector('.varblock[data-var="C"]');
+    await pp.waitForSelector('.version[data-var="C"]');
     await pp.waitForFunction(() => window.__printed === true);
-    ok(await pp.locator(".varblock").count() === 3, "print view stacks all three variations and opens the print dialog");
+    ok(await pp.locator(".version").count() === 3 && (await pp.locator(".ins, .del").count()) === 0, "print view stacks the proposed text of each version and opens the print dialog");
     await pp.emulateMedia({ media: "print" });
     const pdf = await pp.pdf({ format: "A4", landscape: true, printBackground: true });
     const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
@@ -208,8 +217,8 @@ async function shot(page, name) {
     ok(true, "feedback dismissed");
 
     // ---- The storyboard redraws in the new style.
-    await page.goto(sbUrl);
-    await page.waitForSelector(".frame svg");
+    await page.goto(sbUrl + "/A");
+    await page.waitForSelector(".fig svg");
     const html = await page.innerHTML("#vars");
     ok(html.includes("#C8102E") && /background:\s*(#1B3A5C|rgb\(27, 58, 92\))/i.test(html), "storyboard redraws with the decided highlight and role colour");
     await shot(page, "08-restyled");

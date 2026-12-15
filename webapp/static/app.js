@@ -47,7 +47,7 @@ const ROLE_HELP = {
   prove: "shows the evidence for a claim",
   participate: "lets the reader try it",
 };
-const VAR_NAMES = { A: "A: keep the text", B: "B: re-order", C: "C: rebuild around one visual" };
+const VAR_NAMES = { A: "A  Keep my text", B: "B  Re-order", C: "C  Rebuild around one visual" };
 
 // ---------------------------------------------------------------- router
 const routes = [
@@ -250,173 +250,321 @@ async function storyboard(id, opts = {}) {
   const R = p.result;
   const dec = p.decisions;
   let cur = opts.variation || dec.choice?.note || "A";
+  if (cur === "C" && R.variations.C.offered === false) cur = "A";
+  let mode = opts.print ? "proposed" : "changes";
+  const openDetails = new Set();
   const base = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}`;
 
   const a = R.article;
   const arch = R.archetype;
-  const tag = (role) => `<span class="tag" style="background:${p.role_colours[role] || "#777"}" title="${esc(ROLE_HELP[role] || "")}">${esc(role)}</span>`;
   const paras = Object.fromEntries(a.paragraphs.map((x) => [x.n, x]));
+  const roleTag = (role) => `<span class="role" style="background:${p.role_colours[role] || "#777"}" title="${esc(ROLE_HELP[role] || "")}">${esc(role)}</span>`;
+  const kindName = (t) => t.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 
-  const exPicked = {}; // keeps each open example open when the page redraws
+  // ---- decisions
+  const state = (key) => dec[key]?.state || "";
+  const optKey = (k, f, v) => `${k}:o:${v.id}@${f.beat}`;
+  const chosenOpt = (k, f, v) => {
+    const n = parseInt(dec[optKey(k, f, v)]?.note || "0", 10);
+    return n > 0 && n < (v.options || []).length ? n : 0;
+  };
+  async function decide(key, st, note) {
+    const r = await api(`/api/storyboards/${p.id}/decisions`, { key, state: st, note: note || "" });
+    Object.keys(dec).forEach((k) => delete dec[k]);
+    Object.assign(dec, r.decisions);
+  }
 
-  function counts() {
-    let acc = 0, rej = 0, open = 0;
-    for (const k of ["A", "B", "C"]) {
-      for (const f of R.variations[k].frames) {
-        for (const vis of f.visuals) {
-          const s = dec[visKey(k, f, vis)]?.state;
-          s === "accepted" ? acc++ : s === "rejected" ? rej++ : open++;
+  // ---- the suggestions of one version, in reading order, numbered
+  function visualsOf(k) {
+    const out = [];
+    for (const f of R.variations[k].frames) for (const v of f.visuals) if (!v.continues && !(k === "C" && v.central)) out.push({ f, v });
+    return out;
+  }
+  function movesOf() {
+    const d = R.variations.B.diff || { moved: [], bridges: [] };
+    return d.moved.map((m, i) => ({ i, m, key: `B:m:${i}` }));
+  }
+  const cKey = () => {
+    const f = R.variations.C.frames.find((f) => f.visuals.some((v) => v.central));
+    return f ? { f, v: f.visuals.find((v) => v.central), key: visKey("C", f, f.visuals.find((v) => v.central)) } : null;
+  };
+  function suggestionKeys(k) {
+    const keys = [];
+    if (k === "C" && R.variations.C.offered !== false && cKey()) keys.push(cKey().key);
+    if (k === "B") movesOf().forEach((x) => keys.push(x.key));
+    visualsOf(k).forEach(({ f, v }) => keys.push(visKey(k, f, v)));
+    return keys;
+  }
+
+  // ---- pieces
+  const seg = (text, kind) => {
+    if (kind === "ins") return mode === "original" ? "" : `<span class="${mode === "changes" ? "ins" : ""}">${esc(text)}</span>`;
+    if (kind === "del") return mode === "proposed" ? "" : `<span class="${mode === "changes" ? "del" : ""}">${esc(text)}</span>`;
+    return esc(text);
+  };
+  const paraHTML = (n, pre = "", label = "") => {
+    const x = paras[n];
+    if (!x) return "";
+    if (x.heading) return `<h2 class="ah">${esc(x.text)}</h2>`;
+    return `${label ? `<div class="plabel">${label}</div>` : ""}<p class="ap">${pre}${esc(x.text)}</p>`;
+  };
+  const num = (k) => {
+    const m = {};
+    suggestionKeys(k).forEach((key, i) => (m[key] = i + 1));
+    return m;
+  };
+
+  function examplesGrid(refs, gkey) {
+    if (!refs?.length) return `<div class="small muted">The library has no example of this kind of visual yet.</div>`;
+    return `<div class="exgrid">${refs
+      .map((r, i) => {
+        const thumb = r.media
+          ? r.media.kind === "clip"
+            ? `<video src="${esc(r.media.url)}" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`
+            : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`
+          : `<span class="nomedia">No capture yet</span>`;
+        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
+      })
+      .join("")}</div>`;
+  }
+  const lightboxSets = {};
+
+  function figureHTML(k, f, v, n, opts2 = {}) {
+    const key = visKey(k, f, v);
+    const st = state(key);
+    const oi = chosenOpt(k, f, v);
+    const o = (v.options || [])[oi] || v;
+    const sk = p.sketches[`${v.id}@${f.beat}${oi ? "#" + oi : ""}`] || p.sketches[`${v.id}@${f.beat}`] || "";
+    const nd = o.needs || v.needs || {};
+    const refs = o.references || v.references || [];
+    lightboxSets[key] = refs;
+    const isOpen = openDetails.has(key);
+    if (st === "rejected" && mode === "proposed") return "";
+    if (st === "rejected" && mode === "changes")
+      return `<div class="figrej"><span><span class="num">${n}</span> Rejected: ${esc(kindName(o.type).toLowerCase())}${opts2.central ? ". C shows your original text" : ""}${dec[key]?.note ? ` (${esc(dec[key].note)})` : ""}.</span>${ro ? "" : `<button class="sm" data-dec="${esc(key)}" data-s="open">Undo</button>`}</div>`;
+    const chips = (v.options || []).length > 1
+      ? `<div class="opts"><span class="small muted">${v.options.length} options fit here:</span>${v.options
+          .map((x, i) => `<button class="chip ${i === oi ? "on" : ""}" aria-pressed="${i === oi}" ${ro ? "disabled" : ""} data-opt="${esc(optKey(k, f, v))}" data-i="${i}" data-acc="${esc(key)}">${esc(kindName(x.type))}${i === 0 ? " (recommended)" : ""}</button>`)
+          .join("")}</div>`
+      : "";
+    return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
+      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
+      ${chips}
+      <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
+      <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}</figcaption>
+      <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
+        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : "Why and examples"}</button>${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
+      ${isOpen ? `<div class="figdet">
+        <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
+        ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
+        ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
+        <div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}
+      </div>` : ""}
+    </figure>`;
+  }
+
+  // ---- A and B: the article in its (new) order with figures in place
+  function orderedFrames(k) {
+    const frames = R.variations[k].frames;
+    if (k !== "B") return frames;
+    const byBeat = Object.fromEntries(frames.map((f) => [f.beat, f]));
+    let order = frames.map((f) => f.beat);
+    const original = R.beats.map((b) => b.n);
+    for (const { m, key } of movesOf()) {
+      if (state(key) !== "rejected" && mode !== "original") continue;
+      const b = R.beats.find((b) => b.paragraphs[0] === m.paragraphs[0])?.n;
+      if (b == null) continue;
+      order = order.filter((x) => x !== b);
+      const prev = original[original.indexOf(b) - 1];
+      order.splice(prev == null ? 0 : order.indexOf(prev) + 1, 0, b);
+    }
+    return order.map((n) => byBeat[n]);
+  }
+
+  function articleAB(k) {
+    const N = num(k);
+    const out = [];
+    const moves = k === "B" ? movesOf() : [];
+    const movedBeat = {};
+    for (const x of moves) {
+      const b = R.beats.find((b) => b.paragraphs[0] === x.m.paragraphs[0]);
+      if (b) movedBeat[b.n] = x;
+    }
+    const bridges = (k === "B" && R.variations.B.diff?.bridges) || [];
+    const frames = mode === "original" ? R.variations.A.frames : orderedFrames(k);
+    const original = R.beats.map((b) => b.n);
+    let lastHeading = null;
+    for (const f of frames) {
+      const mv = movedBeat[f.beat];
+      const live = mv && state(mv.key) !== "rejected" && mode !== "original";
+      // headings: in A every heading stays in place; in B a heading goes with the first beat of its section
+      const hParas = a.paragraphs.filter((x) => x.heading && x.n < f.paragraphs[0] && !a.paragraphs.some((y) => !y.heading && y.n > x.n && y.n < f.paragraphs[0]));
+      for (const h of hParas) if (h.n !== lastHeading && !live) { out.push(paraHTML(h.n)); lastHeading = h.n; }
+      f.paragraphs.forEach((n, j) => {
+        let pre = "";
+        const br = bridges.find((b) => b.before_paragraph === n && b.draft);
+        if (br && j === 0 && live) pre = seg(br.draft + " ", "ins") + (mode === "changes" ? `<span class="num sm">${N[mv.key]}</span> ` : "");
+        out.push(paraHTML(n, pre, j === 0 && live && mode !== "original" ? `Moved ${f.paragraphs[0] < (frames[frames.indexOf(f) + 1]?.paragraphs[0] ?? 0) ? "up" : "down"}: ${esc(mv.m.why)}` : ""));
+      });
+      if (mode !== "original") for (const v of f.visuals) if (!v.continues) out.push(figureHTML(k, f, v, N[visKey(k, f, v)]));
+      // where a moved beat used to be
+      if (k === "B" && mode === "changes") {
+        for (const x of moves) {
+          const b = R.beats.find((b) => b.paragraphs[0] === x.m.paragraphs[0]);
+          if (!b || state(x.key) === "rejected") continue;
+          const prev = original[original.indexOf(b.n) - 1];
+          if (prev === f.beat) out.push(ghostHTML(x, N[x.key]));
         }
       }
     }
-    return { acc, rej, open };
+    if (k === "B" && mode === "changes") for (const x of moves) {
+      const b = R.beats.find((b) => b.paragraphs[0] === x.m.paragraphs[0]);
+      if (b && state(x.key) !== "rejected" && original.indexOf(b.n) === 0) out.unshift(ghostHTML(x, N[x.key]));
+    }
+    return out.join("");
+  }
+  function ghostHTML(x, n) {
+    const st = state(x.key);
+    return `<div class="ghost"><span><span class="num">${n}</span>¶${x.m.paragraphs[0]}${x.m.paragraphs.length > 1 ? "–" + x.m.paragraphs[x.m.paragraphs.length - 1] : ""} was here. ${esc(x.m.why)}.</span>${ro ? "" : `<span class="figbtns"><button data-dec="${x.key}" data-s="rejected">Reject move</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${x.key}" data-s="accepted">${st === "accepted" ? "Move accepted" : "Accept move"}</button></span>`}</div>`;
   }
 
-  function frameHTML(k, f) {
-    const pr = `¶${f.paragraphs[0]}${f.paragraphs.length > 1 ? "–" + f.paragraphs[f.paragraphs.length - 1] : ""}`;
-    const first = paras[f.paragraphs[0]]?.text || "";
-    const rest = f.paragraphs.slice(1).map((n) => paras[n]?.text || "").join(" ");
-    const vis = f.visuals.length
-      ? f.visuals
-          .map((v) => {
-            const key = visKey(k, f, v);
-            const st = dec[key]?.state || "";
-            const sk = p.sketches[`${v.id}@${f.beat}`] || "";
-            const refs = examplesHTML(v.references || [], key);
-            const nd = v.needs || {};
-            return `<div class="vis ${st}">
-              <div>${tag(v.role)}<b>${esc(v.type.replace(/-/g, " "))}</b> <span class="small muted">${esc(v.form)}${v.steps > 1 ? `, step ${v.step} of ${v.steps}` : ""}${v.central ? " · central visual" : ""}${v.continues ? " · continues" : ""}</span></div>
-              <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(v.type)}">style feedback</button>`}</div>
-              <div class="small">${esc(v.shows)}</div>
-              <div class="small"><b>Supports:</b> ${esc((v.claim || "").slice(0, 180))}</div>
-              <div class="small"><b>Needs (${esc(nd.kind)}):</b> ${esc(nd.detail)}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</div>
-              ${v.layout_note ? `<div class="small"><b>Layout:</b> ${esc(v.layout_note)}</div>` : ""}
-              ${refs}
-              ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="small muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
-              ${ro ? (st ? `<div class="small"><b>${st}</b></div>` : "") : `<div class="dec"><button class="acc ${st === "accepted" ? "on" : ""}" data-key="${esc(key)}" data-s="accepted">Accept</button><button class="rej ${st === "rejected" ? "on" : ""}" data-key="${esc(key)}" data-s="rejected">Reject</button>
-                ${st === "rejected" ? `<select class="why" data-key="${esc(key)}" aria-label="Why rejected"><option value="">Why? (optional)</option>${REJECT_REASONS.map((r) => `<option ${dec[key]?.note === r ? "selected" : ""}>${r}</option>`).join("")}</select>` : ""}</div>`}
-            </div>`;
-          })
-          .join("")
-      : `<div class="nov">text only</div>`;
-    const tk = textKey(k, f);
-    const ts = dec[tk]?.state || "";
-    return `<div class="frame" data-frame="${f.frame}">
-      <div class="fh"><b>Frame ${f.frame}</b><span class="small muted">${pr} <span class="fn">${esc(f.function)}</span></span></div>
-      ${f.heading ? `<div class="small"><b>${esc(f.heading)}</b></div>` : ""}
-      ${vis}
-      <div class="excerpt" title="Click to show the whole beat">${esc(first)}${rest ? " " + esc(rest) : ""}</div>
-      <div class="guide ${ts}"><b>Text:</b> ${esc(f.text_guidance)}</div>
-      ${ro ? "" : `<div class="dec"><button class="acc ${ts === "accepted" ? "on" : ""}" data-key="${esc(tk)}" data-s="accepted">Accept text change</button><button class="rej ${ts === "rejected" ? "on" : ""}" data-key="${esc(tk)}" data-s="rejected">Reject</button></div>`}
-    </div>`;
+  // ---- C: opening, the central visual, one step per section, ending
+  function articleC() {
+    const C = R.variations.C;
+    if (C.offered === false) return `<div class="notoffered"><b>C isn't offered for this article.</b> ${esc(C.reason)}</div>${a.paragraphs.map((x) => paraHTML(x.n)).join("")}`;
+    const P = C.plan;
+    const ck = cKey();
+    const N = num("C");
+    const rejected = state(ck.key) === "rejected";
+    if (mode === "original" || (rejected && mode === "proposed")) return a.paragraphs.map((x) => paraHTML(x.n)).join("");
+    if (rejected) return figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }) + a.paragraphs.map((x) => paraHTML(x.n)).join("");
+    const oi = chosenOpt("C", ck.f, ck.v);
+    const out = [];
+    if (mode === "changes") out.push(`<div class="plabel">Your opening, kept as written</div>`);
+    P.opening.forEach((n) => out.push(paraHTML(n)));
+    const extras = (beat) => C.frames.filter((f) => f.beat === beat).flatMap((f) => f.visuals.filter((v) => !v.central && !v.continues).map((v) => figureHTML("C", f, v, N[visKey("C", f, v)])));
+    const firstBeat = R.beats[0].n;
+    if (!P.steps.some((s) => s.beat === firstBeat)) out.push(...extras(firstBeat));
+    out.push(figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }));
+    for (const s of P.steps) {
+      const heads = P.headings_cut.filter((h) => h < s.replaces[0] && h > (s.replaces[0] - 3) && !a.paragraphs.some((y) => !y.heading && y.n > h && y.n < s.replaces[0]));
+      if (mode === "changes") heads.forEach((h) => out.push(`<div class="hcut">${seg(paras[h].text, "del")}</div>`));
+      const sk = p.sketches[`c1@${s.beat}${oi ? "#" + oi : ""}`] || p.sketches[`c1@${s.beat}`] || "";
+      out.push(`<div class="step">
+        <div class="stepsk">${sk}</div>
+        <div class="stepbody">
+          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}</div>
+          <p class="stepcap">${seg(s.caption, "ins")}</p>
+          ${mode === "changes" && s.replaces.length ? `<div class="small muted">Replaces your ${s.replaces.length === 1 ? "paragraph" : s.replaces.length + " paragraphs"}:</div><div class="stepsrc">${s.replaces.map((n) => seg(paras[n].text, "del")).join(" ")}</div>` : ""}
+        </div></div>`);
+      out.push(...extras(s.beat));
+    }
+    if (P.ending.length) {
+      const h = P.headings_cut.filter((x) => x < P.ending[0] && !a.paragraphs.some((y) => !y.heading && y.n > x && y.n < P.ending[0]));
+      if (mode === "changes") h.forEach((x) => out.push(`<div class="hcut">${seg(paras[x].text, "del")}</div>`));
+      if (mode === "changes") out.push(`<div class="plabel">Your ending, kept as written</div>`);
+      P.ending.forEach((n) => out.push(paraHTML(n)));
+    }
+    return out.join("");
   }
 
-  function diffHTML(k) {
-    const d = R.variations[k].diff;
-    if (!d || (!d.moved.length && !d.bridges.length && !d.cut_to_caption.length)) return k === "A" ? `<p class="small muted">A moves no text.</p>` : `<p class="small muted">No text moves in ${k}.</p>`;
-    const row = (key, what, detail) => {
-      const s = dec[key]?.state || "";
-      return `<tr class="${s}"><td>${what}</td><td>${detail}</td><td>${ro ? esc(s) : `<span class="dec"><button class="acc ${s === "accepted" ? "on" : ""}" data-key="${key}" data-s="accepted">Accept</button><button class="rej ${s === "rejected" ? "on" : ""}" data-key="${key}" data-s="rejected">Reject</button></span>`}</td></tr>`;
-    };
-    return `<table><tr><th>Change</th><th>Detail</th><th></th></tr>
-      ${d.moved.map((m, i) => row(`${k}:m:${i}`, `Move ¶${m.paragraphs[0]}–${m.paragraphs[m.paragraphs.length - 1]}`, `frame ${m.from_frame} → ${m.to_frame}: ${esc(m.why)}`)).join("")}
-      ${d.bridges.map((b, i) => row(`${k}:b:${i}`, `Bridge after ¶${b.between_paragraphs[0]}`, `${esc(b.draft)} <span class="small muted">(${esc(b.status)})</span>`)).join("")}
-      ${d.cut_to_caption.map((c, i) => row(`${k}:c:${i}`, `Cut ¶${c.paragraphs[0]}–${c.paragraphs[c.paragraphs.length - 1]} to a caption`, esc(c.caption_from))).join("")}
-    </table>`;
+  function textLine(k) {
+    if (k === "A") return "No changes to your text";
+    if (k === "B") {
+      const m = movesOf().length;
+      const b = (R.variations.B.diff?.bridges || []).filter((x) => x.draft).length;
+      return m ? `${m} move${m === 1 ? "" : "s"}${b ? ` and ${b} drafted bridge sentence${b === 1 ? "" : "s"}` : ""}; no other changes` : "No changes: B found no better order for this article";
+    }
+    const P = R.variations.C.plan;
+    if (R.variations.C.offered === false) return "C isn't offered for this article";
+    return `${P.steps.length} sections become step captions (drafts), ${P.headings_cut.length} heading${P.headings_cut.length === 1 ? "" : "s"} cut, opening${P.ending.length ? " and ending" : ""} kept`;
   }
 
-  function varBlock(k) {
-    const v = R.variations[k];
-    const probs = [...v.check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...v.check.problems.map((x) => x.note)];
-    return `<div class="varblock" data-var="${k}">
+  function aboutHTML() {
+    const tn = R.tokens_needed?.missing || [];
+    const probs = (k) => [...R.variations[k].check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...R.variations[k].check.problems.map((x) => x.note)];
+    return `<details class="about noprint"><summary>About this analysis</summary>
+      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, confidence ${arch.confidence}</p>
+      <p class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</p>
+      <p class="small muted">Rule check for ${cur}: ${probs(cur).length ? esc(probs(cur).join("; ")) : "passed"}.</p>
+      ${tn.length && !ro && !STATIC ? `<p class="small"><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</p>` : ""}
+      <h3>Audit</h3>${R.audit.length ? `<table><tr><th>Issue</th><th>Note</th></tr>${R.audit.map((x) => `<tr><td>${esc(x.tag)}</td><td>${esc(x.note)}</td></tr>`).join("")}</table>` : `<p class="small muted">No issues.</p>`}
+      <h3>Closest reference articles</h3>
+      <table><tr><th>Article</th><th>Models</th><th>Lesson</th></tr>${R.references.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a></td><td>${esc(r.models_variation)}</td><td>${esc(r.lesson)}</td></tr>`).join("")}</table>
+    </details>`;
+  }
+
+  function versionHTML(k) {
+    const keys = suggestionKeys(k);
+    const accN = keys.filter((x) => state(x) === "accepted").length, rejN = keys.filter((x) => state(x) === "rejected").length;
+    return `<section class="version" data-var="${k}">
       <h2 class="printonly">${esc(VAR_NAMES[k])}</h2>
-      <p class="reason">${esc(v.reason)}</p>
-      <div class="strip">${v.frames.map((f) => frameHTML(k, f)).join("")}</div>
-      <h3>Text-order diff</h3>${diffHTML(k)}
-      ${probs.length ? `<p class="small muted">Rule check: ${esc(probs.join("; "))}</p>` : `<p class="small muted">Rule check passed: ${k === "A" ? "no text moved, " : ""}locked text stayed, every paragraph appears once, every numeric claim has a visual or a reason.</p>`}
-    </div>`;
+      <div class="vline noprint"><p class="reason">${esc(R.variations[k].reason)}</p>
+        <div class="counts"><b>Your text:</b> ${esc(textLine(k))} · ${keys.length} suggestion${keys.length === 1 ? "" : "s"}: ${accN} accepted, ${rejN} rejected, ${keys.length - accN - rejN} to decide
+        ${mode === "changes" && k !== "A" ? `<span class="legend"><span class="ins">added text</span> <span class="del">cut text</span></span>` : ""}</div></div>
+      <article class="paper">${opts.print || a.title ? `<h1 class="atitle">${esc(a.title || "Untitled article")}</h1>` : ""}${a.standfirst ? `<p class="stand">${esc(a.standfirst)}</p>` : ""}${k === "C" ? articleC() : articleAB(k)}</article>
+    </section>`;
   }
 
   function draw() {
-    const c = counts();
     const chosen = dec.choice?.note;
-    const tn = R.tokens_needed?.missing || [];
+    const offered = (k) => k !== "C" || R.variations.C.offered !== false;
     view().innerHTML = `
       ${ro ? `<div class="sharebar">Shared storyboard (read only).</div>` : ""}
-      <div class="head">
-        <div>
-          <h1>${esc(a.title || "Untitled article")}</h1>
-          ${a.standfirst ? `<p>${esc(a.standfirst)}</p>` : ""}
-          <div class="small muted">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} beats · archetype <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, confidence ${arch.confidence}</div>
-          <div class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</div>
-        </div>
-        <div class="actions noprint">
+      <div class="sbbar noprint">
+        <div class="sbtitle"><b>${esc(a.title || "Untitled article")}</b> <span class="muted">· ${a.words} words</span></div>
+        <div class="actions">
           ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
-          <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.json`}" ${ro ? "hidden" : ""}>JSON</a>
-          <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.html`}" ${ro ? "hidden" : ""}>HTML</a>
+          ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a>`}
           <button id="pdf">PDF</button>
-          ${ro ? "" : `<button id="del">Delete</button>`}
+          ${ro ? "" : `<button id="del">Delete</button><button id="choose" class="primary">${chosen === cur ? `${cur} is the plan` : `Use ${cur} as the plan`}</button>`}
         </div>
       </div>
       <div id="sharebox"></div>
-      <div class="summary noprint"><span>Visuals: ${c.acc} accepted, ${c.rej} rejected, ${c.open} open</span>${chosen ? `<span>Chosen storyboard: <b>${esc(chosen)}</b></span>` : ""}${STATIC && !ro ? `<span><a href="#/feedback">Send your accepts and rejects to the library</a></span>` : ""}${tn.length && !ro && !STATIC ? `<span><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</span>` : ""}</div>
-      <div class="vartabs noprint">${["A", "B", "C"].map((k) => `<button data-v="${k}" class="${k === cur ? "on" : ""}">${esc(VAR_NAMES[k])}${chosen === k ? `<span class="chosen">chosen</span>` : ""}</button>`).join("")}
-        ${ro ? "" : `<button id="choose" class="primary">Use ${cur} as the plan</button>`}</div>
-      <div id="vars">${opts.print ? ["A", "B", "C"].map(varBlock).join("") : varBlock(cur)}</div>
-      <h2>Audit (shared by all three)</h2>
-      ${R.audit.length ? `<table><tr><th>Issue</th><th>Note</th></tr>${R.audit.map((x) => `<tr><td>${esc(x.tag)}</td><td>${esc(x.note)}</td></tr>`).join("")}</table>` : `<p class="small muted">No issues.</p>`}
-      <h2>Closest reference articles</h2>
-      <table><tr><th>Article</th><th>Models</th><th>Lesson</th></tr>${R.references.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a></td><td>${esc(r.models_variation)}</td><td>${esc(r.lesson)}</td></tr>`).join("")}</table>`;
-    if (opts.print) {
-      $$(".printonly").forEach((h) => (h.hidden = false));
-      $$(".expanel").forEach((p) => (p.hidden = false));
-    } else $$(".printonly").forEach((h) => (h.hidden = true));
+      <div class="controls noprint">
+        <div><div class="ctl">Version</div><div class="seg" role="group" aria-label="Storyboard version">${["A", "B", "C"].map((k) => `<button data-v="${k}" aria-pressed="${k === cur}" class="${k === cur ? "on" : ""}" ${offered(k) ? "" : `disabled title="${esc(R.variations.C.reason)}"`}>${esc(VAR_NAMES[k])}${chosen === k ? `<span class="chosen">chosen</span>` : ""}</button>`).join("")}</div></div>
+        <div><div class="ctl">Show</div><div class="seg" role="group" aria-label="Text view">${[["changes", "Changes"], ["proposed", "Proposed"], ["original", "My original"]].map(([m, l]) => `<button data-mode="${m}" aria-pressed="${m === mode}" class="${m === mode ? "on" : ""}">${l}</button>`).join("")}</div></div>
+        ${STATIC && !ro ? `<div class="small"><a href="#/feedback">Send your accepts and rejects to the library</a></div>` : ""}
+      </div>
+      <div id="vars">${opts.print ? ["A", "B", "C"].filter(offered).map(versionHTML).join("") : versionHTML(cur)}</div>
+      ${opts.print ? "" : aboutHTML()}`;
+    $$(".printonly").forEach((h) => (h.hidden = !opts.print));
     wire();
   }
 
+  function redraw() {
+    const x = scrollX, y = scrollY;
+    draw();
+    scrollTo(x, y);
+  }
+
   function wire() {
-    $$(".vartabs [data-v]").forEach((b) =>
-      b.addEventListener("click", () => {
-        cur = b.dataset.v;
-        history.replaceState(null, "", `${base}/${cur}`);
-        draw();
-      })
-    );
-    $$("#view .dec button[data-s]").forEach((b) =>
+    $$(".controls [data-v]").forEach((b) => b.addEventListener("click", () => { cur = b.dataset.v; history.replaceState(null, "", `${base}/${cur}`); draw(); }));
+    $$(".controls [data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; redraw(); }));
+    $$("[data-det]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.det; openDetails.has(k) ? openDetails.delete(k) : openDetails.add(k); redraw(); }));
+    $$("[data-dec]").forEach((b) =>
       b.addEventListener("click", async () => {
-        const key = b.dataset.key;
-        const state = dec[key]?.state === b.dataset.s ? "open" : b.dataset.s;
-        const r = await api(`/api/storyboards/${p.id}/decisions`, { key, state });
-        Object.keys(dec).forEach((k) => delete dec[k]);
-        Object.assign(dec, r.decisions);
-        const x = scrollX, y = scrollY, strip = $(".strip")?.scrollLeft;
-        draw();
-        scrollTo(x, y);
-        if ($(".strip") && strip) $(".strip").scrollLeft = strip;
+        const key = b.dataset.dec;
+        let s = b.dataset.s;
+        if (s !== "open" && state(key) === s) s = "open";
+        await decide(key, s, s === "accepted" ? b.dataset.note : "");
+        redraw();
+        if (s === "rejected" && key.includes(":v:")) askWhy(key);
       })
     );
-    $$(".excerpt").forEach((e) => e.addEventListener("click", () => e.classList.toggle("open")));
-    $$("select.why").forEach((s) => s.addEventListener("change", async () => {
-      const r = await api(`/api/storyboards/${p.id}/decisions`, { key: s.dataset.key, state: "rejected", note: s.value });
-      Object.assign(dec, r.decisions);
-      toast("Reason saved");
-    }));
-    $$(".exsel").forEach((sel) => {
-      const box = sel.closest(".examples");
-      const pick = exPicked[box.dataset.for];
-      if (pick !== undefined) sel.value = pick;
-      const show = () => {
-        exPicked[box.dataset.for] = sel.value;
-        $$(".expanel", box).forEach((p) => (p.hidden = p.dataset.ex !== sel.value));
-      };
-      sel.addEventListener("change", show);
-      show();
-    });
+    $$("[data-opt]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        await decide(b.dataset.opt, "accepted", b.dataset.i);
+        const acc = b.dataset.acc;
+        if (state(acc) === "accepted") await decide(acc, "accepted", `option=${b.dataset.i}`);
+        redraw();
+      })
+    );
+    $$("[data-lb]").forEach((b) => b.addEventListener("click", () => lightbox(lightboxSets[b.dataset.lb] || [], +b.dataset.i)));
     $("#choose")?.addEventListener("click", async () => {
-      const r = await api(`/api/storyboards/${p.id}/decisions`, { key: "choice", state: "accepted", note: cur });
-      Object.assign(dec, r.decisions);
+      await decide("choice", "accepted", cur);
       toast(`${cur} is now the plan for this article.`);
-      draw();
+      redraw();
     });
     $("#share")?.addEventListener("click", async () => {
       const r = await api(`/api/storyboards/${p.id}/share`, {});
@@ -426,12 +574,12 @@ async function storyboard(id, opts = {}) {
     });
     $("#pdf")?.addEventListener("click", () => {
       if (opts.print) return window.print();
-      const w = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}/print`;
       if (opts.share) {
         opts.print = true;
+        mode = "proposed";
         draw();
         setTimeout(() => window.print(), 300);
-      } else location.hash = w;
+      } else location.hash = `#/sb/${p.id}/print`;
     });
     $("#del")?.addEventListener("click", async () => {
       if (!confirm("Delete this storyboard?")) return;
@@ -441,36 +589,75 @@ async function storyboard(id, opts = {}) {
     $$(".fb").forEach((b) => b.addEventListener("click", () => feedbackDialog(p.id, b.dataset.fb, b.dataset.vtype)));
   }
 
+  function askWhy(key) {
+    const fig = $(`.figrej:has([data-dec="${CSS.escape(key)}"])`);
+    if (!fig || ro) return;
+    const sel = document.createElement("select");
+    sel.className = "why";
+    sel.setAttribute("aria-label", "Why rejected");
+    sel.innerHTML = `<option value="">Why? (optional)</option>${REJECT_REASONS.map((r) => `<option>${esc(r)}</option>`).join("")}`;
+    sel.addEventListener("change", async () => {
+      await decide(key, "rejected", sel.value);
+      toast("Reason saved");
+      redraw();
+    });
+    fig.appendChild(sel);
+  }
+
   draw();
   if (opts.print) setTimeout(() => window.print(), 400);
 }
 
-// Reference examples for one suggested visual: a dropdown, and the chosen
-// example's clip or screenshot with what it shows and why it was picked.
-function examplesHTML(refs, key) {
-  if (!refs.length) return `<div class="small muted">No close example in the library yet.</div>`;
-  const opts = refs.map((r, i) => `<option value="${i}">${i + 1}. ${esc(r.publisher)}: ${esc(r.type.replace(/-/g, " "))}</option>`).join("");
-  const panels = refs
-    .map((r, i) => {
-      const media = r.media
-        ? r.media.kind === "clip"
-          ? `<video src="${esc(r.media.url)}" muted loop playsinline controls preload="metadata"></video>`
-          : `<a href="${esc(r.media.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(r.media.url)}" alt="${esc(r.shows)}"></a>`
-        : `<div class="nomedia">No screenshot or clip for this one yet</div>`;
-      return `<div class="expanel" data-ex="${i}" hidden>
-        ${media}
-        <div><a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.publisher)}</b>: ${esc(r.title)}</a></div>
-        <div><span class="tag" style="background:#777">${esc(r.role)}</span>${esc(r.type.replace(/-/g, " "))}: ${esc(r.shows)}</div>
+// A full-size look at the library examples of one visual: the screenshot, or
+// the clip playing on a loop, with what it shows, why it was picked and its
+// lesson. Arrow keys move between the examples; Esc closes.
+function lightbox(refs, start) {
+  if (!refs.length) return;
+  let i = start;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Example from the reference library");
+  const before = document.activeElement;
+  function show() {
+    const r = refs[i];
+    const media = r.media
+      ? r.media.kind === "clip"
+        ? `<video src="${esc(r.media.url)}" autoplay muted loop playsinline controls></video>`
+        : `<img src="${esc(r.media.url)}" alt="${esc(r.shows)}">`
+      : `<div class="nomedia big">No screenshot or clip for this one yet</div>`;
+    box.innerHTML = `<div class="lbinner">
+      <div class="lbmedia">${media}</div>
+      <div class="lbtext">
+        <div class="lbcount">${i + 1} of ${refs.length}</div>
+        <div><b>${esc(r.publisher)}</b>: ${esc(r.title)}</div>
+        <div>${esc((r.type || "").replace(/-/g, " "))}: ${esc(r.shows)}</div>
         ${r.why?.length ? `<div><b>Why this one:</b> ${esc(r.why.join(", "))}</div>` : ""}
         ${r.lesson ? `<div><b>Lesson:</b> ${esc(r.lesson)}</div>` : ""}
         ${r.media?.note ? `<div class="muted">${esc(r.media.note)}</div>` : ""}
-      </div>`;
-    })
-    .join("");
-  return `<div class="examples" data-for="${esc(key)}">
-    <select class="exsel" aria-label="Examples from the reference library"><option value="">Examples from the library (${refs.length}) ▾</option>${opts}</select>
-    ${panels}
-  </div>`;
+        <div><a href="${esc(r.url)}" target="_blank" rel="noopener">Open the article</a></div>
+        <div class="lbnav"><button data-go="-1" ${refs.length < 2 ? "disabled" : ""} aria-label="Previous example">‹ Previous</button><button data-go="1" ${refs.length < 2 ? "disabled" : ""} aria-label="Next example">Next ›</button><button data-close aria-label="Close">Close</button></div>
+      </div></div>`;
+    $$("[data-go]", box).forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+    $("[data-close]", box).addEventListener("click", close);
+    $("[data-close]", box).focus();
+  }
+  const go = (d) => { i = (i + d + refs.length) % refs.length; show(); };
+  const key = (e) => {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
+  };
+  function close() {
+    document.removeEventListener("keydown", key);
+    box.remove();
+    before?.focus?.();
+  }
+  box.addEventListener("click", (e) => e.target === box && close());
+  document.addEventListener("keydown", key);
+  document.body.appendChild(box);
+  show();
 }
 
 const FEEDBACK_TOKENS = ["color.highlight", "color.categorical", "color.text", "color.text-muted", "color.gridline", "color.background", "map.land", "map.water", "type.family-chart", "type.size-chart-label", "chart.annotation-style", "sketch.stroke", "(no token yet)"];
