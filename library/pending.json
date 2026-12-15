@@ -166,8 +166,10 @@
       "title": "Inside the confusing world of women's clothing sizes",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-womens-clothing-sizes.json"
     },
     {
       "id": "scmp-helpers-bedtime-stories",
@@ -282,5 +284,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "reuters.com"
+  "last_site": "straitstimes.com"
 }

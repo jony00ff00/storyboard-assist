@@ -1,0 +1,17 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 0, "y1": 4700, "step": 30, "wait": 120},
+  {"id": "v2", "mode": "scroll", "y0": 7200, "y1": 14300, "step": 40, "wait": 120},
+  {"id": "v3", "mode": "live", "y": 14500, "secs": 1, "stops": [14500, 15500, 16400, 17400, 18300], "hold": 5,
+   "note": "Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound."},
+  {"id": "v4", "mode": "interact", "y": 19050, "secs": 3, "clicks": ["text=Confirm"], "gap": 3000,
+   "note": "Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm."},
+  {"id": "v5", "mode": "scroll", "y0": 20300, "y1": 22400, "step": 30, "wait": 120},
+  {"id": "v6", "mode": "still", "y": 24750},
+  {"id": "v7", "mode": "live", "y": 27300, "secs": 1, "stops": [27300, 28400, 29500], "hold": 5,
+   "note": "Subtitled try-on videos for the dress and the jeans; no sound."},
+  {"id": "v8", "mode": "still", "y": 30620},
+  {"id": "v9", "mode": "still", "y": 31520}
+ ]
+}

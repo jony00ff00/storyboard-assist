@@ -1,0 +1,287 @@
+{
+  "id": "straitstimes-womens-clothing-sizes",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
+    "publisher": "The Straits Times",
+    "title": "Inside the confusing world of women's clothing sizes",
+    "published": "2025-09",
+    "language": "en",
+    "credits": "Alyssa Mungcal, Amanda Chai, Chee Wei Xian, Ernest Ong, Khoo Zi Qi, Stephanie Adeline, Tang Hao Liang"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/straitstimes-womens-clothing-sizes/text.txt",
+      "project-files/article-reads/straitstimes-womens-clothing-sizes/contact0.jpg",
+      "project-files/article-reads/straitstimes-womens-clothing-sizes/contact1.jpg"
+    ],
+    "notes": "About 37,500 px: scrolly opener before the headline, a persona scrolly, 3D-printed mannequins and try-on videos with colleagues, a size calculator, survey charts and tips",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-womens-clothing-sizes/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "participatory-model"
+  },
+  "subject_tags": [
+    "Singapore",
+    "fashion",
+    "clothing sizes",
+    "women",
+    "retail",
+    "body shape"
+  ],
+  "reader_question": "Why is my size different in every shop?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Svelte",
+    "D3",
+    "video",
+    "3D printing"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "reader-memory",
+        "number"
+      ],
+      "summary": "A size M fits in one shop and not the next; a body outline shows how eight brands' size M (and XXL) differ at bust, waist and hip",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "You walk into one shop and a size M dress slips on perfectly. Next door, a dress in size M won’t even zip up."
+    },
+    {
+      "n": 2,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Size charts from eight brands, try-ons with five colleagues, and a survey of 105 women",
+      "visual_ids": []
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "background",
+        "person-speaking"
+      ],
+      "summary": "No regional standard: each brand has its own alpha or numeric system and its own kind of size chart",
+      "visual_ids": []
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "scenario",
+        "number"
+      ],
+      "summary": "Meet Shannon, a composite shopper: she lands in M at Cotton On and XL at Uniqlo, and XS bust but XL hips at H&M",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 5,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "image-as-evidence"
+      ],
+      "summary": "Colleagues pick the 3D-printed mannequin they think matches them, then see the three that really do",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "However, when selecting sizes, some chose dolls bigger than their actual size, while others picked smaller ones."
+    },
+    {
+      "n": 6,
+      "function": "participation",
+      "evidence": [
+        "own-measurement"
+      ],
+      "summary": "Enter your bust, waist and hip to see where you land on each brand's size chart",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "person-speaking",
+        "number"
+      ],
+      "summary": "Why: brands grade from fit models of their target customer; more than half of surveyed women wear three or more sizes",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 8,
+      "function": "mechanism",
+      "evidence": [
+        "image-as-evidence",
+        "person-speaking"
+      ],
+      "summary": "Size charts against reality: how brands present charts, then colleagues try on the same dress and jeans from five brands",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "n": 9,
+      "function": "proof",
+      "evidence": [
+        "own-measurement",
+        "number"
+      ],
+      "summary": "Survey: the most common fit problems with tops and pants",
+      "visual_ids": [
+        "v8",
+        "v9"
+      ]
+    },
+    {
+      "n": 10,
+      "function": "outlook",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "What shoppers can do: know your measurements, read product details, try in store, alter clothes",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "explain",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "Illustrated figure trying on clothes, then a front body outline with each brand's size M bust, waist and hip drawn as stacked red lines that spread further at XXL",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 4,
+      "role": "explain",
+      "type": "strip-plot",
+      "form": "scroll-driven",
+      "shows": "Persona illustration becomes a 3D avatar, then dots of her measurements against each brand's size scale for bust, waist and hip, ending on a table of 3D-printed mini mannequins",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v3",
+      "beat": 5,
+      "role": "humanise",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Subtitled videos of colleagues choosing a mannequin from rows of 3D-printed figures, then the reveal of their true matches",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound."
+    },
+    {
+      "id": "v4",
+      "beat": 6,
+      "role": "participate",
+      "type": "calculator",
+      "form": "interactive",
+      "shows": "Measurement inputs beside a 3D avatar; results show the size you would wear at each brand, with a brand dropdown",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm."
+    },
+    {
+      "id": "v5",
+      "beat": 7,
+      "role": "prove",
+      "type": "strip-plot",
+      "form": "scroll-driven",
+      "shows": "Survey respondents as lines grouped by how many sizes they wear, then the range of real bust, waist and hip measurements behind each size label",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v6",
+      "beat": 8,
+      "role": "explain",
+      "type": "annotated-document",
+      "form": "static",
+      "shows": "Collage of brands' product pages and size charts with labels for the dresses and jeans chosen",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 8,
+      "role": "humanise",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Subtitled try-on videos: a colleague in a dress at a clothes rack, another checking a size chart on a laptop",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v7.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled try-on videos for the dress and the jeans; no sound."
+    },
+    {
+      "id": "v8",
+      "beat": 9,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Pink drawings of tops with arrows to each problem area and the share of women who struggle with it",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v9",
+      "beat": 9,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Pink drawings of pants with the most common fit problems labelled",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "recognition-opener",
+    "system-then-individuals",
+    "human-sandwich",
+    "feedback-does-the-reporting"
+  ],
+  "weaknesses": [],
+  "lesson": "Turn abstract chart numbers into objects people can hold (3D-printed mannequins) and film real colleagues using them, then hand readers the same comparison for their own body."
+}
