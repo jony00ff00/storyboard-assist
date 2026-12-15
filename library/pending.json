@@ -106,8 +106,10 @@
       "title": "How hawker signboards tell the story of Singapore",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-hawker-signs.json"
     },
     {
       "id": "bloomberg-iran-strike-targets",
@@ -274,5 +276,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "reuters.com"
+  "last_site": "straitstimes.com"
 }

@@ -1,0 +1,16 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 0, "y1": 3500, "step": 25, "wait": 120},
+  {"id": "v2", "mode": "still", "y": 4420},
+  {"id": "v3", "mode": "live", "y": 5400, "secs": 1, "stops": [5400, 6200, 7000], "hold": 4,
+   "note": "Palette quiz: each palette is a short video; the answer buttons were not clicked."},
+  {"id": "v4", "mode": "still", "y": 7430},
+  {"id": "v5", "mode": "still", "y": 8650},
+  {"id": "v6", "mode": "still", "y": 10250},
+  {"id": "v7", "mode": "scroll", "y0": 12300, "y1": 17300, "step": 30, "wait": 120},
+  {"id": "v8", "mode": "scroll", "y0": 17950, "y1": 27800, "step": 40, "wait": 120},
+  {"id": "v9", "mode": "still", "y": 29560},
+  {"id": "v10", "mode": "scroll", "y0": 31850, "y1": 35400, "step": 20, "wait": 120}
+ ]
+}
