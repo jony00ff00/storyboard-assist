@@ -2,7 +2,7 @@
 
 A tool that helps writers storyboard a visual article. A writer uploads an article and gets up to three storyboards: **A** keeps the text as written, **B** re-orders it, and **C** rebuilds it around one central visual. Each frame shows a rough sketch of the visual, what the text around it should do, and real reference articles that did it well.
 
-The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo is at **phase 1: the reference library**.
+The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards), **phase 3, the web app** around it, and **phase 4, library growth and feedback** (add reference articles by link from the app, and learn from writers' accept/reject decisions).
 
 ## Layout
 
@@ -16,6 +16,97 @@ The full plan lives in the project's plan doc ("Storyboard assist: app plan and 
 | `tokens/design-tokens.json` | The house style, started with neutral fallbacks. Every token is `undecided` until the style is added. |
 | `scripts/validate.py` | Checks every record and the token file against the schemas, plus cross-references (beat numbering, visual ids). |
 | `scripts/summary.py` | Prints coverage: records per archetype, each record's beat order, and visual-role counts. |
+| `storyboard/` | The engine prototype (phase 2). Run with `python3 -m storyboard`. |
+| `examples/` | An invented sample article and the engine's output for it. |
+| `eval/` | Leave-one-out test manifest and results. |
+| `scripts/leave_one_out.py`, `scripts/selftest.py` | The reconstruction test and a quick self-test. |
+| `webapp/` | The web app (phases 3 and 4). Run with `python3 -m webapp`. |
+
+## Running the web app (phase 3)
+
+```
+python3 -m webapp                     # http://127.0.0.1:8765
+python3 -m webapp --media /mnt/project-files   # also show reference screenshots and clips on frame cards
+```
+
+Python 3.10 or later, standard library only: no install step. Data (an SQLite file, style uploads and the app's working token file) goes in `data/`, which git ignores; `--data` moves it.
+
+What a writer does:
+
+1. **New storyboard.** Paste the text, upload a .docx, .txt, .md or .html file, or give a link (a published page, or a Google Doc shared as "anyone with the link"). Check the numbered paragraphs and click any that must stay put to lock them. Optionally list the photos, video, audio or data already on hand, and a platform priority.
+2. **The storyboard.** Tabs for A, B and C, each a strip of frame cards: the sketch, the role tag, what it shows, the claim it supports, what it needs (and whether it is on hand), a layout note for the platform, a dropdown of up to three examples from the reference library (each with its screenshot or clip when `--media` is set, what it shows, why it was picked and its lesson), the beat's text and what the writer should change. Every visual and every text change has Accept and Reject; B and C have a text-order diff whose moves and drafted bridges can be accepted or rejected too. "Use C as the plan" records the chosen variation.
+3. **Share and export.** "Share link" makes a read-only link that opens on the chosen plan. JSON export carries the storyboards and every decision; HTML export is a standalone strip; PDF opens a print view of all three variations for the browser's "Save as PDF".
+
+What an editor does:
+
+- **Style** page: drop in past graphics (PNG, JPG, SVG or PDF exports, screenshots, chart-tool theme files, or a published story's URL) or a style guide. Values read from SVG, HTML, CSS, JSON or PDF drawing commands are marked exact; colours from PNG or JPG are measured in the browser and marked approximate. The token board shows each proposed or undecided token with the uploads it came from, newer uploads counting more. Mark a one-off as an outlier, preview the sample storyboard in the proposed style, then confirm, edit or reject each token. Confirmed tokens are written to the working token file with their evidence and a change-log line; "Export the token file" gives the file to commit as `tokens/design-tokens.json`. Every storyboard redraws in the current style when opened.
+- **Tokens needing a decision**: values sketches needed that no token covers (role tag colours, map markers), comments from the "style feedback" button on any sketch, and later uploads that drift from a decided token. Each shows where it was needed, how often, a suggested value and what it would change. Decide or dismiss.
+
+The style extraction uses rules, not a model. The plan's model pass for reading style guides can replace `webapp/style.py:extract` later.
+
+## Growing the library and learning from writers (phase 4)
+
+```
+python3 -m webapp --media /mnt/project-files   # saved records' crops go to <media>/reference-media/<record>/
+```
+
+- **Library** page, "Add a reference article": paste a link and the app captures it the same way the first 20 were read (headless Chrome, half-screen scroll steps with a pause so scroll-driven graphics run). It saves the text, a screenshot per step and a crop of every image, video, canvas, SVG, iframe and audio element with its caption and nearby paragraphs (`webapp/capture.js`; needs Node and Playwright). Sites that block automated browsers answer 403: the app says so and does not try to get around it. Use "Upload instead" with the text or a PDF plus screenshots of the visuals.
+- The engine then **drafts a record**: beats and their functions and evidence, the archetype, and each visual placed on the beat its neighbouring paragraphs belong to, with a guessed role and type from its tag, caption and beat. The reader's question and the lesson are left as "(draft)" placeholders.
+- **Review**: the draft page shows the record next to the capture's screenshots. Change any role, type, form, beat or status; add, remove or move visuals; merge beats. Saving checks the record against the schema; a record marked reviewed or verified can't keep a placeholder, and an existing id is never overwritten by accident. Saved records go to `library/records/<id>.json`, ready to commit. "Review" on any existing record opens it in the same editor. Tick "one of our own past stories" for the newsroom's own work.
+- **Vocabulary**: add a value to any list except the five roles. It goes into the schema's enum and `library/vocabulary-log.json` with a date and reason, and the page lists every existing record to re-check against it, with ticks that are kept.
+- **Feedback**: every accept and reject is logged (with an optional reason on rejects: wrong kind of visual, wrong place, not needed, can't get the material, the text already does it). The engine reads the current decisions back on each run: a kind of visual writers keep accepting for a given role and kind of evidence is chosen a little more often, and one they reject a little less. Frame cards say how writers decided on that kind of visual in other storyboards. The **Feedback** page shows acceptance rates, reject reasons and what has been learned, and downloads the full log as JSONL for tuning the rules later.
+
+Records the app saves are files in the working copy; nothing is committed or pushed by the app. `library/pending.json` is not touched.
+
+Tests, all in headless Chromium with Playwright except the first:
+
+- `python3 -m unittest webapp.tests.test_api`: the API, no browser, including the upload-a-reference, save, vocabulary and feedback paths.
+- `node webapp/tests/e2e.js`: the writer and editor flow. Upload a .docx through to a shared, exported storyboard, then build the style and work the queue. Set `SB_MEDIA=/mnt/project-files` to also check the example screenshots and clips.
+- `node webapp/tests/e2e_library.js`: capture an invented local article, review and save it, add a vocabulary value, then reject a suggestion and see it on the Feedback page. It works on a temporary copy of `schema/` and `library/`.
+
+The fixtures in `webapp/tests/fixtures/` are invented.
+
+## Running the engine (phase 2)
+
+Python 3.10 or later; the engine itself has no dependencies.
+
+```
+python3 -m storyboard examples/sample-article.txt --out out/
+open out/storyboards.html
+```
+
+Options: `--title`, `--standfirst`, `--lock 1 2` (paragraphs B and C must not move), `--assets assets.json` (what is already on hand, as `[{"kind": "asset", "description": "portrait of Aminah"}]`), `--platform mobile|desktop|print`, `--exclude <record-id>` (leave a record out of the library), `--from-capture` (strip a raw page capture to prose first).
+
+The input is plain text: paragraphs separated by blank lines. A short line with no end punctuation is read as a section heading, and the first such line as the headline. `examples/sample-output/` shows the result for an invented sample article.
+
+### What comes out
+
+`storyboards.json` holds the archetype with its signals, the beats, the order flags, the shared audit, the closest reference articles, the tokens needing a decision, and the three variations. Each variation has a one-line reason, its frames, a text-order diff (B and C) and its rule-check result. Each frame gives its paragraphs, beat function and evidence, its visuals and the guidance for the writer on how the text should change. Each visual gives its role, type, form, what it shows, the claim it supports, the data or asset it needs, and one or two "done well in" references from the library.
+
+`storyboards.html` is the strip: one row per variation, one card per frame, with a rough sketch of each visual drawn from the article's own labels (years, figures, places, names, quotes). Line and bar shapes are placeholders; the labels are real. Sketches use the design tokens and fall back to neutral values while the house style is undecided.
+
+### The seven steps
+
+| Step | Module | What it does |
+| --- | --- | --- |
+| 1 Ingest | `storyboard/ingest.py` | Numbered paragraphs and headings; people, places, dates, numbers, quotes, scenarios, acronyms |
+| 2 Classify | `storyboard/analyse.py` | Main and secondary archetype with a confidence and the signals behind it: keyword and feature rates, the library's evidence and beat mix per archetype, nearest records by subject |
+| 3 Tag | `storyboard/analyse.py` | Beat function and evidence type per paragraph, then grouped into section-sized beats (the grain the records use) |
+| 4 Order check | `storyboard/analyse.py` | Weak hook, jargon before it is explained, consequence before cause, key number past the midpoint, no return to the opening |
+| 5 Visual audit | `storyboard/visuals.py`, `plan.py` | Which beats need a visual, its role and type, from library statistics for the same function and evidence, plus rules; numeric claims with no visual |
+| 6 Retrieve | `storyboard/plan.py` | Two closest library visuals per frame, by type, role, evidence, archetype and subject |
+| 7 Write and check | `storyboard/plan.py`, `pipeline.py` | A, B and C; a plain-code rule checker (A moved nothing, locked text stayed, every paragraph appears once, every numeric claim has a visual or a reason) with one repair pass |
+
+The prototype uses rules plus statistics learned from the library on each run; it makes no model call. The plan's model passes slot in at steps 2, 3 and 7. The test results point to step 2 as the first one to add.
+
+### Testing
+
+```
+python3 scripts/selftest.py                      # sample article, rule checks, no captures needed
+python3 scripts/leave_one_out.py --captures /mnt/project-files/article-reads
+```
+
+The leave-one-out test and its latest results are written up in [`eval/RESULTS.md`](eval/RESULTS.md). Captures stay in the project files, not in this public repo; `eval/captures.json` maps records to captures.
 
 ## Checking the library
 
@@ -38,6 +129,8 @@ Raw captures (text and screenshot contact sheets) are kept in the project files 
 `scripts/summary.py` flags archetypes with fewer than 3 main examples. On the current 17 records these are: economic or technical explainer (1), chronology or reference (1), character or place feature (2), and visual or forensic investigation (2).
 
 ## Adding a record
+
+In the web app: Library, "Add a reference article" (see phase 4 above). By hand:
 
 1. Capture the page (headless Chrome, scrolling in half-screen steps with a 2-second pause) or upload screenshots or a PDF.
 2. Fill a new `library/records/<id>.json` using only the schema's enums. Add a vocabulary value to the schema only when an article fits none of the existing ones.

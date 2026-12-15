@@ -1,0 +1,191 @@
+"""Leave-one-out reconstruction test (plan doc, 'Build phases and how we test it').
+
+For each reference article with a capture: strip the capture to plain text,
+remove the article's record from the library, run the engine, and compare its
+storyboard with what the publisher did:
+
+  1. archetype: does the engine's main archetype equal the record's?
+  2. visual recall: for each real visual, is there a suggested visual with the
+     same role within one beat of the same place? Matching is one to one.
+  3. extras: suggestions with no real counterpart (reported, not scored).
+
+The variation compared is the one the record says the publisher's piece best
+models (A, B or C); all three are reported.
+"""
+import json
+import re
+from pathlib import Path
+
+from .library import Library, tokenize
+from .pipeline import run
+from .strip import strip_capture
+
+PASS_RECALL = 0.6
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9 ]", "", s.lower().replace("’", "'"))
+
+
+def para_fractions(paragraphs):
+    """Fraction of the way through the text at the start and end of each paragraph."""
+    words = [p["words"] for p in paragraphs]
+    tot = sum(words) or 1
+    out, acc = {}, 0
+    for p, w in zip(paragraphs, words):
+        out[p["n"]] = (acc / tot, (acc + w) / tot)
+        acc += w
+    return out
+
+
+def locate(sentence, paragraphs):
+    """Paragraph number holding the sentence (fuzzy: best token overlap >= 60%)."""
+    if not sentence:
+        return None
+    target = set(tokenize(sentence))
+    if len(target) < 3:
+        ns = _norm(sentence)
+        for p in paragraphs:
+            if ns and ns in _norm(p["text"]):
+                return p["n"]
+        return None
+    best, bs = None, 0.0
+    for p in paragraphs:
+        toks = set(tokenize(p["text"]))
+        s = len(target & toks) / len(target)
+        if s > bs:
+            best, bs = p["n"], s
+    return best if bs >= 0.6 else None
+
+
+def record_beat_windows(record, paragraphs):
+    """Start and end fraction of each record beat in the stripped text. A beat
+    whose key sentence is found has its centre there; the others are spread
+    evenly between found neighbours. Boundaries sit halfway between centres."""
+    fr = para_fractions(paragraphs)
+    nb = len(record["beats"])
+    anchors = {}
+    for b in record["beats"]:
+        i = locate(b.get("key_sentence"), paragraphs)
+        if i is not None:
+            anchors[b["n"]] = sum(fr[i]) / 2
+    last = -1
+    for n in sorted(anchors):  # keep anchors in reading order
+        if anchors[n] <= last:
+            del anchors[n]
+        else:
+            last = anchors[n]
+    pts = {0.5: 0.0, nb + 0.5: 1.0}
+    pts.update(anchors)
+    keys = sorted(pts)
+    centre = {}
+    for n in range(1, nb + 1):
+        if n in anchors:
+            centre[n] = anchors[n]
+            continue
+        lo = max(k for k in keys if k < n)
+        hi = min(k for k in keys if k > n)
+        centre[n] = pts[lo] + (pts[hi] - pts[lo]) * (n - lo) / (hi - lo)
+    windows = {}
+    for n in range(1, nb + 1):
+        a = 0.0 if n == 1 else (centre[n - 1] + centre[n]) / 2
+        b = 1.0 if n == nb else (centre[n] + centre[n + 1]) / 2
+        windows[n] = (a, b)
+    return windows, sorted(anchors)
+
+
+def frame_positions(variation, beats, paragraphs):
+    """Midpoint fraction of each frame in the variation's reading order."""
+    words = {p["n"]: p["words"] for p in paragraphs}
+    lens = [sum(words[i] for i in f["paragraphs"]) for f in variation["frames"]]
+    tot = sum(lens) or 1
+    out, acc = {}, 0
+    for f, w in zip(variation["frames"], lens):
+        out[f["frame"]] = (acc + w / 2) / tot
+        acc += w
+    return out
+
+
+def score_variation(record, variation, beats, paragraphs):
+    windows, anchored = record_beat_windows(record, paragraphs)
+    pos = frame_positions(variation, beats, paragraphs)
+    items = []  # (visual id, frame, role, position)
+    for f in variation["frames"]:
+        for v in f["visuals"]:
+            items.append((v["id"], f["frame"], v["role"], pos[f["frame"]]))
+    suggested_ids = {i[0] for i in items}
+    nb = len(record["beats"])
+    real = []
+    for rv in record["visuals"]:
+        b = rv["beat"]
+        lo = windows[max(1, b - 1)][0]
+        hi = windows[min(nb, b + 1)][1]
+        mid = sum(windows[b]) / 2
+        real.append((rv, lo, hi, mid))
+    # Greedy one-to-one matching by distance.
+    pairs = []
+    for ri, (rv, lo, hi, mid) in enumerate(real):
+        for si, (vid, fr, role, p) in enumerate(items):
+            if role == rv["role"] and lo - 1e-9 <= p <= hi + 1e-9:
+                pairs.append((abs(p - mid), ri, si))
+    pairs.sort()
+    used_r, used_s, matches = set(), set(), []
+    for d, ri, si in pairs:
+        if ri in used_r or si in used_s:
+            continue
+        used_r.add(ri)
+        used_s.add(si)
+        matches.append((ri, si))
+    matched_ids = {items[si][0] for _, si in matches}
+    recall = len(used_r) / len(real) if real else 1.0
+    return {
+        "recall": round(recall, 2),
+        "matched": len(used_r),
+        "real_visuals": len(real),
+        "suggested_visuals": len(suggested_ids),
+        "suggestions_without_counterpart": len(suggested_ids - matched_ids),
+        "anchored_beats": anchored,
+        "missed": [{"id": real[ri][0]["id"], "beat": real[ri][0]["beat"], "role": real[ri][0]["role"], "type": real[ri][0]["type"]} for ri in range(len(real)) if ri not in used_r],
+        "matches": [{"real": real[ri][0]["id"], "real_type": real[ri][0]["type"], "suggested": items[si][0], "frame": items[si][1]} for ri, si in matches],
+    }
+
+
+def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
+    manifest = json.loads(Path(manifest_path).read_text())
+    full = Library()
+    results = []
+    for rid, cap in manifest["captures"].items():
+        if only and rid not in only:
+            continue
+        p = Path(captures_dir) / cap["path"]
+        if not p.exists():
+            results.append({"record": rid, "set": cap["set"], "error": f"capture not found: {p}"})
+            continue
+        record = full.by_id[rid]
+        text = strip_capture(p.read_text(encoding="utf-8"))
+        lib = Library(exclude=[rid])
+        out = run(text, title=record["source"]["title"], lib=lib, exclude=[rid])
+        if out_dir:
+            Path(out_dir).mkdir(parents=True, exist_ok=True)
+            (Path(out_dir) / f"{rid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+        paragraphs = out["article"]["paragraphs"]
+        per_var = {k: score_variation(record, v, out["beats"], paragraphs) for k, v in out["variations"].items()}
+        model = record["variation_model"]
+        arch_ok = out["archetype"]["main"] == record["archetype"]["main"]
+        arch_partial = record["archetype"]["main"] in (out["archetype"]["main"], out["archetype"].get("secondary")) or out["archetype"]["main"] == record["archetype"].get("secondary")
+        res = {
+            "record": rid,
+            "set": cap["set"],
+            "words": out["article"]["words"],
+            "archetype_expected": record["archetype"]["main"],
+            "archetype_got": out["archetype"]["main"],
+            "archetype_secondary_got": out["archetype"].get("secondary"),
+            "archetype_ok": arch_ok,
+            "archetype_partial": arch_partial,
+            "variation_compared": model,
+            "recall": per_var[model]["recall"],
+            "pass": arch_ok and per_var[model]["recall"] >= PASS_RECALL,
+            "by_variation": per_var,
+        }
+        results.append(res)
+    return results

@@ -1,0 +1,932 @@
+/* Storyboard assist web app. No framework: hash routes, fetch, template strings. */
+"use strict";
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const view = () => $("#view");
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `Request failed (${r.status})`);
+  return j;
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function fileToBase64(file) {
+  return new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] || "");
+    r.onerror = no;
+    r.readAsDataURL(file);
+  });
+}
+
+const ROLE_HELP = {
+  scene: "sets the scene",
+  humanise: "puts a person in front of the reader",
+  explain: "shows how something works",
+  prove: "shows the evidence for a claim",
+  participate: "lets the reader try it",
+};
+const VAR_NAMES = { A: "A: keep the text", B: "B: re-order", C: "C: rebuild around one visual" };
+
+// ---------------------------------------------------------------- router
+const routes = [
+  [/^#\/?$/, home],
+  [/^#\/new$/, newStoryboard],
+  [/^#\/sb\/(\w+)\/print$/, (id) => storyboard(id, { print: true })],
+  [/^#\/sb\/(\w+)(?:\/(A|B|C))?$/, (id, v) => storyboard(id, { variation: v })],
+  [/^#\/s\/([\w-]+)(?:\/(A|B|C))?$/, (tok, v) => storyboard(null, { share: tok, variation: v })],
+  [/^#\/style$/, stylePage],
+  [/^#\/queue$/, queuePage],
+];
+
+async function route() {
+  const h = location.hash || "#/";
+  $$("nav.top a[data-nav]").forEach((a) => a.classList.toggle("on", h.startsWith(a.getAttribute("href")) && (a.getAttribute("href") !== "#/" || h === "#/")));
+  for (const [re, fn] of routes) {
+    const m = h.match(re);
+    if (m) {
+      try {
+        await fn(...m.slice(1));
+      } catch (e) {
+        view().innerHTML = `<p class="err">${esc(e.message)}</p>`;
+      }
+      refreshQueueCount();
+      return;
+    }
+  }
+  view().innerHTML = "<p>Page not found.</p>";
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", route);
+
+async function refreshQueueCount() {
+  try {
+    const q = await api("/api/queue");
+    const el = $("#qcount");
+    el.hidden = !q.entries.length;
+    el.textContent = q.entries.length;
+  } catch (_) {}
+}
+
+// ---------------------------------------------------------------- home
+async function home() {
+  const list = await api("/api/storyboards");
+  view().innerHTML = `
+    <h1>Storyboards</h1>
+    <p class="muted">Upload an article and get three storyboards: A keeps the text as written, B re-orders it, C rebuilds it around one central visual.</p>
+    <p><a class="btn primary" href="#/new">New storyboard</a></p>
+    <div class="list">${
+      list.length
+        ? list.map((s) => `<a class="item" href="#/sb/${s.id}"><b>${esc(s.title)}</b><br><span class="small muted">${new Date(s.created * 1000).toLocaleString()} · from ${esc(s.source)}</span></a>`).join("")
+        : `<p class="muted">No storyboards yet.</p>`
+    }</div>`;
+}
+
+// ---------------------------------------------------------------- new storyboard
+async function newStoryboard() {
+  const st = { kind: "text", locks: new Set(), assets: [], parsed: null, file: null };
+  view().innerHTML = `
+    <h1>New storyboard</h1>
+    <div class="panel">
+      <h3>1. The article</h3>
+      <div class="tabs" id="src">
+        <button data-k="text" class="on">Paste text</button>
+        <button data-k="file">Upload a file</button>
+        <button data-k="url">From a link</button>
+      </div>
+      <div data-pane="text"><textarea id="text" placeholder="Paste the article. Leave a blank line between paragraphs; put section headings on their own line."></textarea></div>
+      <div data-pane="file" hidden><input type="file" id="file" accept=".txt,.md,.docx,.html,.htm"><p class="small muted">.docx, .txt, .md or .html. Headings in a Word file stay headings.</p></div>
+      <div data-pane="url" hidden><input type="url" id="url" style="width:100%" placeholder="https://… (a published page, or a Google Doc shared as anyone with the link)"></div>
+      <div class="row">
+        <label>Headline <input type="text" id="title" size="50" placeholder="optional: taken from the first line otherwise"></label>
+      </div>
+      <div class="row"><label>Standfirst <input type="text" id="standfirst" size="70" placeholder="optional"></label></div>
+      <button class="primary" id="parse">Next: check the paragraphs</button> <span id="parsemsg"></span>
+    </div>
+    <div class="panel" id="step2" hidden>
+      <h3>2. Check the paragraphs and lock any that must stay put</h3>
+      <p class="small muted">Click a paragraph to lock it. Variations B and C never move locked text. Every frame points back to these numbers.</p>
+      <div class="paras" id="paras"></div>
+      <h3>3. What you already have (optional)</h3>
+      <p class="small muted">Photos, video, audio, data or maps on hand. Frames that can use them say so; the rest are marked as needing new material. Nothing here limits the storyboards.</p>
+      <div id="assets"></div>
+      <div class="row">
+        <select id="akind"><option value="asset">Photo, video or audio</option><option value="data">Data or map</option></select>
+        <input type="text" id="adesc" size="50" placeholder="e.g. portrait of Aminah at the jetty">
+        <button id="aadd">Add</button>
+      </div>
+      <div class="row"><label>Platform priority <select id="platform"><option value="">No preference</option><option>mobile</option><option>desktop</option><option>print</option></select></label></div>
+      <button class="primary" id="make">Make storyboards</button> <span id="makemsg"></span>
+    </div>`;
+  $$("#src button").forEach((b) =>
+    b.addEventListener("click", () => {
+      st.kind = b.dataset.k;
+      $$("#src button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== st.kind));
+    })
+  );
+  const source = async () => {
+    const body = { kind: st.kind, title: $("#title").value.trim() || undefined };
+    if (st.kind === "text") body.text = $("#text").value;
+    if (st.kind === "url") body.url = $("#url").value.trim();
+    if (st.kind === "file") {
+      const f = $("#file").files[0];
+      if (!f) throw new Error("Choose a file first.");
+      body.name = f.name;
+      body.data = await fileToBase64(f);
+    }
+    return body;
+  };
+  const drawParas = () => {
+    $("#paras").innerHTML = st.parsed.paragraphs
+      .map((p) => `<div class="para ${p.heading ? "h" : ""} ${st.locks.has(p.n) ? "locked" : ""}" data-n="${p.n}"><span class="n">¶${p.n}${st.locks.has(p.n) ? " 🔒" : ""}</span><span>${esc(p.text)}</span></div>`)
+      .join("");
+    $$("#paras .para").forEach((el) =>
+      el.addEventListener("click", () => {
+        const n = +el.dataset.n;
+        st.locks.has(n) ? st.locks.delete(n) : st.locks.add(n);
+        drawParas();
+      })
+    );
+  };
+  const drawAssets = () => {
+    $("#assets").innerHTML = st.assets.map((a, i) => `<div class="row small">${a.kind === "data" ? "Data" : "Asset"}: ${esc(a.description)} <button class="sm" data-i="${i}">remove</button></div>`).join("");
+    $$("#assets button").forEach((b) => b.addEventListener("click", () => (st.assets.splice(+b.dataset.i, 1), drawAssets())));
+  };
+  $("#aadd").addEventListener("click", () => {
+    const d = $("#adesc").value.trim();
+    if (!d) return;
+    st.assets.push({ kind: $("#akind").value, description: d });
+    $("#adesc").value = "";
+    drawAssets();
+  });
+  $("#parse").addEventListener("click", async () => {
+    $("#parsemsg").innerHTML = `<span class="spinner"></span>`;
+    try {
+      st.body = await source();
+      st.parsed = await api("/api/parse", st.body);
+      if (!st.parsed.paragraphs.length) throw new Error("No paragraphs found in that source.");
+      if (!$("#title").value && st.parsed.title) $("#title").value = st.parsed.title;
+      $("#parsemsg").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
+      $("#step2").hidden = false;
+      drawParas();
+      $("#step2").scrollIntoView({ behavior: "smooth" });
+    } catch (e) {
+      $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $("#make").addEventListener("click", async () => {
+    $("#make").disabled = true;
+    $("#makemsg").innerHTML = `<span class="spinner"></span> Building storyboards…`;
+    try {
+      // The text the writer checked is what gets storyboarded.
+      const body = {
+        kind: "text",
+        text: st.parsed.text,
+        title: $("#title").value.trim() || st.parsed.title || undefined,
+        standfirst: $("#standfirst").value.trim() || undefined,
+        locks: [...st.locks],
+        assets: st.assets,
+        platform: $("#platform").value || undefined,
+        source_kind: st.body.kind,
+        url: st.body.url,
+        name: st.body.name,
+      };
+      const r = await api("/api/storyboards", body);
+      location.hash = `#/sb/${r.id}`;
+    } catch (e) {
+      $("#make").disabled = false;
+      $("#makemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+}
+
+// ---------------------------------------------------------------- storyboard
+const REJECT_REASONS = ["wrong kind of visual", "wrong place in the story", "not needed here", "we can't get the material", "the text already does this"];
+const visKey = (v, f, vis) => `${v}:v:${vis.id}@${f.beat}`;
+const textKey = (v, f) => `${v}:t:${f.beat}`;
+
+async function storyboard(id, opts = {}) {
+  const p = opts.share ? await api(`/api/share/${opts.share}`) : await api(`/api/storyboards/${id}`);
+  const ro = !!opts.share;
+  const R = p.result;
+  const dec = p.decisions;
+  let cur = opts.variation || dec.choice?.note || "A";
+  const base = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}`;
+
+  const a = R.article;
+  const arch = R.archetype;
+  const tag = (role) => `<span class="tag" style="background:${p.role_colours[role] || "#777"}" title="${esc(ROLE_HELP[role] || "")}">${esc(role)}</span>`;
+  const paras = Object.fromEntries(a.paragraphs.map((x) => [x.n, x]));
+
+  const exPicked = {}; // keeps each open example open when the page redraws
+
+  function counts() {
+    let acc = 0, rej = 0, open = 0;
+    for (const k of ["A", "B", "C"]) {
+      for (const f of R.variations[k].frames) {
+        for (const vis of f.visuals) {
+          const s = dec[visKey(k, f, vis)]?.state;
+          s === "accepted" ? acc++ : s === "rejected" ? rej++ : open++;
+        }
+      }
+    }
+    return { acc, rej, open };
+  }
+
+  function frameHTML(k, f) {
+    const pr = `¶${f.paragraphs[0]}${f.paragraphs.length > 1 ? "–" + f.paragraphs[f.paragraphs.length - 1] : ""}`;
+    const first = paras[f.paragraphs[0]]?.text || "";
+    const rest = f.paragraphs.slice(1).map((n) => paras[n]?.text || "").join(" ");
+    const vis = f.visuals.length
+      ? f.visuals
+          .map((v) => {
+            const key = visKey(k, f, v);
+            const st = dec[key]?.state || "";
+            const sk = p.sketches[`${v.id}@${f.beat}`] || "";
+            const refs = examplesHTML(v.references || [], key);
+            const nd = v.needs || {};
+            return `<div class="vis ${st}">
+              <div>${tag(v.role)}<b>${esc(v.type.replace(/-/g, " "))}</b> <span class="small muted">${esc(v.form)}${v.steps > 1 ? `, step ${v.step} of ${v.steps}` : ""}${v.central ? " · central visual" : ""}${v.continues ? " · continues" : ""}</span></div>
+              <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(v.type)}">style feedback</button>`}</div>
+              <div class="small">${esc(v.shows)}</div>
+              <div class="small"><b>Supports:</b> ${esc((v.claim || "").slice(0, 180))}</div>
+              <div class="small"><b>Needs (${esc(nd.kind)}):</b> ${esc(nd.detail)}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</div>
+              ${v.layout_note ? `<div class="small"><b>Layout:</b> ${esc(v.layout_note)}</div>` : ""}
+              ${refs}
+              ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="small muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
+              ${ro ? (st ? `<div class="small"><b>${st}</b></div>` : "") : `<div class="dec"><button class="acc ${st === "accepted" ? "on" : ""}" data-key="${esc(key)}" data-s="accepted">Accept</button><button class="rej ${st === "rejected" ? "on" : ""}" data-key="${esc(key)}" data-s="rejected">Reject</button>
+                ${st === "rejected" ? `<select class="why" data-key="${esc(key)}" aria-label="Why rejected"><option value="">Why? (optional)</option>${REJECT_REASONS.map((r) => `<option ${dec[key]?.note === r ? "selected" : ""}>${r}</option>`).join("")}</select>` : ""}</div>`}
+            </div>`;
+          })
+          .join("")
+      : `<div class="nov">text only</div>`;
+    const tk = textKey(k, f);
+    const ts = dec[tk]?.state || "";
+    return `<div class="frame" data-frame="${f.frame}">
+      <div class="fh"><b>Frame ${f.frame}</b><span class="small muted">${pr} <span class="fn">${esc(f.function)}</span></span></div>
+      ${f.heading ? `<div class="small"><b>${esc(f.heading)}</b></div>` : ""}
+      ${vis}
+      <div class="excerpt" title="Click to show the whole beat">${esc(first)}${rest ? " " + esc(rest) : ""}</div>
+      <div class="guide ${ts}"><b>Text:</b> ${esc(f.text_guidance)}</div>
+      ${ro ? "" : `<div class="dec"><button class="acc ${ts === "accepted" ? "on" : ""}" data-key="${esc(tk)}" data-s="accepted">Accept text change</button><button class="rej ${ts === "rejected" ? "on" : ""}" data-key="${esc(tk)}" data-s="rejected">Reject</button></div>`}
+    </div>`;
+  }
+
+  function diffHTML(k) {
+    const d = R.variations[k].diff;
+    if (!d || (!d.moved.length && !d.bridges.length && !d.cut_to_caption.length)) return k === "A" ? `<p class="small muted">A moves no text.</p>` : `<p class="small muted">No text moves in ${k}.</p>`;
+    const row = (key, what, detail) => {
+      const s = dec[key]?.state || "";
+      return `<tr class="${s}"><td>${what}</td><td>${detail}</td><td>${ro ? esc(s) : `<span class="dec"><button class="acc ${s === "accepted" ? "on" : ""}" data-key="${key}" data-s="accepted">Accept</button><button class="rej ${s === "rejected" ? "on" : ""}" data-key="${key}" data-s="rejected">Reject</button></span>`}</td></tr>`;
+    };
+    return `<table><tr><th>Change</th><th>Detail</th><th></th></tr>
+      ${d.moved.map((m, i) => row(`${k}:m:${i}`, `Move ¶${m.paragraphs[0]}–${m.paragraphs[m.paragraphs.length - 1]}`, `frame ${m.from_frame} → ${m.to_frame}: ${esc(m.why)}`)).join("")}
+      ${d.bridges.map((b, i) => row(`${k}:b:${i}`, `Bridge after ¶${b.between_paragraphs[0]}`, `${esc(b.draft)} <span class="small muted">(${esc(b.status)})</span>`)).join("")}
+      ${d.cut_to_caption.map((c, i) => row(`${k}:c:${i}`, `Cut ¶${c.paragraphs[0]}–${c.paragraphs[c.paragraphs.length - 1]} to a caption`, esc(c.caption_from))).join("")}
+    </table>`;
+  }
+
+  function varBlock(k) {
+    const v = R.variations[k];
+    const probs = [...v.check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...v.check.problems.map((x) => x.note)];
+    return `<div class="varblock" data-var="${k}">
+      <h2 class="printonly">${esc(VAR_NAMES[k])}</h2>
+      <p class="reason">${esc(v.reason)}</p>
+      <div class="strip">${v.frames.map((f) => frameHTML(k, f)).join("")}</div>
+      <h3>Text-order diff</h3>${diffHTML(k)}
+      ${probs.length ? `<p class="small muted">Rule check: ${esc(probs.join("; "))}</p>` : `<p class="small muted">Rule check passed: ${k === "A" ? "no text moved, " : ""}locked text stayed, every paragraph appears once, every numeric claim has a visual or a reason.</p>`}
+    </div>`;
+  }
+
+  function draw() {
+    const c = counts();
+    const chosen = dec.choice?.note;
+    const tn = R.tokens_needed?.missing || [];
+    view().innerHTML = `
+      ${ro ? `<div class="sharebar">Shared storyboard (read only).</div>` : ""}
+      <div class="head">
+        <div>
+          <h1>${esc(a.title || "Untitled article")}</h1>
+          ${a.standfirst ? `<p>${esc(a.standfirst)}</p>` : ""}
+          <div class="small muted">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} beats · archetype <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, confidence ${arch.confidence}</div>
+          <div class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</div>
+        </div>
+        <div class="actions noprint">
+          ${ro ? "" : `<button id="share">Share link</button>`}
+          <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.json`}" ${ro ? "hidden" : ""}>JSON</a>
+          <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.html`}" ${ro ? "hidden" : ""}>HTML</a>
+          <button id="pdf">PDF</button>
+          ${ro ? "" : `<button id="del">Delete</button>`}
+        </div>
+      </div>
+      <div id="sharebox"></div>
+      <div class="summary noprint"><span>Visuals: ${c.acc} accepted, ${c.rej} rejected, ${c.open} open</span>${chosen ? `<span>Chosen storyboard: <b>${esc(chosen)}</b></span>` : ""}${tn.length && !ro ? `<span><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</span>` : ""}</div>
+      <div class="vartabs noprint">${["A", "B", "C"].map((k) => `<button data-v="${k}" class="${k === cur ? "on" : ""}">${esc(VAR_NAMES[k])}${chosen === k ? `<span class="chosen">chosen</span>` : ""}</button>`).join("")}
+        ${ro ? "" : `<button id="choose" class="primary">Use ${cur} as the plan</button>`}</div>
+      <div id="vars">${opts.print ? ["A", "B", "C"].map(varBlock).join("") : varBlock(cur)}</div>
+      <h2>Audit (shared by all three)</h2>
+      ${R.audit.length ? `<table><tr><th>Issue</th><th>Note</th></tr>${R.audit.map((x) => `<tr><td>${esc(x.tag)}</td><td>${esc(x.note)}</td></tr>`).join("")}</table>` : `<p class="small muted">No issues.</p>`}
+      <h2>Closest reference articles</h2>
+      <table><tr><th>Article</th><th>Models</th><th>Lesson</th></tr>${R.references.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a></td><td>${esc(r.models_variation)}</td><td>${esc(r.lesson)}</td></tr>`).join("")}</table>`;
+    if (opts.print) {
+      $$(".printonly").forEach((h) => (h.hidden = false));
+      $$(".expanel").forEach((p) => (p.hidden = false));
+    } else $$(".printonly").forEach((h) => (h.hidden = true));
+    wire();
+  }
+
+  function wire() {
+    $$(".vartabs [data-v]").forEach((b) =>
+      b.addEventListener("click", () => {
+        cur = b.dataset.v;
+        history.replaceState(null, "", `${base}/${cur}`);
+        draw();
+      })
+    );
+    $$("#view .dec button[data-s]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const key = b.dataset.key;
+        const state = dec[key]?.state === b.dataset.s ? "open" : b.dataset.s;
+        const r = await api(`/api/storyboards/${p.id}/decisions`, { key, state });
+        Object.keys(dec).forEach((k) => delete dec[k]);
+        Object.assign(dec, r.decisions);
+        const x = scrollX, y = scrollY, strip = $(".strip")?.scrollLeft;
+        draw();
+        scrollTo(x, y);
+        if ($(".strip") && strip) $(".strip").scrollLeft = strip;
+      })
+    );
+    $$(".excerpt").forEach((e) => e.addEventListener("click", () => e.classList.toggle("open")));
+    $$("select.why").forEach((s) => s.addEventListener("change", async () => {
+      const r = await api(`/api/storyboards/${p.id}/decisions`, { key: s.dataset.key, state: "rejected", note: s.value });
+      Object.assign(dec, r.decisions);
+      toast("Reason saved");
+    }));
+    $$(".exsel").forEach((sel) => {
+      const box = sel.closest(".examples");
+      const pick = exPicked[box.dataset.for];
+      if (pick !== undefined) sel.value = pick;
+      const show = () => {
+        exPicked[box.dataset.for] = sel.value;
+        $$(".expanel", box).forEach((p) => (p.hidden = p.dataset.ex !== sel.value));
+      };
+      sel.addEventListener("change", show);
+      show();
+    });
+    $("#choose")?.addEventListener("click", async () => {
+      const r = await api(`/api/storyboards/${p.id}/decisions`, { key: "choice", state: "accepted", note: cur });
+      Object.assign(dec, r.decisions);
+      toast(`${cur} is now the plan for this article.`);
+      draw();
+    });
+    $("#share")?.addEventListener("click", async () => {
+      const r = await api(`/api/storyboards/${p.id}/share`, {});
+      const url = `${location.origin}/#/s/${r.token}`;
+      $("#sharebox").innerHTML = `<div class="sharebar">Anyone who can reach this app can open the read-only storyboard at <a href="${esc(url)}">${esc(url)}</a> <button class="sm" id="copy">Copy</button></div>`;
+      $("#copy").addEventListener("click", () => navigator.clipboard?.writeText(url).then(() => toast("Link copied")));
+    });
+    $("#pdf")?.addEventListener("click", () => {
+      if (opts.print) return window.print();
+      const w = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}/print`;
+      if (opts.share) {
+        opts.print = true;
+        draw();
+        setTimeout(() => window.print(), 300);
+      } else location.hash = w;
+    });
+    $("#del")?.addEventListener("click", async () => {
+      if (!confirm("Delete this storyboard?")) return;
+      await api(`/api/storyboards/${p.id}/delete`, {});
+      location.hash = "#/";
+    });
+    $$(".fb").forEach((b) => b.addEventListener("click", () => feedbackDialog(p.id, b.dataset.fb, b.dataset.vtype)));
+  }
+
+  draw();
+  if (opts.print) setTimeout(() => window.print(), 400);
+}
+
+// Reference examples for one suggested visual: a dropdown, and the chosen
+// example's clip or screenshot with what it shows and why it was picked.
+function examplesHTML(refs, key) {
+  if (!refs.length) return `<div class="small muted">No close example in the library yet.</div>`;
+  const opts = refs.map((r, i) => `<option value="${i}">${i + 1}. ${esc(r.publisher)}: ${esc(r.type.replace(/-/g, " "))}</option>`).join("");
+  const panels = refs
+    .map((r, i) => {
+      const media = r.media
+        ? r.media.kind === "clip"
+          ? `<video src="${esc(r.media.url)}" muted loop playsinline controls preload="metadata"></video>`
+          : `<a href="${esc(r.media.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(r.media.url)}" alt="${esc(r.shows)}"></a>`
+        : `<div class="nomedia">No screenshot or clip for this one yet</div>`;
+      return `<div class="expanel" data-ex="${i}" hidden>
+        ${media}
+        <div><a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.publisher)}</b>: ${esc(r.title)}</a></div>
+        <div><span class="tag" style="background:#777">${esc(r.role)}</span>${esc(r.type.replace(/-/g, " "))}: ${esc(r.shows)}</div>
+        ${r.why?.length ? `<div><b>Why this one:</b> ${esc(r.why.join(", "))}</div>` : ""}
+        ${r.lesson ? `<div><b>Lesson:</b> ${esc(r.lesson)}</div>` : ""}
+        ${r.media?.note ? `<div class="muted">${esc(r.media.note)}</div>` : ""}
+      </div>`;
+    })
+    .join("");
+  return `<div class="examples" data-for="${esc(key)}">
+    <select class="exsel" aria-label="Examples from the reference library"><option value="">Examples from the library (${refs.length}) ▾</option>${opts}</select>
+    ${panels}
+  </div>`;
+}
+
+const FEEDBACK_TOKENS = ["color.highlight", "color.categorical", "color.text", "color.text-muted", "color.gridline", "color.background", "map.land", "map.water", "type.family-chart", "type.size-chart-label", "chart.annotation-style", "sketch.stroke", "(no token yet)"];
+
+function feedbackDialog(sid, visual, vtype) {
+  const d = document.createElement("dialog");
+  d.innerHTML = `<form method="dialog">
+    <h3>Style feedback on this ${esc(vtype.replace(/-/g, " "))} sketch</h3>
+    <p class="small muted">Say what's wrong with the style, e.g. "this blue is too light for small text" or "we need a colour for the opposition". It goes to the Tokens needing a decision queue.</p>
+    <label>Which part <select name="token">${FEEDBACK_TOKENS.map((t) => `<option>${t}</option>`).join("")}</select></label>
+    <p><textarea name="comment" style="min-height:90px" required></textarea></p>
+    <div class="row"><button value="send" class="primary">Send</button><button value="cancel" formnovalidate>Cancel</button></div></form>`;
+  document.body.appendChild(d);
+  d.showModal();
+  d.addEventListener("close", async () => {
+    if (d.returnValue === "send") {
+      const fd = new FormData($("form", d));
+      const token = fd.get("token") === "(no token yet)" ? "" : fd.get("token");
+      await api(`/api/storyboards/${sid}/feedback`, { visual, vtype, token, comment: fd.get("comment") });
+      toast("Sent to the queue");
+      refreshQueueCount();
+    }
+    d.remove();
+  });
+}
+
+// ---------------------------------------------------------------- style page
+function paletteFromImage(file) {
+  // Colours estimated from pixels: downscale, bucket, count. Marked approximate.
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 160 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * s));
+      c.height = Math.max(1, Math.round(img.height * s));
+      const g = c.getContext("2d");
+      g.drawImage(img, 0, 0, c.width, c.height);
+      const px = g.getImageData(0, 0, c.width, c.height).data;
+      const counts = new Map();
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 128) continue;
+        const q = [px[i], px[i + 1], px[i + 2]].map((v) => Math.min(255, Math.round(v / 16) * 16));
+        const h = "#" + q.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+        counts.set(h, (counts.get(h) || 0) + 1);
+      }
+      const total = [...counts.values()].reduce((a, b) => a + b, 0) || 1;
+      const colors = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([hex, n]) => ({ hex, weight: n / total }));
+      URL.revokeObjectURL(img.src);
+      ok({ colors });
+    };
+    img.onerror = () => ok(null);
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+const swatch = (v) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? `<span class="swatch" style="background:${v}"></span>` : "");
+const showVal = (v) => (Array.isArray(v) ? v.map((x) => swatch(x) || esc(x)).join("") + ` <span class="small muted">${esc(v.join(", "))}</span>` : `${swatch(v)}${esc(v)}`);
+
+stylePage.kind = "artifact";
+async function stylePage() {
+  const S = await api("/api/style");
+  const ups = Object.fromEntries(S.uploads.map((u) => [u.id, u]));
+  const thumb = (id) => {
+    const u = ups[id];
+    if (!u) return "";
+    return u.url && /\.(png|jpe?g|gif|webp)$/i.test(u.url) ? `<img src="${esc(u.url)}" title="${esc(u.name)}" alt="">` : `<span class="ph" title="${esc(u.name)}">${esc(u.name.slice(0, 22))}</span>`;
+  };
+  const pending = S.board.filter((e) => !e.already_decided);
+  view().innerHTML = `
+    <h1>House style</h1>
+    <p class="muted">Sketches use these tokens. While a token is undecided, sketches fall back to a neutral default. Add a style guide or past graphics and the app proposes tokens from them; you confirm, edit or reject each one.</p>
+    <div class="panel">
+      <h3>Add to the style</h3>
+      <div class="tabs" id="ukind"><button data-k="artifact" class="on">Past graphics</button><button data-k="guide">Style guide</button></div>
+      <div class="drop" id="drop">Drop files here or <label style="text-decoration:underline;cursor:pointer">choose files<input type="file" id="ufiles" multiple hidden accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.json,.html,.htm,.css,.txt,.md"></label><br>
+        <span class="small">PNG, JPG, SVG or PDF exports, screenshots, chart-tool theme files (Datawrapper, Flourish JSON), or a style guide PDF.</span></div>
+      <div class="row small">Optional tags:
+        <select id="tvt"><option value="">visual type</option><option>chart</option><option>map</option><option>illustration</option><option>interactive</option><option>photo</option></select>
+        <input type="text" id="tdate" size="10" placeholder="date">
+        <input type="text" id="tdesk" size="12" placeholder="desk">
+        <input type="url" id="tlink" size="30" placeholder="story link">
+      </div>
+      <div class="row"><input type="url" id="purl" size="60" placeholder="or the URL of a published story"><button id="paddurl">Add URL</button> <span id="umsg"></span></div>
+    </div>
+    <h2>Token board ${pending.length ? `<span class="pill">${pending.length}</span>` : ""}</h2>
+    <p class="small muted">A value that recurs across uploads is proposed with its evidence. Values that conflict stay undecided and list each option. Newer uploads count more. Mark a one-off special project as an outlier so it doesn't skew the result.</p>
+    <div class="board">${
+      S.board.length
+        ? S.board
+            .map((e, i) => {
+              const cur = e.current;
+              return `<div class="tok" data-i="${i}">
+                <div class="row" style="justify-content:space-between;margin:0"><b>${esc(e.token)}</b><span class="st ${e.already_decided ? "decided" : e.state}">${e.already_decided ? "decided" : e.state}</span></div>
+                <div class="small muted">${esc(cur?.description || "New token")}${cur ? ` · now ${cur.status}: ${cur.value !== undefined && cur.value !== null ? "" : "fallback "}` : ""}${cur ? showVal(cur.value ?? cur.fallback) : ""}</div>
+                ${e.options
+                  .map(
+                    (o, j) => `<div class="row" style="margin:6px 0 0"><label><input type="radio" name="o${i}" value="${j}" ${j === 0 ? "checked" : ""}> ${showVal(o.value)}</label>
+                      <span class="small muted">${o.count} upload${o.count > 1 ? "s" : ""}, ${Math.round(o.share * 100)}%${o.exact ? ", exact" : ", approximate"}</span></div>
+                      <div class="thumbs">${o.uploads.slice(0, 8).map(thumb).join("")}</div>`
+                  )
+                  .join("")}
+                <div class="small muted">${esc(e.evidence_text)}</div>
+                ${e.already_decided ? "" : `<div class="row"><button class="primary sm" data-act="confirm">Confirm</button><button class="sm" data-act="edit">Edit…</button><button class="sm" data-act="reject">Reject</button></div>`}
+              </div>`;
+            })
+            .join("")
+        : `<p class="muted">Nothing proposed yet. Add a style guide or past graphics above.</p>`
+    }</div>
+    <h2>Preview</h2>
+    <p class="small muted">The sample storyboard's sketches, redrawn as if every proposed token above were confirmed. Nothing is saved until you confirm.</p>
+    <div class="preview" id="preview"><span class="spinner"></span></div>
+    <h2>Uploads (${S.uploads.length})</h2>
+    <div class="uploads">${S.uploads
+      .map(
+        (u) => `<div class="up ${u.outlier ? "outlier" : ""}">
+        ${u.url && /\.(png|jpe?g|gif|webp)$/i.test(u.url) ? `<img src="${esc(u.url)}" alt="">` : ""}
+        <div><b>${esc(u.name)}</b></div>
+        <div class="small muted">${u.kind === "guide" ? "style guide" : "past graphic"} · read from ${esc(u.method)} (${u.exact ? "exact" : "approximate"})${u.tags?.visual_type ? " · " + esc(u.tags.visual_type) : ""}</div>
+        <div>${u.colors.map((c) => swatch(c.hex)).join("")}</div>
+        <div class="small">${u.fonts.map((f) => esc(f.name)).join(", ")}</div>
+        <div class="row"><button class="sm" data-out="${u.id}" data-v="${u.outlier ? 0 : 1}">${u.outlier ? "Not an outlier" : "Mark outlier"}</button><button class="sm" data-del="${u.id}">Remove</button></div>
+      </div>`
+      )
+      .join("")}</div>
+    <h2>All tokens</h2>
+    <p><a class="btn" href="/api/tokens/export">Export the token file</a> <span class="small muted">to commit as tokens/design-tokens.json</span></p>
+    <table><tr><th>Token</th><th>Status</th><th>Value</th><th>Fallback</th></tr>${S.tokens.map((t) => `<tr><td>${esc(t.token)}</td><td>${esc(t.status)}</td><td>${t.value !== undefined ? showVal(t.value) : ""}</td><td>${showVal(t.fallback)}</td></tr>`).join("")}</table>
+    <h2>Change log</h2>
+    ${S.log.length ? `<table><tr><th>When</th><th>Token</th><th>Change</th><th>From</th></tr>${S.log.map((l) => `<tr><td>${new Date(l.created * 1000).toLocaleString()}</td><td>${esc(l.token)}</td><td>${esc(l.status)} ${showVal(l.new)}</td><td class="small muted">${esc(l.source)}</td></tr>`).join("")}</table>` : `<p class="small muted">No changes yet. Earlier storyboards redraw in the new style whenever they are opened.</p>`}`;
+
+  $$("#ukind button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.k === stylePage.kind);
+    b.addEventListener("click", () => {
+      stylePage.kind = b.dataset.k;
+      $$("#ukind button").forEach((x) => x.classList.toggle("on", x === b));
+    });
+  });
+  const ukind = () => stylePage.kind;
+  const tags = () => Object.fromEntries(Object.entries({ visual_type: $("#tvt").value, date: $("#tdate").value, desk: $("#tdesk").value, story: $("#tlink").value }).filter(([, v]) => v));
+  async function addFiles(files) {
+    $("#umsg").innerHTML = `<span class="spinner"></span> Reading ${files.length} file${files.length > 1 ? "s" : ""}…`;
+    try {
+      for (const f of files) {
+        const isImg = /^image\/(png|jpe?g|gif|webp)$/.test(f.type);
+        const client = isImg ? await paletteFromImage(f) : null;
+        await api("/api/style/uploads", { kind: ukind(), name: f.name, mime: f.type, data: await fileToBase64(f), client, tags: tags() });
+      }
+      toast("Added");
+      stylePage();
+    } catch (e) {
+      $("#umsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  }
+  $("#ufiles").addEventListener("change", (e) => addFiles([...e.target.files]));
+  const drop = $("#drop");
+  drop.addEventListener("dragover", (e) => (e.preventDefault(), drop.classList.add("over")));
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => (e.preventDefault(), drop.classList.remove("over"), addFiles([...e.dataTransfer.files])));
+  $("#paddurl").addEventListener("click", async () => {
+    const url = $("#purl").value.trim();
+    if (!url) return;
+    $("#umsg").innerHTML = `<span class="spinner"></span>`;
+    try {
+      await api("/api/style/uploads", { kind: ukind(), name: url, url, tags: tags() });
+      stylePage();
+    } catch (e) {
+      $("#umsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $$("[data-out]").forEach((b) => b.addEventListener("click", async () => (await api(`/api/style/uploads/${b.dataset.out}/outlier`, { outlier: b.dataset.v === "1" }), stylePage())));
+  $$("[data-del]").forEach((b) => b.addEventListener("click", async () => (await api(`/api/style/uploads/${b.dataset.del}/delete`, {}), stylePage())));
+  $$(".tok [data-act]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const card = b.closest(".tok");
+      const e = S.board[+card.dataset.i];
+      const pick = +($(`input[name=o${card.dataset.i}]:checked`, card)?.value || 0);
+      const opt = e.options[pick];
+      let value = opt.value;
+      const act = b.dataset.act;
+      if (act === "edit") {
+        const v = prompt(`New value for ${e.token}`, Array.isArray(value) ? JSON.stringify(value) : value);
+        if (v === null) return;
+        value = v.trim().startsWith("[") ? JSON.parse(v) : v.trim();
+      }
+      const evidence = opt.uploads.map((id) => ({ source: ups[id]?.name || id, exact: !!ups[id]?.exact }));
+      await api("/api/style/decide", { token: e.token, action: act === "reject" ? "reject" : "confirm", value, evidence, type: e.current?.type, description: e.current?.description });
+      toast(act === "reject" ? "Rejected" : `${e.token} decided`);
+      stylePage();
+    })
+  );
+  const pv = await api("/api/style/preview?board=1");
+  $("#preview").innerHTML = pv.sketches.map((s) => `<div class="pv"><span class="tag" style="background:${pv.role_colours[s.role]}">${esc(s.role)}</span>${esc(s.type.replace(/-/g, " "))}${s.svg}</div>`).join("");
+}
+
+// ---------------------------------------------------------------- queue
+async function queuePage() {
+  const Q = await api("/api/queue");
+  const KIND = { missing: "Missing token", feedback: "Feedback", drift: "Drift from a decided token" };
+  view().innerHTML = `
+    <h1>Tokens needing a decision</h1>
+    <p class="muted">Values sketches needed that no token covers, comments from the style feedback button on any sketch, and new uploads that differ from a decided token. Settle them in batches; every storyboard redraws in the new style.</p>
+    ${
+      Q.entries.length
+        ? Q.entries
+            .map(
+              (e, i) => `<div class="q" data-i="${i}">
+          <div class="kind">${KIND[e.kind]}</div>
+          <div><b>${esc(e.token || "(no token named)")}</b> · needed for ${esc(e.needed_for)}${e.count > 1 ? ` · in ${e.count} storyboards` : ""}</div>
+          ${e.comment ? `<div>“${esc(e.comment)}”</div>` : ""}
+          <div class="small muted">Would change: ${esc(e.changes)}${e.where?.length ? ` · seen in ${e.where.map((w) => (w.storyboard ? `<a href="#/sb/${esc(w.storyboard)}">${esc(w.title || w.storyboard)}</a>` : "")).join(", ")}` : ""}</div>
+          <div class="row"><label>Token <input type="text" name="token" value="${esc(e.token || "")}" size="24"></label>
+            <label>Value ${swatch(e.suggested)}<input type="text" name="value" value="${esc(Array.isArray(e.suggested) ? JSON.stringify(e.suggested) : e.suggested ?? "")}" size="24"></label>
+            ${/color/.test(e.type) && typeof e.suggested === "string" && e.suggested.startsWith("#") ? `<input type="color" name="pick" value="${esc(e.suggested)}">` : ""}
+            <button class="primary sm" data-act="decide">Decide</button><button class="sm" data-act="dismiss">Dismiss</button></div>
+        </div>`
+            )
+            .join("")
+        : `<p class="muted">Nothing waiting. 🎉</p>`
+    }`;
+  $$(".q input[name=pick]").forEach((p) => p.addEventListener("input", () => ($("input[name=value]", p.closest(".q")).value = p.value.toUpperCase())));
+  $$(".q [data-act]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const box = b.closest(".q");
+      const e = Q.entries[+box.dataset.i];
+      const token = $("input[name=token]", box).value.trim();
+      let value = $("input[name=value]", box).value.trim();
+      if (value.startsWith("[")) value = JSON.parse(value);
+      if (b.dataset.act === "decide" && !token) return toast("Name the token first");
+      await api("/api/queue/settle", { key: e.key, action: b.dataset.act, token, value, type: e.type, description: e.needed_for });
+      toast(b.dataset.act === "decide" ? `${token} decided` : "Dismissed");
+      queuePage();
+      refreshQueueCount();
+    })
+  );
+}
+
+// ---------------------------------------------------------------- library (phase 4)
+routes.push([/^#\/library$/, libraryPage], [/^#\/library\/draft\/(\w+)$/, draftPage], [/^#\/feedback$/, feedbackPage]);
+
+const nice = (s) => String(s ?? "").replace(/-/g, " ");
+
+async function libraryPage() {
+  const L = await api("/api/library");
+  const short = L.coverage.filter((c) => c.short);
+  view().innerHTML = `
+    <h1>Reference library</h1>
+    <p class="muted">${L.records.length} records. Every storyboard draws its examples and its rules from these. Add an article by its link: the app captures the page, finds its visuals and drafts a record for you to review.</p>
+    <div class="panel">
+      <h3>Add a reference article</h3>
+      <div class="tabs" id="addk"><button data-k="url" class="on">From a link</button><button data-k="upload">Upload instead</button></div>
+      <div data-add="url">
+        <div class="row"><input type="url" id="curl" size="70" placeholder="https://… a published visual story"><button class="primary" id="cgo" ${L.capture_available ? "" : "disabled"}>Capture</button></div>
+        ${L.capture_available ? `<p class="small muted">Opens the page in headless Chrome, scrolls it in half-screen steps with a pause so scroll-driven graphics run, saves the text and screenshots, and crops each visual. Takes a minute or two.</p>` : `<p class="small err">Capture needs Node and Playwright on this computer (npm i -g playwright). Use "Upload instead" meanwhile.</p>`}
+      </div>
+      <div data-add="upload" hidden>
+        <p class="small muted">For sites that block automated browsers (today the NYT and The Economist): paste the text or upload a PDF, and add screenshots of the visuals in reading order.</p>
+        <div class="row"><input type="text" id="utitle" size="50" placeholder="Headline"><input type="url" id="uurl" size="45" placeholder="Link to the story"></div>
+        <textarea id="utext" style="min-height:140px" placeholder="The article text"></textarea>
+        <div class="row small">PDF <input type="file" id="updf" accept=".pdf"> Screenshots of the visuals <input type="file" id="uimgs" accept="image/*" multiple></div>
+        <button class="primary" id="ugo">Draft the record</button>
+      </div>
+      <label class="small"><input type="checkbox" id="house"> One of our own past stories (shown first as "we did this before")</label>
+      <span id="addmsg"></span>
+    </div>
+    ${L.drafts.length ? `<h2>Drafts waiting for review</h2><div class="list">${L.drafts.map((d) => `<a class="item" href="#/library/draft/${d.id}"><b>${esc(d.url || "Uploaded article")}</b><br><span class="small muted">${esc(d.method)} · ${d.status === "running" ? `<span class="spinner"></span> capturing…` : d.status === "failed" ? `<span class="err">failed: ${esc(d.error)}</span>` : "ready to review"}</span></a>`).join("")}</div>` : ""}
+    <h2>Coverage</h2>
+    <p class="small muted">The plan asks for at least three main examples per archetype before the app's suggestions for it can be trusted.${short.length ? ` Short now: ${short.map((c) => esc(nice(c.archetype))).join(", ")}.` : ""}</p>
+    <table><tr><th>Archetype</th><th>Main examples</th></tr>${L.coverage.map((c) => `<tr><td>${esc(nice(c.archetype))}</td><td>${c.main}${c.short ? ` <span class="err small">needs ${3 - c.main} more</span>` : ""}</td></tr>`).join("")}</table>
+    <h2>Records</h2>
+    <table><tr><th>Article</th><th>Archetype</th><th>Beats</th><th>Visuals</th><th>Models</th><th>Status</th><th></th></tr>
+      ${L.records.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a>${r.house_example ? ' <span class="pill" style="background:#2b8a3e">ours</span>' : ""}</td><td>${esc(nice(r.archetype))}</td><td>${r.beats}</td><td>${r.visuals}</td><td>${r.variation_model}</td><td>${esc(r.status)}</td><td><button class="sm" data-open="${esc(r.id)}">Review</button></td></tr>`).join("")}</table>
+    <h2>Vocabulary</h2>
+    <p class="small muted">When an article needs a new archetype, pattern or evidence type, add it here once. Older records are then listed for a re-check against it.</p>
+    <div class="row"><select id="vlist">${Object.entries(L.vocab).map(([k, v]) => `<option value="${k}">${esc(v.label)} (${v.values.length})</option>`).join("")}</select>
+      <input type="text" id="vval" placeholder="new value, e.g. split-screen" size="24"><input type="text" id="vnote" placeholder="why it's needed" size="34"><button id="vadd">Add</button> <span id="vmsg"></span></div>
+    ${L.vocab_log.length ? L.vocab_log.map((c) => {
+      const id = `${c.list}:${c.value}`;
+      const rs = L.rechecks.filter((r) => r.change_id === id);
+      const done = rs.filter((r) => r.done).length;
+      return `<details class="panel"><summary><b>${esc(nice(c.value))}</b> added to ${esc(L.vocab[c.list]?.label || c.list)} on ${esc(c.date)} · re-checked ${done} of ${rs.length}</summary>
+        <p class="small muted">${esc(c.note)}</p>${rs.map((r) => `<label class="small" style="display:block"><input type="checkbox" data-rc="${esc(id)}" data-rec="${esc(r.record)}" ${r.done ? "checked" : ""}> ${esc(r.record)}</label>`).join("")}</details>`;
+    }).join("") : ""}`;
+  $$("#addk button").forEach((b) => b.addEventListener("click", () => {
+    $$("#addk button").forEach((x) => x.classList.toggle("on", x === b));
+    $$("[data-add]").forEach((p) => (p.hidden = p.dataset.add !== b.dataset.k));
+  }));
+  $("#cgo").addEventListener("click", async () => {
+    try {
+      const r = await api("/api/library/capture", { url: $("#curl").value.trim(), house_example: $("#house").checked });
+      location.hash = `#/library/draft/${r.id}`;
+    } catch (e) {
+      $("#addmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $("#ugo").addEventListener("click", async () => {
+    $("#addmsg").innerHTML = `<span class="spinner"></span>`;
+    try {
+      const imgs = [];
+      for (const f of $("#uimgs").files) imgs.push({ name: f.name, data: await fileToBase64(f) });
+      const pdf = $("#updf").files[0] ? await fileToBase64($("#updf").files[0]) : undefined;
+      const r = await api("/api/library/upload", { title: $("#utitle").value.trim(), url: $("#uurl").value.trim(), text: $("#utext").value, pdf, images: imgs, house_example: $("#house").checked });
+      location.hash = `#/library/draft/${r.id}`;
+    } catch (e) {
+      $("#addmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $$("[data-open]").forEach((b) => b.addEventListener("click", async () => {
+    const r = await api(`/api/library/records/${b.dataset.open}/open`, {});
+    location.hash = `#/library/draft/${r.id}`;
+  }));
+  $("#vadd").addEventListener("click", async () => {
+    try {
+      const r = await api("/api/library/vocab", { list: $("#vlist").value, value: $("#vval").value, note: $("#vnote").value });
+      toast(`Added ${r.entry.value}; ${r.entry.recheck.length} records to re-check`);
+      libraryPage();
+    } catch (e) {
+      $("#vmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $$("[data-rc]").forEach((c) => c.addEventListener("change", () => api("/api/library/recheck", { change: c.dataset.rc, record: c.dataset.rec, done: c.checked })));
+  if (L.drafts.some((d) => d.status === "running")) setTimeout(() => location.hash === "#/library" && libraryPage(), 3000);
+}
+
+async function draftPage(cid) {
+  const D = await api(`/api/library/drafts/${cid}`);
+  if (D.status === "running") {
+    view().innerHTML = `<h1>Capturing</h1><p><span class="spinner"></span> ${esc(D.url)}</p><p class="small muted">Scrolling the page in half-screen steps and cropping each visual. This page updates by itself.</p>`;
+    setTimeout(() => location.hash === `#/library/draft/${cid}` && draftPage(cid), 2500);
+    return;
+  }
+  if (D.status === "failed") {
+    view().innerHTML = `<h1>Capture failed</h1><p class="err">${esc(D.error)}</p><p>Go back to the <a href="#/library">library</a> and use "Upload instead" with the text, a PDF or screenshots.</p>`;
+    return;
+  }
+  const R = D.draft;
+  const V = D.vocab;
+  const opt = (list, cur) => list.map((x) => `<option value="${esc(x)}" ${x === cur ? "selected" : ""}>${esc(nice(x))}</option>`).join("");
+  const draw = (problems = D.problems) => {
+    view().innerHTML = `
+      <div class="head"><div><h1>${D.status === "saved" ? "Saved: " : "Review: "}${esc(R.source.title)}</h1>
+        <div class="small muted">${esc(D.method === "edit" ? "Editing a library record" : `Drafted from ${D.method === "upload" ? "an upload" : "a headless-Chrome capture"}`)}. Check every role, type and beat against the screenshots, then save. Fields marked (draft) need writing.</div></div>
+        <div class="actions"><button id="dsave" class="primary">Save to the library</button><button id="ddiscard">Discard</button></div></div>
+      <div id="probs">${problems.length ? `<div class="sharebar" style="background:#fff3f3;border-color:#f0c5c5"><b>Fix before saving:</b><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}</div>
+      <div class="panel" style="max-width:1200px">
+        <div class="row"><label>Id <input type="text" data-f="id" value="${esc(R.id)}" size="40"></label><label>Status <select data-f="status">${opt(D.defs.status, R.status)}</select></label>
+          <label><input type="checkbox" data-f="house_example" ${R.house_example ? "checked" : ""}> our own story</label></div>
+        <div class="row"><label>Title <input type="text" data-f="source.title" value="${esc(R.source.title)}" size="50"></label><label>Publisher <input type="text" data-f="source.publisher" value="${esc(R.source.publisher)}" size="20"></label><label>Published <input type="text" data-f="source.published" value="${esc(R.source.published || "")}" size="10" placeholder="YYYY-MM"></label></div>
+        <div class="row"><label>Link <input type="url" data-f="source.url" value="${esc(R.source.url)}" size="70"></label></div>
+        <div class="row"><label>Archetype <select data-f="archetype.main">${opt(V.archetype.values, R.archetype.main)}</select></label>
+          <label>also <select data-f="archetype.secondary"><option value="">none</option>${opt(V.archetype.values, R.archetype.secondary)}</select></label>
+          <label>Format <select data-f="format">${opt(V.format.values, R.format)}</select></label>
+          <label>Best models <select data-f="variation_model">${opt(["A", "B", "C"], R.variation_model)}</select></label></div>
+        <div class="row"><label>Subject tags <input type="text" data-f="subject_tags" value="${esc(R.subject_tags.join(", "))}" size="60"></label></div>
+        <div class="row"><label>Reader's question <input type="text" data-f="reader_question" value="${esc(R.reader_question)}" size="90"></label></div>
+        <div class="row"><label>Lesson for the tool <input type="text" data-f="lesson" value="${esc(R.lesson)}" size="100"></label></div>
+        <div class="row small"><b>Patterns:</b> ${V.pattern.values.map((p) => `<label><input type="checkbox" data-pat="${esc(p)}" ${R.patterns.includes(p) ? "checked" : ""}> ${esc(nice(p))}</label>`).join(" ")}</div>
+      </div>
+      <h2>Beats and visuals</h2>
+      <p class="small muted">One card per beat in reading order, with the visuals placed in it. Move a visual to another beat with its beat menu.</p>
+      <div class="strip">${R.beats.map((b) => `<div class="frame" data-beat="${b.n}">
+          <div class="fh"><b>Beat ${b.n}</b><button class="sm" data-delbeat="${b.n}" title="Merge into the previous beat">merge up</button></div>
+          <div class="row small"><select data-bf="function">${opt(V.beat_function.values, b.function)}</select>
+            <select data-bf="evidence" multiple size="3">${opt(V.evidence_type.values, null).replace(/<option value="([^"]+)"/g, (m, v) => (b.evidence.includes(v.replace(/&amp;/g, "&")) ? `<option selected value="${v}"` : m))}</select></div>
+          <textarea data-bf="summary" style="min-height:50px;font-size:13px">${esc(b.summary)}</textarea>
+          <div class="small muted">Key sentence</div><textarea data-bf="key_sentence" style="min-height:50px;font-size:12px">${esc(b.key_sentence || "")}</textarea>
+          ${R.visuals.filter((v) => v.beat === b.n).map((v) => `<div class="vis" data-vid="${esc(v.id)}">
+            ${v._img ? `<img src="${esc(v._img)}" style="width:100%;border:1px solid #eee;border-radius:3px" alt="">` : `<div class="nov">no crop</div>`}
+            <div class="row small" style="margin:4px 0"><b>${esc(v.id)}</b>
+              <select data-vf="role">${opt(D.roles, v.role)}</select>
+              <select data-vf="type">${opt(V.visual_type.values, v.type)}</select></div>
+            <div class="row small" style="margin:4px 0"><select data-vf="form">${opt(D.defs.form, v.form)}</select>
+              <select data-vf="anchor_timing">${opt(D.defs.anchor_timing, v.anchor_timing)}</select>
+              <select data-vf="build_size">${opt(D.defs.build_size, v.build_size)}</select>
+              beat <select data-vf="beat">${R.beats.map((x) => `<option ${x.n === v.beat ? "selected" : ""}>${x.n}</option>`).join("")}</select>
+              <button class="sm" data-delvis="${esc(v.id)}">remove</button></div>
+            <input type="text" data-vf="shows" value="${esc(v.shows)}" style="width:100%;font-size:12px">
+          </div>`).join("")}
+          <button class="sm" data-addvis="${b.n}">+ visual</button>
+        </div>`).join("")}</div>
+      ${D.shots.length ? `<h2>Capture screenshots</h2><div class="strip">${D.shots.map((s) => `<img src="${esc(s)}" style="height:220px;border:1px solid #ddd" loading="lazy" alt="">`).join("")}</div>` : ""}`;
+    wire();
+  };
+  const collect = () => {
+    const get = (f) => $(`[data-f="${f}"]`);
+    R.id = get("id").value.trim();
+    R.status = get("status").value;
+    if (get("house_example").checked) R.house_example = true; else delete R.house_example;
+    R.source.title = get("source.title").value.trim();
+    R.source.publisher = get("source.publisher").value.trim();
+    R.source.url = get("source.url").value.trim();
+    const pub = get("source.published").value.trim();
+    if (pub) R.source.published = pub; else delete R.source.published;
+    R.archetype = { main: get("archetype.main").value };
+    if (get("archetype.secondary").value) R.archetype.secondary = get("archetype.secondary").value;
+    R.format = get("format").value;
+    R.variation_model = get("variation_model").value;
+    R.subject_tags = get("subject_tags").value.split(",").map((s) => s.trim()).filter(Boolean);
+    R.reader_question = get("reader_question").value.trim();
+    R.lesson = get("lesson").value.trim();
+    R.patterns = $$("[data-pat]:checked").map((c) => c.dataset.pat);
+    $$("[data-beat]").forEach((card) => {
+      const b = R.beats.find((x) => x.n === +card.dataset.beat);
+      b.function = $('[data-bf="function"]', card).value;
+      const ev = [...$('[data-bf="evidence"]', card).selectedOptions].map((o) => o.value);
+      b.evidence = ev.length ? ev : ["background"];
+      b.summary = $('[data-bf="summary"]', card).value.trim();
+      const ks = $('[data-bf="key_sentence"]', card).value.trim();
+      if (ks) b.key_sentence = ks; else delete b.key_sentence;
+    });
+    $$("[data-vid]").forEach((el) => {
+      const v = R.visuals.find((x) => x.id === el.dataset.vid);
+      for (const f of ["role", "type", "form", "anchor_timing", "build_size", "shows"]) v[f] = $(`[data-vf="${f}"]`, el).value;
+      v.beat = +$('[data-vf="beat"]', el).value;
+    });
+    R.beats.forEach((b) => (b.visual_ids = R.visuals.filter((v) => v.beat === b.n).map((v) => v.id)));
+  };
+  const wire = () => {
+    $("#dsave").addEventListener("click", async () => {
+      collect();
+      const r = await api(`/api/library/drafts/${cid}/save`, { record: R });
+      if (r.saved) {
+        toast(`Saved ${r.record}`);
+        location.hash = "#/library";
+      } else {
+        draw(r.problems);
+        scrollTo(0, 0);
+      }
+    });
+    $("#ddiscard").addEventListener("click", async () => {
+      await api(`/api/library/drafts/${cid}/discard`, {});
+      location.hash = "#/library";
+    });
+    $$("[data-vf=beat]").forEach((s) => s.addEventListener("change", () => (collect(), draw([]))));
+    $$("[data-delvis]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      R.visuals = R.visuals.filter((v) => v.id !== b.dataset.delvis);
+      draw([]);
+    }));
+    $$("[data-addvis]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      const n = Math.max(0, ...R.visuals.map((v) => +v.id.slice(1))) + 1;
+      R.visuals.push({ id: `v${n}`, beat: +b.dataset.addvis, role: "scene", type: "photo", form: "static", shows: "", anchor_timing: "at", build_size: "photo" });
+      draw([]);
+    }));
+    $$("[data-delbeat]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      const n = +b.dataset.delbeat;
+      if (n === 1 || R.beats.length <= 3) return toast("A record needs at least three beats");
+      const prev = R.beats.find((x) => x.n === n - 1);
+      const cur = R.beats.find((x) => x.n === n);
+      prev.summary = `${prev.summary} ${cur.summary}`.trim();
+      R.visuals.forEach((v) => v.beat === n && (v.beat = n - 1));
+      R.beats = R.beats.filter((x) => x.n !== n);
+      const map = Object.fromEntries(R.beats.map((x, i) => [x.n, i + 1]));
+      R.visuals.forEach((v) => (v.beat = map[v.beat] || 1));
+      R.beats.forEach((x, i) => (x.n = i + 1));
+      draw([]);
+    }));
+  };
+  draw();
+}
+
+// ---------------------------------------------------------------- feedback (phase 4)
+async function feedbackPage() {
+  const F = await api("/api/feedback");
+  const k = F.by_kind;
+  const rate = (o) => {
+    const a = o?.accepted || 0, r = o?.rejected || 0;
+    return a + r ? `${a} accepted, ${r} rejected (${Math.round((100 * a) / (a + r))}% accepted)` : "none yet";
+  };
+  view().innerHTML = `
+    <h1>Writers' feedback</h1>
+    <p class="muted">Every accept and reject is logged with what it was about. The engine reads the current decisions back: kinds of visual that writers keep accepting are suggested a little more often, and kinds they reject a little less. The log is also the data for tuning the rules later.</p>
+    <p><a class="btn" href="/api/feedback/export.jsonl">Download the log (JSONL)</a> <span class="small muted">${F.events} events from ${F.storyboards} storyboard${F.storyboards === 1 ? "" : "s"}</span></p>
+    <table><tr><th>Suggestion</th><th>Decisions</th></tr>
+      <tr><td>Visuals</td><td>${rate(k.visual)}</td></tr><tr><td>Text changes</td><td>${rate(k.text)}</td></tr>
+      <tr><td>Moves (B)</td><td>${rate(k.move)}</td></tr><tr><td>Drafted bridges</td><td>${rate(k.bridge)}</td></tr><tr><td>Cut to caption (C)</td><td>${rate(k.caption)}</td></tr>
+      <tr><td>Storyboard chosen as the plan</td><td>${Object.entries(F.chosen_variation).map(([v, n]) => `${esc(v)}: ${n}`).join(", ") || "none yet"}</td></tr></table>
+    <h2>By kind of visual</h2>
+    ${F.by_suggestion.length ? `<table><tr><th>Role · type</th><th>Accepted</th><th>Rejected</th></tr>${F.by_suggestion.map((r) => `<tr><td>${esc(r.suggestion)}</td><td>${r.accepted}</td><td>${r.rejected}</td></tr>`).join("")}</table>` : `<p class="small muted">No decisions on visuals yet.</p>`}
+    ${Object.keys(F.reject_reasons).length ? `<h2>Why visuals were rejected</h2><table>${Object.entries(F.reject_reasons).map(([r, n]) => `<tr><td>${esc(r)}</td><td>${n}</td></tr>`).join("")}</table>` : ""}
+    <h2>What the engine has learned</h2>
+    ${F.learned.length ? `<table><tr><th>When it suggests</th><th>Type</th><th>Net accepts</th></tr>${F.learned.map((l) => `<tr><td>${esc(l.when)}</td><td>${esc(nice(l.type))}</td><td>${l.net > 0 ? "+" : ""}${l.net}</td></tr>`).join("")}</table>` : `<p class="small muted">Nothing yet.</p>`}`;
+}
