@@ -1,0 +1,253 @@
+{
+  "description": "Reference articles added to the list but not started: no capture and no library record yet. Each moves into library/records once it is captured and drafted.",
+  "articles": [
+    {
+      "id": "guardian-gaza-neighbourhoods",
+      "title": "How war destroyed Gaza's neighbourhoods",
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "computerweekly-mi6-emails",
+      "title": "How Russia hacked a former MI6 spy chief's emails",
+      "publisher": "Computer Weekly",
+      "url": "https://www.computerweekly.com/ezine/Computer-Weekly/How-Russia-hacked-a-former-MI6-spy-chief",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "texty-female-journalists-fakes",
+      "title": "How famous female journalists are being systematically used",
+      "publisher": "Texty",
+      "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "outlier-just-energy-transition",
+      "title": "The road to a just energy transition",
+      "publisher": "The Outlier",
+      "url": "https://roadtojet.theoutlier.co.za/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "espn-invisible-disabilities",
+      "title": "How stadiums can help fans with invisible disabilities",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "ft-baltic-shadow-war",
+      "title": "Inside Russia's shadow war in the Baltics",
+      "publisher": "Financial Times",
+      "url": "https://ig.ft.com/baltic-sea/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "pudding-screen-direction",
+      "title": "She giggles, he gallops",
+      "publisher": "The Pudding",
+      "url": "https://pudding.cool/2017/08/screen-direction",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "pudding-film-dialogue",
+      "title": "Film dialogue from 2,000 films, broken down by age and gender",
+      "publisher": "The Pudding",
+      "url": "https://pudding.cool/2017/03/film-dialogue/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "istories-more-soldiers",
+      "title": "More soldiers at all costs",
+      "publisher": "Important Stories",
+      "url": "https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "straitstimes-bus-waits",
+      "title": "Is your bus really late, or does it just feel like it? Inside Singapore's bus network",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "straitstimes-hawker-signs",
+      "title": "How hawker signboards tell the story of Singapore",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "bloomberg-iran-strike-targets",
+      "title": "Iranian retaliation widens as conflict escalates across the Middle East",
+      "publisher": "Bloomberg",
+      "url": "https://www.bloomberg.com/graphics/2026-iran-war-middle-east-strike-targets-map/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "reuters-world-cup-big-five",
+      "title": "A World Cup dominated by the 'big five' European leagues",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/#a-world-cup-dominated-by-the-big-five-european-leagues",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "reuters-insect-collapse",
+      "title": "The collapse of insects",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "reuters-spain-election",
+      "title": "Spain election results",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "straitstimes-sg60-objects",
+      "title": "60 Singapore objects",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "straitstimes-womens-clothing-sizes",
+      "title": "Inside the confusing world of women's clothing sizes",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "scmp-helpers-bedtime-stories",
+      "title": "Bedtime stories of Hong Kong's helpers",
+      "publisher": "SCMP",
+      "url": "https://multimedia.scmp.com/infographics/news/hong-kong/article/3290257/helpers-bedtime-stories/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "bellingcat-ukraine-timemap",
+      "title": "Civilian harm in Ukraine TimeMap",
+      "publisher": "Bellingcat",
+      "url": "https://ukraine.bellingcat.com/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "ft-emperors-men",
+      "title": "All the Emperor's men",
+      "publisher": "Financial Times",
+      "url": "https://ig.ft.com/xi-jinping-emperors-men/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "inss-us-forces-middle-east",
+      "title": "Interactive live map: U.S. forces posture in the Middle East",
+      "publisher": "INSS",
+      "url": "https://www.inss.org.il/publication/us-forces-middle-east/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "csis-taiwan-strait-trade",
+      "title": "Crossroads of commerce",
+      "publisher": "CSIS",
+      "url": "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "csis-china-blockade-taiwan",
+      "title": "How China could blockade Taiwan",
+      "publisher": "CSIS",
+      "url": "https://features.csis.org/chinapower/china-blockade-taiwan/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "abc-stage-three-tax-cuts",
+      "title": "These tax cuts are set to reshape Australia's budget",
+      "publisher": "ABC",
+      "url": "https://www.abc.net.au/news/2023-04-28/stage-three-tax-cuts-to-scale/102268304",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "guardian-unaffordable-country",
+      "title": "Unaffordable country: where can you afford to buy a house?",
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/society/ng-interactive/2015/sep/02/unaffordable-country-where-can-you-afford-to-buy-a-house",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "verge-cloud-under-the-sea",
+      "title": "The cloud under the sea",
+      "publisher": "The Verge",
+      "url": "https://www.theverge.com/c/24070570/internet-cables-undersea-deep-repair-ships",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "csh-zoonotic-web",
+      "title": "Zoonotic web",
+      "publisher": "Liuhuaying Yang, University of Veterinary Medicine Vienna and Complexity Science Hub",
+      "url": "https://vis.csh.ac.at/zoonotic-web/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "bloomberg-who-marries-whom",
+      "title": "Who marries whom",
+      "publisher": "Bloomberg",
+      "url": "https://www.bloomberg.com/graphics/2016-who-marries-whom/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "wapo-how-ebola-spreads",
+      "title": "How Ebola spreads",
+      "publisher": "The Washington Post",
+      "url": "https://www.washingtonpost.com/health/2026/08/19/congo-ebola-what-to-know/66deb014-9bdf-11f1-9cc4-2dc9b46e2d5c_story.html",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "bellingcat-grain-smuggling-libya",
+      "title": "Heading off: new technique helps track grain smuggling expansion to Libya",
+      "publisher": "Bellingcat",
+      "url": "https://www.bellingcat.com/news/2026/06/12/shadow-fleet-russian-grain-stolen-ukraine-libya-ais-technique-grumant/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "nbc-generasians-speaking-out",
+      "title": "GenerAsians of speaking out",
+      "publisher": "NBC News",
+      "url": "https://www.nbcnews.com/specials/aapi-gen-z-to-greatest-generation-on-racism-standing-up/",
+      "status": "not-started",
+      "added": "2026-12-15"
+    }
+  ]
+}
