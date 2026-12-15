@@ -1,0 +1,210 @@
+{
+  "id": "pudding-film-dialogue",
+  "status": "draft",
+  "source": {
+    "url": "https://pudding.cool/2017/03/film-dialogue/",
+    "publisher": "The Pudding",
+    "title": "Film Dialogue from 2,000 screenplays, Broken Down by Gender and Age",
+    "published": "2016-04",
+    "language": "en",
+    "credits": "Hanah Anderson and Matt Daniels"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/pudding-film-dialogue/text.txt",
+      "project-files/article-reads/pudding-film-dialogue/contact0.jpg"
+    ],
+    "notes": "Short data essay, about 5,900 px: one pinned chart that steps through three datasets, an age chart, and a film explorer at the end",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/pudding-film-dialogue/"
+    }
+  },
+  "archetype": {
+    "main": "concept-science-explainer",
+    "secondary": "participatory-model"
+  },
+  "subject_tags": [
+    "film",
+    "gender",
+    "screenplays",
+    "dialogue",
+    "age"
+  ],
+  "reader_question": "How much of the talking in films is done by women, and does it change as actors age?",
+  "format": "data-essay",
+  "build_stack": [
+    "D3"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Hollywood is criticised for sexism, but the debate has no data; the authors matched 8,000 screenplays to actors and counted words for about 2,000 films",
+      "visual_ids": [],
+      "key_sentence": "But it’s all rhetoric and no data, which gets us nowhere in terms of having an informed discussion."
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Start small: 22 of 30 Disney films have a male majority of dialogue, even Mulan",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "The results: 22 of 30 Disney films have a male majority of dialogue.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Caveats and method: characters with 100+ words matched to IMDB, screenplays are not transcripts",
+      "visual_ids": []
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The same pinned chart widens to 2,000 screenplays and then to the top-grossing films; every film is a spike from all-male to all-female, and almost all fall on the male side",
+      "visual_ids": [
+        "v1",
+        "v2"
+      ],
+      "key_sentence": "Across thousands of films in our dataset, it was hard to find a subset that didn’t over-index male.",
+      "device": "tooltip"
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Women lead in 22% of films and hold 2 of the top 3 roles in 18%",
+      "visual_ids": []
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Dialogue by age runs in opposite directions: women's words peak at 22 to 31 and fall away, men's grow past 42",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ],
+      "key_sentence": "The amount of dialogue, by age-range, is completely opposite for women and men."
+    },
+    {
+      "n": 7,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Why they made it (a reply to Bechdel Test critics) and where the data lives",
+      "visual_ids": []
+    },
+    {
+      "n": 8,
+      "function": "participation",
+      "evidence": [
+        "number",
+        "reader-memory"
+      ],
+      "summary": "Explorer of every film: filter by gender split, genre and decade, open a film to see its characters' word counts",
+      "visual_ids": [
+        "v5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "scroll-driven",
+      "shows": "Pinned chart with three tabs that change as the reader scrolls: 30 Disney films as stacked male/female bars in three groups (men 60%+, balanced, women 60%+), then all 2,000 screenplays, then only high-grossing films",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/pudding-film-dialogue/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 4,
+      "role": "participate",
+      "type": "strip-plot",
+      "form": "interactive",
+      "shows": "Each film as a vertical spike placed from 100% male (blue, left) to 100% female (red, right); genre buttons filter it, a search finds a film, and selecting one shows its lines by minute and top 5 characters",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/pudding-film-dialogue/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The chart opens in its compact state with one film selected; the mouse sweep picks other films and shows their top characters and lines by minute."
+    },
+    {
+      "id": "v3",
+      "beat": 6,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Two columns of bars, actresses and actors, with the share of their dialogue in each age band",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/pudding-film-dialogue/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v4",
+      "beat": 6,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Tiny inline area chart in the sentence, words by single year of age for women (red) and men (blue)",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/pudding-film-dialogue/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 8,
+      "role": "participate",
+      "type": "embedded-tracker",
+      "form": "interactive",
+      "shows": "Filter panel (film counts per gender-split band with checkboxes, genre and decade buttons) beside a list of matching films and a word-count bar for each character of the chosen film",
+      "anchor_timing": "after",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/pudding-film-dialogue/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Only the 1990s decade filter registered in the capture; the genre clicks did not."
+    }
+  ],
+  "patterns": [
+    "zoom-ladder",
+    "teach-chart-then-hand-over",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 5,
+      "note": "The lead-role shares (22%, 34%, 18% against 82% for men) are only in text"
+    }
+  ],
+  "lesson": "Start with a small familiar set (Disney) in a chart the reader can read at a glance, then keep the same pinned frame and widen the dataset so the pattern holds at every scale, and end by handing over the full data."
+}

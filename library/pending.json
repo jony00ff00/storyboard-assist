@@ -76,8 +76,10 @@
       "title": "Film dialogue from 2,000 films, broken down by age and gender",
       "publisher": "The Pudding",
       "url": "https://pudding.cool/2017/03/film-dialogue/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/pudding-film-dialogue.json"
     },
     {
       "id": "istories-more-soldiers",
@@ -266,5 +268,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "istories.media"
+  "last_site": "pudding.cool"
 }
