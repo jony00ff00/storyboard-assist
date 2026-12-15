@@ -1,0 +1,1503 @@
+{
+ "engine": {
+  "name": "storyboard-assist",
+  "version": "0.1.0",
+  "run": "2026-12-15",
+  "mode": "rules + library statistics (no model call)"
+ },
+ "article": {
+  "title": "The last ferry to Pulau Kecil",
+  "standfirst": null,
+  "paragraphs": [
+   {
+    "n": 1,
+    "heading": false,
+    "words": 46,
+    "text": "At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella. “I have taken this boat for fifty years,” she says. “If it stops, I don't know how I will see my grandchildren.”"
+   },
+   {
+    "n": 2,
+    "heading": false,
+    "words": 52,
+    "text": "The ferry she waits for is one of only four still running between the mainland and the small islands off the east coast. In 1995 there were 23 such routes. By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005."
+   },
+   {
+    "n": 3,
+    "heading": true,
+    "words": 5,
+    "text": "Why the routes are disappearing"
+   },
+   {
+    "n": 4,
+    "heading": false,
+    "words": 63,
+    "text": "The ferries are run by private operators under a licence from the Maritime Board. Each licence requires a minimum of two sailings a day, but the subsidy that once covered half of the fuel cost was cut in 2016. Because the boats are old, fuel and repairs now take up 68% of an operator's income, according to figures the board released in March."
+   },
+   {
+    "n": 5,
+    "heading": false,
+    "words": 36,
+    "text": "When an operator stops sailing, the licence lapses after 90 days. The route then needs a new tender, which takes at least a year, and in that gap residents switch to private boats or move away."
+   },
+   {
+    "n": 6,
+    "heading": false,
+    "words": 37,
+    "text": "Captain Lim Boon Hock, who has piloted the Kecil route since 1988, keeps a notebook of every crossing. His entries show the boat carried 112 passengers on a typical Saturday in 2010. Last Saturday it carried nine."
+   },
+   {
+    "n": 7,
+    "heading": true,
+    "words": 4,
+    "text": "What the islanders lose"
+   },
+   {
+    "n": 8,
+    "heading": false,
+    "words": 51,
+    "text": "For the 600 people who still live on Pulau Kecil, the ferry is the only way to reach the clinic, the secondary school and the wholesale market. A survey by the island's residents' committee found that 7 in 10 households had at least one member who crossed weekly for medical care."
+   },
+   {
+    "n": 9,
+    "heading": false,
+    "words": 31,
+    "text": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop. She orders her stock by phone and collects it from the jetty twice a week."
+   },
+   {
+    "n": 10,
+    "heading": true,
+    "words": 6,
+    "text": "What could keep the boats running"
+   },
+   {
+    "n": 11,
+    "heading": false,
+    "words": 60,
+    "text": "Other coastal states have tried three fixes: a fuel subsidy tied to the number of passengers, a combined licence that bundles a busy tourist route with a quiet island one, and electric boats that cost more to buy but less to run. The board says it will publish a review of the licensing rules by the end of next year."
+   },
+   {
+    "n": 12,
+    "heading": false,
+    "words": 36,
+    "text": "Back on the jetty, Aminah boards with eight other passengers. The crossing takes 35 minutes. She sits where she always sits, by the window on the left, so she can watch the island come into view."
+   }
+  ],
+  "words": 427,
+  "platform": null,
+  "locked_paragraphs": [
+   1
+  ]
+ },
+ "archetype": {
+  "main": "human-impact-investigation",
+  "secondary": null,
+  "confidence": 1.0,
+  "scores": {
+   "human-impact-investigation": 0.733,
+   "economic-technical-explainer": 0.568,
+   "chronology-reference": 0.48,
+   "character-place-feature": 0.385,
+   "concept-science-explainer": 0.313,
+   "visual-forensic-investigation": 0.155,
+   "participatory-model": 0.115
+  },
+  "signals": [
+   "6 distinct years from 1988 to 2025",
+   "3 direct quotes",
+   "6 headline-size numbers",
+   "1 references to footage, photos or imagery",
+   "places named: Pulau Kecil"
+  ],
+  "nearest_records": [
+   "guardian-bird-migration",
+   "propublica-denied-abortion",
+   "straitstimes-mamak-shops"
+  ]
+ },
+ "beats": [
+  {
+   "n": 1,
+   "paragraphs": [
+    1,
+    2
+   ],
+   "function": "hook",
+   "evidence": [
+    "number",
+    "person-speaking"
+   ],
+   "heading": "",
+   "summary": "At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella.",
+   "key_sentence": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+   "words": 98,
+   "people": [
+    "Aminah Rahman"
+   ],
+   "places": [],
+   "numbers": [
+    "6.40",
+    "41,000",
+    "310,000",
+    "71",
+    "23"
+   ],
+   "years": [
+    "1995",
+    "2005",
+    "2025"
+   ],
+   "quotes": [
+    "I have taken this boat for fifty years,",
+    "If it stops, I don't know how I will see my grandchildren."
+   ]
+  },
+  {
+   "n": 2,
+   "paragraphs": [
+    4,
+    5,
+    6
+   ],
+   "function": "proof",
+   "evidence": [
+    "number",
+    "date-sequence"
+   ],
+   "heading": "Why the routes are disappearing",
+   "summary": "The ferries are run by private operators under a licence from the Maritime Board.",
+   "key_sentence": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+   "words": 136,
+   "people": [
+    "Lim Boon Hock"
+   ],
+   "places": [],
+   "numbers": [
+    "68%",
+    "112",
+    "90 days"
+   ],
+   "years": [
+    "1988",
+    "2010",
+    "2016"
+   ],
+   "quotes": []
+  },
+  {
+   "n": 3,
+   "paragraphs": [
+    8,
+    9
+   ],
+   "function": "proof",
+   "evidence": [
+    "number",
+    "person-speaking"
+   ],
+   "heading": "What the islanders lose",
+   "summary": "For the 600 people who still live on Pulau Kecil, the ferry is the only way to reach the clinic, the secondary school and…",
+   "key_sentence": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+   "words": 82,
+   "people": [
+    "Siti Nurhaliza Osman"
+   ],
+   "places": [
+    "Pulau Kecil"
+   ],
+   "numbers": [
+    "600 people",
+    "10"
+   ],
+   "years": [],
+   "quotes": [
+    "The boat is our road,"
+   ]
+  },
+  {
+   "n": 4,
+   "paragraphs": [
+    11
+   ],
+   "function": "policy",
+   "evidence": [
+    "policy-at-moment",
+    "location-movement"
+   ],
+   "heading": "What could keep the boats running",
+   "summary": "Other coastal states have tried three fixes: a fuel subsidy tied to the number of passengers, a combined licence that bundles a busy tourist…",
+   "key_sentence": "The board says it will publish a review of the licensing rules by the end of next year.",
+   "words": 60,
+   "people": [],
+   "places": [],
+   "numbers": [],
+   "years": [],
+   "quotes": []
+  },
+  {
+   "n": 5,
+   "paragraphs": [
+    12
+   ],
+   "function": "return",
+   "evidence": [
+    "number"
+   ],
+   "heading": "",
+   "summary": "Back on the jetty, Aminah boards with eight other passengers.",
+   "key_sentence": "The crossing takes 35 minutes.",
+   "words": 36,
+   "people": [],
+   "places": [],
+   "numbers": [
+    "35"
+   ],
+   "years": [],
+   "quotes": []
+  }
+ ],
+ "order_flags": [],
+ "audit": [],
+ "references": [
+  {
+   "record": "propublica-denied-abortion",
+   "publisher": "ProPublica",
+   "title": "The year after a denied abortion",
+   "url": "https://projects.propublica.org/the-year-after-a-denied-abortion/",
+   "models_variation": "A",
+   "lesson": "One family over time can carry a policy story without charts. Insert explainer boxes where the policy touches the person, and plan separate mobile and desktop crops.",
+   "score": 2.13
+  },
+  {
+   "record": "hcn-rural-power",
+   "publisher": "High Country News",
+   "title": "For rural Californians, unreliable power has become the norm",
+   "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+   "models_variation": "C",
+   "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+   "score": 2.1
+  },
+  {
+   "record": "eluniversal-interoceanic-corridor",
+   "publisher": "El Universal",
+   "title": "Interoceanic corridor: imposition, dispossession, violence",
+   "url": "https://interactivos.eluniversal.com.mx/2024/corredor-interoceanico-imposicion-despojo-violencia/en/",
+   "models_variation": "B",
+   "lesson": "A hub page works when each card pairs contrasting images. Official numbers deserve a visual to set against the testimony.",
+   "score": 2.04
+  }
+ ],
+ "variations": {
+  "A": {
+   "variation": "A",
+   "reason": "A keeps the text exactly as written and adds visuals where the evidence asks for them.",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frames": [
+    {
+     "frame": 1,
+     "beat": 1,
+     "paragraphs": [
+      1,
+      2
+     ],
+     "heading": "",
+     "function": "hook",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella.",
+     "key_sentence": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+     "visuals": [
+      {
+       "id": "v1",
+       "role": "humanise",
+       "type": "portrait",
+       "form": "static",
+       "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+       "needs": {
+        "kind": "asset",
+        "detail": "portrait of Aminah Rahman",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "jakartapost-nusantara",
+         "publisher": "The Jakarta Post",
+         "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+         "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+         "visual": "v5",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Captioned portraits",
+         "screenshot": null,
+         "score": 6.33
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v6",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Profile cards of four women seen with her",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Caption with Aminah Rahman's name, age and role. Move the quote next to the portrait. Keep the paragraph; the image only illustrates it."
+    },
+    {
+     "frame": 2,
+     "beat": 2,
+     "paragraphs": [
+      4,
+      5,
+      6
+     ],
+     "heading": "Why the routes are disappearing",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "date-sequence"
+     ],
+     "summary": "The ferries are run by private operators under a licence from the Maritime Board.",
+     "key_sentence": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+     "visuals": [
+      {
+       "id": "v2",
+       "role": "prove",
+       "type": "line-chart",
+       "form": "static",
+       "shows": "How the figure changes from 1988 to 2016, with 68% marked where the text cites it",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 6.36
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 68% the chart marks. Keep the one figure the reader must remember in the text and move the others into the chart's labels."
+    },
+    {
+     "frame": 3,
+     "beat": 3,
+     "paragraphs": [
+      8,
+      9
+     ],
+     "heading": "What the islanders lose",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "For the 600 people who still live on Pulau Kecil, the ferry is the only way to reach the clinic, the secondary school and…",
+     "key_sentence": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+     "visuals": [
+      {
+       "id": "v3",
+       "role": "prove",
+       "type": "bar-chart",
+       "form": "static",
+       "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 600 people, 10, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v3",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+         "screenshot": null,
+         "score": 5.83
+        },
+        {
+         "record": "guardian-coalition-builder",
+         "publisher": "The Guardian",
+         "title": "Can you form a stable government?",
+         "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+         "visual": "v2",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Running total of seats against the majority",
+         "screenshot": null,
+         "score": 5.54
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 600 people the chart marks."
+    },
+    {
+     "frame": 4,
+     "beat": 4,
+     "paragraphs": [
+      11
+     ],
+     "heading": "What could keep the boats running",
+     "function": "policy",
+     "evidence": [
+      "policy-at-moment",
+      "location-movement"
+     ],
+     "summary": "Other coastal states have tried three fixes: a fuel subsidy tied to the number of passengers, a combined licence that bundles a busy tourist…",
+     "key_sentence": "The board says it will publish a review of the licensing rules by the end of next year.",
+     "visuals": [
+      {
+       "id": "v4",
+       "role": "prove",
+       "type": "map",
+       "form": "static",
+       "shows": "Where it happens: the places in this beat",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "The board says it will publish a review of the licensing rules by the end of next year.",
+       "needs": {
+        "kind": "data",
+        "detail": "Locations or tracks for the places in this beat",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v6",
+         "type": "map",
+         "role": "prove",
+         "shows": "Annotated route with dated stops",
+         "screenshot": null,
+         "score": 5.6
+        },
+        {
+         "record": "straitstimes-light-pollution",
+         "publisher": "The Straits Times",
+         "title": "Light pollution in Singapore",
+         "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+         "visual": "v5",
+         "type": "map",
+         "role": "prove",
+         "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+         "screenshot": null,
+         "score": 5.58
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+    },
+    {
+     "frame": 5,
+     "beat": 5,
+     "paragraphs": [
+      12
+     ],
+     "heading": "",
+     "function": "return",
+     "evidence": [
+      "number"
+     ],
+     "summary": "Back on the jetty, Aminah boards with eight other passengers.",
+     "key_sentence": "The crossing takes 35 minutes.",
+     "visuals": [],
+     "text_guidance": "Keep the paragraph as it is; no visual needed here."
+    }
+   ],
+   "role_counts": {
+    "humanise": 1,
+    "prove": 3
+   },
+   "check": {
+    "problems": [],
+    "repairs": [],
+    "numeric_claims": [
+     {
+      "paragraph": 1,
+      "beat": 1,
+      "numbers": [
+       "6.40",
+       "71"
+      ]
+     },
+     {
+      "paragraph": 2,
+      "beat": 1,
+      "numbers": [
+       "23",
+       "41,000",
+       "310,000"
+      ]
+     },
+     {
+      "paragraph": 4,
+      "beat": 2,
+      "numbers": [
+       "68%"
+      ]
+     },
+     {
+      "paragraph": 6,
+      "beat": 2,
+      "numbers": [
+       "112"
+      ]
+     },
+     {
+      "paragraph": 8,
+      "beat": 3,
+      "numbers": [
+       "600 people",
+       "10"
+      ]
+     }
+    ]
+   }
+  },
+  "B": {
+   "variation": "B",
+   "reason": "B found no order problem worth fixing; it matches A.",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frames": [
+    {
+     "frame": 1,
+     "beat": 1,
+     "paragraphs": [
+      1,
+      2
+     ],
+     "heading": "",
+     "function": "hook",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella.",
+     "key_sentence": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+     "visuals": [
+      {
+       "id": "v1",
+       "role": "humanise",
+       "type": "portrait",
+       "form": "static",
+       "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+       "needs": {
+        "kind": "asset",
+        "detail": "portrait of Aminah Rahman",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "jakartapost-nusantara",
+         "publisher": "The Jakarta Post",
+         "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+         "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+         "visual": "v5",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Captioned portraits",
+         "screenshot": null,
+         "score": 6.33
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v6",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Profile cards of four women seen with her",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Caption with Aminah Rahman's name, age and role. Move the quote next to the portrait. Keep the paragraph; the image only illustrates it."
+    },
+    {
+     "frame": 2,
+     "beat": 2,
+     "paragraphs": [
+      4,
+      5,
+      6
+     ],
+     "heading": "Why the routes are disappearing",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "date-sequence"
+     ],
+     "summary": "The ferries are run by private operators under a licence from the Maritime Board.",
+     "key_sentence": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+     "visuals": [
+      {
+       "id": "v2",
+       "role": "prove",
+       "type": "line-chart",
+       "form": "static",
+       "shows": "How the figure changes from 1988 to 2016, with 68% marked where the text cites it",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 6.36
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 68% the chart marks. Keep the one figure the reader must remember in the text and move the others into the chart's labels."
+    },
+    {
+     "frame": 3,
+     "beat": 3,
+     "paragraphs": [
+      8,
+      9
+     ],
+     "heading": "What the islanders lose",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "For the 600 people who still live on Pulau Kecil, the ferry is the only way to reach the clinic, the secondary school and…",
+     "key_sentence": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+     "visuals": [
+      {
+       "id": "v3",
+       "role": "prove",
+       "type": "bar-chart",
+       "form": "static",
+       "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 600 people, 10, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v3",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+         "screenshot": null,
+         "score": 5.83
+        },
+        {
+         "record": "guardian-coalition-builder",
+         "publisher": "The Guardian",
+         "title": "Can you form a stable government?",
+         "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+         "visual": "v2",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Running total of seats against the majority",
+         "screenshot": null,
+         "score": 5.54
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 600 people the chart marks."
+    },
+    {
+     "frame": 4,
+     "beat": 4,
+     "paragraphs": [
+      11
+     ],
+     "heading": "What could keep the boats running",
+     "function": "policy",
+     "evidence": [
+      "policy-at-moment",
+      "location-movement"
+     ],
+     "summary": "Other coastal states have tried three fixes: a fuel subsidy tied to the number of passengers, a combined licence that bundles a busy tourist…",
+     "key_sentence": "The board says it will publish a review of the licensing rules by the end of next year.",
+     "visuals": [
+      {
+       "id": "v4",
+       "role": "prove",
+       "type": "map",
+       "form": "static",
+       "shows": "Where it happens: the places in this beat",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "The board says it will publish a review of the licensing rules by the end of next year.",
+       "needs": {
+        "kind": "data",
+        "detail": "Locations or tracks for the places in this beat",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v6",
+         "type": "map",
+         "role": "prove",
+         "shows": "Annotated route with dated stops",
+         "screenshot": null,
+         "score": 5.6
+        },
+        {
+         "record": "straitstimes-light-pollution",
+         "publisher": "The Straits Times",
+         "title": "Light pollution in Singapore",
+         "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+         "visual": "v5",
+         "type": "map",
+         "role": "prove",
+         "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+         "screenshot": null,
+         "score": 5.58
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+    },
+    {
+     "frame": 5,
+     "beat": 5,
+     "paragraphs": [
+      12
+     ],
+     "heading": "",
+     "function": "return",
+     "evidence": [
+      "number"
+     ],
+     "summary": "Back on the jetty, Aminah boards with eight other passengers.",
+     "key_sentence": "The crossing takes 35 minutes.",
+     "visuals": [],
+     "text_guidance": "Keep the paragraph as it is; no visual needed here."
+    }
+   ],
+   "role_counts": {
+    "humanise": 1,
+    "prove": 3
+   },
+   "check": {
+    "problems": [],
+    "repairs": [],
+    "numeric_claims": [
+     {
+      "paragraph": 1,
+      "beat": 1,
+      "numbers": [
+       "6.40",
+       "71"
+      ]
+     },
+     {
+      "paragraph": 2,
+      "beat": 1,
+      "numbers": [
+       "23",
+       "41,000",
+       "310,000"
+      ]
+     },
+     {
+      "paragraph": 4,
+      "beat": 2,
+      "numbers": [
+       "68%"
+      ]
+     },
+     {
+      "paragraph": 6,
+      "beat": 2,
+      "numbers": [
+       "112"
+      ]
+     },
+     {
+      "paragraph": 8,
+      "beat": 3,
+      "numbers": [
+       "600 people",
+       "10"
+      ]
+     }
+    ]
+   },
+   "diff": {
+    "moved": [],
+    "cut_to_caption": [],
+    "bridges": []
+   }
+  },
+  "C": {
+   "variation": "C",
+   "reason": "C rebuilds around a line chart because 4 of 5 beats carry number evidence (68% of the words).",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "frames": [
+    {
+     "frame": 1,
+     "beat": 1,
+     "paragraphs": [
+      1,
+      2
+     ],
+     "heading": "",
+     "function": "hook",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella.",
+     "key_sentence": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+     "visuals": [
+      {
+       "id": "c1",
+       "role": "scene",
+       "type": "line-chart",
+       "form": "scroll-driven",
+       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "step": 1,
+       "steps": 4,
+       "continues": false,
+       "central": true,
+       "claim": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 6.40, 41,000, 310,000, 1995–2025, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 4.86
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 4.07
+        }
+       ]
+      },
+      {
+       "id": "v1",
+       "role": "humanise",
+       "type": "portrait",
+       "form": "static",
+       "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+       "needs": {
+        "kind": "asset",
+        "detail": "portrait of Aminah Rahman",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "jakartapost-nusantara",
+         "publisher": "The Jakarta Post",
+         "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+         "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+         "visual": "v5",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Captioned portraits",
+         "screenshot": null,
+         "score": 6.33
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v6",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Profile cards of four women seen with her",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.”. Move the rest into the step's labels or cut it."
+    },
+    {
+     "frame": 2,
+     "beat": 2,
+     "paragraphs": [
+      4,
+      5,
+      6
+     ],
+     "heading": "Why the routes are disappearing",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "date-sequence"
+     ],
+     "summary": "The ferries are run by private operators under a licence from the Maritime Board.",
+     "key_sentence": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+     "visuals": [
+      {
+       "id": "c1",
+       "role": "prove",
+       "type": "line-chart",
+       "form": "scroll-driven",
+       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "step": 2,
+       "steps": 4,
+       "continues": true,
+       "central": true,
+       "claim": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 6.36
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “His entries show the boat carried 112 passengers on a typical Saturday in 2010.”. Move the rest into the step's labels or cut it."
+    },
+    {
+     "frame": 3,
+     "beat": 3,
+     "paragraphs": [
+      8,
+      9
+     ],
+     "heading": "What the islanders lose",
+     "function": "proof",
+     "evidence": [
+      "number",
+      "person-speaking"
+     ],
+     "summary": "For the 600 people who still live on Pulau Kecil, the ferry is the only way to reach the clinic, the secondary school and…",
+     "key_sentence": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+     "visuals": [
+      {
+       "id": "c1",
+       "role": "prove",
+       "type": "line-chart",
+       "form": "scroll-driven",
+       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "step": 3,
+       "steps": 4,
+       "continues": true,
+       "central": true,
+       "claim": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 600 people, 10, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 6.36
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.”. Move the rest into the step's labels or cut it."
+    },
+    {
+     "frame": 4,
+     "beat": 4,
+     "paragraphs": [
+      11
+     ],
+     "heading": "What could keep the boats running",
+     "function": "policy",
+     "evidence": [
+      "policy-at-moment",
+      "location-movement"
+     ],
+     "summary": "Other coastal states have tried three fixes: a fuel subsidy tied to the number of passengers, a combined licence that bundles a busy tourist…",
+     "key_sentence": "The board says it will publish a review of the licensing rules by the end of next year.",
+     "visuals": [
+      {
+       "id": "v4",
+       "role": "prove",
+       "type": "map",
+       "form": "static",
+       "shows": "Where it happens: the places in this beat",
+       "step": 1,
+       "steps": 1,
+       "continues": false,
+       "central": false,
+       "claim": "The board says it will publish a review of the licensing rules by the end of next year.",
+       "needs": {
+        "kind": "data",
+        "detail": "Locations or tracks for the places in this beat",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v6",
+         "type": "map",
+         "role": "prove",
+         "shows": "Annotated route with dated stops",
+         "screenshot": null,
+         "score": 5.6
+        },
+        {
+         "record": "straitstimes-light-pollution",
+         "publisher": "The Straits Times",
+         "title": "Light pollution in Singapore",
+         "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+         "visual": "v5",
+         "type": "map",
+         "role": "prove",
+         "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+         "screenshot": null,
+         "score": 5.58
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+    },
+    {
+     "frame": 5,
+     "beat": 5,
+     "paragraphs": [
+      12
+     ],
+     "heading": "",
+     "function": "return",
+     "evidence": [
+      "number"
+     ],
+     "summary": "Back on the jetty, Aminah boards with eight other passengers.",
+     "key_sentence": "The crossing takes 35 minutes.",
+     "visuals": [
+      {
+       "id": "c1",
+       "role": "prove",
+       "type": "line-chart",
+       "form": "scroll-driven",
+       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "step": 4,
+       "steps": 4,
+       "continues": true,
+       "central": true,
+       "claim": "The crossing takes 35 minutes.",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 35, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": null,
+         "score": 6.36
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": null,
+         "score": 5.57
+        }
+       ]
+      }
+     ],
+     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “The crossing takes 35 minutes.”. Move the rest into the step's labels or cut it."
+    }
+   ],
+   "role_counts": {
+    "prove": 2,
+    "humanise": 1
+   },
+   "check": {
+    "problems": [],
+    "repairs": [],
+    "numeric_claims": [
+     {
+      "paragraph": 1,
+      "beat": 1,
+      "numbers": [
+       "6.40",
+       "71"
+      ]
+     },
+     {
+      "paragraph": 2,
+      "beat": 1,
+      "numbers": [
+       "23",
+       "41,000",
+       "310,000"
+      ]
+     },
+     {
+      "paragraph": 4,
+      "beat": 2,
+      "numbers": [
+       "68%"
+      ]
+     },
+     {
+      "paragraph": 6,
+      "beat": 2,
+      "numbers": [
+       "112"
+      ]
+     },
+     {
+      "paragraph": 8,
+      "beat": 3,
+      "numbers": [
+       "600 people",
+       "10"
+      ]
+     }
+    ]
+   },
+   "central_visual": {
+    "type": "line-chart",
+    "form": "scroll-driven",
+    "evidence": "number",
+    "beats": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "shows": "One line chart that the whole piece is told through, one step per beat"
+   },
+   "diff": {
+    "moved": [],
+    "cut_to_caption": [
+     {
+      "paragraphs": [
+       1,
+       2
+      ],
+      "caption_from": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005."
+     },
+     {
+      "paragraphs": [
+       4,
+       5,
+       6
+      ],
+      "caption_from": "His entries show the boat carried 112 passengers on a typical Saturday in 2010."
+     },
+     {
+      "paragraphs": [
+       8,
+       9
+      ],
+      "caption_from": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop."
+     },
+     {
+      "paragraphs": [
+       12
+      ],
+      "caption_from": "The crossing takes 35 minutes."
+     }
+    ],
+    "bridges": []
+   }
+  }
+ },
+ "tokens_needed": {
+  "missing": [
+   {
+    "token": "color.role.*",
+    "needed_for": "the coloured role tag on every frame (scene, humanise, explain, prove, participate)",
+    "suggested": "categorical colours 1-5",
+    "status": "missing"
+   },
+   {
+    "token": "sketch.hand-font",
+    "needed_for": "labels inside sketches",
+    "suggested": "type.family-chart",
+    "status": "missing"
+   }
+  ],
+  "undecided_used_with_fallback": [
+   "color.text",
+   "color.text-muted",
+   "color.background",
+   "color.gridline",
+   "color.axis",
+   "color.highlight",
+   "color.annotation",
+   "color.categorical",
+   "color.sequential",
+   "color.diverging",
+   "type.family-headline",
+   "type.family-body",
+   "type.family-chart",
+   "type.size-chart-title",
+   "type.size-chart-label",
+   "type.size-caption",
+   "type.weight-emphasis",
+   "chart.gridlines",
+   "chart.axis-label-position",
+   "chart.legend",
+   "chart.source-line",
+   "chart.annotation-style",
+   "map.land",
+   "map.water",
+   "map.boundary",
+   "map.place-label",
+   "photo.portrait-treatment",
+   "photo.crops",
+   "caption.format",
+   "caption.credit",
+   "sketch.stroke",
+   "sketch.roughness",
+   "sketch.spacing"
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "name": "ingest",
+   "paragraphs": 12,
+   "headings": 3
+  },
+  {
+   "step": 2,
+   "name": "classify",
+   "main": "human-impact-investigation",
+   "confidence": 1.0
+  },
+  {
+   "step": 3,
+   "name": "tag",
+   "beats": 5
+  },
+  {
+   "step": 4,
+   "name": "order-check",
+   "flags": 0
+  },
+  {
+   "step": 5,
+   "name": "visual-audit",
+   "visuals": 4,
+   "numeric_claims": 5
+  },
+  {
+   "step": 6,
+   "name": "retrieve",
+   "library_records": 17,
+   "excluded": []
+  },
+  {
+   "step": 7,
+   "name": "write-and-check",
+   "problems_after_repair": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 A tool that helps writers storyboard a visual article. A writer uploads an article and gets up to three storyboards: **A** keeps the text as written, **B** re-orders it, and **C** rebuilds it around one central visual. Each frame shows a rough sketch of the visual, what the text around it should do, and real reference articles that did it well.
 
-The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo is at **phase 1: the reference library**.
+The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, and **phase 2, the engine prototype**: a command-line tool that turns article text into the three storyboards.
 
 ## Layout
 
@@ -16,6 +16,52 @@ The full plan lives in the project's plan doc ("Storyboard assist: app plan and 
 | `tokens/design-tokens.json` | The house style, started with neutral fallbacks. Every token is `undecided` until the style is added. |
 | `scripts/validate.py` | Checks every record and the token file against the schemas, plus cross-references (beat numbering, visual ids). |
 | `scripts/summary.py` | Prints coverage: records per archetype, each record's beat order, and visual-role counts. |
+| `storyboard/` | The engine prototype (phase 2). Run with `python3 -m storyboard`. |
+| `examples/` | An invented sample article and the engine's output for it. |
+| `eval/` | Leave-one-out test manifest and results. |
+| `scripts/leave_one_out.py`, `scripts/selftest.py` | The reconstruction test and a quick self-test. |
+
+## Running the engine (phase 2)
+
+Python 3.10 or later; the engine itself has no dependencies.
+
+```
+python3 -m storyboard examples/sample-article.txt --out out/
+open out/storyboards.html
+```
+
+Options: `--title`, `--standfirst`, `--lock 1 2` (paragraphs B and C must not move), `--assets assets.json` (what is already on hand, as `[{"kind": "asset", "description": "portrait of Aminah"}]`), `--platform mobile|desktop|print`, `--exclude <record-id>` (leave a record out of the library), `--from-capture` (strip a raw page capture to prose first).
+
+The input is plain text: paragraphs separated by blank lines. A short line with no end punctuation is read as a section heading, and the first such line as the headline. `examples/sample-output/` shows the result for an invented sample article.
+
+### What comes out
+
+`storyboards.json` holds the archetype with its signals, the beats, the order flags, the shared audit, the closest reference articles, the tokens needing a decision, and the three variations. Each variation has a one-line reason, its frames, a text-order diff (B and C) and its rule-check result. Each frame gives its paragraphs, beat function and evidence, its visuals and the guidance for the writer on how the text should change. Each visual gives its role, type, form, what it shows, the claim it supports, the data or asset it needs, and one or two "done well in" references from the library.
+
+`storyboards.html` is the strip: one row per variation, one card per frame, with a rough sketch of each visual drawn from the article's own labels (years, figures, places, names, quotes). Line and bar shapes are placeholders; the labels are real. Sketches use the design tokens and fall back to neutral values while the house style is undecided.
+
+### The seven steps
+
+| Step | Module | What it does |
+| --- | --- | --- |
+| 1 Ingest | `storyboard/ingest.py` | Numbered paragraphs and headings; people, places, dates, numbers, quotes, scenarios, acronyms |
+| 2 Classify | `storyboard/analyse.py` | Main and secondary archetype with a confidence and the signals behind it: keyword and feature rates, the library's evidence and beat mix per archetype, nearest records by subject |
+| 3 Tag | `storyboard/analyse.py` | Beat function and evidence type per paragraph, then grouped into section-sized beats (the grain the records use) |
+| 4 Order check | `storyboard/analyse.py` | Weak hook, jargon before it is explained, consequence before cause, key number past the midpoint, no return to the opening |
+| 5 Visual audit | `storyboard/visuals.py`, `plan.py` | Which beats need a visual, its role and type, from library statistics for the same function and evidence, plus rules; numeric claims with no visual |
+| 6 Retrieve | `storyboard/plan.py` | Two closest library visuals per frame, by type, role, evidence, archetype and subject |
+| 7 Write and check | `storyboard/plan.py`, `pipeline.py` | A, B and C; a plain-code rule checker (A moved nothing, locked text stayed, every paragraph appears once, every numeric claim has a visual or a reason) with one repair pass |
+
+The prototype uses rules plus statistics learned from the library on each run; it makes no model call. The plan's model passes slot in at steps 2, 3 and 7. The test results point to step 2 as the first one to add.
+
+### Testing
+
+```
+python3 scripts/selftest.py                      # sample article, rule checks, no captures needed
+python3 scripts/leave_one_out.py --captures /mnt/project-files/article-reads
+```
+
+The leave-one-out test and its latest results are written up in [`eval/RESULTS.md`](eval/RESULTS.md). Captures stay in the project files, not in this public repo; `eval/captures.json` maps records to captures.
 
 ## Checking the library
 

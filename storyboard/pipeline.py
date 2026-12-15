@@ -111,6 +111,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
                 "places": b.places,
                 "numbers": b.numbers[:6],
                 "years": b.years,
+                "quotes": b.quotes[:3],
             }
             for b in beats
         ],

@@ -18,7 +18,7 @@ NUM_RE = re.compile(
 WORD_NUM_RE = re.compile(r"\b(?:half|a third|one-third|two-thirds|a quarter|dozens|hundreds|thousands|millions|billions)\b", re.I)
 QUOTE_RE = re.compile(r"[“\"]([^”\"]{12,})[”\"]")
 SPEECH_RE = re.compile(r"\b(?:says|said|told|explained|recalled|added|asked|according to|recalls|explains|adds|speaks to|warned|noted)\b", re.I)
-TITLE_NAME_RE = re.compile(r"\b(?:Mr|Mrs|Ms|Mdm|Madam|Dr|Prof|Professor|Sir|President|Minister|Senator)\.?\s+((?:[A-Z][a-z'’\-]+\s?){1,3})")
+TITLE_NAME_RE = re.compile(r"\b(?:Mr|Mrs|Ms|Mdm|Madam|Dr|Prof|Professor|Sir|President|Minister|Senator|Captain|Capt|Chief|Judge|General|Father|Sister)\.?\s+((?:[A-Z][a-z'’\-]+\s?){1,3})")
 NAME_RE = re.compile(r"\b([A-Z][a-z'’\-]+(?:\s+[A-Z][a-z'’\-]+){1,2})\b")
 ACRONYM_RE = re.compile(r"\b([A-Z]{3,6})s?\b")
 SECOND_PERSON_RE = re.compile(r"\b(?:you|your|you're|you’re|you'd|you’d|yourself)\b", re.I)
@@ -51,7 +51,7 @@ OWN_RE = re.compile(
     re.I,
 )
 POLICY_RE = re.compile(
-    r"\b(?:government|law|laws|policy|policies|regulat\w*|minist\w*|ban|banned|guidelines?|authorit\w*|council|agency|rules?|bill|court|legislat\w*|sanctions?|parliament|officials?|should|must|reform\w*|measures?)\b",
+    r"\b(?:government|law|laws|policy|policies|regulat\w*|minist\w*|ban|banned|guidelines?|authorit\w*|council|agency|rules?|bill|court|legislat\w*|sanctions?|parliament|officials?|should|must|reform\w*|measures?|subsid\w+|licen[cs]\w*|tenders?|fix(?:es)?|review)\b",
     re.I,
 )
 OUTLOOK_RE = re.compile(
@@ -82,6 +82,9 @@ In On At By For From With Into After Before During Since Until Among Between Eve
 Mr Mrs Ms Dr Prof Madam January February March April May June July August September October November December
 Monday Tuesday Wednesday Thursday Friday Saturday Sunday Our We You It He She His Her Its A An If As So Then Now Here""".split()
 )
+
+
+PLACE_PREFIX = set("Pulau Kampung Kampong Bukit Jalan Lake Mount Mt Port Fort Cape Gunung Sungai Tanjung Lorong Saint St New North South East West Upper Lower Greater".split())
 
 
 @dataclass
@@ -128,12 +131,12 @@ def _people(text):
     for m in NAME_RE.finditer(text):
         name = m.group(1)
         first = name.split()[0]
-        if first in STOP_NAMES or any(w in GAZETTEER for w in name.split()):
+        if first in STOP_NAMES or first in PLACE_PREFIX or any(w in GAZETTEER for w in name.split()):
             continue
         # A name is a person when it sits next to a speech verb or a comma-age.
         tail = text[m.end(): m.end() + 40]
         head = text[max(0, m.start() - 30): m.start()]
-        if SPEECH_RE.search(tail) or SPEECH_RE.search(head) or re.match(r",\s*\d{2}\b", tail) or re.match(r",\s+(?:a|an|the)\s", tail):
+        if SPEECH_RE.search(tail) or SPEECH_RE.search(head) or re.match(r",\s*\d{2}\b", tail) or re.match(r",\s+(?:a|an|the|who|whose)\s", tail):
             found.append(name)
     seen, out = set(), []
     for n in found:
@@ -148,6 +151,9 @@ def _places(text):
     for w in re.findall(r"\b[A-Z][a-z]+\b", text):
         if w in GAZETTEER and w not in out:
             out.append(w)
+    for m in re.finditer(r"\b((?:%s)\s+[A-Z][a-z]+)" % "|".join(PLACE_PREFIX - {"New", "North", "South", "East", "West", "Upper", "Lower", "Greater", "Saint", "St"}), text):
+        if m.group(1) not in out:
+            out.append(m.group(1))
     for m in re.finditer(r"\b(?:in|at|from|across|near|to|off)\s+((?:[A-Z][a-z]+\s?){1,3})", text):
         cand = m.group(1).strip()
         if cand.split()[0] not in STOP_NAMES and cand not in out and len(cand) > 3:
@@ -159,7 +165,9 @@ def _places(text):
 def _numbers(text):
     nums = []
     for m in NUM_RE.finditer(text):
-        s = m.group(0).strip()
+        s = m.group(0).strip().rstrip(",.")
+        if re.fullmatch(r"\d", s):
+            continue  # single digits are usually counts in prose ("3 shops"), not claims
         digits = re.sub(r"[^\d]", "", s)
         if not digits:
             continue
@@ -172,6 +180,10 @@ def _numbers(text):
     return nums
 
 
+def is_significant(n):
+    return bool(re.search(r"%|per|million|billion|trillion|\$|£|€|,\d{3}|\d{3,}|\.\d", n, re.I))
+
+
 def analyse(i, text, heading=False):
     p = Paragraph(i=i, text=text, heading=heading, words=len(text.split()))
     p.years = YEAR_RE.findall(text)
@@ -181,7 +193,7 @@ def analyse(i, text, heading=False):
     p.people = _people(text)
     p.places = _places(text)
     p.acronyms = ACRONYM_RE.findall(text)
-    sig_nums = [n for n in p.numbers if re.search(r"%|per|million|billion|trillion|\$|£|€|,\d{3}|\d{3,}|\.\d", n, re.I)]
+    sig_nums = [n for n in p.numbers if is_significant(n)]
     p.f = {
         "number": len(p.numbers) + 0.5 * len(sig_nums) + 0.5 * len(WORD_NUM_RE.findall(text)),
         "sig_number": len(sig_nums),

@@ -146,7 +146,7 @@ def text_guidance(frame_visual, beat, variation, central=False):
     t, role = frame_visual["type"], frame_visual["role"]
     num = beat.numbers[0] if beat.numbers else None
     if central:
-        ks = beat.key_sentence or beat.summary
+        ks = (beat.key_sentence or beat.summary).strip("“”\"")
         return f"Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “{ks[:160]}”. Move the rest into the step's labels or cut it."
     if role == "prove" and t in ("line-chart", "bar-chart", "strip-plot", "icon-grid", "dot-map"):
         extra = " Keep the one figure the reader must remember in the text and move the others into the chart's labels." if len(beat.numbers) >= 3 else ""
@@ -247,7 +247,10 @@ def variation_a(beats, visuals):
 
 def _hook_strength(b):
     f = b.feats
-    return f["people"] * 1.0 + f["quote"] * 1.2 + f["sig_number"] * 0.8 + f["surprise"] * 0.3 + f["scenario"] + f["memory"] * 1.5 + f["image"] * 0.3
+    # Experts explain; they rarely make an opening. Count affected people.
+    people = max(0.0, f["people"] - f["expert"])
+    quotes = f["quote"] if f["human"] > f["expert"] else 0
+    return people * 1.0 + quotes * 1.2 + f["sig_number"] * 0.8 + f["surprise"] * 0.3 + f["scenario"] + f["memory"] * 1.5 + f["image"] * 0.3
 
 
 def variation_b(beats, flags, arch, lib, locked_beats):
@@ -277,7 +280,7 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     cand = max(beats[1:upper], key=_hook_strength, default=None)
     if cand and _hook_strength(cand) > _hook_strength(beats[0]) * 1.3 + 0.5:
         if move(cand.n, 0, "strongest person or surprise moved to the opening"):
-            who = cand.people[0] if cand.people else None
+            who = cand.people[0] if cand.people and cand.feats["human"] > cand.feats["expert"] else None
             reasons.append(f"B opens on beat {cand.n} because {'it has ' + who if who else 'it carries the strongest number'}, a stronger hook than the current opening.")
     # 2. Cause before consequence.
     if "consequence-before-cause" in rules:
@@ -296,7 +299,7 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     tpl = lib.templates.get(arch, {})
     if tpl and len(moves) < 2:
         for b in beats:
-            if b.n in locked_beats or b.function in ("hook", "return"):
+            if b.n in locked_beats or b.function in ("hook", "return", "context", "method"):
                 continue
             want = tpl.get(b.function)
             if want is None:
@@ -331,7 +334,10 @@ def choose_spine(beats):
                 weight[e] += b.words * (1.0 if e == b.evidence[0] else 0.5) * SPINE_PRIOR[e]
     if not weight:
         return None, 0
-    ev, w = weight.most_common(1)[0]
+    # A central visual has to carry more than one beat.
+    spread = {e: sum(1 for b in beats if e in b.evidence) for e in weight}
+    ranked = [e for e, _ in weight.most_common() if spread[e] >= 2] or [weight.most_common(1)[0][0]]
+    ev, w = ranked[0], weight[ranked[0]]
     total = sum(b.words for b in beats) or 1
     return ev, w / total
 

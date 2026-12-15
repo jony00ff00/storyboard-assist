@@ -10,6 +10,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 
+from .ingest import is_significant
 from .library import ARCHETYPES, TfIdf, tokenize
 
 KEYWORDS = {
@@ -76,7 +77,7 @@ def tag_evidence(p):
     return out, s
 
 
-def tag_function(p, ev, pos, hook_terms, is_first, is_last_zone, in_method):
+def tag_function(p, ev, pos, hook_terms, is_first, is_last_zone, in_method, hook_names=()):
     f = p.f
     if in_method or f["method"] >= 1 and pos > 0.7:
         return "method"
@@ -84,7 +85,7 @@ def tag_function(p, ev, pos, hook_terms, is_first, is_last_zone, in_method):
         return "hook"
     if is_last_zone:
         overlap = len(hook_terms & set(tokenize(p.text)))
-        if overlap >= 3 or any(n in hook_terms for n in p.people):
+        if overlap >= 3 or any(n in hook_terms for n in p.people) or any(re.search(rf"\b{re.escape(w)}\b", p.text) for w in hook_names):
             return "return"
     main = ev[0]
     if main == "scenario" and (f["second_person"] or f["imperative"]):
@@ -163,10 +164,11 @@ def tag_and_group(paras):
     prose = [p for p in paras if not p.heading]
     n = len(prose) or 1
     hook_paras = prose[:2]
-    hook_terms = set()
+    hook_terms, hook_names = set(), set()
     for p in hook_paras:
         hook_terms |= set(tokenize(p.text))
         hook_terms |= set(p.people)
+        hook_names |= {w for n in p.people for w in n.split() if len(w) > 2}
     tags = {}
     in_method = False
     k = 0
@@ -178,7 +180,7 @@ def tag_and_group(paras):
         ev, s = tag_evidence(p)
         is_first = k == 0 or (k == 1 and p.words < 60)
         is_last_zone = k >= n - 2
-        fn = tag_function(p, ev, pos, hook_terms, is_first, is_last_zone, in_method)
+        fn = tag_function(p, ev, pos, hook_terms, is_first, is_last_zone, in_method, hook_names)
         tags[p.i] = (fn, ev, s)
         k += 1
 
@@ -203,7 +205,7 @@ def tag_and_group(paras):
     # Agglomerate neighbouring units into section-sized beats, the grain the
     # library records use (roughly one beat per 300 words, 4 to 14 beats).
     total = sum(u["words"] for u in units) or 1
-    target = max(4, min(14, round(total / 300)))
+    target = max(5, min(14, round(total / 300)))
     avg = total / target
 
     def cost(a, b):
@@ -266,7 +268,7 @@ def tag_and_group(paras):
                 feats=feats,
                 people=list(dict.fromkeys(x for p in ps for x in p.people)),
                 places=list(dict.fromkeys(x for p in ps for x in p.places)),
-                numbers=[x for p in ps for x in p.numbers],
+                numbers=sorted((x for p in ps for x in p.numbers), key=lambda x: not is_significant(x)),
                 years=sorted(set(x for p in ps for x in p.years)),
                 quotes=[x for p in ps for x in p.quotes],
             )
@@ -384,9 +386,9 @@ def check_order(beats, paras, arch, lib):
 
     last = beats[-1]
     if hook.people or hook.places:
-        anchors = set(hook.people) | set(hook.places)
+        anchors = {w for x in set(hook.people) | set(hook.places) for w in x.split() if len(w) > 2 and w not in ("Mr", "Mrs", "Ms", "Dr")}
         tail_text = " ".join(by_para[i].text for b in beats[-2:] for i in b.paras)
-        if not any(a in tail_text for a in anchors) and last.function != "return":
+        if not any(re.search(rf"\b{re.escape(a)}\b", tail_text) for a in anchors) and last.function != "return":
             flags.append({"rule": "no-return", "beat": last.n, "note": "The ending does not come back to the person or place of the opening."})
     return flags
 
