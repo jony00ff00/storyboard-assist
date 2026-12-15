@@ -114,16 +114,20 @@
       "title": "Iranian retaliation widens as conflict escalates across the Middle East",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2026-iran-war-middle-east-strike-targets-map/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Bloomberg bot check (press-and-hold) blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "reuters-world-cup-big-five",
       "title": "A World Cup dominated by the 'big five' European leagues",
       "publisher": "Reuters",
       "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/#a-world-cup-dominated-by-the-big-five-european-leagues",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/reuters-world-cup-big-five.json"
     },
     {
       "id": "reuters-insect-collapse",
@@ -270,5 +274,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "straitstimes.com"
+  "last_site": "reuters.com"
 }

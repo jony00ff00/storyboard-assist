@@ -1,0 +1,180 @@
+{
+  "id": "reuters-world-cup-big-five",
+  "status": "draft",
+  "source": {
+    "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/#a-world-cup-dominated-by-the-big-five-european-leagues",
+    "publisher": "Reuters",
+    "title": "A World Cup dominated by the ‘Big Five’ European leagues",
+    "published": "2026-07",
+    "language": "en",
+    "credits": "Reuters Graphics"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/reuters-world-cup-big-five/text.txt",
+      "project-files/article-reads/reuters-world-cup-big-five/section.jpg"
+    ],
+    "notes": "One section (about 5,400 to 10,200 px) of a long Reuters 'World Cup in graphics' page that stacks several stories; only this section is recorded",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/reuters-world-cup-big-five/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "football",
+    "World Cup 2026",
+    "Big Five leagues",
+    "player migration",
+    "Europe"
+  ],
+  "reader_question": "How much of the World Cup is really played by footballers from Europe's top five leagues?",
+  "format": "news-feature",
+  "build_stack": [
+    "Svelte",
+    "D3"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The biggest World Cup ever, but its players come from a narrow set of employers: the Big Five leagues supply 464 of 1,248 players",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "But a Reuters analysis shows that squads are drawn from a narrow set of employers — the same European leagues that dominate the club game."
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "The Big Five share rises at each knockout round, from 50% in the Round of 32 to 91% in the semifinals",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "the players became more European-based as the tournament progressed."
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Squads ranked by how many players are homegrown: Qatar and Saudi Arabia lead; eight squads have none at home",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "relationships",
+        "location-movement"
+      ],
+      "summary": "Player flows between confederations: 713 play on their own continent, 189 African internationals play in Europe",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "return",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The most global World Cup ended with 95 of 104 semifinal players paid by a Big Five club",
+      "visual_ids": [],
+      "key_sentence": "But by the semifinals, 95 of the 104 players still standing earned their club wages in one of the Big Five."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "static",
+      "shows": "Treemap of where the 1,248 players are employed: five blue tiles for the Big Five leagues beside one large grey block for all other leagues",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "step-diagram",
+      "form": "static",
+      "shows": "Tournament bracket drawn as a funnel from the Round of 32 to the final; each team is a blue/grey bar of Big Five players, with the share at each round (50%, 56%, 79%, 91%, 88%)",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "static",
+      "shows": "Grid of ring charts, one per squad: 26 dots around a flag, blue for homegrown, grey for foreign-based, a badge for knockout teams",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "static",
+      "shows": "Row of eight all-grey rings for squads with no homegrown players",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Diamond-shaped heatmap of league confederation against national-team confederation, with counts in each cell and hover labels",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-world-cup-big-five/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Mouse sweep across the matrix to show its hover labels."
+    }
+  ],
+  "patterns": [
+    "one-part-per-paragraph",
+    "bookend"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 3,
+      "note": "Players by host country of their league (England 206, Germany 109, France and Spain 86, Italy 71) are only in text"
+    }
+  ],
+  "lesson": "Answer one question with a chart per paragraph, and let the tournament's own shape (the knockout bracket) carry the trend so the reader sees the share climb round by round."
+}
