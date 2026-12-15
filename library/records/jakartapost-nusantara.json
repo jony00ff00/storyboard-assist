@@ -11,7 +11,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text and captions"
+    "notes": "Read through page text and captions",
+    "media": {
+      "status": "blocked",
+      "captured": "2026-12-15",
+      "notes": "The Jakarta Post returned a CloudFront 403 to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."
+    }
   },
   "archetype": {
     "main": "human-impact-investigation"

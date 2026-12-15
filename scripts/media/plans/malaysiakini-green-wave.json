@@ -1,0 +1,53 @@
+{
+ "url": "https://newslab.malaysiakini.com/greenwave-state-polls/en/",
+ "hideText": [
+  "Get unlimited access"
+ ],
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 1750
+  },
+  {
+   "id": "v3",
+   "mode": "interact",
+   "y": 9550,
+   "secs": 2,
+   "gap": 2000,
+   "drags": [
+    [
+     790,
+     266,
+     690,
+     266
+    ],
+    [
+     990,
+     266,
+     1150,
+     266
+    ],
+    [
+     1050,
+     346,
+     1150,
+     346
+    ]
+   ]
+  },
+  {
+   "id": "v4",
+   "mode": "scroll",
+   "y0": 2400,
+   "y1": 8500,
+   "step": 30,
+   "wait": 200
+  }
+ ]
+}

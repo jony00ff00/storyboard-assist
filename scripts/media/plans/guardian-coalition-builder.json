@@ -1,0 +1,4 @@
+{"url":"https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder","visuals":[
+ {"id":"v1","mode":"interact","y":800,"secs":2,"drags":[[475,212,600,520],[640,130,760,560],[200,210,520,620]],"gap":2200},
+ {"id":"v2","mode":"still","y":800},
+ {"id":"v3","mode":"interact","y":800,"secs":3,"drags":[[893,133,700,640]],"gap":2500}]}

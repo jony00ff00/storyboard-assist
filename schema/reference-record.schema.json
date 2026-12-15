@@ -35,7 +35,19 @@
         "captured": { "type": "string", "description": "ISO date of capture" },
         "confidence": { "enum": ["high", "medium"] },
         "files": { "type": "array", "items": { "type": "string" }, "description": "Paths to raw captures (text, contact sheets, HTML)" },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "description": "Per-visual clips and screenshots, kept in the project files (not in this repo)",
+          "properties": {
+            "status": { "enum": ["captured", "partial", "blocked"], "description": "blocked = the site refused headless Chrome when media was captured" },
+            "captured": { "type": "string", "description": "ISO date of the media capture" },
+            "folder": { "type": "string", "description": "Folder in the project files holding this record's media" },
+            "notes": { "type": "string" }
+          }
+        }
       }
     },
     "archetype": {
@@ -93,7 +105,9 @@
           "annotation_style": { "type": "string" },
           "build_size": { "enum": ["photo", "simple-chart", "custom-graphic", "interactive"], "description": "Background for the later graphics-desk discussion; never used to filter storyboards" },
           "static_fallback": { "type": "boolean" },
-          "screenshot": { "type": "string", "description": "Path to a cropped screenshot of this visual" }
+          "screenshot": { "type": "string", "description": "Path to a screenshot of this visual (static visuals), in the project files" },
+          "clip": { "type": "string", "description": "Path to a short MP4 clip of this visual (scroll-driven, animated, video, audio or interactive visuals), in the project files" },
+          "media_note": { "type": "string", "description": "How the clip or screenshot was made, and anything it misses (for example: no sound)" }
         }
       }
     },

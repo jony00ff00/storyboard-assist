@@ -1,0 +1,59 @@
+{
+ "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "live",
+   "y": 0,
+   "secs": 2,
+   "stops": [
+    0,
+    1900,
+    2550,
+    3250,
+    4000,
+    4700
+   ],
+   "hold": 4
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 5450
+  },
+  {
+   "id": "v3",
+   "mode": "still",
+   "y": 5450
+  },
+  {
+   "id": "v4",
+   "mode": "live",
+   "y": 5450,
+   "secs": 6,
+   "click": "text=Listen to"
+  },
+  {
+   "id": "v5",
+   "mode": "live",
+   "y": 8450,
+   "secs": 8
+  },
+  {
+   "id": "v6",
+   "mode": "still",
+   "y": 6420
+  },
+  {
+   "id": "v7",
+   "mode": "still",
+   "y": 10200
+  },
+  {
+   "id": "v8",
+   "mode": "still",
+   "y": 11600
+  }
+ ],
+ "media_notes": "v2 and v3 share one screenshot because the fact box is printed on the bird portrait."
+}

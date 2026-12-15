@@ -1,0 +1,9 @@
+{"url":"https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html","visuals":[
+ {"id":"v1","mode":"still","y":0},
+ {"id":"v2","mode":"scroll","y0":4700,"y1":14200,"step":24,"wait":250},
+ {"id":"v3","mode":"still","y":6500},
+ {"id":"v4","mode":"still","y":14400},
+ {"id":"v5","mode":"scroll","y0":17100,"y1":21200,"step":20,"wait":150},
+ {"id":"v6","mode":"still","y":26700},
+ {"id":"v7","mode":"still","y":23850},
+ {"id":"v8","mode":"still","y":25900}]}

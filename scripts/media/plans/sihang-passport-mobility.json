@@ -1,0 +1,4 @@
+{"url":"https://www.sihangdataviz.com/Passport_Project/index.html","visuals":[
+ {"id":"v1","mode":"still","y":0},
+ {"id":"v2","mode":"scroll","y0":1300,"y1":10600,"step":30,"wait":150},
+ {"id":"v3","mode":"interact","y":10680,"el":"svg >> nth=0","secs":2,"clicks":["text=Sub-region","text=Majority Religion","text=Passport Color"],"gap":2200}]}

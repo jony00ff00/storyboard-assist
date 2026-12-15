@@ -17,7 +17,12 @@
       "project-files/article-reads/stlight/sheet0.jpg",
       "project-files/article-reads/stlight/sheet1.jpg",
       "project-files/article-reads/stlight/sheet2.jpg"
-    ]
+    ],
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-light-pollution/"
+    }
   },
   "archetype": {
     "main": "concept-science-explainer",
@@ -132,7 +137,9 @@
       "form": "scroll-driven",
       "shows": "All-sky star map of Singapore's sky dissolving into a fisheye time-lapse of the real sky",
       "anchor_timing": "before",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -142,7 +149,9 @@
       "form": "static",
       "shows": "Photos of the F1 circuit, turtle hatchlings and fireflies",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -153,7 +162,9 @@
       "shows": "3D globe of night lights rotating and zooming to Singapore",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "data_source": "VIIRS"
+      "data_source": "VIIRS",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -163,7 +174,9 @@
       "form": "static",
       "shows": "Satellite image of the island",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -174,7 +187,9 @@
       "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "data_source": "NUS Urban Analytics Lab"
+      "data_source": "NUS Urban Analytics Lab",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -184,7 +199,9 @@
       "form": "static",
       "shows": "ISS photos, 2016 and 2024",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -194,7 +211,9 @@
       "form": "static",
       "shows": "Fisheye survey of Marina Bay with labelled light sources (street lamp, bench lights, construction lights, building lights) and sky-meter and lux readings",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -204,7 +223,9 @@
       "form": "scroll-driven",
       "shows": "Pavilion scene that changes with each fix (shielded downward lamp, warmer LED)",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

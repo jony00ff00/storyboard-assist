@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "medium",
-    "notes": "Calculator and map seen only by reference in the page markup"
+    "notes": "Calculator and map seen only by reference in the page markup",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/malaysiakini-green-wave/"
+    }
   },
   "archetype": {
     "main": "participatory-model"
@@ -93,7 +98,9 @@
       "form": "static",
       "shows": "Wave illustration",
       "anchor_timing": "before",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -103,7 +110,9 @@
       "form": "static",
       "shows": "Cut-out portraits of the leaders used as section markers",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -113,7 +122,9 @@
       "form": "interactive",
       "shows": "Turnout and swing inputs produce a projected seat outcome",
       "anchor_timing": "after",
-      "build_size": "interactive"
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/malaysiakini-green-wave/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v4",
@@ -124,7 +135,9 @@
       "shows": "Constituency map",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "built_with": "Mapbox"
+      "built_with": "Mapbox",
+      "clip": "project-files/reference-media/malaysiakini-green-wave/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

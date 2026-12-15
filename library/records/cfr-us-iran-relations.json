@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text and captions"
+    "notes": "Read through page text and captions",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/cfr-us-iran-relations/"
+    }
   },
   "archetype": {
     "main": "chronology-reference"
@@ -77,7 +82,9 @@
       "form": "static",
       "shows": "Archival or wire photo for each entry, with captions naming people and places",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -87,7 +94,9 @@
       "form": "static",
       "shows": "Infographic of Operation Midnight Hammer",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -97,7 +106,9 @@
       "form": "static",
       "shows": "Video still for the latest event",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

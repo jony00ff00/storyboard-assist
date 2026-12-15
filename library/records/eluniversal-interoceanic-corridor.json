@@ -11,7 +11,13 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "medium",
-    "notes": "Read through page text and file names"
+    "notes": "Read through page text and file names",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/eluniversal-interoceanic-corridor/",
+      "notes": "The page also has a scroll-driven Mapbox map (about 1,600 to 12,500 px down) that no visual in this record covers, so it was not clipped."
+    }
   },
   "archetype": {
     "main": "human-impact-investigation"
@@ -92,7 +98,9 @@
       "form": "video",
       "shows": "Looping background video",
       "anchor_timing": "before",
-      "build_size": "photo"
+      "build_size": "photo",
+      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -102,7 +110,9 @@
       "form": "static",
       "shows": "Full-width gallery of 14 residents' portraits",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -112,7 +122,9 @@
       "form": "video",
       "shows": "Two testimony clips",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v4",
@@ -122,7 +134,9 @@
       "form": "static",
       "shows": "Six cards pairing contrasting images (train vs forest)",
       "anchor_timing": "standalone",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [],

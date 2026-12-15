@@ -1,0 +1,5 @@
+{
+  "bloomberg-ai-memory-chips": {"date": "2026-12-15", "note": "Bloomberg showed a 'press and hold' bot check to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."},
+  "jakartapost-nusantara": {"date": "2026-12-15", "note": "The Jakarta Post returned a CloudFront 403 to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."},
+  "propublica-denied-abortion": {"date": "2026-12-15", "note": "ProPublica returned a 'you have been blocked' page to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."}
+}

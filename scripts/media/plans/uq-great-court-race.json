@@ -1,0 +1,32 @@
+{
+ "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 250
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 1850
+  },
+  {
+   "id": "v3",
+   "mode": "still",
+   "y": 4480
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 5400
+  },
+  {
+   "id": "v5",
+   "mode": "still",
+   "y": 3250,
+   "note": "YouTube embed of a film scene; captured as a screenshot of the player, not played."
+  }
+ ],
+ "media_notes": "v5 is a YouTube embed; the screenshot shows the player, not the film."
+}

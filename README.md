@@ -15,6 +15,7 @@ The full plan lives in the project's plan doc ("Storyboard assist: app plan and 
 | `tokens/design-tokens.json` | The house style, started with neutral fallbacks. Every token is `undecided` until the style is added. |
 | `scripts/validate.py` | Checks every record and the token file against the schemas, plus cross-references (beat numbering, visual ids). |
 | `scripts/summary.py` | Prints coverage: records per archetype, each record's beat order, and visual-role counts. |
+| `scripts/media/` | Captures a clip or screenshot of every visual with headless Chrome and links it from the records (see below). |
 
 ## Checking the library
 
@@ -31,6 +32,25 @@ python3 scripts/summary.py
 - **verified**: checked against the live page.
 
 Raw captures (text and screenshot contact sheets) are kept in the project files under `article-reads/`, not in this repo; each record's `capture.files` points to them.
+
+## Clips and screenshots of each visual
+
+Every visual in a record can point at media kept in the project files under `reference-media/<record id>/` (not in this repo, to keep it small):
+
+- `screenshot`: a 1280x800 JPEG of a static visual in place on the page.
+- `clip`: a short MP4 (H.264, no sound) of a scroll-driven, animated, video, audio or interactive visual. Scroll clips step the page a few pixels per frame so scroll-scrubbed graphics have time to draw; they are not real time. Live and interactive clips are real-time screen recordings, with scripted clicks, drags or mouse sweeps for the interactives.
+- `media_note` says how each one was made, and `capture.media` gives the record's status (`captured`, `partial` or `blocked`).
+
+To capture again or add a record:
+
+```
+node scripts/media/survey.js <id> <url> /tmp/cap/<id>              # page map + labelled screenshots every 800 px
+# write scripts/media/plans/<id>.json: one entry per visual (still / scroll / live / interact, with page positions)
+node scripts/media/capture.js scripts/media/plans/<id>.json <project-files>/reference-media/<id>
+python3 scripts/media/link_records.py                                # writes the links into the records
+```
+
+Needs Node with Playwright, Google Chrome at `/usr/bin/google-chrome` (or `CHROME=`), and ffmpeg. Sites that block automated browsers are listed in `scripts/media/blocked.json`; on 2026-12-15 these were Bloomberg, The Jakarta Post and ProPublica.
 
 ## Gaps to fill next
 

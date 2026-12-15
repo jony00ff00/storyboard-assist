@@ -17,7 +17,12 @@
       "project-files/article-reads/airwars/sheet1.jpg",
       "project-files/article-reads/airwars/sheet2.jpg"
     ],
-    "notes": "Page scrolls an inner element"
+    "notes": "Page scrolls an inner element",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/airwars-year-of-the-shahed/"
+    }
   },
   "archetype": {
     "main": "visual-forensic-investigation",
@@ -145,7 +150,9 @@
       "form": "audio",
       "shows": "White line drawing of the drone with its recorded buzz",
       "anchor_timing": "before",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/airwars-year-of-the-shahed/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -155,7 +162,9 @@
       "form": "static",
       "shows": "Open-source photos and debris images with sources",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -165,7 +174,9 @@
       "form": "static",
       "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
       "anchor_timing": "at",
-      "build_size": "simple-chart"
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -175,7 +186,9 @@
       "form": "interactive",
       "shows": "Airwars tracker of every reported launch",
       "anchor_timing": "after",
-      "build_size": "interactive"
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/airwars-year-of-the-shahed/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v5",
@@ -185,7 +198,9 @@
       "form": "audio",
       "shows": "Residents' testimony with transcripts",
       "anchor_timing": "after",
-      "build_size": "photo"
+      "build_size": "photo",
+      "clip": "project-files/reference-media/airwars-year-of-the-shahed/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v6",
@@ -196,7 +211,9 @@
       "shows": "Six suspected launch sites",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "built_with": "Mapbox"
+      "built_with": "Mapbox",
+      "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v7",
@@ -207,7 +224,9 @@
       "shows": "Satellite image of a site in Crimea",
       "anchor_timing": "at",
       "build_size": "photo",
-      "data_source": "Maxar"
+      "data_source": "Maxar",
+      "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -217,7 +236,9 @@
       "form": "scroll-driven",
       "shows": "Exploded line drawing; each part (engine, GNSS antenna, warhead, pitot tube, wings, aileron servo) lights up as its paragraph names the maker",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/airwars-year-of-the-shahed/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v9",
@@ -227,7 +248,9 @@
       "form": "static",
       "shows": "Iranian and Russian-made versions side by side",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

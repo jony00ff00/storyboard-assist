@@ -15,7 +15,12 @@
       "project-files/article-reads/gcoal/text.txt",
       "project-files/article-reads/gcoal/sheet0.jpg"
     ],
-    "notes": "Also read the interactive's own script (pairing notes, face states)"
+    "notes": "Also read the interactive's own script (pairing notes, face states)",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/guardian-coalition-builder/"
+    }
   },
   "archetype": {
     "main": "participatory-model"
@@ -87,7 +92,9 @@
       "shows": "Round cut-out heads of party leaders sized by projected seats (Con 273, Lab 273, SNP 52, LD 27 and others)",
       "anchor_timing": "after",
       "build_size": "interactive",
-      "built_with": "D3"
+      "built_with": "D3",
+      "clip": "project-files/reference-media/guardian-coalition-builder/v1.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v2",
@@ -97,7 +104,9 @@
       "form": "interactive",
       "shows": "Running total of seats against the majority",
       "anchor_timing": "at",
-      "build_size": "interactive"
+      "build_size": "interactive",
+      "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -107,7 +116,9 @@
       "form": "interactive",
       "shows": "Neutral, happy and angry faces plus pairing notes",
       "anchor_timing": "at",
-      "build_size": "interactive"
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-coalition-builder/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
   ],
   "patterns": [

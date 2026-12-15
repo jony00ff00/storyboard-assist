@@ -1,0 +1,42 @@
+{
+ "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+ "hideText": [
+  "Free articles remaining",
+  "Stay informed about the West"
+ ],
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 1900
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 8400,
+   "y1": 23300,
+   "step": 36,
+   "wait": 180
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 15850
+  },
+  {
+   "id": "v5",
+   "mode": "still",
+   "y": 34150
+  },
+  {
+   "id": "v6",
+   "mode": "still",
+   "y": 25050
+  }
+ ]
+}

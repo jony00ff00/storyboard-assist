@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "medium",
-    "notes": "Calculators seen only by reference (embed names)"
+    "notes": "Calculators seen only by reference (embed names)",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/urbanjournalism-housing-games/"
+    }
   },
   "archetype": {
     "main": "participatory-model",
@@ -69,7 +74,9 @@
       "form": "static",
       "shows": "Header graphic",
       "anchor_timing": "before",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/urbanjournalism-housing-games/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -79,7 +86,9 @@
       "form": "interactive",
       "shows": "Housing-affordability calculator embedded per city",
       "anchor_timing": "after",
-      "build_size": "interactive"
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/urbanjournalism-housing-games/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
   ],
   "patterns": [

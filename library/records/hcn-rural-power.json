@@ -11,7 +11,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text, scrollytelling steps and chart labels"
+    "notes": "Read through page text, scrollytelling steps and chart labels",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/hcn-rural-power/"
+    }
   },
   "archetype": {
     "main": "human-impact-investigation",
@@ -117,7 +122,9 @@
       "form": "static",
       "shows": "Hero photo",
       "anchor_timing": "before",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -127,7 +134,9 @@
       "form": "static",
       "shows": "Pull quote from the camp owner, repeated through the piece",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -138,7 +147,9 @@
       "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "built_with": "MapTiler / OpenStreetMap"
+      "built_with": "MapTiler / OpenStreetMap",
+      "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -150,7 +161,9 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "data_source": "PG&E outage records",
-      "annotation_style": "Story events labelled on the line"
+      "annotation_style": "Story events labelled on the line",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -160,7 +173,9 @@
       "form": "static",
       "shows": "Documentary photos of residents",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -170,7 +185,9 @@
       "form": "static",
       "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
       "anchor_timing": "at",
-      "build_size": "simple-chart"
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

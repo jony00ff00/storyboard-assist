@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text, captions and image file names"
+    "notes": "Read through page text, captions and image file names",
+    "media": {
+      "status": "blocked",
+      "captured": "2026-12-15",
+      "notes": "ProPublica returned a 'you have been blocked' page to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."
+    }
   },
   "archetype": {
     "main": "human-impact-investigation"

@@ -1,0 +1,28 @@
+{
+ "url": "https://interactivos.eluniversal.com.mx/2024/corredor-interoceanico-imposicion-despojo-violencia/en/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "live",
+   "y": 0,
+   "secs": 8
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 13300
+  },
+  {
+   "id": "v3",
+   "mode": "live",
+   "y": 13300,
+   "secs": 8
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 14900
+  }
+ ],
+ "media_notes": "The page also has a scroll-driven Mapbox map (about 1,600 to 12,500 px down) that no visual in this record covers, so it was not clipped."
+}

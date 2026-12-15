@@ -16,7 +16,12 @@
       "project-files/article-reads/stmamak/sheet0.jpg",
       "project-files/article-reads/stmamak/sheet1.jpg",
       "project-files/article-reads/stmamak/sheet2.jpg"
-    ]
+    ],
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-mamak-shops/"
+    }
   },
   "archetype": {
     "main": "character-place-feature"
@@ -126,7 +131,9 @@
       "form": "static",
       "shows": "Cut-out photos of nostalgic objects (Milo tin, magazines, gachapon machine, biscuit tins)",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -137,7 +144,9 @@
       "shows": "Photo of the kiosk turning into a voxel 3D model, walked through by a scroll-scrubbed video, ending on a voxel Mr Ong and a cut-away",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "static_fallback": false
+      "static_fallback": false,
+      "clip": "project-files/reference-media/straitstimes-mamak-shops/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -147,7 +156,9 @@
       "form": "static",
       "shows": "Framed photos of the real fridges, eggs, biscuit tins and sweets beside each caption",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -157,7 +168,9 @@
       "form": "static",
       "shows": "Polaroid-style photo stacks with handwritten tags",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -168,7 +181,9 @@
       "shows": "About 3,000 teal dots becoming about 250 red ones, then zooming to estates",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "data_source": "Geocoded ACRA records"
+      "data_source": "Geocoded ACRA records",
+      "clip": "project-files/reference-media/straitstimes-mamak-shops/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v6",
@@ -178,7 +193,9 @@
       "form": "static",
       "shows": "What traditional shops and modern minimarts sell",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -188,7 +205,9 @@
       "form": "static",
       "shows": "Owner and shop photos",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -198,7 +217,9 @@
       "form": "static",
       "shows": "Archive photos from 1980 and 1984",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

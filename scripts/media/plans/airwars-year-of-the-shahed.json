@@ -1,0 +1,11 @@
+{"url":"https://airwars.org/shahed-year-russia-ukraine-iran","visuals":[
+ {"id":"v1","mode":"live","y":0,"secs":8},
+ {"id":"v2","mode":"still","y":2300},
+ {"id":"v3","mode":"still","y":6450},
+ {"id":"v4","mode":"interact","y":8380,"el":"iframe"},
+ {"id":"v5","mode":"live","y":3780,"secs":8,"click":"text=play_arrow"},
+ {"id":"v6","mode":"scroll","y0":10000,"y1":15100},
+ {"id":"v7","mode":"still","y":12800},
+ {"id":"v8","mode":"scroll","y0":15900,"y1":21800},
+ {"id":"v9","mode":"still","y":23250}
+]}

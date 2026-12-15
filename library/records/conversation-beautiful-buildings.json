@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text and captions"
+    "notes": "Read through page text and captions",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/conversation-beautiful-buildings/"
+    }
   },
   "archetype": {
     "main": "concept-science-explainer"
@@ -95,7 +100,9 @@
       "form": "static",
       "shows": "Hero photo of the Sydney Opera House",
       "anchor_timing": "before",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -105,7 +112,9 @@
       "form": "static",
       "shows": "Eye-tracking image",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "clip": "project-files/reference-media/conversation-beautiful-buildings/v2.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v3",
@@ -115,7 +124,9 @@
       "form": "static",
       "shows": "Berlyne curve, arousal vs pleasure",
       "anchor_timing": "at",
-      "build_size": "simple-chart"
+      "build_size": "simple-chart",
+      "clip": "project-files/reference-media/conversation-beautiful-buildings/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -125,7 +136,9 @@
       "form": "scroll-driven",
       "shows": "Scroll graphic placing each building on the curve",
       "anchor_timing": "at",
-      "build_size": "custom-graphic"
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/conversation-beautiful-buildings/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v5",
@@ -135,7 +148,9 @@
       "form": "static",
       "shows": "Photos of each building",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -145,7 +160,9 @@
       "form": "static",
       "shows": "Street photos",
       "anchor_timing": "at",
-      "build_size": "photo"
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

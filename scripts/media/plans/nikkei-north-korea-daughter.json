@@ -1,0 +1,10 @@
+{"url":"https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/","visuals":[
+ {"id":"v1","mode":"scroll","y0":0,"y1":5850,"step":28,"wait":150},
+ {"id":"v2","mode":"still","y":6330},
+ {"id":"v3","mode":"live","y":7050,"secs":7},
+ {"id":"v4","mode":"still","y":8580},
+ {"id":"v5","mode":"still","y":9450},
+ {"id":"v6","mode":"still","y":12230},
+ {"id":"v7","mode":"still","y":15420},
+ {"id":"v8","mode":"scroll","y0":16400,"y1":22650,"step":28,"wait":150},
+ {"id":"v9","mode":"still","y":24250}]}

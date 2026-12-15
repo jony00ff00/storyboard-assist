@@ -1,0 +1,3 @@
+{"url":"https://urbanjournalism.org/the-housing-games/","visuals":[
+ {"id":"v1","mode":"still","y":0},
+ {"id":"v2","mode":"interact","y":2400,"el":"iframe.euroviz-embed >> nth=0","secs":2,"clicks":["frame=iframe.euroviz-embed|text=Doctor","frame=iframe.euroviz-embed|text=Teacher","frame=iframe.euroviz-embed|text=Policeman"],"gap":2200}]}

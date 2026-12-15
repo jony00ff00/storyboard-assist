@@ -10,7 +10,12 @@
     "method": "page-text",
     "captured": "2026-12-15",
     "confidence": "high",
-    "notes": "Read through page text and graphic labels"
+    "notes": "Read through page text and graphic labels",
+    "media": {
+      "status": "blocked",
+      "captured": "2026-12-15",
+      "notes": "Bloomberg showed a 'press and hold' bot check to headless Chrome, so no clips or screenshots were taken. Upload screen recordings or screenshots to add them."
+    }
   },
   "archetype": {
     "main": "economic-technical-explainer"
