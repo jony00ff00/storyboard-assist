@@ -84,6 +84,7 @@ def place_visuals(beats, lib, title):
             vid += 1
             v = dict(v, id=f"v{vid}", beats=[b.n])
             v["shows"] = what_it_shows(v, b, title)
+            v["options"] = [dict(o, shows=what_it_shows(dict(v, **o), b, title)) for o in (v.get("options") or [])] or [{"type": v["type"], "form": v["form"], "shows": v["shows"]}]
             visuals.append(v)
             nxt[key] = v
         open_runs = nxt
@@ -155,6 +156,10 @@ def references_for(visual, beat, arch, lib, art_vec, k=3):
 
 # ------------------------------------------------------------------ guidance
 def text_guidance(frame_visual, beat, variation, central=False):
+    # A never changes the writer's words; B only moves them (its bridges are
+    # separate suggestions). Only C rewrites text.
+    if variation in ("A", "B") and not central:
+        return "No change to your text."
     if frame_visual is None:
         if beat.function == "method":
             return "Keep as is, or move to a methodology note at the end."
@@ -222,7 +227,22 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "references": references_for(vv, b, arch, lib, art_vec),
     }
     fv["needs"]["on_hand"] = _on_hand(fv["needs"], assets)
+    fv["options"] = _options(vv, fv, b, arch, lib, art_vec, assets)
     return fv
+
+
+def _options(vv, fv, b, arch, lib, art_vec, assets):
+    """The kinds of visual that fit this spot, recommended first. Option 0 is
+    the visual itself; each other option has its own needs and examples."""
+    out = [{"type": fv["type"], "form": fv["form"], "shows": fv["shows"], "needs": fv["needs"], "references": fv["references"]}]
+    for o in vv.get("options") or []:
+        if o["type"] == fv["type"]:
+            continue
+        alt = dict(vv, type=o["type"], form=o["form"] if fv["steps"] == 1 else fv["form"])
+        needs = needs_for(alt, b)
+        needs["on_hand"] = _on_hand(needs, assets)
+        out.append({"type": alt["type"], "form": alt["form"], "shows": o.get("shows") or fv["shows"], "needs": needs, "references": references_for(alt, b, arch, lib, art_vec)})
+    return out
 
 
 def _frames(order, beats_by_n, visuals, arch, lib, art_vec, paras_by_i, variation, central_beats=(), assets=()):
@@ -358,47 +378,100 @@ def choose_spine(beats):
     return ev, w / total
 
 
-def variation_c(beats, visuals, lib, title):
+JOURNEY_RE = re.compile(r"\b(ferr(y|ies)|boats?|routes?|crossings?|journey|voyage|trips?|flights?|trains?|bus(es)?|commute|migrat\w*|road|trek|walk(ed|s)? to|sail\w*)\b", re.I)
+
+
+def _spines(beats, text):
+    """Central-visual candidates, best first: (score, kind, evidence, type, role, beats covered)."""
+    cands = []
+    places = sorted({p for b in beats for p in b.places})
+    trips = len(JOURNEY_RE.findall(text))
+    if trips >= 4 and places:
+        # A story about a journey or a route is told best by travelling it.
+        cands.append((1.5 + 0.05 * min(trips, 10), "journey", "location-movement", "animated-map", "scene", [b.n for b in beats]))
     ev, share = choose_spine(beats)
-    if not ev:
-        return [b.n for b in beats], visuals, None, [], "C has no evidence a single visual could carry; it matches A."
-    multi = sum(1 for b in beats if ev in b.evidence)
-    vtype = SPINES[ev][0] if multi >= 3 else SPINES[ev][1]
-    spine_beats = [b.n for b in beats if ev in b.evidence]
-    # Open on the central visual: the hook becomes its establishing state.
-    if beats[0].n not in spine_beats:
-        spine_beats = [beats[0].n] + spine_beats
+    weight = Counter()
+    for b in beats:
+        for e in b.evidence:
+            if e in SPINES:
+                weight[e] += b.words * (1.0 if e == b.evidence[0] else 0.5) * SPINE_PRIOR[e]
+    total = sum(b.words for b in beats) or 1
+    for e, w in weight.most_common():
+        covered = [b.n for b in beats if e in b.evidence]
+        if len(covered) < 2:
+            continue
+        vtype = SPINES[e][0] if len(covered) >= 3 else SPINES[e][1]
+        cands.append((w / total, "evidence", e, vtype, SPINE_ROLE.get(e, "prove"), covered))
+    seen, out = set(), []
+    for c in sorted(cands, key=lambda c: -c[0]):
+        if c[3] in seen:
+            continue
+        seen.add(c[3])
+        out.append(c)
+    return out
+
+
+def _central_shows(kind, vtype, beats):
+    if kind == "journey":
+        place = next((p for b in beats for p in b.places), "")
+        return f"The journey{(' to ' + place) if place else ''}: the reader travels the route as they scroll, and each stop carries one part of the story"
+    return f"One {vtype.replace('-', ' ')} that the whole piece is told through, one step per section"
+
+
+def variation_c(beats, visuals, lib, title, text=""):
+    """Rebuild the piece around one central visual. The opening (and a short
+    closing scene) stay as written; every other section becomes a step of the
+    central visual with a short caption; section headings go; other visuals go
+    unless they do a job the central one cannot (a voice, a control)."""
+    order = [b.n for b in beats]
+    spines = _spines(beats, text)
+    first, last = beats[0], beats[-1]
+    ending_beat = last if len(beats) > 2 and last.function in ("return", "human", "outlook") and last.words <= 120 else None
+    opening_only = first.function != "hook" or len(first.paras) == 1
+    step_beats = [b.n for b in beats if b is not ending_beat and not (b is first and opening_only)]
+    if not spines:
+        return order, visuals, None, [], "C is not offered: no single visual could carry this story.", None
+    score, kind, ev, vtype, role, covered = spines[0]
+    covered_steps = [n for n in step_beats if n in covered]
+    if kind == "journey":
+        covered_steps = step_beats
+    if len(covered_steps) < 3:
+        return order, visuals, None, [], f"C is not offered: the best central visual, a {vtype.replace('-', ' ')}, could carry only {len(covered_steps)} section{'s' if len(covered_steps) != 1 else ''}.", None
+    covered_steps = step_beats  # the central visual stays on screen for every step
     central = {
         "id": "c1",
-        "role": SPINE_ROLE.get(ev, "prove"),
+        "role": role,
         "type": vtype,
         "form": "interactive" if vtype in ("simulator", "radial-chart", "cut-out") else "scroll-driven",
         "evidence": ev,
         "central": True,
-        "beats": spine_beats,
-        "shows": f"One {vtype.replace('-', ' ')} that the whole piece is told through, one step per beat",
+        "beats": covered_steps,
+        "shows": _central_shows(kind, vtype, beats),
+        "kind": kind,
+        "options": [
+            {"type": c[3], "form": "interactive" if c[3] in ("simulator", "radial-chart", "cut-out") else "scroll-driven", "role": c[4], "evidence": c[2], "shows": _central_shows(c[1], c[3], beats)}
+            for c in spines[:MAX_CENTRAL_OPTIONS]
+        ],
     }
-    # The central visual absorbs the visuals of its own family; visuals doing a
-    # different job (a face, a sound, a control) stay beside it.
-    family = set(SPINES[ev])
-    out = [central]
-    for v in visuals:
-        if v.get("filler") and v["role"] == "scene":
-            continue  # pacing photos are not needed when one visual carries the piece
-        if v["type"] in family or (v["evidence"] == ev and v["role"] in ("prove", "explain")):
-            kept = [n for n in v["beats"] if n not in spine_beats]
-            if not kept:
-                continue
-            v = dict(v, beats=kept)
-        out.append(v)
-    # Bookend: return to the central visual at the end.
-    order = [b.n for b in beats]
-    last = beats[-1]
-    if last.n not in spine_beats:
-        central["beats"].append(last.n)
-    central["beats"] = sorted(set(central["beats"]))
-    reason = f"C rebuilds around a {vtype.replace('-', ' ')} because {multi} of {len(beats)} beats carry {ev.replace('-', ' ')} evidence ({int(share * 100)}% of the words)."
-    return order, out, central, central["beats"], reason
+    # Other visuals stay only for a job the central one cannot do: a face or a
+    # voice, or a control the reader works. Charts and maps fold into it.
+    keep = [v for v in visuals if v["role"] in ("humanise", "participate") and v["role"] != role or v["type"] in ("audio-clip", "video-clip")]
+    out = [central] + keep
+    plan = {
+        "offered": True,
+        "opening": list(first.paras if opening_only else first.paras[:1]),
+        "ending": list(ending_beat.paras) if ending_beat else [],
+        "step_beats": step_beats,
+        "kind": kind,
+    }
+    if kind == "journey":
+        why = f"C rebuilds the story as the journey itself: the reader travels the route, and each of {len(step_beats)} stops carries one part of the story."
+    else:
+        why = f"C rebuilds the story around one {vtype.replace('-', ' ')}: {len(covered_steps)} of {len(beats)} sections carry {ev.replace('-', ' ')} evidence, and each becomes one step of it."
+    return order, out, central, covered_steps, why, plan
+
+
+MAX_CENTRAL_OPTIONS = 3
 
 
 def step_roles(central, beats_by_n, lib):
@@ -433,7 +506,7 @@ def check(variation, order, frames, beats, paras, locked_paras, numeric):
     return problems
 
 
-def repair(problems, frames, numeric, beats_by_n, lib, title):
+def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
     """One repair pass: give uncovered numbers a chart or a stated reason."""
     fixed = []
     bad = {p["paragraph"] for p in problems if p["rule"] == "numeric-claim-has-visual"}
@@ -451,7 +524,8 @@ def repair(problems, frames, numeric, beats_by_n, lib, title):
                     "id": v["id"], "role": "prove", "type": v["type"], "form": "static", "shows": v["shows"], "step": 1, "steps": 1,
                     "continues": False, "central": False, "claim": b.key_sentence, "needs": needs_for(v, b), "references": [], "added_by_repair": True,
                 })
-                fr["text_guidance"] = text_guidance(fr["visuals"][0], b, None)
+                fr["visuals"][-1]["options"] = [{k: fr["visuals"][-1][k] for k in ("type", "form", "shows", "needs", "references")}]
+                fr["text_guidance"] = text_guidance(fr["visuals"][0], b, variation)
                 fixed.append({"paragraph": c["paragraph"], "fix": f"added a {v['type']} to frame {fr['frame']}"})
             else:
                 c["reason"] = "A single supporting figure; the sentence carries it without a chart."

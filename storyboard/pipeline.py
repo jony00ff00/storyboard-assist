@@ -71,7 +71,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     vb["diff"] = _diff(order_b, moves, beats_by_n)
     out_vars["B"] = vb
     # C
-    order_c, vis_c, central, central_beats, reason_c = variation_c(beats, copy.deepcopy(visuals), lib, title)
+    order_c, vis_c, central, central_beats, reason_c, plan_c = variation_c(beats, copy.deepcopy(visuals), lib, title, text)
     vc = _build("C", order_c, vis_c, reason_c, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=central_beats)
     if central:
         roles = step_roles(central, beats_by_n, lib)
@@ -81,6 +81,10 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
                     v["role"] = roles.get(f["beat"], central["role"])
                     v["references"] = references_for(dict(central, role=v["role"]), beats_by_n[f["beat"]], arch["main"], lib, art_vec)
         vc["central_visual"] = {k: central[k] for k in ("type", "form", "evidence", "beats", "shows")}
+        vc["plan"] = _c_plan(plan_c, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets)
+    else:
+        vc["plan"] = {"offered": False}
+    vc["offered"] = bool(central)
     vc["diff"] = _diff(order_c, [], beats_by_n, captions=[f for f in vc["frames"] if any(v["central"] for v in f["visuals"])])
     out_vars["C"] = vc
 
@@ -136,7 +140,7 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
     problems = check(name, order, frames, beats, paras, locked, numeric)
     repairs = []
     if problems:
-        repairs = repair(problems, frames, numeric, beats_by_n, lib, title)
+        repairs = repair(problems, frames, numeric, beats_by_n, lib, title, name)
         problems = check(name, order, frames, beats, paras, locked, numeric)
     roles = {}
     for f in frames:
@@ -150,6 +154,45 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
         "frames": frames,
         "role_counts": roles,
         "check": {"problems": problems, "repairs": repairs, "numeric_claims": numeric},
+    }
+
+
+def _c_plan(plan, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets):
+    """C as the writer reads it: the opening kept as written, the central
+    visual with its options, one step per section (a drafted caption and the
+    paragraphs it replaces), and the ending kept as written."""
+    from .draft import caption, step_title
+    from .plan import _on_hand, needs_for
+
+    opening, ending = set(plan["opening"]), set(plan["ending"])
+    steps = []
+    for k, n in enumerate(plan["step_beats"], 1):
+        b = beats_by_n[n]
+        replaces = [i for i in b.paras if i not in opening and i not in ending]
+        steps.append({
+            "step": k,
+            "beat": n,
+            "title": step_title(b),
+            "caption": caption([paras_by_i[i].text for i in replaces]),
+            "caption_status": "draft",
+            "replaces": replaces,
+        })
+    headings = [p.i for p in paras_by_i.values() if p.heading]
+    b0 = beats_by_n[plan["step_beats"][0]]
+    options = []
+    for o in central["options"]:
+        alt = dict(central, **o)
+        needs = needs_for(alt, b0)
+        needs["on_hand"] = _on_hand(needs, assets)
+        options.append(dict(o, needs=needs, references=references_for(alt, b0, arch["main"], lib, art_vec)))
+    return {
+        "offered": True,
+        "kind": plan["kind"],
+        "opening": plan["opening"],
+        "ending": plan["ending"],
+        "headings_cut": headings,
+        "central": {"id": "c1", "type": central["type"], "form": central["form"], "role": central["role"], "shows": central["shows"], "options": options},
+        "steps": steps,
     }
 
 
@@ -187,7 +230,8 @@ def _diff(order, moves, beats_by_n, captions=()):
                 {
                     "between_paragraphs": [ba.paras[-1], bb.paras[0]],
                     "draft": _bridge(ba, bb),
-                    "status": "drafted by the app; rewrite before use",
+                    "before_paragraph": bb.paras[0],
+                    "status": "draft",
                 }
             )
     for f in captions:
@@ -196,15 +240,17 @@ def _diff(order, moves, beats_by_n, captions=()):
 
 
 def _bridge(a, b):
+    """A drafted bridge sentence for a moved beat: plain wording the writer
+    can keep or rewrite. Empty when the move reads on without one."""
     if b.people and b.people[0] not in (a.people or []):
-        return f"[Bridge] Introduce {b.people[0]} before the quote: who they are and why their view matters here."
+        return f"{b.people[0]} has watched it happen."
     if b.function == "mechanism":
-        return "[Bridge] Before the numbers, a sentence on how this happens: “To see why, …”"
+        return "To see why, start with how it works."
     if b.function == "proof":
-        return f"[Bridge] Set up the evidence: “The numbers show …”{(' (' + b.numbers[0] + ')') if b.numbers else ''}"
+        return "The numbers bear this out."
     if b.function in ("return", "outlook"):
-        return "[Bridge] Turn back to the opening scene before the ending."
-    return f"[Bridge] Link “{a.summary[:60]}” to “{b.summary[:60]}”."
+        return "Back to where this story began."
+    return ""
 
 
 def _audit(var_a, numeric, flags):

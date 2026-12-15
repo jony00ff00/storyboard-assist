@@ -84,21 +84,19 @@
   ],
   "words": 427,
   "platform": null,
-  "locked_paragraphs": [
-   1
-  ]
+  "locked_paragraphs": []
  },
  "archetype": {
   "main": "human-impact-investigation",
-  "secondary": null,
-  "confidence": 1.0,
+  "secondary": "economic-technical-explainer",
+  "confidence": 0.73,
   "scores": {
-   "human-impact-investigation": 0.733,
-   "economic-technical-explainer": 0.568,
+   "human-impact-investigation": 0.742,
+   "economic-technical-explainer": 0.664,
    "chronology-reference": 0.48,
-   "character-place-feature": 0.385,
-   "concept-science-explainer": 0.313,
-   "visual-forensic-investigation": 0.155,
+   "character-place-feature": 0.373,
+   "concept-science-explainer": 0.314,
+   "visual-forensic-investigation": 0.165,
    "participatory-model": 0.115
   },
   "signals": [
@@ -110,8 +108,8 @@
   ],
   "nearest_records": [
    "guardian-bird-migration",
-   "propublica-denied-abortion",
-   "straitstimes-mamak-shops"
+   "outlier-just-energy-transition",
+   "propublica-denied-abortion"
   ]
  },
  "beats": [
@@ -341,6 +339,16 @@
          "role": "humanise",
          "shows": "Captioned portraits",
          "screenshot": null,
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Residents' voices",
+         "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)",
+          "same kind of story"
+         ],
          "score": 6.33
         },
         {
@@ -352,13 +360,274 @@
          "type": "portrait",
          "role": "humanise",
          "shows": "Profile cards of four women seen with her",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Women seen with her, and her outfits over time",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
          "score": 5.57
+        },
+        {
+         "record": "uq-great-court-race",
+         "publisher": "University of Queensland",
+         "title": "Chasing history: celebrating 40 years of the Great Court Race",
+         "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+         "visual": "v3",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Caller interview photo",
+         "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Interview with the race caller",
+         "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
+         "score": 5.53
+        }
+       ],
+       "options": [
+        {
+         "type": "portrait",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "portrait of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v5",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Captioned portraits",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v6",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Profile cards of four women seen with her",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Women seen with her, and her outfits over time",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.57
+          },
+          {
+           "record": "uq-great-court-race",
+           "publisher": "University of Queensland",
+           "title": "Chasing history: celebrating 40 years of the Great Court Race",
+           "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+           "visual": "v3",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Caller interview photo",
+           "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Interview with the race caller",
+           "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.53
+          }
+         ]
+        },
+        {
+         "type": "quote-card",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "quote card of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v2",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull quote from the camp owner, repeated through the piece",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A camp owner's outage story opens the piece",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v4",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull-quote card",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v1",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Wall of executive quote cards",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "before",
+           "beat_summary": "Executives warn of the shortage",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.51
+          }
+         ]
+        },
+        {
+         "type": "photo",
+         "form": "static",
+         "shows": "Photo of Aminah Rahman",
+         "needs": {
+          "kind": "asset",
+          "detail": "photo of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v5",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Documentary photos of residents",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A second resident's experience",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "guardian-gaza-neighbourhoods",
+           "publisher": "The Guardian",
+           "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+           "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+           "visual": "v12",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Tent camp of displaced Palestinians",
+           "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Experts on 'domicide' and whether people can return, with a closing photo of displaced families",
+           "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.83
+          },
+          {
+           "record": "straitstimes-mamak-shops",
+           "publisher": "The Straits Times",
+           "title": "More than a convenience store: disappearing mamak shops",
+           "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html",
+           "visual": "v7",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Owner and shop photos",
+           "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Three owner profiles: Shunfu, Pulau Ubin and a shop that closed",
+           "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.58
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Caption with Aminah Rahman's name, age and role. Move the quote next to the portrait. Keep the paragraph; the image only illustrates it."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 2,
@@ -403,8 +672,39 @@
          "type": "line-chart",
          "role": "prove",
          "shows": "Weekly outages with annotated events",
-         "screenshot": null,
-         "score": 6.36
+         "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)",
+          "same kind of story"
+         ],
+         "score": 6.37
+        },
+        {
+         "record": "outlier-just-energy-transition",
+         "publisher": "The Outlier",
+         "title": "The road to a just energy transition",
+         "url": "https://roadtojet.theoutlier.co.za/",
+         "visual": "v3",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+         "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+         "clip": null,
+         "anchor_timing": "after",
+         "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+         "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.6
         },
         {
          "record": "nikkei-north-korea-daughter",
@@ -415,13 +715,249 @@
          "type": "line-chart",
          "role": "prove",
          "shows": "Days per month on TV, by person",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
          "score": 5.57
+        }
+       ],
+       "options": [
+        {
+         "type": "line-chart",
+         "form": "static",
+         "shows": "How the figure changes from 1988 to 2016, with 68% marked where the text cites it",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.6
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v2",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Days per month on TV, by person",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.57
+          }
+         ]
+        },
+        {
+         "type": "icon-grid",
+         "form": "static",
+         "shows": "The share in the text (68%) as a grid of icons the reader can count",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "texty-female-journalists-fakes",
+           "publisher": "Texty.org.ua",
+           "title": "Artificial intelligence and TikTok: how famous female journalists are being systematically used for undisclosed AI generated content",
+           "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+           "visual": "v8",
+           "type": "icon-grid",
+           "role": "prove",
+           "shows": "One coloured dash per video, grouped by topic (petitions, payments, destructive narratives...)",
+           "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v8.jpg",
+           "clip": null,
+           "anchor_timing": "before",
+           "beat_summary": "What the fakes promote: a chart of topics, then a row of five videos per topic (petitions, social payments, destructive narratives) with date, channel and views",
+           "lesson": "Open by faking your own presenter: the reader feels the problem before reading the numbers. Then show the whole dataset as a wall, give each claim a row of real examples in the same kit, and end with a stepped, annotated teardown so the reader leaves able to spot one.",
+           "why": [
+            "same visual type (icon grid)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v5",
+           "type": "icon-grid",
+           "role": "prove",
+           "shows": "Grid of 41 events by year, colour-coded by type",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Her 41 public events by year and type (25 military)",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (icon grid)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.57
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v5",
+           "type": "icon-grid",
+           "role": "explain",
+           "shows": "Packed circles: grant money by donor, with each donor's circles split into portfolios (electricity, green hydrogen, skills...)",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v5.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Where the money comes from: pledges by type and by country, then the grant money packed by donor and portfolio",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (icon grid)",
+            "same kind of evidence (number)"
+           ],
+           "score": 4.1
+          }
+         ]
+        },
+        {
+         "type": "bar-chart",
+         "form": "static",
+         "shows": "The figures this beat compares (68%, 112, 90 days), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v3",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+           "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "1,956 launches over 12 months",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "guardian-coalition-builder",
+           "publisher": "The Guardian",
+           "title": "Can you form a stable government?",
+           "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+           "visual": "v2",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Running total of seats against the majority",
+           "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Running total against the majority line",
+           "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.54
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v5",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Customer mix, 2022 vs 2026",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "What caused it: the customer mix shifts to data centres",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.51
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 68% the chart marks. Keep the one figure the reader must remember in the text and move the others into the chart's labels."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 3,
@@ -465,8 +1001,17 @@
          "type": "bar-chart",
          "role": "prove",
          "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
-         "screenshot": null,
-         "score": 5.83
+         "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "1,956 launches over 12 months",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.84
         },
         {
          "record": "guardian-coalition-builder",
@@ -477,13 +1022,154 @@
          "type": "bar-chart",
          "role": "prove",
          "shows": "Running total of seats against the majority",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Running total against the majority line",
+         "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
          "score": 5.54
+        },
+        {
+         "record": "bloomberg-ai-memory-chips",
+         "publisher": "Bloomberg",
+         "title": "Why the AI boom is making everything more expensive",
+         "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+         "visual": "v5",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Customer mix, 2022 vs 2026",
+         "screenshot": null,
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "What caused it: the customer mix shifts to data centres",
+         "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.51
+        }
+       ],
+       "options": [
+        {
+         "type": "bar-chart",
+         "form": "static",
+         "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 600 people, 10, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v3",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+           "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "1,956 launches over 12 months",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "guardian-coalition-builder",
+           "publisher": "The Guardian",
+           "title": "Can you form a stable government?",
+           "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+           "visual": "v2",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Running total of seats against the majority",
+           "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Running total against the majority line",
+           "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.54
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v5",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Customer mix, 2022 vs 2026",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "What caused it: the customer mix shifts to data centres",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.51
+          }
+         ]
+        },
+        {
+         "type": "strip-plot",
+         "form": "static",
+         "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 600 people, 10, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v6",
+           "type": "strip-plot",
+           "role": "prove",
+           "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Rural and urban circuits compared on restoration time and medical dependence",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (strip plot)",
+            "same role (prove)",
+            "same kind of evidence (number)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 600 people the chart marks."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 4,
@@ -518,6 +1204,27 @@
        },
        "references": [
         {
+         "record": "guardian-gaza-neighbourhoods",
+         "publisher": "The Guardian",
+         "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+         "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+         "visual": "v11",
+         "type": "map",
+         "role": "prove",
+         "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Pull back to the whole strip with the documented civilian sites, then experts on what the scale means",
+         "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 5.83
+        },
+        {
          "record": "guardian-bird-migration",
          "publisher": "The Guardian",
          "title": "Bird migration is changing. What does this reveal about our planet?",
@@ -526,7 +1233,16 @@
          "type": "map",
          "role": "prove",
          "shows": "Annotated route with dated stops",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Nightingale: route to Africa and shrinking suitable habitat in west Africa",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
          "score": 5.6
         },
         {
@@ -538,13 +1254,99 @@
          "type": "map",
          "role": "prove",
          "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Why Singapore is so bright, at a closer scale: the island, its brightest districts, and photos from space",
+         "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
          "score": 5.58
+        }
+       ],
+       "options": [
+        {
+         "type": "map",
+         "form": "static",
+         "shows": "Where it happens: the places in this beat",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for the places in this beat",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "guardian-gaza-neighbourhoods",
+           "publisher": "The Guardian",
+           "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+           "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+           "visual": "v11",
+           "type": "map",
+           "role": "prove",
+           "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Pull back to the whole strip with the documented civilian sites, then experts on what the scale means",
+           "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.83
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v6",
+           "type": "map",
+           "role": "prove",
+           "shows": "Annotated route with dated stops",
+           "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Nightingale: route to Africa and shrinking suitable habitat in west Africa",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.6
+          },
+          {
+           "record": "straitstimes-light-pollution",
+           "publisher": "The Straits Times",
+           "title": "Light pollution in Singapore",
+           "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+           "visual": "v5",
+           "type": "map",
+           "role": "prove",
+           "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+           "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Why Singapore is so bright, at a closer scale: the island, its brightest districts, and photos from space",
+           "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.58
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 5,
@@ -560,7 +1362,7 @@
      "summary": "Back on the jetty, Aminah boards with eight other passengers.",
      "key_sentence": "The crossing takes 35 minutes.",
      "visuals": [],
-     "text_guidance": "Keep the paragraph as it is; no visual needed here."
+     "text_guidance": "No change to your text."
     }
    ],
    "role_counts": {
@@ -667,6 +1469,16 @@
          "role": "humanise",
          "shows": "Captioned portraits",
          "screenshot": null,
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Residents' voices",
+         "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)",
+          "same kind of story"
+         ],
          "score": 6.33
         },
         {
@@ -678,13 +1490,274 @@
          "type": "portrait",
          "role": "humanise",
          "shows": "Profile cards of four women seen with her",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Women seen with her, and her outfits over time",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
          "score": 5.57
+        },
+        {
+         "record": "uq-great-court-race",
+         "publisher": "University of Queensland",
+         "title": "Chasing history: celebrating 40 years of the Great Court Race",
+         "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+         "visual": "v3",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Caller interview photo",
+         "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Interview with the race caller",
+         "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
+         "score": 5.53
+        }
+       ],
+       "options": [
+        {
+         "type": "portrait",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "portrait of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v5",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Captioned portraits",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v6",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Profile cards of four women seen with her",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Women seen with her, and her outfits over time",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.57
+          },
+          {
+           "record": "uq-great-court-race",
+           "publisher": "University of Queensland",
+           "title": "Chasing history: celebrating 40 years of the Great Court Race",
+           "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+           "visual": "v3",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Caller interview photo",
+           "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Interview with the race caller",
+           "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.53
+          }
+         ]
+        },
+        {
+         "type": "quote-card",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "quote card of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v2",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull quote from the camp owner, repeated through the piece",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A camp owner's outage story opens the piece",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v4",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull-quote card",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v1",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Wall of executive quote cards",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "before",
+           "beat_summary": "Executives warn of the shortage",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.51
+          }
+         ]
+        },
+        {
+         "type": "photo",
+         "form": "static",
+         "shows": "Photo of Aminah Rahman",
+         "needs": {
+          "kind": "asset",
+          "detail": "photo of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v5",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Documentary photos of residents",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A second resident's experience",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "guardian-gaza-neighbourhoods",
+           "publisher": "The Guardian",
+           "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+           "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+           "visual": "v12",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Tent camp of displaced Palestinians",
+           "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Experts on 'domicide' and whether people can return, with a closing photo of displaced families",
+           "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.83
+          },
+          {
+           "record": "straitstimes-mamak-shops",
+           "publisher": "The Straits Times",
+           "title": "More than a convenience store: disappearing mamak shops",
+           "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html",
+           "visual": "v7",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Owner and shop photos",
+           "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Three owner profiles: Shunfu, Pulau Ubin and a shop that closed",
+           "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.58
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Caption with Aminah Rahman's name, age and role. Move the quote next to the portrait. Keep the paragraph; the image only illustrates it."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 2,
@@ -729,8 +1802,39 @@
          "type": "line-chart",
          "role": "prove",
          "shows": "Weekly outages with annotated events",
-         "screenshot": null,
-         "score": 6.36
+         "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)",
+          "same kind of story"
+         ],
+         "score": 6.37
+        },
+        {
+         "record": "outlier-just-energy-transition",
+         "publisher": "The Outlier",
+         "title": "The road to a just energy transition",
+         "url": "https://roadtojet.theoutlier.co.za/",
+         "visual": "v3",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+         "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+         "clip": null,
+         "anchor_timing": "after",
+         "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+         "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.6
         },
         {
          "record": "nikkei-north-korea-daughter",
@@ -741,13 +1845,249 @@
          "type": "line-chart",
          "role": "prove",
          "shows": "Days per month on TV, by person",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
          "score": 5.57
+        }
+       ],
+       "options": [
+        {
+         "type": "line-chart",
+         "form": "static",
+         "shows": "How the figure changes from 1988 to 2016, with 68% marked where the text cites it",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.6
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v2",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Days per month on TV, by person",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (line chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.57
+          }
+         ]
+        },
+        {
+         "type": "icon-grid",
+         "form": "static",
+         "shows": "The share in the text (68%) as a grid of icons the reader can count",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "texty-female-journalists-fakes",
+           "publisher": "Texty.org.ua",
+           "title": "Artificial intelligence and TikTok: how famous female journalists are being systematically used for undisclosed AI generated content",
+           "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+           "visual": "v8",
+           "type": "icon-grid",
+           "role": "prove",
+           "shows": "One coloured dash per video, grouped by topic (petitions, payments, destructive narratives...)",
+           "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v8.jpg",
+           "clip": null,
+           "anchor_timing": "before",
+           "beat_summary": "What the fakes promote: a chart of topics, then a row of five videos per topic (petitions, social payments, destructive narratives) with date, channel and views",
+           "lesson": "Open by faking your own presenter: the reader feels the problem before reading the numbers. Then show the whole dataset as a wall, give each claim a row of real examples in the same kit, and end with a stepped, annotated teardown so the reader leaves able to spot one.",
+           "why": [
+            "same visual type (icon grid)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v5",
+           "type": "icon-grid",
+           "role": "prove",
+           "shows": "Grid of 41 events by year, colour-coded by type",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Her 41 public events by year and type (25 military)",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (icon grid)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.57
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v5",
+           "type": "icon-grid",
+           "role": "explain",
+           "shows": "Packed circles: grant money by donor, with each donor's circles split into portfolios (electricity, green hydrogen, skills...)",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v5.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Where the money comes from: pledges by type and by country, then the grant money packed by donor and portfolio",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (icon grid)",
+            "same kind of evidence (number)"
+           ],
+           "score": 4.1
+          }
+         ]
+        },
+        {
+         "type": "bar-chart",
+         "form": "static",
+         "shows": "The figures this beat compares (68%, 112, 90 days), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v3",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+           "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "1,956 launches over 12 months",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "guardian-coalition-builder",
+           "publisher": "The Guardian",
+           "title": "Can you form a stable government?",
+           "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+           "visual": "v2",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Running total of seats against the majority",
+           "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Running total against the majority line",
+           "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.54
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v5",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Customer mix, 2022 vs 2026",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "What caused it: the customer mix shifts to data centres",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.51
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 68% the chart marks. Keep the one figure the reader must remember in the text and move the others into the chart's labels."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 3,
@@ -791,8 +2131,17 @@
          "type": "bar-chart",
          "role": "prove",
          "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
-         "screenshot": null,
-         "score": 5.83
+         "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "1,956 launches over 12 months",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.84
         },
         {
          "record": "guardian-coalition-builder",
@@ -803,13 +2152,154 @@
          "type": "bar-chart",
          "role": "prove",
          "shows": "Running total of seats against the majority",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Running total against the majority line",
+         "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
          "score": 5.54
+        },
+        {
+         "record": "bloomberg-ai-memory-chips",
+         "publisher": "Bloomberg",
+         "title": "Why the AI boom is making everything more expensive",
+         "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+         "visual": "v5",
+         "type": "bar-chart",
+         "role": "prove",
+         "shows": "Customer mix, 2022 vs 2026",
+         "screenshot": null,
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "What caused it: the customer mix shifts to data centres",
+         "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+         "why": [
+          "same visual type (bar chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.51
+        }
+       ],
+       "options": [
+        {
+         "type": "bar-chart",
+         "form": "static",
+         "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 600 people, 10, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v3",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+           "screenshot": "project-files/reference-media/airwars-year-of-the-shahed/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "1,956 launches over 12 months",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.84
+          },
+          {
+           "record": "guardian-coalition-builder",
+           "publisher": "The Guardian",
+           "title": "Can you form a stable government?",
+           "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+           "visual": "v2",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Running total of seats against the majority",
+           "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Running total against the majority line",
+           "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.54
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v5",
+           "type": "bar-chart",
+           "role": "prove",
+           "shows": "Customer mix, 2022 vs 2026",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "What caused it: the customer mix shifts to data centres",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (bar chart)",
+            "same role (prove)",
+            "same kind of evidence (number)"
+           ],
+           "score": 5.51
+          }
+         ]
+        },
+        {
+         "type": "strip-plot",
+         "form": "static",
+         "shows": "The figures this beat compares (600 people, 10), with the one the text stresses highlighted",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 600 people, 10, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v6",
+           "type": "strip-plot",
+           "role": "prove",
+           "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Rural and urban circuits compared on restoration time and medical dependence",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (strip plot)",
+            "same role (prove)",
+            "same kind of evidence (number)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Keep the paragraph and add one sentence telling the reader what to notice: the 600 people the chart marks."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 4,
@@ -844,6 +2334,27 @@
        },
        "references": [
         {
+         "record": "guardian-gaza-neighbourhoods",
+         "publisher": "The Guardian",
+         "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+         "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+         "visual": "v11",
+         "type": "map",
+         "role": "prove",
+         "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Pull back to the whole strip with the documented civilian sites, then experts on what the scale means",
+         "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 5.83
+        },
+        {
          "record": "guardian-bird-migration",
          "publisher": "The Guardian",
          "title": "Bird migration is changing. What does this reveal about our planet?",
@@ -852,7 +2363,16 @@
          "type": "map",
          "role": "prove",
          "shows": "Annotated route with dated stops",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Nightingale: route to Africa and shrinking suitable habitat in west Africa",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
          "score": 5.6
         },
         {
@@ -864,13 +2384,99 @@
          "type": "map",
          "role": "prove",
          "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Why Singapore is so bright, at a closer scale: the island, its brightest districts, and photos from space",
+         "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof.",
+         "why": [
+          "same visual type (map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
          "score": 5.58
+        }
+       ],
+       "options": [
+        {
+         "type": "map",
+         "form": "static",
+         "shows": "Where it happens: the places in this beat",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for the places in this beat",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "guardian-gaza-neighbourhoods",
+           "publisher": "The Guardian",
+           "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+           "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+           "visual": "v11",
+           "type": "map",
+           "role": "prove",
+           "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Pull back to the whole strip with the documented civilian sites, then experts on what the scale means",
+           "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.83
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v6",
+           "type": "map",
+           "role": "prove",
+           "shows": "Annotated route with dated stops",
+           "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Nightingale: route to Africa and shrinking suitable habitat in west Africa",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.6
+          },
+          {
+           "record": "straitstimes-light-pollution",
+           "publisher": "The Straits Times",
+           "title": "Light pollution in Singapore",
+           "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+           "visual": "v5",
+           "type": "map",
+           "role": "prove",
+           "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+           "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Why Singapore is so bright, at a closer scale: the island, its brightest districts, and photos from space",
+           "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof.",
+           "why": [
+            "same visual type (map)",
+            "same role (prove)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 5.58
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+     "text_guidance": "No change to your text."
     },
     {
      "frame": 5,
@@ -886,7 +2492,7 @@
      "summary": "Back on the jetty, Aminah boards with eight other passengers.",
      "key_sentence": "The crossing takes 35 minutes.",
      "visuals": [],
-     "text_guidance": "Keep the paragraph as it is; no visual needed here."
+     "text_guidance": "No change to your text."
     }
    ],
    "role_counts": {
@@ -946,7 +2552,7 @@
   },
   "C": {
    "variation": "C",
-   "reason": "C rebuilds around a line chart because 4 of 5 beats carry number evidence (68% of the words).",
+   "reason": "C rebuilds the story as the journey itself: the reader travels the route, and each of 4 stops carries one part of the story.",
    "order": [
     1,
     2,
@@ -974,9 +2580,9 @@
       {
        "id": "c1",
        "role": "scene",
-       "type": "line-chart",
+       "type": "animated-map",
        "form": "scroll-driven",
-       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
        "step": 1,
        "steps": 4,
        "continues": false,
@@ -984,7 +2590,7 @@
        "claim": "By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
        "needs": {
         "kind": "data",
-        "detail": "The series behind 6.40, 41,000, 310,000, 1995–2025, with its source",
+        "detail": "Locations or tracks for the places in this beat",
         "on_hand": null
        },
        "references": [
@@ -993,24 +2599,208 @@
          "publisher": "High Country News",
          "title": "For rural Californians, unreliable power has become the norm",
          "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
-         "visual": "v4",
-         "type": "line-chart",
+         "visual": "v3",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Weekly outages with annotated events",
+         "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
          "screenshot": null,
-         "score": 4.86
+         "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)",
+          "same kind of story"
+         ],
+         "score": 4.87
         },
         {
-         "record": "nikkei-north-korea-daughter",
-         "publisher": "Nikkei Asia",
-         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
-         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
-         "visual": "v2",
-         "type": "line-chart",
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v6",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Days per month on TV, by person",
+         "shows": "Six suspected launch sites",
          "screenshot": null,
-         "score": 4.07
+         "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Six suspected launch sites",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.34
+        },
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v1",
+         "type": "animated-map",
+         "role": "explain",
+         "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+         "anchor_timing": "before",
+         "beat_summary": "World map of 45 species' flight paths stepped month by month",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.1
+        }
+       ],
+       "options": [
+        {
+         "type": "animated-map",
+         "form": "scroll-driven",
+         "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for the places in this beat",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v3",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+           "screenshot": null,
+           "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 4.87
+          },
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v6",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "Six suspected launch sites",
+           "screenshot": null,
+           "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Six suspected launch sites",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.34
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v1",
+           "type": "animated-map",
+           "role": "explain",
+           "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+           "anchor_timing": "before",
+           "beat_summary": "World map of 45 species' flight paths stepped month by month",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.1
+          }
+         ]
+        },
+        {
+         "type": "line-chart",
+         "form": "scroll-driven",
+         "shows": "One line chart that the whole piece is told through, one step per section",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 6.40, 41,000, 310,000, 1995–2025, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same kind of story"
+           ],
+           "score": 3.87
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v3",
+           "type": "satellite-image",
+           "role": "scene",
+           "shows": "Aerial site photo with inset",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "The site from above",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same role (scene)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 3.33
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)"
+           ],
+           "score": 3.1
+          }
+         ]
         }
        ]
       },
@@ -1041,6 +2831,16 @@
          "role": "humanise",
          "shows": "Captioned portraits",
          "screenshot": null,
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Residents' voices",
+         "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)",
+          "same kind of story"
+         ],
          "score": 6.33
         },
         {
@@ -1052,8 +2852,269 @@
          "type": "portrait",
          "role": "humanise",
          "shows": "Profile cards of four women seen with her",
-         "screenshot": null,
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Women seen with her, and her outfits over time",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
          "score": 5.57
+        },
+        {
+         "record": "uq-great-court-race",
+         "publisher": "University of Queensland",
+         "title": "Chasing history: celebrating 40 years of the Great Court Race",
+         "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+         "visual": "v3",
+         "type": "portrait",
+         "role": "humanise",
+         "shows": "Caller interview photo",
+         "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Interview with the race caller",
+         "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+         "why": [
+          "same visual type (portrait)",
+          "same role (humanise)",
+          "same kind of evidence (person speaking)"
+         ],
+         "score": 5.53
+        }
+       ],
+       "options": [
+        {
+         "type": "portrait",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "portrait of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v5",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Captioned portraits",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "nikkei-north-korea-daughter",
+           "publisher": "Nikkei Asia",
+           "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+           "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+           "visual": "v6",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Profile cards of four women seen with her",
+           "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Women seen with her, and her outfits over time",
+           "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.57
+          },
+          {
+           "record": "uq-great-court-race",
+           "publisher": "University of Queensland",
+           "title": "Chasing history: celebrating 40 years of the Great Court Race",
+           "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+           "visual": "v3",
+           "type": "portrait",
+           "role": "humanise",
+           "shows": "Caller interview photo",
+           "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Interview with the race caller",
+           "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+           "why": [
+            "same visual type (portrait)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.53
+          }
+         ]
+        },
+        {
+         "type": "quote-card",
+         "form": "static",
+         "shows": "Aminah Rahman: “I have taken this boat for fifty years,”",
+         "needs": {
+          "kind": "asset",
+          "detail": "quote card of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v2",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull quote from the camp owner, repeated through the piece",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A camp owner's outage story opens the piece",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v4",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Pull-quote card",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Residents' voices",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.33
+          },
+          {
+           "record": "bloomberg-ai-memory-chips",
+           "publisher": "Bloomberg",
+           "title": "Why the AI boom is making everything more expensive",
+           "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+           "visual": "v1",
+           "type": "quote-card",
+           "role": "humanise",
+           "shows": "Wall of executive quote cards",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "before",
+           "beat_summary": "Executives warn of the shortage",
+           "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim.",
+           "why": [
+            "same visual type (quote card)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.51
+          }
+         ]
+        },
+        {
+         "type": "photo",
+         "form": "static",
+         "shows": "Photo of Aminah Rahman",
+         "needs": {
+          "kind": "asset",
+          "detail": "photo of Aminah Rahman",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v5",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Documentary photos of residents",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "A second resident's experience",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)",
+            "same kind of story"
+           ],
+           "score": 6.37
+          },
+          {
+           "record": "guardian-gaza-neighbourhoods",
+           "publisher": "The Guardian",
+           "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+           "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+           "visual": "v12",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Tent camp of displaced Palestinians",
+           "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Experts on 'domicide' and whether people can return, with a closing photo of displaced families",
+           "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.83
+          },
+          {
+           "record": "straitstimes-mamak-shops",
+           "publisher": "The Straits Times",
+           "title": "More than a convenience store: disappearing mamak shops",
+           "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html",
+           "visual": "v7",
+           "type": "photo",
+           "role": "humanise",
+           "shows": "Owner and shop photos",
+           "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Three owner profiles: Shunfu, Pulau Ubin and a shop that closed",
+           "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure.",
+           "why": [
+            "same visual type (photo)",
+            "same role (humanise)",
+            "same kind of evidence (person speaking)"
+           ],
+           "score": 5.58
+          }
+         ]
         }
        ]
       }
@@ -1079,10 +3140,10 @@
      "visuals": [
       {
        "id": "c1",
-       "role": "prove",
-       "type": "line-chart",
+       "role": "scene",
+       "type": "animated-map",
        "form": "scroll-driven",
-       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
        "step": 2,
        "steps": 4,
        "continues": true,
@@ -1090,7 +3151,7 @@
        "claim": "His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
        "needs": {
         "kind": "data",
-        "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+        "detail": "Locations or tracks for the places in this beat",
         "on_hand": null
        },
        "references": [
@@ -1099,24 +3160,208 @@
          "publisher": "High Country News",
          "title": "For rural Californians, unreliable power has become the norm",
          "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
-         "visual": "v4",
-         "type": "line-chart",
+         "visual": "v3",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Weekly outages with annotated events",
+         "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
          "screenshot": null,
-         "score": 6.36
+         "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)",
+          "same kind of story"
+         ],
+         "score": 4.87
         },
         {
-         "record": "nikkei-north-korea-daughter",
-         "publisher": "Nikkei Asia",
-         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
-         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
-         "visual": "v2",
-         "type": "line-chart",
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v6",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Days per month on TV, by person",
+         "shows": "Six suspected launch sites",
          "screenshot": null,
-         "score": 5.57
+         "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Six suspected launch sites",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.34
+        },
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v1",
+         "type": "animated-map",
+         "role": "explain",
+         "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+         "anchor_timing": "before",
+         "beat_summary": "World map of 45 species' flight paths stepped month by month",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.1
+        }
+       ],
+       "options": [
+        {
+         "type": "animated-map",
+         "form": "scroll-driven",
+         "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for the places in this beat",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v3",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+           "screenshot": null,
+           "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 4.87
+          },
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v6",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "Six suspected launch sites",
+           "screenshot": null,
+           "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Six suspected launch sites",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.34
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v1",
+           "type": "animated-map",
+           "role": "explain",
+           "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+           "anchor_timing": "before",
+           "beat_summary": "World map of 45 species' flight paths stepped month by month",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.1
+          }
+         ]
+        },
+        {
+         "type": "line-chart",
+         "form": "scroll-driven",
+         "shows": "One line chart that the whole piece is told through, one step per section",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 68%, 112, 90 days, 1988–2016, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same kind of story"
+           ],
+           "score": 3.87
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v3",
+           "type": "satellite-image",
+           "role": "scene",
+           "shows": "Aerial site photo with inset",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "The site from above",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same role (scene)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 3.33
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)"
+           ],
+           "score": 3.1
+          }
+         ]
         }
        ]
       }
@@ -1141,10 +3386,10 @@
      "visuals": [
       {
        "id": "c1",
-       "role": "prove",
-       "type": "line-chart",
+       "role": "scene",
+       "type": "animated-map",
        "form": "scroll-driven",
-       "shows": "One line chart that the whole piece is told through, one step per beat",
+       "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
        "step": 3,
        "steps": 4,
        "continues": true,
@@ -1152,7 +3397,7 @@
        "claim": "“The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
        "needs": {
         "kind": "data",
-        "detail": "The series behind 600 people, 10, with its source",
+        "detail": "Locations or tracks for Pulau Kecil",
         "on_hand": null
        },
        "references": [
@@ -1161,24 +3406,208 @@
          "publisher": "High Country News",
          "title": "For rural Californians, unreliable power has become the norm",
          "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
-         "visual": "v4",
-         "type": "line-chart",
+         "visual": "v3",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Weekly outages with annotated events",
+         "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
          "screenshot": null,
-         "score": 6.36
+         "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)",
+          "same kind of story"
+         ],
+         "score": 4.87
         },
         {
-         "record": "nikkei-north-korea-daughter",
-         "publisher": "Nikkei Asia",
-         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
-         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
-         "visual": "v2",
-         "type": "line-chart",
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v6",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Days per month on TV, by person",
+         "shows": "Six suspected launch sites",
          "screenshot": null,
-         "score": 5.57
+         "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Six suspected launch sites",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.34
+        },
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v1",
+         "type": "animated-map",
+         "role": "explain",
+         "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+         "anchor_timing": "before",
+         "beat_summary": "World map of 45 species' flight paths stepped month by month",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.1
+        }
+       ],
+       "options": [
+        {
+         "type": "animated-map",
+         "form": "scroll-driven",
+         "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for Pulau Kecil",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v3",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+           "screenshot": null,
+           "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 4.87
+          },
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v6",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "Six suspected launch sites",
+           "screenshot": null,
+           "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Six suspected launch sites",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.34
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v1",
+           "type": "animated-map",
+           "role": "explain",
+           "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+           "anchor_timing": "before",
+           "beat_summary": "World map of 45 species' flight paths stepped month by month",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.1
+          }
+         ]
+        },
+        {
+         "type": "line-chart",
+         "form": "scroll-driven",
+         "shows": "One line chart that the whole piece is told through, one step per section",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind 600 people, 10, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same kind of story"
+           ],
+           "score": 3.87
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v3",
+           "type": "satellite-image",
+           "role": "scene",
+           "shows": "Aerial site photo with inset",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "The site from above",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same role (scene)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 3.33
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)"
+           ],
+           "score": 3.1
+          }
+         ]
         }
        ]
       }
@@ -1201,15 +3630,15 @@
      "key_sentence": "The board says it will publish a review of the licensing rules by the end of next year.",
      "visuals": [
       {
-       "id": "v4",
+       "id": "c1",
        "role": "prove",
-       "type": "map",
-       "form": "static",
-       "shows": "Where it happens: the places in this beat",
-       "step": 1,
-       "steps": 1,
-       "continues": false,
-       "central": false,
+       "type": "animated-map",
+       "form": "scroll-driven",
+       "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+       "step": 4,
+       "steps": 4,
+       "continues": true,
+       "central": true,
        "claim": "The board says it will publish a review of the licensing rules by the end of next year.",
        "needs": {
         "kind": "data",
@@ -1218,33 +3647,220 @@
        },
        "references": [
         {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v3",
+         "type": "animated-map",
+         "role": "prove",
+         "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+         "screenshot": null,
+         "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (animated map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)",
+          "same kind of story"
+         ],
+         "score": 6.37
+        },
+        {
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v6",
+         "type": "animated-map",
+         "role": "prove",
+         "shows": "Six suspected launch sites",
+         "screenshot": null,
+         "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Six suspected launch sites",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (animated map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 5.84
+        },
+        {
          "record": "guardian-bird-migration",
          "publisher": "The Guardian",
          "title": "Bird migration is changing. What does this reveal about our planet?",
          "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
-         "visual": "v6",
-         "type": "map",
+         "visual": "v5",
+         "type": "animated-map",
          "role": "prove",
-         "shows": "Annotated route with dated stops",
+         "shows": "Wind-speed animation with the petrel's track chasing Tropical Storm Gabrielle",
          "screenshot": null,
+         "clip": "project-files/reference-media/guardian-bird-migration/v5.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Desertas petrel: route, call, and a storm it had to chase",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (animated map)",
+          "same role (prove)",
+          "same kind of evidence (location movement)"
+         ],
          "score": 5.6
+        }
+       ],
+       "options": [
+        {
+         "type": "animated-map",
+         "form": "scroll-driven",
+         "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+         "needs": {
+          "kind": "data",
+          "detail": "Locations or tracks for the places in this beat",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v3",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+           "screenshot": null,
+           "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 4.87
+          },
+          {
+           "record": "airwars-year-of-the-shahed",
+           "publisher": "Airwars (with Der Spiegel)",
+           "title": "A year of the Shahed",
+           "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+           "visual": "v6",
+           "type": "animated-map",
+           "role": "prove",
+           "shows": "Six suspected launch sites",
+           "screenshot": null,
+           "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+           "anchor_timing": "at",
+           "beat_summary": "Six suspected launch sites",
+           "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.34
+          },
+          {
+           "record": "guardian-bird-migration",
+           "publisher": "The Guardian",
+           "title": "Bird migration is changing. What does this reveal about our planet?",
+           "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+           "visual": "v1",
+           "type": "animated-map",
+           "role": "explain",
+           "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+           "screenshot": null,
+           "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+           "anchor_timing": "before",
+           "beat_summary": "World map of 45 species' flight paths stepped month by month",
+           "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+           "why": [
+            "same visual type (animated map)",
+            "same kind of evidence (location movement)"
+           ],
+           "score": 4.1
+          }
+         ]
         },
         {
-         "record": "straitstimes-light-pollution",
-         "publisher": "The Straits Times",
-         "title": "Light pollution in Singapore",
-         "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
-         "visual": "v5",
-         "type": "map",
-         "role": "prove",
-         "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
-         "screenshot": null,
-         "score": 5.58
+         "type": "line-chart",
+         "form": "scroll-driven",
+         "shows": "One line chart that the whole piece is told through, one step per section",
+         "needs": {
+          "kind": "data",
+          "detail": "The series behind the figures in this beat, with its source",
+          "on_hand": null
+         },
+         "references": [
+          {
+           "record": "hcn-rural-power",
+           "publisher": "High Country News",
+           "title": "For rural Californians, unreliable power has become the norm",
+           "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+           "visual": "v4",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Weekly outages with annotated events",
+           "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+           "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+           "why": [
+            "same visual type (line chart)",
+            "same kind of story"
+           ],
+           "score": 3.87
+          },
+          {
+           "record": "jakartapost-nusantara",
+           "publisher": "The Jakarta Post",
+           "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+           "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+           "visual": "v3",
+           "type": "satellite-image",
+           "role": "scene",
+           "shows": "Aerial site photo with inset",
+           "screenshot": null,
+           "clip": null,
+           "anchor_timing": "at",
+           "beat_summary": "The site from above",
+           "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow.",
+           "why": [
+            "same role (scene)",
+            "same kind of evidence (location movement)",
+            "same kind of story"
+           ],
+           "score": 3.33
+          },
+          {
+           "record": "outlier-just-energy-transition",
+           "publisher": "The Outlier",
+           "title": "The road to a just energy transition",
+           "url": "https://roadtojet.theoutlier.co.za/",
+           "visual": "v3",
+           "type": "line-chart",
+           "role": "prove",
+           "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+           "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+           "clip": null,
+           "anchor_timing": "after",
+           "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+           "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+           "why": [
+            "same visual type (line chart)"
+           ],
+           "score": 3.1
+          }
+         ]
         }
        ]
       }
      ],
-     "text_guidance": "Name the places in the same order the map reveals them; move coordinates and lists into the map labels."
+     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “The board says it will publish a review of the licensing rules by the end of next year.”. Move the rest into the step's labels or cut it."
     },
     {
      "frame": 5,
@@ -1259,56 +3875,12 @@
      ],
      "summary": "Back on the jetty, Aminah boards with eight other passengers.",
      "key_sentence": "The crossing takes 35 minutes.",
-     "visuals": [
-      {
-       "id": "c1",
-       "role": "prove",
-       "type": "line-chart",
-       "form": "scroll-driven",
-       "shows": "One line chart that the whole piece is told through, one step per beat",
-       "step": 4,
-       "steps": 4,
-       "continues": true,
-       "central": true,
-       "claim": "The crossing takes 35 minutes.",
-       "needs": {
-        "kind": "data",
-        "detail": "The series behind 35, with its source",
-        "on_hand": null
-       },
-       "references": [
-        {
-         "record": "hcn-rural-power",
-         "publisher": "High Country News",
-         "title": "For rural Californians, unreliable power has become the norm",
-         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
-         "visual": "v4",
-         "type": "line-chart",
-         "role": "prove",
-         "shows": "Weekly outages with annotated events",
-         "screenshot": null,
-         "score": 6.36
-        },
-        {
-         "record": "nikkei-north-korea-daughter",
-         "publisher": "Nikkei Asia",
-         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
-         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
-         "visual": "v2",
-         "type": "line-chart",
-         "role": "prove",
-         "shows": "Days per month on TV, by person",
-         "screenshot": null,
-         "score": 5.57
-        }
-       ]
-      }
-     ],
-     "text_guidance": "Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “The crossing takes 35 minutes.”. Move the rest into the step's labels or cut it."
+     "visuals": [],
+     "text_guidance": "Keep the paragraph as it is; no visual needed here."
     }
    ],
    "role_counts": {
-    "prove": 2,
+    "scene": 1,
     "humanise": 1
    },
    "check": {
@@ -1357,17 +3929,240 @@
     ]
    },
    "central_visual": {
-    "type": "line-chart",
+    "type": "animated-map",
     "form": "scroll-driven",
-    "evidence": "number",
+    "evidence": "location-movement",
     "beats": [
      1,
      2,
      3,
-     5
+     4
     ],
-    "shows": "One line chart that the whole piece is told through, one step per beat"
+    "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story"
    },
+   "plan": {
+    "offered": true,
+    "kind": "journey",
+    "opening": [
+     1
+    ],
+    "ending": [
+     12
+    ],
+    "headings_cut": [
+     3,
+     7,
+     10
+    ],
+    "central": {
+     "id": "c1",
+     "type": "animated-map",
+     "form": "scroll-driven",
+     "role": "scene",
+     "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+     "options": [
+      {
+       "type": "animated-map",
+       "form": "scroll-driven",
+       "role": "scene",
+       "evidence": "location-movement",
+       "shows": "The journey to Pulau Kecil: the reader travels the route as they scroll, and each stop carries one part of the story",
+       "needs": {
+        "kind": "data",
+        "detail": "Locations or tracks for the places in this beat",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v3",
+         "type": "animated-map",
+         "role": "prove",
+         "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+         "screenshot": null,
+         "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)",
+          "same kind of story"
+         ],
+         "score": 4.87
+        },
+        {
+         "record": "airwars-year-of-the-shahed",
+         "publisher": "Airwars (with Der Spiegel)",
+         "title": "A year of the Shahed",
+         "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+         "visual": "v6",
+         "type": "animated-map",
+         "role": "prove",
+         "shows": "Six suspected launch sites",
+         "screenshot": null,
+         "clip": "project-files/reference-media/airwars-year-of-the-shahed/v6.mp4",
+         "anchor_timing": "at",
+         "beat_summary": "Six suspected launch sites",
+         "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.34
+        },
+        {
+         "record": "guardian-bird-migration",
+         "publisher": "The Guardian",
+         "title": "Bird migration is changing. What does this reveal about our planet?",
+         "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+         "visual": "v1",
+         "type": "animated-map",
+         "role": "explain",
+         "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+         "screenshot": null,
+         "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+         "anchor_timing": "before",
+         "beat_summary": "World map of 45 species' flight paths stepped month by month",
+         "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit.",
+         "why": [
+          "same visual type (animated map)",
+          "same kind of evidence (location movement)"
+         ],
+         "score": 4.1
+        }
+       ]
+      },
+      {
+       "type": "line-chart",
+       "form": "scroll-driven",
+       "role": "prove",
+       "evidence": "number",
+       "shows": "One line chart that the whole piece is told through, one step per section",
+       "needs": {
+        "kind": "data",
+        "detail": "The series behind 6.40, 41,000, 310,000, 1995–2025, with its source",
+        "on_hand": null
+       },
+       "references": [
+        {
+         "record": "hcn-rural-power",
+         "publisher": "High Country News",
+         "title": "For rural Californians, unreliable power has become the norm",
+         "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+         "visual": "v4",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Weekly outages with annotated events",
+         "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Weekly outage counts over time, annotated with the story's events",
+         "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)",
+          "same kind of story"
+         ],
+         "score": 6.37
+        },
+        {
+         "record": "outlier-just-energy-transition",
+         "publisher": "The Outlier",
+         "title": "The road to a just energy transition",
+         "url": "https://roadtojet.theoutlier.co.za/",
+         "visual": "v3",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Small multiples of stacked-area electricity mix, 2000 to 2023, for South Africa and eight comparison countries",
+         "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+         "clip": null,
+         "anchor_timing": "after",
+         "beat_summary": "Why the transition: emissions targets, cheap solar, and how far other countries have moved, shown as small multiples of each country's power mix since 2000",
+         "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.6
+        },
+        {
+         "record": "nikkei-north-korea-daughter",
+         "publisher": "Nikkei Asia",
+         "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+         "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+         "visual": "v2",
+         "type": "line-chart",
+         "role": "prove",
+         "shows": "Days per month on TV, by person",
+         "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+         "clip": null,
+         "anchor_timing": "at",
+         "beat_summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+         "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+         "why": [
+          "same visual type (line chart)",
+          "same role (prove)",
+          "same kind of evidence (number)"
+         ],
+         "score": 5.57
+        }
+       ]
+      }
+     ]
+    },
+    "steps": [
+     {
+      "step": 1,
+      "beat": 1,
+      "title": "The big picture",
+      "caption": "In 1995 there were 23 such routes. By 2025, ridership on the remaining four had fallen to about 41,000 trips a year, down from more than 310,000 in 2005.",
+      "caption_status": "draft",
+      "replaces": [
+       2
+      ]
+     },
+     {
+      "step": 2,
+      "beat": 2,
+      "title": "Why the routes are disappearing",
+      "caption": "Because the boats are old, fuel and repairs now take up 68% of an operator's income, according to figures the board released in March. His entries show the boat carried 112 passengers on a typical Saturday in 2010.",
+      "caption_status": "draft",
+      "replaces": [
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "step": 3,
+      "beat": 3,
+      "title": "What the islanders lose",
+      "caption": "A survey by the island's residents' committee found that 7 in 10 households had at least one member who crossed weekly for medical care. “The boat is our road,” says Siti Nurhaliza Osman, who runs the island's only provision shop.",
+      "caption_status": "draft",
+      "replaces": [
+       8,
+       9
+      ]
+     },
+     {
+      "step": 4,
+      "beat": 4,
+      "title": "What could keep the boats running",
+      "caption": "Other coastal states have tried three fixes. The board says it will publish a review of the licensing rules by the end of next year.",
+      "caption_status": "draft",
+      "replaces": [
+       11
+      ]
+     }
+    ]
+   },
+   "offered": true,
    "diff": {
     "moved": [],
     "cut_to_caption": [
@@ -1395,9 +4190,9 @@
      },
      {
       "paragraphs": [
-       12
+       11
       ],
-      "caption_from": "The crossing takes 35 minutes."
+      "caption_from": "The board says it will publish a review of the licensing rules by the end of next year."
      }
     ],
     "bridges": []
@@ -1407,15 +4202,45 @@
  "tokens_needed": {
   "missing": [
    {
-    "token": "color.role.*",
-    "needed_for": "the coloured role tag on every frame (scene, humanise, explain, prove, participate)",
-    "suggested": "categorical colours 1-5",
+    "token": "color.role.scene",
+    "type": "color",
+    "needed_for": "the 'scene' role tag on frames",
+    "suggested": "#9C755F",
     "status": "missing"
    },
    {
-    "token": "sketch.hand-font",
-    "needed_for": "labels inside sketches",
-    "suggested": "type.family-chart",
+    "token": "color.role.humanise",
+    "type": "color",
+    "needed_for": "the 'humanise' role tag on frames",
+    "suggested": "#F28E2B",
+    "status": "missing"
+   },
+   {
+    "token": "color.role.explain",
+    "type": "color",
+    "needed_for": "the 'explain' role tag on frames",
+    "suggested": "#4E79A7",
+    "status": "missing"
+   },
+   {
+    "token": "color.role.prove",
+    "type": "color",
+    "needed_for": "the 'prove' role tag on frames",
+    "suggested": "#59A14F",
+    "status": "missing"
+   },
+   {
+    "token": "color.role.participate",
+    "type": "color",
+    "needed_for": "the 'participate' role tag on frames",
+    "suggested": "#B07AA1",
+    "status": "missing"
+   },
+   {
+    "token": "map.place-marker",
+    "type": "color",
+    "needed_for": "place dots on map sketches",
+    "suggested": "#D9480F",
     "status": "missing"
    }
   ],
@@ -1466,7 +4291,7 @@
    "step": 2,
    "name": "classify",
    "main": "human-impact-investigation",
-   "confidence": 1.0
+   "confidence": 0.73
   },
   {
    "step": 3,
@@ -1487,7 +4312,7 @@
   {
    "step": 6,
    "name": "retrieve",
-   "library_records": 17,
+   "library_records": 20,
    "excluded": []
   },
   {

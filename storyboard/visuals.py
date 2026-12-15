@@ -140,14 +140,25 @@ def choose_visual(b, lib, force_role=None):
     # Rules give the order; the library breaks near-ties toward what it has seen work.
     fb = getattr(lib, "feedback", {}).get("type", {}).get((role, ev), {})
     scored = [(2.0 - 0.35 * k + 0.15 * min(seen.get(t, 0), 3) + 0.2 * max(-3, min(3, fb.get(t, 0))), t) for k, t in enumerate(dict.fromkeys(cands))]
-    vtype = max(scored)[1]
+    scored.sort(key=lambda x: -x[0])
+    vtype = scored[0][1]
+    # Other kinds of visual that fit the same spot almost as well become
+    # options the writer can switch to; the first is the recommendation.
+    options = [t for sc, t in scored if sc >= scored[0][0] - OPTION_MARGIN][:MAX_OPTIONS]
     return {
         "role": role,
         "type": vtype,
         "form": lib.form_for(vtype),
         "evidence": ev,
         "library_support": support,
+        "options": [{"type": t, "form": lib.form_for(t)} for t in options],
     }
+
+
+# How close (in score) another kind of visual must be to be offered as an
+# option, and how many options a visual shows at most.
+OPTION_MARGIN = 0.75
+MAX_OPTIONS = 3
 
 
 def needs_visual(b, lib):

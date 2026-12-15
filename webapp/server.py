@@ -62,9 +62,11 @@ class App:
         self.refresh_lib()
 
     # ------------------------------------------------------------ feedback learning
-    def visual_context(self, res, key):
-        """What a decision key points at, for the feedback log."""
+    def visual_context(self, res, key, note=""):
+        """What a decision key points at, for the feedback log. An accept's
+        note can name the option the writer chose ("option=1")."""
         m = re.fullmatch(r"([ABC]):v:(\w+)@(\d+)", key)
+        om = re.fullmatch(r"option=(\d+)", note or "")
         base = {"archetype": res["archetype"]["main"]}
         if m:
             var, vid, beat = m.group(1), m.group(2), int(m.group(3))
@@ -73,7 +75,11 @@ class App:
                     continue
                 for v in f["visuals"]:
                     if v["id"] == vid:
-                        return base | {"kind": "visual", "variation": var, "role": v["role"], "type": v["type"], "form": v["form"], "central": v.get("central", False), "function": f["function"], "evidence": f["evidence"][0] if f["evidence"] else None, "frame": f["frame"], "references": [r["record"] for r in v.get("references", [])]}
+                        opts = v.get("options") or []
+                        k = int(om.group(1)) if om else 0
+                        if 0 < k < len(opts):
+                            v = dict(v, type=opts[k]["type"], form=opts[k]["form"], references=opts[k].get("references", []))
+                        return base | {"kind": "visual", "variation": var, "option": k, "role": v["role"], "type": v["type"], "form": v["form"], "central": v.get("central", False), "function": f["function"], "evidence": f["evidence"][0] if f["evidence"] else None, "frame": f["frame"], "references": [r["record"] for r in v.get("references", [])]}
         m = re.fullmatch(r"([ABC]):t:(\d+)", key)
         if m:
             f = next((f for f in res["variations"][m.group(1)]["frames"] if f["beat"] == int(m.group(2))), None)
@@ -126,7 +132,7 @@ class App:
             res = cache[d["storyboard"]]
             if not res:
                 continue
-            c = self.visual_context(res, d["key"])
+            c = self.visual_context(res, d["key"], d.get("note"))
             if c.get("kind") != "visual" or not c.get("evidence"):
                 continue
             sign = 1 if d["state"] == "accepted" else -1
@@ -144,7 +150,7 @@ class App:
         if not sb:
             raise KeyError("storyboard not found")
         self.store.decide(sid, body["key"], body["state"], body.get("note", ""))
-        self.store.log_event(sid, body["key"], body["state"], body.get("note", ""), self.visual_context(sb["result"], body["key"]))
+        self.store.log_event(sid, body["key"], body["state"], body.get("note", ""), self.visual_context(sb["result"], body["key"], body.get("note", "")))
         if body["key"] != "choice":
             self.refresh_lib()
         return {"decisions": self.store.decisions(sid)}
@@ -245,7 +251,7 @@ class App:
                 continue
             other = self.store.storyboard(d["storyboard"])
             if other:
-                c = self.visual_context(other["result"], d["key"])
+                c = self.visual_context(other["result"], d["key"], d.get("note"))
                 if c.get("kind") == "visual":
                     h = hist.setdefault((c["role"], c["type"]), {"accepted": 0, "rejected": 0})
                     h[d["state"]] += 1
@@ -255,6 +261,11 @@ class App:
                     key = f"{v['id']}@{f['beat']}"
                     if key not in sketches:
                         sketches[key] = render_sketch(v, beats[f["beat"]], tokens, res["article"]["title"])
+                    for i, o in enumerate(v.get("options") or []):
+                        if i and f"{key}#{i}" not in sketches:
+                            sketches[f"{key}#{i}"] = render_sketch(dict(v, type=o["type"], form=o["form"], shows=o.get("shows", v["shows"])), beats[f["beat"]], tokens, res["article"]["title"])
+                        for r in o.get("references", []):
+                            r["media"] = self._ref_media(r)
                     for r in v.get("references", []):
                         r["media"] = self._ref_media(r)
                     v["history"] = hist.get((v["role"], v["type"]))

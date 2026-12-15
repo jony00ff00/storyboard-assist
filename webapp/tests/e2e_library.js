@@ -114,9 +114,8 @@ function started(proc, text) {
     const text = fs.readFileSync(path.join(ROOT, "examples/sample-article.txt"), "utf8");
     const sb = await (await page.request.post(`${BASE}/api/storyboards`, { data: { kind: "text", text } })).json();
     await page.goto(`${BASE}/#/sb/${sb.id}`);
-    await page.waitForSelector(".dec button[data-s]", { timeout: 30000 });
-    const vcard = page.locator(".dec:has(button.rej[data-key*=':v:'])").first();
-    await vcard.locator("button.rej").click();
+    await page.waitForSelector(".fig [data-s=rejected]", { timeout: 30000 });
+    await page.locator(".fig [data-s=rejected]").first().click();
     await page.waitForSelector("select.why");
     await page.selectOption("select.why >> nth=0", "wrong kind of visual");
     await page.waitForTimeout(400);
