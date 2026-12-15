@@ -1,0 +1,7 @@
+{"url":"https://roadtojet.theoutlier.co.za/","visuals":[
+ {"id":"v1","mode":"still","y":0},
+ {"id":"v2","mode":"still","y":750},
+ {"id":"v3","mode":"still","y":2450},
+ {"id":"v4","mode":"interact","y":4000,"secs":2},
+ {"id":"v5","mode":"still","y":4750},
+ {"id":"v6","mode":"scroll","y0":6000,"y1":7300,"step":20,"wait":150}]}

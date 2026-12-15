@@ -36,8 +36,10 @@
       "title": "The road to a just energy transition",
       "publisher": "The Outlier",
       "url": "https://roadtojet.theoutlier.co.za/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/outlier-just-energy-transition.json"
     },
     {
       "id": "espn-invisible-disabilities",
@@ -256,5 +258,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "texty.org.ua"
+  "last_site": "theoutlier.co.za"
 }
