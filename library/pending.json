@@ -84,8 +84,10 @@
       "title": "More soldiers at all costs",
       "publisher": "Important Stories",
       "url": "https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/istories-more-soldiers.json"
     },
     {
       "id": "straitstimes-bus-waits",
@@ -264,5 +266,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "pudding.cool"
+  "last_site": "istories.media"
 }
