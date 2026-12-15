@@ -1,0 +1,294 @@
+{
+  "id": "straitstimes-bus-waits",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
+    "publisher": "The Straits Times",
+    "title": "Is your bus really late, or does it just feel like it? Inside Singapore’s bus network",
+    "published": "2026-07",
+    "language": "en",
+    "credits": "Chi Vo, Chloe Ji, Esther Loi, Sandy Ng, Shannon Teoh"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/straitstimes-bus-waits/text.txt",
+      "project-files/article-reads/straitstimes-bus-waits/contact0.jpg",
+      "project-files/article-reads/straitstimes-bus-waits/contact1.jpg"
+    ],
+    "notes": "About 32,000 px: scrolly opener before the headline, a bus lookup, four scrollytelling sections, animated illustrations between commuter stories",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-bus-waits/"
+    }
+  },
+  "archetype": {
+    "main": "human-impact-investigation",
+    "secondary": "economic-technical-explainer"
+  },
+  "subject_tags": [
+    "Singapore",
+    "buses",
+    "public transport",
+    "waiting time",
+    "commuting",
+    "LTA data"
+  ],
+  "reader_question": "Is my bus really late, or does the wait just feel long?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Svelte",
+    "D3",
+    "canvas"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "reader-memory",
+        "number"
+      ],
+      "summary": "Before the headline: the anxious wait at a bus stop, then a month of bus 89 drawn as a red circle whose size is the wait and whose spikes are delays, then a wall of 300+ route circles",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "Every delay you experience forms your “wait expectation”."
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Three million trips a day on 300+ services; buses come every 8 to 15 minutes and 96% arrive within five minutes of schedule",
+      "visual_ids": []
+    },
+    {
+      "n": 3,
+      "function": "participation",
+      "evidence": [
+        "own-measurement",
+        "number"
+      ],
+      "summary": "Pick your bus service to see its frequency and how often it is 1, 3, 5 or 10 minutes late",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "mechanism",
+      "evidence": [
+        "policy-at-moment",
+        "person-speaking"
+      ],
+      "summary": "Why buses feel slower than trains (12 to 14 minutes against 2 to 7) and how LTA's reliability framework measures lateness",
+      "visual_ids": []
+    },
+    {
+      "n": 5,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "narrative"
+      ],
+      "summary": "Gerald Tan gave up the bus for driving after off-peak waits of 25 to 40 minutes",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "scenario"
+      ],
+      "summary": "A live simulation counts the buses that would have passed since you reached the section in peak, morning off-peak and evening off-peak",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "This variation in frequencies can make buses feel late, even when they’re running exactly according to schedule."
+    },
+    {
+      "n": 7,
+      "function": "case-study",
+      "evidence": [
+        "person-speaking",
+        "scenario"
+      ],
+      "summary": "Henry Tan takes whichever of three buses comes first: three spiky circles merge into one small one",
+      "visual_ids": [
+        "v5"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "Being open to any number of buses and routes can shorten his wait to three minutes."
+    },
+    {
+      "n": 8,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "number"
+      ],
+      "summary": "Arrival apps guide decisions; when the system failed, Esther Tang waited 40 minutes for bus 3",
+      "visual_ids": [
+        "v6"
+      ]
+    },
+    {
+      "n": 9,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "number"
+      ],
+      "summary": "Walking and waiting feel 1.5 to 4 times longer than they are; half of all bus trips are under 2.4 km",
+      "visual_ids": [
+        "v7"
+      ]
+    },
+    {
+      "n": 10,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Expectations differ: two riders on bus 190 judge the same wait differently; bunching and comfort matter too",
+      "visual_ids": []
+    },
+    {
+      "n": 11,
+      "function": "outlook",
+      "evidence": [
+        "location-movement",
+        "policy-at-moment"
+      ],
+      "summary": "On the network map, buses fill gaps the MRT leaves, and new and extended routes serve the new towns",
+      "visual_ids": [
+        "v8"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "Buses are here to stay, trains are here to stay."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "explain",
+      "type": "radial-chart",
+      "form": "scroll-driven",
+      "shows": "Illustrated bus at a stop, then one bus route's month of waits as a red circle that grows spikes for each delay, then a wall of circles for 300+ routes behind the headline",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "participate",
+      "type": "radial-chart",
+      "form": "interactive",
+      "shows": "Dropdown to choose a bus service; its spiky circle with average frequency and the share of delays over 1, 3, 5 and 10 minutes",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 5,
+      "role": "humanise",
+      "type": "illustration",
+      "form": "animation",
+      "shows": "Animated drawing of a bus pulling away down an empty road",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v4",
+      "beat": 6,
+      "role": "explain",
+      "type": "simulator",
+      "form": "scroll-driven",
+      "shows": "Three lanes (peak, morning off-peak, evening off-peak) where small buses pass in real time and a counter shows how many have arrived since the reader got there",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v4.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Real-time simulation: buses pass at the speed set for each period, so the clip holds on each slide for 6 seconds."
+    },
+    {
+      "id": "v5",
+      "beat": 7,
+      "role": "explain",
+      "type": "radial-chart",
+      "form": "scroll-driven",
+      "shows": "Circles for buses 145, 143 and 5 that merge into one small 'combined shorter waiting time' circle",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v6",
+      "beat": 8,
+      "role": "prove",
+      "type": "radial-chart",
+      "form": "static",
+      "shows": "Bus 3's circle, labelled with its 10-minute frequency and 3.7% chance of delays over five minutes",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 9,
+      "role": "explain",
+      "type": "analogy-illustration",
+      "form": "animation",
+      "shows": "Animated figures walking, carrying bags and waiting in a crowd, each with how much longer the time feels",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v7.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v8",
+      "beat": 11,
+      "role": "explain",
+      "type": "map",
+      "form": "scroll-driven",
+      "shows": "Singapore's MRT lines and bus network; one long route is highlighted, then the new and extended routes in new towns",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    }
+  ],
+  "patterns": [
+    "human-sandwich",
+    "recognition-opener",
+    "same-kit-per-case",
+    "system-then-individuals"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 4,
+      "note": "The satisfaction gap (87% for MRT) and train against bus frequencies are only in text"
+    }
+  ],
+  "lesson": "Invent one glyph for the reader's feeling (a circle sized by the wait, spiked by delays), teach it before the headline, then reuse it for the lookup, each commuter's case and the combined-routes answer."
+}

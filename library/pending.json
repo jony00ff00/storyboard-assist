@@ -96,8 +96,10 @@
       "title": "Is your bus really late, or does it just feel like it? Inside Singapore's bus network",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-bus-waits.json"
     },
     {
       "id": "straitstimes-hawker-signs",
@@ -268,5 +270,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "pudding.cool"
+  "last_site": "straitstimes.com"
 }
