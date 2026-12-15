@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard assist</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  #boot { max-width: 720px; margin: 60px auto; padding: 0 20px; }
+  #boot .bar { height: 6px; background: #e4e1da; border-radius: 3px; overflow: hidden; margin: 14px 0; }
+  #boot .bar i { display: block; height: 100%; width: 10%; background: #1d5fa7; transition: width .4s; }
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="#/" class="brand">Storyboard assist</a>
+  <a href="#/new" data-nav="new">New storyboard</a>
+  <a href="#/" data-nav="home">Storyboards</a>
+  <a href="#/feedback" data-nav="feedback">Feedback</a>
+  <span id="qcount" hidden></span>
+</nav>
+<main id="view">
+  <div id="boot">
+    <h1>Storyboard assist</h1>
+    <p>Paste or upload an article and get three storyboards: A keeps the text as written, B re-orders it, C rebuilds it around one central visual, each with sketches and examples from the reference library.</p>
+    <div class="bar"><i id="bootbar"></i></div>
+    <p class="small muted" id="bootmsg">Loading the engine (about 10 MB the first time; cached after that)…</p>
+    <p class="small muted">Everything runs in your browser. Your articles and storyboards stay on this computer, in this browser.</p>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

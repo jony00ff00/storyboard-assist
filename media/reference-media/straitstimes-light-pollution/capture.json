@@ -1,0 +1,41 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+ "captured": "2026-12-15",
+ "results": [
+  {
+   "id": "v1",
+   "file": "v1.mp4",
+   "frames": 126
+  },
+  {
+   "id": "v2",
+   "file": "v2.jpg"
+  },
+  {
+   "id": "v3",
+   "file": "v3.mp4",
+   "frames": 226
+  },
+  {
+   "id": "v4",
+   "file": "v4.jpg"
+  },
+  {
+   "id": "v5",
+   "file": "v5.jpg"
+  },
+  {
+   "id": "v6",
+   "file": "v6.jpg"
+  },
+  {
+   "id": "v7",
+   "file": "v7.jpg"
+  },
+  {
+   "id": "v8",
+   "file": "v8.mp4",
+   "frames": 238
+  }
+ ]
+}
