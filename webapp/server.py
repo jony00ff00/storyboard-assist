@@ -118,12 +118,17 @@ class App:
         v = next((x for x in rec["visuals"] if x["id"] == ref["visual"]), None)
         if not v:
             return None
-        for key in ("screenshot", "clip"):
-            p = v.get(key)
-            if p:
-                rel = re.sub(r"^(?:/mnt/)?project-files/", "", p)
-                if (self.media / rel).exists():
-                    return {"kind": key, "url": "/media/" + rel}
+        cands = []
+        for key in ("clip", "screenshot"):
+            if v.get(key):
+                cands.append((key, re.sub(r"^(?:/mnt/)?project-files/", "", v[key])))
+        # Records captured before media links were added: look in the
+        # conventional folder, reference-media/<record>/<visual>.mp4|.jpg|.png.
+        for ext, key in ((".mp4", "clip"), (".jpg", "screenshot"), (".png", "screenshot")):
+            cands.append((key, f"reference-media/{rec['id']}/{v['id']}{ext}"))
+        for key, rel in cands:
+            if (self.media / rel).is_file():
+                return {"kind": key, "url": "/media/" + rel, "note": v.get("media_note")}
         return None
 
     # ------------------------------------------------------------ style

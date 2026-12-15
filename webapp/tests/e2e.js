@@ -31,7 +31,8 @@ async function shot(page, name) {
 (async () => {
   const data = fs.mkdtempSync(path.join(os.tmpdir(), "sbweb-"));
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  const srv = spawn("python3", ["-m", "webapp", "--port", String(PORT), "--data", data, "--quiet"], { cwd: ROOT, stdio: ["ignore", "pipe", "inherit"] });
+  const MEDIA = process.env.SB_MEDIA; // e.g. /mnt/project-files, for reference screenshots and clips
+  const srv = spawn("python3", ["-m", "webapp", "--port", String(PORT), "--data", data, "--quiet", ...(MEDIA ? ["--media", MEDIA] : [])], { cwd: ROOT, stdio: ["ignore", "pipe", "inherit"] });
   await new Promise((res, rej) => {
     srv.stdout.on("data", (d) => String(d).includes("storyboard-assist on") && res());
     setTimeout(() => rej(new Error("server did not start")), 15000);
@@ -67,6 +68,24 @@ async function shot(page, name) {
     ok(await page.locator(".vartabs [data-v]").count() === 3, "three variations offered");
     ok(await page.locator(".frame svg").count() >= 3, "frames show sketches");
     ok((await page.textContent("body")).includes("On hand: portrait of Aminah"), "the asset on hand is matched to a frame");
+    // Reference examples: a dropdown of up to three per suggested visual.
+    const sel = page.locator(".exsel").first();
+    const nOpts = (await sel.locator("option").count()) - 1;
+    ok(nOpts >= 1 && nOpts <= 3, `a visual offers ${nOpts} reference examples in a dropdown`);
+    ok((await page.locator(".expanel:visible").count()) === 0, "examples stay closed until picked");
+    await sel.selectOption("0");
+    const panel = page.locator(".examples").first().locator('.expanel[data-ex="0"]');
+    await panel.waitFor({ state: "visible" });
+    ok((await panel.textContent()).includes("Why this one"), "picking an example shows it and why it was chosen");
+    if (MEDIA) {
+      const withImg = page.locator(".expanel:has(img)").first();
+      const box = withImg.locator("xpath=..");
+      await box.locator(".exsel").selectOption(await withImg.getAttribute("data-ex"));
+      await withImg.waitFor({ state: "visible" });
+      await page.waitForFunction(() => [...document.querySelectorAll(".expanel:not([hidden]) img")].some((i) => i.complete && i.naturalWidth > 0));
+      ok(true, "an example shows its screenshot from the reference media");
+      ok((await page.locator(".expanel video").count()) > 0, "examples of moving visuals carry their clip");
+    }
     await shot(page, "02-storyboard-A");
 
     // ---- Accept and reject suggestions; look at B's diff; choose C.

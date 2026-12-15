@@ -100,7 +100,7 @@ class Beat2:
         return getattr(self._b, k)
 
 
-def references_for(visual, beat, arch, lib, art_vec, k=2):
+def references_for(visual, beat, arch, lib, art_vec, k=3):
     scored = []
     for r in lib.records:
         best = None
@@ -117,9 +117,20 @@ def references_for(visual, beat, arch, lib, art_vec, k=2):
                 best = (s, rv)
         if best and best[0] >= 3.0:
             scored.append((best[0], r, best[1]))
+    # Say why each example was picked, so the writer can judge it.
     scored.sort(key=lambda x: -x[0])
     out = []
     for s, r, rv in scored[:k]:
+        rb = next((b for b in r["beats"] if b["n"] == rv["beat"]), {})
+        why = []
+        if rv["type"] == visual["type"]:
+            why.append(f"same visual type ({rv['type'].replace('-', ' ')})")
+        if rv["role"] == visual["role"]:
+            why.append(f"same role ({rv['role']})")
+        if visual["evidence"] in rb.get("evidence", []):
+            why.append(f"same kind of evidence ({visual['evidence'].replace('-', ' ')})")
+        if r["archetype"]["main"] == arch:
+            why.append("same kind of story")
         out.append(
             {
                 "record": r["id"],
@@ -131,6 +142,11 @@ def references_for(visual, beat, arch, lib, art_vec, k=2):
                 "role": rv["role"],
                 "shows": rv["shows"],
                 "screenshot": rv.get("screenshot"),
+                "clip": rv.get("clip"),
+                "anchor_timing": rv.get("anchor_timing"),
+                "beat_summary": rb.get("summary"),
+                "lesson": r["lesson"],
+                "why": why,
                 "score": round(s, 2),
             }
         )

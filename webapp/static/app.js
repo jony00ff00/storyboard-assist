@@ -230,6 +230,8 @@ async function storyboard(id, opts = {}) {
   const tag = (role) => `<span class="tag" style="background:${p.role_colours[role] || "#777"}" title="${esc(ROLE_HELP[role] || "")}">${esc(role)}</span>`;
   const paras = Object.fromEntries(a.paragraphs.map((x) => [x.n, x]));
 
+  const exPicked = {}; // keeps each open example open when the page redraws
+
   function counts() {
     let acc = 0, rej = 0, open = 0;
     for (const k of ["A", "B", "C"]) {
@@ -253,9 +255,7 @@ async function storyboard(id, opts = {}) {
             const key = visKey(k, f, v);
             const st = dec[key]?.state || "";
             const sk = p.sketches[`${v.id}@${f.beat}`] || "";
-            const refs = (v.references || [])
-              .map((r) => `<div>${r.media ? (r.media.kind === "clip" ? `<video src="${esc(r.media.url)}" muted loop playsinline controls preload="none"></video>` : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`) : ""}<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}</a>: ${esc(r.shows)}</div>`)
-              .join("");
+            const refs = examplesHTML(v.references || [], key);
             const nd = v.needs || {};
             return `<div class="vis ${st}">
               <div>${tag(v.role)}<b>${esc(v.type.replace(/-/g, " "))}</b> <span class="small muted">${esc(v.form)}${v.steps > 1 ? `, step ${v.step} of ${v.steps}` : ""}${v.central ? " · central visual" : ""}${v.continues ? " · continues" : ""}</span></div>
@@ -264,7 +264,7 @@ async function storyboard(id, opts = {}) {
               <div class="small"><b>Supports:</b> ${esc((v.claim || "").slice(0, 180))}</div>
               <div class="small"><b>Needs (${esc(nd.kind)}):</b> ${esc(nd.detail)}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</div>
               ${v.layout_note ? `<div class="small"><b>Layout:</b> ${esc(v.layout_note)}</div>` : ""}
-              ${refs ? `<div class="refs"><b>Done well in:</b>${refs}</div>` : ""}
+              ${refs}
               ${ro ? (st ? `<div class="small"><b>${st}</b></div>` : "") : `<div class="dec"><button class="acc ${st === "accepted" ? "on" : ""}" data-key="${esc(key)}" data-s="accepted">Accept</button><button class="rej ${st === "rejected" ? "on" : ""}" data-key="${esc(key)}" data-s="rejected">Reject</button></div>`}
             </div>`;
           })
@@ -340,6 +340,7 @@ async function storyboard(id, opts = {}) {
       <table><tr><th>Article</th><th>Models</th><th>Lesson</th></tr>${R.references.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a></td><td>${esc(r.models_variation)}</td><td>${esc(r.lesson)}</td></tr>`).join("")}</table>`;
     if (opts.print) {
       $$(".printonly").forEach((h) => (h.hidden = false));
+      $$(".expanel").forEach((p) => (p.hidden = false));
     } else $$(".printonly").forEach((h) => (h.hidden = true));
     wire();
   }
@@ -366,6 +367,17 @@ async function storyboard(id, opts = {}) {
       })
     );
     $$(".excerpt").forEach((e) => e.addEventListener("click", () => e.classList.toggle("open")));
+    $$(".exsel").forEach((sel) => {
+      const box = sel.closest(".examples");
+      const pick = exPicked[box.dataset.for];
+      if (pick !== undefined) sel.value = pick;
+      const show = () => {
+        exPicked[box.dataset.for] = sel.value;
+        $$(".expanel", box).forEach((p) => (p.hidden = p.dataset.ex !== sel.value));
+      };
+      sel.addEventListener("change", show);
+      show();
+    });
     $("#choose")?.addEventListener("click", async () => {
       const r = await api(`/api/storyboards/${p.id}/decisions`, { key: "choice", state: "accepted", note: cur });
       Object.assign(dec, r.decisions);
@@ -397,6 +409,34 @@ async function storyboard(id, opts = {}) {
 
   draw();
   if (opts.print) setTimeout(() => window.print(), 400);
+}
+
+// Reference examples for one suggested visual: a dropdown, and the chosen
+// example's clip or screenshot with what it shows and why it was picked.
+function examplesHTML(refs, key) {
+  if (!refs.length) return `<div class="small muted">No close example in the library yet.</div>`;
+  const opts = refs.map((r, i) => `<option value="${i}">${i + 1}. ${esc(r.publisher)}: ${esc(r.type.replace(/-/g, " "))}</option>`).join("");
+  const panels = refs
+    .map((r, i) => {
+      const media = r.media
+        ? r.media.kind === "clip"
+          ? `<video src="${esc(r.media.url)}" muted loop playsinline controls preload="metadata"></video>`
+          : `<a href="${esc(r.media.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(r.media.url)}" alt="${esc(r.shows)}"></a>`
+        : `<div class="nomedia">No screenshot or clip for this one yet</div>`;
+      return `<div class="expanel" data-ex="${i}" hidden>
+        ${media}
+        <div><a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.publisher)}</b>: ${esc(r.title)}</a></div>
+        <div><span class="tag" style="background:#777">${esc(r.role)}</span>${esc(r.type.replace(/-/g, " "))}: ${esc(r.shows)}</div>
+        ${r.why?.length ? `<div><b>Why this one:</b> ${esc(r.why.join(", "))}</div>` : ""}
+        ${r.lesson ? `<div><b>Lesson:</b> ${esc(r.lesson)}</div>` : ""}
+        ${r.media?.note ? `<div class="muted">${esc(r.media.note)}</div>` : ""}
+      </div>`;
+    })
+    .join("");
+  return `<div class="examples" data-for="${esc(key)}">
+    <select class="exsel" aria-label="Examples from the reference library"><option value="">Examples from the library (${refs.length}) ▾</option>${opts}</select>
+    ${panels}
+  </div>`;
 }
 
 const FEEDBACK_TOKENS = ["color.highlight", "color.categorical", "color.text", "color.text-muted", "color.gridline", "color.background", "map.land", "map.water", "type.family-chart", "type.size-chart-label", "chart.annotation-style", "sketch.stroke", "(no token yet)"];

@@ -49,6 +49,12 @@ textarea{width:100%;min-height:260px;font-family:Georgia,serif;font-size:15px}
 .dec button.acc.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .dec button.rej.on{background:var(--no);color:#fff;border-color:var(--no)}
 .refs{font-size:12px;color:var(--muted)}
+.examples{margin:6px 0}
+.exsel{width:100%;font-size:12.5px;padding:4px 6px}
+.expanel{font-size:12px;background:#fafafa;border:1px solid #eee;border-radius:4px;padding:6px;margin-top:5px;display:grid;gap:4px}
+.expanel[hidden]{display:none}
+.expanel img,.expanel video{width:100%;border:1px solid #e3e3e3;border-radius:3px;background:#fff}
+.nomedia{color:var(--muted);font-style:italic;text-align:center;padding:14px 0;border:1px dashed #ddd;border-radius:3px}
 .refs img,.refs video{width:100%;border:1px solid #eee;border-radius:3px;margin-top:3px}
 .guide{background:#fff8e6;border-left:3px solid var(--hi);padding:5px 7px;margin:8px 0 2px}
 .guide.rejected{opacity:.5;text-decoration:line-through}
@@ -95,4 +101,6 @@ dialog{border:1px solid var(--line);border-radius:8px;max-width:460px}
   .varblock{display:block!important;break-before:page}
   .varblock:first-of-type{break-before:auto}
   .excerpt{max-height:none}
+  .exsel{display:none}
+  .expanel img{max-height:160px;object-fit:contain}
 }

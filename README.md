@@ -34,7 +34,7 @@ Python 3.10 or later, standard library only: no install step. Data (an SQLite fi
 What a writer does:
 
 1. **New storyboard.** Paste the text, upload a .docx, .txt, .md or .html file, or give a link (a published page, or a Google Doc shared as "anyone with the link"). Check the numbered paragraphs and click any that must stay put to lock them. Optionally list the photos, video, audio or data already on hand, and a platform priority.
-2. **The storyboard.** Tabs for A, B and C, each a strip of frame cards: the sketch, the role tag, what it shows, the claim it supports, what it needs (and whether it is on hand), a layout note for the platform, "done well in" references, the beat's text and what the writer should change. Every visual and every text change has Accept and Reject; B and C have a text-order diff whose moves and drafted bridges can be accepted or rejected too. "Use C as the plan" records the chosen variation.
+2. **The storyboard.** Tabs for A, B and C, each a strip of frame cards: the sketch, the role tag, what it shows, the claim it supports, what it needs (and whether it is on hand), a layout note for the platform, a dropdown of up to three examples from the reference library (each with its screenshot or clip when `--media` is set, what it shows, why it was picked and its lesson), the beat's text and what the writer should change. Every visual and every text change has Accept and Reject; B and C have a text-order diff whose moves and drafted bridges can be accepted or rejected too. "Use C as the plan" records the chosen variation.
 3. **Share and export.** "Share link" makes a read-only link that opens on the chosen plan. JSON export carries the storyboards and every decision; HTML export is a standalone strip; PDF opens a print view of all three variations for the browser's "Save as PDF".
 
 What an editor does:
@@ -44,7 +44,7 @@ What an editor does:
 
 The style extraction uses rules, not a model. The plan's model pass for reading style guides can replace `webapp/style.py:extract` later.
 
-Tests: `python3 -m unittest webapp.tests.test_api` (API, no browser) and `node webapp/tests/e2e.js` (the whole flow in headless Chromium with Playwright: upload a .docx to a shared, exported storyboard, then build the style and work the queue). The fixtures in `webapp/tests/fixtures/` are invented.
+Tests: `python3 -m unittest webapp.tests.test_api` (API, no browser) and `node webapp/tests/e2e.js` (the whole flow in headless Chromium with Playwright; set `SB_MEDIA=/mnt/project-files` to also check the example screenshots and clips: upload a .docx to a shared, exported storyboard, then build the style and work the queue). The fixtures in `webapp/tests/fixtures/` are invented.
 
 ## Running the engine (phase 2)
 
