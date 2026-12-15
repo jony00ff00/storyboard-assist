@@ -1,0 +1,24 @@
+{
+  "description": "Which raw page capture belongs to which library record. Paths are relative to the captures folder (the project's article-reads/ folder; pass it with --captures). Captures are not kept in this public repo because they are the publishers' full text. 'dev' captures were looked at while the rules were written; 'holdout' captures were taken afterwards and only run, never read, before the rules were frozen.",
+  "captures": {
+    "airwars-year-of-the-shahed": {"path": "airwars/text.txt", "set": "dev"},
+    "guardian-bird-migration": {"path": "gbirds/text.txt", "set": "dev"},
+    "guardian-coalition-builder": {"path": "gcoal/text.txt", "set": "dev"},
+    "nikkei-north-korea-daughter": {"path": "nikkei/text.txt", "set": "dev"},
+    "sihang-passport-mobility": {"path": "sihang/text.txt", "set": "dev"},
+    "straitstimes-light-pollution": {"path": "stlight/text.txt", "set": "dev"},
+    "straitstimes-mamak-shops": {"path": "stmamak/text.txt", "set": "dev"},
+    "cfr-us-iran-relations": {"path": "cfr/text.txt", "set": "holdout"},
+    "conversation-beautiful-buildings": {"path": "conversation/text.txt", "set": "holdout"},
+    "eluniversal-interoceanic-corridor": {"path": "eluniversal/text.txt", "set": "holdout"},
+    "hcn-rural-power": {"path": "hcn/text.txt", "set": "holdout"},
+    "malaysiakini-green-wave": {"path": "malaysiakini/text.txt", "set": "holdout"},
+    "uq-great-court-race": {"path": "uq/text.txt", "set": "holdout"},
+    "urbanjournalism-housing-games": {"path": "urbanj/text.txt", "set": "holdout"}
+  },
+  "no_capture": {
+    "bloomberg-ai-memory-chips": "403 bot check on 2026-12-15",
+    "jakartapost-nusantara": "403 bot check on 2026-12-15",
+    "propublica-denied-abortion": "403 bot check on 2026-12-15"
+  }
+}
