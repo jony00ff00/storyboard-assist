@@ -1,0 +1,96 @@
+{
+  "id": "urbanjournalism-housing-games",
+  "status": "draft",
+  "source": {
+    "url": "https://urbanjournalism.org/the-housing-games/",
+    "publisher": "Urban Journalism",
+    "title": "The housing games"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "medium",
+    "notes": "Calculators seen only by reference (embed names)"
+  },
+  "archetype": {
+    "main": "participatory-model",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "housing",
+    "affordability",
+    "Europe",
+    "key workers",
+    "cities"
+  ],
+  "reader_question": "Can key workers afford to live in the cities they serve?",
+  "format": "longform",
+  "variation_model": "B",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Header graphic and an invitation to a survey",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "case-study",
+      "evidence": [
+        "number",
+        "person-speaking"
+      ],
+      "summary": "City sections (Berlin, Prague, Vienna, Brussels, Rome, Warsaw): each states a claim, then the city's calculator lets the reader check it; Rome leads with a person",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "case-study",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Milan section makes a claim with no calculator",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "Header graphic",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "participate",
+      "type": "calculator",
+      "form": "interactive",
+      "shows": "Housing-affordability calculator embedded per city",
+      "anchor_timing": "after",
+      "build_size": "interactive"
+    }
+  ],
+  "patterns": [
+    "one-tool-per-section"
+  ],
+  "weaknesses": [
+    {
+      "tag": "section-without-visual",
+      "note": "Milan has a claim and no calculator",
+      "beat": 3
+    }
+  ],
+  "lesson": "Repeat one tool per section for comparability; flag sections with a claim and no visual."
+}

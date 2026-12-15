@@ -1,0 +1,246 @@
+{
+  "id": "airwars-year-of-the-shahed",
+  "status": "draft",
+  "source": {
+    "url": "https://airwars.org/shahed-year-russia-ukraine-iran",
+    "publisher": "Airwars (with Der Spiegel)",
+    "title": "A year of the Shahed",
+    "credits": "Reporting from Der Spiegel: Oliver Imhof, Alexander Epp. Visuals: Júlia Nueno, Azul De Monte. Development support: Rectangle. Editing: Joe Dyke, Emily Tripp"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/airwars/text.txt",
+      "project-files/article-reads/airwars/sheet0.jpg",
+      "project-files/article-reads/airwars/sheet1.jpg",
+      "project-files/article-reads/airwars/sheet2.jpg"
+    ],
+    "notes": "Page scrolls an inner element"
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "war",
+    "drones",
+    "Russia",
+    "Ukraine",
+    "Iran",
+    "sanctions"
+  ],
+  "reader_question": "Where do the drones come from, and what do they do?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "React",
+    "Mapbox"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "object-with-parts"
+      ],
+      "summary": "Black title screen with a line drawing of the drone and its recorded buzz",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Pseudo-missiles: open-source photos and debris",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "Pseudo-missiles"
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "1,956 launches over 12 months",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ],
+      "key_sentence": "1,956 Shaheds"
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Kyiv residents' audio testimony",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "location-movement"
+      ],
+      "summary": "Six suspected launch sites",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "mechanism",
+      "evidence": [
+        "object-with-parts"
+      ],
+      "summary": "Foreign components, one part per paragraph",
+      "visual_ids": [
+        "v8"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "Foreign Components"
+    },
+    {
+      "n": 7,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "A deepening collaboration: Iranian and Russian-made versions match",
+      "visual_ids": [
+        "v9"
+      ],
+      "key_sentence": "A deepening collaboration"
+    },
+    {
+      "n": 8,
+      "function": "outlook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "What next?",
+      "visual_ids": [],
+      "key_sentence": "What next?"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "audio",
+      "shows": "White line drawing of the drone with its recorded buzz",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Open-source photos and debris images with sources",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Launch counts, Sept 2022 to Aug 2023, labelled at peaks",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "prove",
+      "type": "embedded-tracker",
+      "form": "interactive",
+      "shows": "Airwars tracker of every reported launch",
+      "anchor_timing": "after",
+      "build_size": "interactive"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "humanise",
+      "type": "audio-clip",
+      "form": "audio",
+      "shows": "Residents' testimony with transcripts",
+      "anchor_timing": "after",
+      "build_size": "photo"
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "Six suspected launch sites",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "built_with": "Mapbox"
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "prove",
+      "type": "satellite-image",
+      "form": "static",
+      "shows": "Satellite image of a site in Crimea",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "data_source": "Maxar"
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "explain",
+      "type": "exploded-diagram",
+      "form": "scroll-driven",
+      "shows": "Exploded line drawing; each part (engine, GNSS antenna, warhead, pitot tube, wings, aileron servo) lights up as its paragraph names the maker",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v9",
+      "beat": 7,
+      "role": "prove",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Iranian and Russian-made versions side by side",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "sound-of-the-subject",
+    "one-part-per-paragraph",
+    "mark-up-the-evidence"
+  ],
+  "weaknesses": [
+    {
+      "tag": "embed-keeps-foreign-header",
+      "note": "The embedded launch tracker keeps its own site header",
+      "beat": 3
+    }
+  ],
+  "lesson": "For a weapon or machine story, use an exploded diagram and light one part per paragraph. Pair pattern evidence with first-person audio, and use photo pairs when the claim is 'these are the same thing'."
+}

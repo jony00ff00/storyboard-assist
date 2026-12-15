@@ -1,0 +1,130 @@
+{
+  "id": "propublica-denied-abortion",
+  "status": "draft",
+  "source": {
+    "url": "https://projects.propublica.org/the-year-after-a-denied-abortion/",
+    "publisher": "ProPublica",
+    "title": "The year after a denied abortion"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text, captions and image file names"
+  },
+  "archetype": {
+    "main": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "abortion",
+    "health policy",
+    "family",
+    "Tennessee",
+    "social safety net"
+  ],
+  "reader_question": "What happens to a family in the year after an abortion is denied?",
+  "format": "photo-documentary",
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Opening grid of documentary photos",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Tennessee abortion law",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "human",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Four chapters follow the family: NICU, work, bills, court, arrest, birthday",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 4,
+      "function": "policy",
+      "evidence": [
+        "policy-at-moment"
+      ],
+      "summary": "Safety Net explainers on parental leave, child care, early intervention and government assistance, placed where each gap hits the family",
+      "visual_ids": [],
+      "device": "explainer-box"
+    },
+    {
+      "n": 5,
+      "function": "return",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Quiet images after the climaxes slow the pace toward the end",
+      "visual_ids": [
+        "v3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "About nine documentary photos",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "step-diagram",
+      "form": "static",
+      "shows": "Tennessee abortion-law graphic",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Dozens of candid photos matched to text beats (bills after debt, mugshot after arrest), with separate mobile and desktop crops",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "photo-per-beat",
+    "explainer-box-at-impact",
+    "per-device-crops"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-running-tally",
+      "note": "Debt rising toward $40,000 and lost benefits appear only in text",
+      "beat": 3
+    }
+  ],
+  "lesson": "One family over time can carry a policy story without charts. Insert explainer boxes where the policy touches the person, and plan separate mobile and desktop crops."
+}

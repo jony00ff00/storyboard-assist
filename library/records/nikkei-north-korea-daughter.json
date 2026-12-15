@@ -1,0 +1,238 @@
+{
+  "id": "nikkei-north-korea-daughter",
+  "status": "draft",
+  "source": {
+    "url": "https://asia.nikkei.com/static/vdata/infographics/north-korean-daughter/",
+    "publisher": "Nikkei Asia",
+    "title": "AI analytics of more than 14,000 hours of footage highlights elevation of Kim Jong Un's daughter",
+    "published": "2025-11-25"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/nikkei/text.txt",
+      "project-files/article-reads/nikkei/sheet0.jpg",
+      "project-files/article-reads/nikkei/sheet1.jpg",
+      "project-files/article-reads/nikkei/sheet2.jpg"
+    ]
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation"
+  },
+  "subject_tags": [
+    "North Korea",
+    "succession",
+    "propaganda",
+    "AI analysis",
+    "video"
+  ],
+  "reader_question": "Is Kim Ju Ae being positioned as heir, and what does the footage show?",
+  "format": "scrollytelling",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Mosaic of state-TV stills with face-recognition boxes",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "Days per month on TV for the daughter, her father and her mother, from 14,115 hours of footage",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "The rising number of days Kim Ju Ae has appeared on KCTV"
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Annotated clips: who stands behind whom, who kneels",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence",
+        "date-sequence"
+      ],
+      "summary": "The same propaganda song, before and after",
+      "visual_ids": [
+        "v4"
+      ],
+      "key_sentence": "The daughter began appearing in the video of the same song"
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "Her 41 public events by year and type (25 military)",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "context",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Women seen with her, and her outfits over time",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Party-newspaper front pages and the words used for her",
+      "visual_ids": [
+        "v8"
+      ]
+    },
+    {
+      "n": 8,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Experts on both sides of the succession question",
+      "visual_ids": [
+        "v9"
+      ]
+    },
+    {
+      "n": 9,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Methodology box and a separate 'How we made it' piece",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "thumbnail-grid",
+      "form": "static",
+      "shows": "State-TV stills with blue face-recognition boxes labelled 'Daughter'",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "data_source": "Korean Central Television via KCNAWatch.org"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Days per month on TV, by person",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "data_source": "AI facial recognition over 14,115 hours of KCTV footage"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "video",
+      "shows": "Annotated clips",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Frames aired 31 Oct 2022 and 7 Mar 2025",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "static",
+      "shows": "Grid of 41 events by year, colour-coded by type",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v6",
+      "beat": 6,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Profile cards of four women seen with her",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v7",
+      "beat": 6,
+      "role": "prove",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Line-up of her outfits, 2022 to 2025",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v8",
+      "beat": 7,
+      "role": "prove",
+      "type": "annotated-document",
+      "form": "static",
+      "shows": "Front pages with magnified circles on 'loved child', 'respected child' and 'guide'",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v9",
+      "beat": 8,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Interview portraits",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "mark-up-the-evidence"
+  ],
+  "weaknesses": [],
+  "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box."
+}

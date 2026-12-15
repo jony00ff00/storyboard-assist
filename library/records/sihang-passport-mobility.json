@@ -1,0 +1,138 @@
+{
+  "id": "sihang-passport-mobility",
+  "status": "draft",
+  "source": {
+    "url": "https://www.sihangdataviz.com/Passport_Project/index.html",
+    "publisher": "Sihang Sun",
+    "title": "Who opens the door for whom? A visual essay on passport mobility in Asia",
+    "credits": "Sihang Sun"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/sihang/text.txt",
+      "project-files/article-reads/sihang/sheet0.jpg",
+      "project-files/article-reads/sihang/sheet1.jpg",
+      "project-files/article-reads/sihang/sheet2.jpg"
+    ]
+  },
+  "archetype": {
+    "main": "participatory-model"
+  },
+  "subject_tags": [
+    "travel",
+    "visas",
+    "Asia",
+    "geopolitics",
+    "relationships"
+  ],
+  "reader_question": "Is visa-free access mutual, and who opens the door for whom?",
+  "format": "data-essay",
+  "build_stack": [
+    "Svelte"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Four questions and a strip of passport covers",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "And who opens the door for whom in Asia?"
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "The radial chart is taught one encoding at a time: red dot for access out, yellow for access in",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "relationships"
+      ],
+      "summary": "Extreme cases on the same chart: Japan 43 out, Pakistan 6 out, Maldives 49 in vs 28 out",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Inner ring recoloured by sub-region, GDP per capita, religion and political system, with Vietnam, South Korea and Israel as examples",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 5,
+      "function": "participation",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Free exploration with hover and sort",
+      "visual_ids": [
+        "v3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Strip of passport covers",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "radial-chart",
+      "form": "scroll-driven",
+      "shows": "51 Asian countries around a circle with curved visa-free links",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "data_source": "Henley Passport Index, June 2025",
+      "built_with": "Svelte, SVG"
+    },
+    {
+      "id": "v3",
+      "beat": 5,
+      "role": "participate",
+      "type": "radial-chart",
+      "form": "interactive",
+      "shows": "Explore mode with hover and a sort-by menu",
+      "anchor_timing": "after",
+      "build_size": "interactive"
+    }
+  ],
+  "patterns": [
+    "teach-chart-then-hand-over"
+  ],
+  "weaknesses": [],
+  "lesson": "For many-to-many relationship data, teach one chart step by step, recolour it for each explanation, use extreme cases as guided examples, then hand it to the reader."
+}

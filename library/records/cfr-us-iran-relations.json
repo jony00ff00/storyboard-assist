@@ -1,0 +1,114 @@
+{
+  "id": "cfr-us-iran-relations",
+  "status": "draft",
+  "source": {
+    "url": "https://www.cfr.org/articles/us-relations-iran",
+    "publisher": "Council on Foreign Relations",
+    "title": "US relations with Iran"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text and captions"
+  },
+  "archetype": {
+    "main": "chronology-reference"
+  },
+  "subject_tags": [
+    "foreign policy",
+    "Iran",
+    "United States",
+    "history"
+  ],
+  "reader_question": "What happened between the US and Iran, in what order?",
+  "format": "timeline",
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Introduction to the relationship",
+      "visual_ids": []
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "date-sequence"
+      ],
+      "summary": "About 45 dated entries from 1953 onward",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Operation Midnight Hammer explained",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "outlook",
+      "evidence": [
+        "date-sequence"
+      ],
+      "summary": "Latest event",
+      "visual_ids": [
+        "v3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "scene",
+      "type": "archive-photo",
+      "form": "static",
+      "shows": "Archival or wire photo for each entry, with captions naming people and places",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "explain",
+      "type": "step-diagram",
+      "form": "static",
+      "shows": "Infographic of Operation Midnight Hammer",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v3",
+      "beat": 4,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Video still for the latest event",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "card-per-event"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "note": "No summary visual of the whole arc, such as phase bands",
+      "beat": 2
+    }
+  ],
+  "lesson": "For chronology, a consistent card per event works; add a summary of the whole arc to orient the reader."
+}

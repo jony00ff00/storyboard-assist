@@ -1,0 +1,156 @@
+{
+  "id": "conversation-beautiful-buildings",
+  "status": "draft",
+  "source": {
+    "url": "https://stories.theconversation.com/the-science-of-beautiful-buildings/",
+    "publisher": "The Conversation",
+    "title": "The science of beautiful buildings"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text and captions"
+  },
+  "archetype": {
+    "main": "concept-science-explainer"
+  },
+  "subject_tags": [
+    "architecture",
+    "psychology",
+    "aesthetics",
+    "cities"
+  ],
+  "reader_question": "Why do some buildings feel beautiful?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Shorthand"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Sydney Opera House as the opening example",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Eye-tracking shows what people look at",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "The Berlyne curve: arousal vs pleasure",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Each building placed on the curve in turn",
+      "visual_ids": [
+        "v4",
+        "v5"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 5,
+      "function": "outlook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "What it means for streets",
+      "visual_ids": [
+        "v6"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Hero photo of the Sydney Opera House",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Eye-tracking image",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "static",
+      "shows": "Berlyne curve, arousal vs pleasure",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Scroll graphic placing each building on the curve",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Photos of each building",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Street photos",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "framework-spine"
+  ],
+  "weaknesses": [],
+  "lesson": "Introduce the framework visual once, then reuse it as the spine for every example."
+}

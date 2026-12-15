@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "tokens": {
+    "color": {
+      "text": {
+        "$type": "color",
+        "$description": "Body and label text",
+        "status": "undecided",
+        "fallback": "#1F1F1F"
+      },
+      "text-muted": {
+        "$type": "color",
+        "$description": "Secondary labels, sources, credits",
+        "status": "undecided",
+        "fallback": "#6B6B6B"
+      },
+      "background": {
+        "$type": "color",
+        "$description": "Page and chart background",
+        "status": "undecided",
+        "fallback": "#FFFFFF"
+      },
+      "gridline": {
+        "$type": "color",
+        "$description": "Chart gridlines",
+        "status": "undecided",
+        "fallback": "#E3E3E3"
+      },
+      "axis": {
+        "$type": "color",
+        "$description": "Axis lines and ticks",
+        "status": "undecided",
+        "fallback": "#9A9A9A"
+      },
+      "highlight": {
+        "$type": "color",
+        "$description": "The one accent that marks what the reader should notice",
+        "status": "undecided",
+        "fallback": "#D9480F"
+      },
+      "annotation": {
+        "$type": "color",
+        "$description": "Annotation text and leader lines",
+        "status": "undecided",
+        "fallback": "#1F1F1F"
+      },
+      "categorical": {
+        "$type": "colorList",
+        "$description": "Colours for unordered categories, in order of use",
+        "status": "undecided",
+        "fallback": [
+          "#4E79A7",
+          "#F28E2B",
+          "#59A14F",
+          "#B07AA1",
+          "#9C755F",
+          "#BAB0AC"
+        ]
+      },
+      "sequential": {
+        "$type": "colorList",
+        "$description": "Low to high for one measure",
+        "status": "undecided",
+        "fallback": [
+          "#F1F1F1",
+          "#BDBDBD",
+          "#737373",
+          "#252525"
+        ]
+      },
+      "diverging": {
+        "$type": "colorList",
+        "$description": "Below, at and above a midpoint",
+        "status": "undecided",
+        "fallback": [
+          "#2166AC",
+          "#F7F7F7",
+          "#B2182B"
+        ]
+      }
+    },
+    "type": {
+      "family-headline": {
+        "$type": "fontFamily",
+        "$description": "Headlines and chart titles",
+        "status": "undecided",
+        "fallback": "system-ui, sans-serif"
+      },
+      "family-body": {
+        "$type": "fontFamily",
+        "$description": "Article body text",
+        "status": "undecided",
+        "fallback": "Georgia, serif"
+      },
+      "family-chart": {
+        "$type": "fontFamily",
+        "$description": "Chart labels, legends, annotations",
+        "status": "undecided",
+        "fallback": "system-ui, sans-serif"
+      },
+      "size-chart-title": {
+        "$type": "dimension",
+        "$description": "Chart title",
+        "status": "undecided",
+        "fallback": "18px"
+      },
+      "size-chart-label": {
+        "$type": "dimension",
+        "$description": "Axis and data labels",
+        "status": "undecided",
+        "fallback": "13px"
+      },
+      "size-caption": {
+        "$type": "dimension",
+        "$description": "Captions and source lines",
+        "status": "undecided",
+        "fallback": "13px"
+      },
+      "weight-emphasis": {
+        "$type": "fontWeight",
+        "$description": "Bold weight for titles and highlighted labels",
+        "status": "undecided",
+        "fallback": 600
+      }
+    },
+    "chart": {
+      "gridlines": {
+        "$type": "text",
+        "$description": "Which gridlines charts draw",
+        "status": "undecided",
+        "fallback": "horizontal only"
+      },
+      "axis-label-position": {
+        "$type": "text",
+        "$description": "Where axis titles sit",
+        "status": "undecided",
+        "fallback": "top-left of the axis"
+      },
+      "legend": {
+        "$type": "text",
+        "$description": "Legend style",
+        "status": "undecided",
+        "fallback": "direct labels; legend only when labels collide"
+      },
+      "source-line": {
+        "$type": "text",
+        "$description": "Format of the source line under every chart",
+        "status": "undecided",
+        "fallback": "Source: {source}"
+      },
+      "annotation-style": {
+        "$type": "text",
+        "$description": "How events and key values are called out",
+        "status": "undecided",
+        "fallback": "short label with a thin leader line"
+      }
+    },
+    "map": {
+      "land": {
+        "$type": "color",
+        "$description": "Land fill",
+        "status": "undecided",
+        "fallback": "#F2F0EB"
+      },
+      "water": {
+        "$type": "color",
+        "$description": "Water fill",
+        "status": "undecided",
+        "fallback": "#DCE6EE"
+      },
+      "boundary": {
+        "$type": "color",
+        "$description": "Administrative boundaries",
+        "status": "undecided",
+        "fallback": "#B5B5B5"
+      },
+      "place-label": {
+        "$type": "text",
+        "$description": "Place-name style",
+        "status": "undecided",
+        "fallback": "sans-serif, sentence case"
+      }
+    },
+    "photo": {
+      "portrait-treatment": {
+        "$type": "text",
+        "$description": "How portraits are cropped and treated",
+        "status": "undecided",
+        "fallback": "full colour, rectangular crop"
+      },
+      "crops": {
+        "$type": "text",
+        "$description": "Default crops per device",
+        "status": "undecided",
+        "fallback": "4:5 mobile, 3:2 desktop"
+      }
+    },
+    "caption": {
+      "format": {
+        "$type": "text",
+        "$description": "Caption and credit order",
+        "status": "undecided",
+        "fallback": "{caption}. {credit}"
+      },
+      "credit": {
+        "$type": "text",
+        "$description": "Credit wording",
+        "status": "undecided",
+        "fallback": "Photo: {name}/{agency}"
+      }
+    },
+    "sketch": {
+      "stroke": {
+        "$type": "dimension",
+        "$description": "Line weight for rough sketches",
+        "status": "undecided",
+        "fallback": "1.5px"
+      },
+      "roughness": {
+        "$type": "number",
+        "$description": "How hand-drawn sketches look; higher is rougher",
+        "status": "undecided",
+        "fallback": 1.2
+      },
+      "spacing": {
+        "$type": "dimension",
+        "$description": "Base spacing unit in sketches",
+        "status": "undecided",
+        "fallback": "8px"
+      }
+    }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-15",
+      "token": "*",
+      "change": "Created with neutral fallbacks; every token undecided until the house style is added"
+    }
+  ]
+}

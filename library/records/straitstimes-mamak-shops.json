@@ -1,0 +1,210 @@
+{
+  "id": "straitstimes-mamak-shops",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html",
+    "publisher": "The Straits Times",
+    "title": "More than a convenience store: disappearing mamak shops",
+    "published": "2025-09"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/stmamak/text.txt",
+      "project-files/article-reads/stmamak/sheet0.jpg",
+      "project-files/article-reads/stmamak/sheet1.jpg",
+      "project-files/article-reads/stmamak/sheet2.jpg"
+    ]
+  },
+  "archetype": {
+    "main": "character-place-feature"
+  },
+  "subject_tags": [
+    "retail",
+    "heritage",
+    "Singapore",
+    "community",
+    "small business"
+  ],
+  "reader_question": "Why are traditional provision shops disappearing, and what do we lose?",
+  "format": "scrollytelling",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "reader-memory"
+      ],
+      "summary": "Asks which nostalgic items the reader remembers",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "Which of these items do you remember?"
+    },
+    {
+      "n": 2,
+      "function": "human",
+      "evidence": [
+        "narrative",
+        "object-with-parts"
+      ],
+      "summary": "Hoe Peng Kiosk becomes a 3D model and the camera walks through it, one object per caption, ending on Mr Ong",
+      "visual_ids": [
+        "v2",
+        "v3"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Shops as community hubs",
+      "visual_ids": [
+        "v4"
+      ],
+      "key_sentence": "More than grocery stores, they were community hubs"
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Decline from about 3,000 shops in the 1980s to about 250 today, then zoom to named estates",
+      "visual_ids": [
+        "v5"
+      ],
+      "key_sentence": "Why are traditional provision shops disappearing?"
+    },
+    {
+      "n": 5,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "What traditional shops sell vs modern minimarts",
+      "visual_ids": [
+        "v6"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "case-study",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Three owner profiles: Shunfu, Pulau Ubin and a shop that closed",
+      "visual_ids": [
+        "v7"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "return",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Archive photos from 1980 and 1984",
+      "visual_ids": [
+        "v8"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "participate",
+      "type": "cut-out",
+      "form": "static",
+      "shows": "Cut-out photos of nostalgic objects (Milo tin, magazines, gachapon machine, biscuit tins)",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "scene",
+      "type": "3d-model",
+      "form": "scroll-driven",
+      "shows": "Photo of the kiosk turning into a voxel 3D model, walked through by a scroll-scrubbed video, ending on a voxel Mr Ong and a cut-away",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "static_fallback": false
+    },
+    {
+      "id": "v3",
+      "beat": 2,
+      "role": "prove",
+      "type": "photo",
+      "form": "static",
+      "shows": "Framed photos of the real fridges, eggs, biscuit tins and sweets beside each caption",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "humanise",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Polaroid-style photo stacks with handwritten tags",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "prove",
+      "type": "dot-map",
+      "form": "scroll-driven",
+      "shows": "About 3,000 teal dots becoming about 250 red ones, then zooming to estates",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "data_source": "Geocoded ACRA records"
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "explain",
+      "type": "icon-grid",
+      "form": "static",
+      "shows": "What traditional shops and modern minimarts sell",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v7",
+      "beat": 6,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Owner and shop photos",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v8",
+      "beat": 7,
+      "role": "scene",
+      "type": "archive-photo",
+      "form": "static",
+      "shows": "Archive photos from 1980 and 1984",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "recognition-opener",
+    "then-and-now"
+  ],
+  "weaknesses": [],
+  "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure."
+}

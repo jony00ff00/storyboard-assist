@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jony00ff00/storyboard-assist/schema/reference-record.schema.json",
+  "title": "Reference article record",
+  "description": "One annotated reference article in the storyboard-assist library: article level, beats in reading order, visuals, and lessons. Field lists follow the plan doc, section 'Inputs needed from each reference article'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "source", "capture", "archetype", "subject_tags", "reader_question", "format", "variation_model", "beats", "visuals", "patterns", "weaknesses", "lesson"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Slug; also the file name without .json" },
+    "status": {
+      "enum": ["draft", "reviewed", "verified"],
+      "description": "draft = filled by Claude, not yet checked by a person; reviewed = a person checked it against the captures; verified = checked against the live page"
+    },
+    "house_example": { "type": "boolean", "default": false, "description": "True for the newsroom's own past stories; these are shown ahead of outside examples" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "publisher", "title"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "publisher": { "type": "string" },
+        "title": { "type": "string" },
+        "published": { "type": "string", "description": "ISO date, or year-month / year when only that is known" },
+        "language": { "type": "string", "default": "en" },
+        "credits": { "type": "string" }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "confidence"],
+      "properties": {
+        "method": { "enum": ["headless-chrome", "page-text", "upload"], "description": "headless-chrome = scrolled screenshots + HTML; page-text = text, markup, captions and file names only; upload = PDF or screenshots supplied by a person" },
+        "captured": { "type": "string", "description": "ISO date of capture" },
+        "confidence": { "enum": ["high", "medium"] },
+        "files": { "type": "array", "items": { "type": "string" }, "description": "Paths to raw captures (text, contact sheets, HTML)" },
+        "notes": { "type": "string" }
+      }
+    },
+    "archetype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["main"],
+      "properties": {
+        "main": { "$ref": "#/$defs/archetype" },
+        "secondary": { "$ref": "#/$defs/archetype" }
+      }
+    },
+    "subject_tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "reader_question": { "type": "string", "description": "The question the piece answers for the reader" },
+    "format": { "$ref": "#/$defs/format" },
+    "build_stack": { "type": "array", "items": { "type": "string" }, "description": "Tools or libraries seen in the page code or credits" },
+    "variation_model": { "enum": ["A", "B", "C"], "description": "Which storyboard variation this piece best models: A keep as written, B re-sequence, C rebuild around a visual" },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "description": "Runs of one to four paragraphs that do one job, in reading order",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "function", "evidence", "summary", "visual_ids"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "position_pct": { "type": "number", "minimum": 0, "maximum": 100, "description": "Share of the way through the piece; only when measured" },
+          "function": { "$ref": "#/$defs/beat_function" },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence_type" }, "minItems": 1 },
+          "summary": { "type": "string" },
+          "key_sentence": { "type": "string", "description": "The anchor claim, quoted from the page" },
+          "word_count": { "type": "integer", "minimum": 0 },
+          "visual_ids": { "type": "array", "items": { "type": "string" } },
+          "device": { "$ref": "#/$defs/device" }
+        }
+      }
+    },
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "beat", "role", "type", "form", "shows", "anchor_timing", "build_size"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^v[0-9]+$" },
+          "beat": { "type": "integer", "minimum": 1 },
+          "role": { "$ref": "#/$defs/role" },
+          "type": { "$ref": "#/$defs/visual_type" },
+          "form": { "$ref": "#/$defs/form" },
+          "shows": { "type": "string" },
+          "anchor_sentence": { "type": "string", "description": "The sentence the visual supports, quoted" },
+          "anchor_timing": { "enum": ["before", "at", "after", "standalone"], "description": "Where the visual sits relative to the claim it supports" },
+          "data_source": { "type": "string" },
+          "built_with": { "type": "string" },
+          "annotation_style": { "type": "string" },
+          "build_size": { "enum": ["photo", "simple-chart", "custom-graphic", "interactive"], "description": "Background for the later graphics-desk discussion; never used to filter storyboards" },
+          "static_fallback": { "type": "boolean" },
+          "screenshot": { "type": "string", "description": "Path to a cropped screenshot of this visual" }
+        }
+      }
+    },
+    "patterns": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "note"],
+        "properties": {
+          "tag": { "$ref": "#/$defs/weakness" },
+          "beat": { "type": "integer", "minimum": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "lesson": { "type": "string", "description": "What the storyboarding tool should learn from this piece" }
+  },
+  "$defs": {
+    "archetype": {
+      "enum": [
+        "human-impact-investigation",
+        "economic-technical-explainer",
+        "concept-science-explainer",
+        "participatory-model",
+        "chronology-reference",
+        "character-place-feature",
+        "visual-forensic-investigation"
+      ]
+    },
+    "format": {
+      "enum": ["scrollytelling", "longform", "photo-documentary", "data-essay", "interactive-tool", "series-hub", "timeline", "news-feature", "explainer-qa"]
+    },
+    "role": { "enum": ["scene", "humanise", "explain", "prove", "participate"] },
+    "beat_function": {
+      "enum": ["hook", "context", "mechanism", "proof", "human", "case-study", "policy", "participation", "turning-point", "outlook", "return", "method"]
+    },
+    "evidence_type": {
+      "enum": [
+        "narrative",
+        "number",
+        "location-movement",
+        "process",
+        "person-speaking",
+        "date-sequence",
+        "scenario",
+        "background",
+        "policy-at-moment",
+        "image-as-evidence",
+        "object-with-parts",
+        "relationships",
+        "reader-memory",
+        "own-measurement"
+      ]
+    },
+    "device": { "enum": ["scroll-step", "chapter-break", "click-to-reveal", "tooltip", "explainer-box", "pull-quote", "choose-your-path"] },
+    "form": { "enum": ["static", "scroll-driven", "interactive", "video", "audio", "animation"] },
+    "visual_type": {
+      "enum": [
+        "photo",
+        "photo-grid",
+        "photo-pair",
+        "archive-photo",
+        "portrait",
+        "cut-out",
+        "illustration",
+        "analogy-illustration",
+        "line-chart",
+        "bar-chart",
+        "strip-plot",
+        "radial-chart",
+        "framework-chart",
+        "icon-grid",
+        "thumbnail-grid",
+        "map",
+        "animated-map",
+        "dot-map",
+        "satellite-image",
+        "globe",
+        "timeline",
+        "step-diagram",
+        "scale-ladder",
+        "exploded-diagram",
+        "3d-model",
+        "annotated-still",
+        "annotated-document",
+        "quote-card",
+        "fact-box",
+        "calculator",
+        "simulator",
+        "builder-game",
+        "embedded-tracker",
+        "video-clip",
+        "audio-clip",
+        "title-graphic",
+        "teaser-cards"
+      ]
+    },
+    "pattern": {
+      "enum": [
+        "human-sandwich",
+        "bookend",
+        "zoom-ladder",
+        "teach-chart-then-hand-over",
+        "mark-up-the-evidence",
+        "recognition-opener",
+        "one-part-per-paragraph",
+        "framework-spine",
+        "explainer-box-at-impact",
+        "feedback-does-the-reporting",
+        "analogy-before-abstraction",
+        "question-headings",
+        "same-kit-per-case",
+        "system-then-individuals",
+        "assumption-as-control",
+        "then-and-now",
+        "one-tool-per-section",
+        "optional-depth",
+        "sound-of-the-subject",
+        "photo-per-beat",
+        "per-device-crops",
+        "card-per-event"
+      ]
+    },
+    "weakness": {
+      "enum": [
+        "numeric-claim-no-visual",
+        "decorative-image",
+        "repeated-image",
+        "chart-misses-quoted-figure",
+        "no-overview",
+        "no-running-tally",
+        "no-fallback",
+        "embed-keeps-foreign-header",
+        "section-without-visual"
+      ]
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "straitstimes-light-pollution",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html",
+    "publisher": "The Straits Times",
+    "title": "Light pollution in Singapore",
+    "published": "2026-12",
+    "credits": "Angeline Lee, Charlotte Tan, Irene Ang and Shannon Teoh"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/stlight/text.txt",
+      "project-files/article-reads/stlight/sheet0.jpg",
+      "project-files/article-reads/stlight/sheet1.jpg",
+      "project-files/article-reads/stlight/sheet2.jpg"
+    ]
+  },
+  "archetype": {
+    "main": "concept-science-explainer",
+    "secondary": "character-place-feature"
+  },
+  "subject_tags": [
+    "light pollution",
+    "environment",
+    "Singapore",
+    "night sky",
+    "wildlife"
+  ],
+  "reader_question": "Why is Singapore so bright, and what does it cost?",
+  "format": "scrollytelling",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "The sky as it would look under dark skies, dissolving into the real orange sky",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "These constellations shine above us in Singapore's night sky."
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "What Singapore loses to the light: people and wildlife",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "What Singapore loses to the light"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "location-movement",
+        "date-sequence"
+      ],
+      "summary": "Night lights on Earth in 2012, 2016 and 2025, zooming to Singapore",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "This is what the Earth looked like at night in 2012."
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "location-movement",
+        "number"
+      ],
+      "summary": "Why Singapore is so bright, at a closer scale: the island, its brightest districts, and photos from space",
+      "visual_ids": [
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "key_sentence": "Why is Singapore so bright? Let's take a closer look."
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "own-measurement",
+        "person-speaking"
+      ],
+      "summary": "Reporters' own ground survey at Marina Bay at 10.33pm, with experts on the satellite data",
+      "visual_ids": [
+        "v7"
+      ],
+      "key_sentence": "From our observation, Singapore's nights are flooded with light."
+    },
+    {
+      "n": 6,
+      "function": "policy",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Fixes shown on one scene, one change per paragraph",
+      "visual_ids": [
+        "v8"
+      ],
+      "key_sentence": "Are there ways to save the night from the encroaching bright lights?"
+    },
+    {
+      "n": 7,
+      "function": "return",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Closes on the same star dome",
+      "visual_ids": [
+        "v1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "All-sky star map of Singapore's sky dissolving into a fisheye time-lapse of the real sky",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Photos of the F1 circuit, turtle hatchlings and fireflies",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "globe",
+      "form": "scroll-driven",
+      "shows": "3D globe of night lights rotating and zooming to Singapore",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "data_source": "VIIRS"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "satellite-image",
+      "form": "static",
+      "shows": "Satellite image of the island",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "prove",
+      "type": "map",
+      "form": "static",
+      "shows": "Hexbin brightness map picking out Changi Airport and Marina Bay",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "data_source": "NUS Urban Analytics Lab"
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "prove",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "ISS photos, 2016 and 2024",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Fisheye survey of Marina Bay with labelled light sources (street lamp, bench lights, construction lights, building lights) and sky-meter and lux readings",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "explain",
+      "type": "3d-model",
+      "form": "scroll-driven",
+      "shows": "Pavilion scene that changes with each fix (shielded downward lamp, warmer LED)",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    }
+  ],
+  "patterns": [
+    "bookend",
+    "zoom-ladder",
+    "one-part-per-paragraph"
+  ],
+  "weaknesses": [],
+  "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof."
+}

@@ -1,0 +1,187 @@
+{
+  "id": "hcn-rural-power",
+  "status": "draft",
+  "source": {
+    "url": "https://www.hcn.org/issues/57-11/for-rural-californians-unreliable-power-has-become-the-norm/",
+    "publisher": "High Country News",
+    "title": "For rural Californians, unreliable power has become the norm",
+    "published": "2025"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text, scrollytelling steps and chart labels"
+  },
+  "archetype": {
+    "main": "human-impact-investigation",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "energy",
+    "wildfire",
+    "utilities",
+    "rural",
+    "California"
+  ],
+  "reader_question": "Who is hurt, and how widely?",
+  "format": "scrollytelling",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative",
+        "person-speaking"
+      ],
+      "summary": "A camp owner's outage story opens the piece",
+      "visual_ids": [
+        "v1",
+        "v2"
+      ],
+      "device": "pull-quote"
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "How the utility's wildfire safety settings cut power to rural circuits",
+      "visual_ids": []
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "location-movement"
+      ],
+      "summary": "Scrollytelling map of PG&E circuits shows where the outages fall",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "Weekly outage counts over time, annotated with the story's events",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "A second resident's experience",
+      "visual_ids": [
+        "v5"
+      ],
+      "device": "pull-quote"
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Rural and urban circuits compared on restoration time and medical dependence",
+      "visual_ids": [
+        "v6"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "policy",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Policy context and what comes next",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Hero photo",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 1,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Pull quote from the camp owner, repeated through the piece",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "PG&E circuits stepped through in 15 scroll steps, some left blank to build suspense",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "built_with": "MapTiler / OpenStreetMap"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Weekly outages with annotated events",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "data_source": "PG&E outage records",
+      "annotation_style": "Story events labelled on the line"
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Documentary photos of residents",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v6",
+      "beat": 6,
+      "role": "prove",
+      "type": "strip-plot",
+      "form": "static",
+      "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    }
+  ],
+  "patterns": [
+    "human-sandwich"
+  ],
+  "weaknesses": [
+    {
+      "tag": "chart-misses-quoted-figure",
+      "note": "The text cites a 600% gap that the per-circuit strip plots do not show directly",
+      "beat": 6
+    }
+  ],
+  "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events."
+}

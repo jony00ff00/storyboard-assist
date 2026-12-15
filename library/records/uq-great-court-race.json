@@ -1,0 +1,148 @@
+{
+  "id": "uq-great-court-race",
+  "status": "draft",
+  "source": {
+    "url": "https://news.uq.edu.au/2025-04-16-chasing-history-celebrating-40-years-great-court-race",
+    "publisher": "University of Queensland",
+    "title": "Chasing history: celebrating 40 years of the Great Court Race",
+    "published": "2025-04-16"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text and captions"
+  },
+  "archetype": {
+    "main": "character-place-feature",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "sport",
+    "university",
+    "heritage",
+    "anniversary"
+  ],
+  "reader_question": "Why does this race matter, 40 years on?",
+  "format": "news-feature",
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "A champion introduces the race",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "date-sequence"
+      ],
+      "summary": "The race's history",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Interview with the race caller",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "The 2018 near dead heat",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "return",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Film of the race",
+      "visual_ids": [
+        "v5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Champion photo",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "scene",
+      "type": "archive-photo",
+      "form": "static",
+      "shows": "1988 archive trophy photo",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Caller interview photo",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "photo",
+      "form": "static",
+      "shows": "2018 photo finish",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Embedded film clip",
+      "anchor_timing": "standalone",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "then-and-now"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "note": "Record times have no chart and the route has no map"
+    }
+  ],
+  "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves."
+}

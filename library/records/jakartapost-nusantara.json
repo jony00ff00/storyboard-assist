@@ -1,0 +1,197 @@
+{
+  "id": "jakartapost-nusantara",
+  "status": "draft",
+  "source": {
+    "url": "https://www.thejakartapost.com/longform/2024/01/08/legacy-landscapes-and-lives-the-tales-of-nusantara",
+    "publisher": "The Jakarta Post",
+    "title": "Legacy, landscapes, and lives: The tales of Nusantara",
+    "published": "2024-01-08"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text and captions"
+  },
+  "archetype": {
+    "main": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "new capital",
+    "indigenous communities",
+    "Indonesia",
+    "development"
+  ],
+  "reader_question": "What does the new capital mean for the people already there?",
+  "format": "longform",
+  "variation_model": "B",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Cover image and embedded opener",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Reader chooses a path: Legacy, Lives or Landscape",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "choose-your-path"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "location-movement"
+      ],
+      "summary": "The site from above",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Residents' voices",
+      "visual_ids": [
+        "v4",
+        "v5"
+      ],
+      "device": "pull-quote"
+    },
+    {
+      "n": 5,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Cultural explainer on the Balik community",
+      "visual_ids": [
+        "v6"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 6,
+      "function": "case-study",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Local businesses",
+      "visual_ids": [
+        "v7"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Construction progress, with a heading but no visible chart",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Cover image and iframe embed",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "participate",
+      "type": "teaser-cards",
+      "form": "interactive",
+      "shows": "Choose-your-story panel",
+      "anchor_timing": "standalone",
+      "build_size": "interactive"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "scene",
+      "type": "satellite-image",
+      "form": "static",
+      "shows": "Aerial site photo with inset",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Pull-quote card",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Captioned portraits",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "explain",
+      "type": "fact-box",
+      "form": "interactive",
+      "shows": "Click-to-reveal explainer on the Balik community",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v7",
+      "beat": 6,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Business photos",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    }
+  ],
+  "patterns": [
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "repeated-image",
+      "note": "Some portraits and the homestay image are reused",
+      "beat": 4
+    },
+    {
+      "tag": "section-without-visual",
+      "note": "Construction-progress section has a heading but no chart",
+      "beat": 7
+    }
+  ],
+  "lesson": "Chaptered, reader-chosen paths suit stories with several stakeholders. Optional depth keeps context out of the main flow."
+}

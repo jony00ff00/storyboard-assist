@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jony00ff00/storyboard-assist/schema/design-tokens.schema.json",
+  "title": "House design tokens",
+  "description": "The newsroom's graphic style as tokens. Every token has a status; sketches use the fallback value until a token is decided.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "tokens"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "tokens": {
+      "type": "object",
+      "description": "Token groups (color, type, chart, map, photo, caption, sketch); each holds tokens or nested groups",
+      "additionalProperties": { "$ref": "#/$defs/group" }
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "token", "change"],
+        "properties": {
+          "date": { "type": "string" },
+          "token": { "type": "string", "description": "Dotted path, e.g. color.highlight" },
+          "change": { "type": "string" },
+          "by": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [{ "$ref": "#/$defs/token" }, { "$ref": "#/$defs/group" }]
+      }
+    },
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$type", "status", "fallback"],
+      "properties": {
+        "$type": { "enum": ["color", "colorList", "fontFamily", "fontWeight", "dimension", "number", "strokeStyle", "text"] },
+        "$description": { "type": "string" },
+        "status": { "enum": ["undecided", "proposed", "decided"] },
+        "value": { "description": "The house value; absent while undecided" },
+        "fallback": { "description": "Neutral default the sketches use until the token is decided" },
+        "evidence": {
+          "type": "array",
+          "description": "Where a proposed value came from: style-guide pages or uploaded past artifacts",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source"],
+            "properties": {
+              "source": { "type": "string" },
+              "count": { "type": "integer", "minimum": 1 },
+              "exact": { "type": "boolean", "description": "True when read from SVG, HTML or a theme file; false when estimated from pixels" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

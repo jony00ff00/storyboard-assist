@@ -1,0 +1,29 @@
+{
+  "description": "Reference articles left out of the library because automated browsers are blocked (HTTP 403 bot check on 2026-12-15). Each joins the library as a record once a person uploads screenshots, a PDF or the page text.",
+  "articles": [
+    {
+      "id": "nyt-youtube-radical",
+      "url": "https://www.nytimes.com/interactive/2019/06/08/technology/youtube-radical.html",
+      "publisher": "The New York Times",
+      "title": "The making of a YouTube radical",
+      "likely_archetype": "character-place-feature",
+      "needs": "Screenshots or PDF of the full scroll, plus page text"
+    },
+    {
+      "id": "economist-tariff-tracker",
+      "url": "https://www.economist.com/interactive/trump-tariff-costs-tracker",
+      "publisher": "The Economist",
+      "title": "Tracking the cost of Donald Trump's tariffs",
+      "likely_archetype": "economic-technical-explainer",
+      "needs": "Screenshots or PDF of the full scroll, plus page text"
+    },
+    {
+      "id": "economist-build-a-voter",
+      "url": "https://www.economist.com/interactive/2025-british-politics/build-a-voter",
+      "publisher": "The Economist",
+      "title": "Can you build a British voter?",
+      "likely_archetype": "participatory-model",
+      "needs": "Screenshots of the selectors and both charts in a few states, plus page text"
+    }
+  ]
+}

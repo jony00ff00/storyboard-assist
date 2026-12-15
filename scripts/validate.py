@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Validate library records and design tokens against their JSON schemas.
+
+Usage: python3 scripts/validate.py
+Needs: pip install jsonschema
+Also checks things a schema cannot: file name matches id, beats numbered
+1..n in order, every visual id referenced by a beat exists, every visual
+points at a real beat, and no visual is orphaned.
+"""
+import json
+import sys
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def check_record(path, validator):
+    rec = load(path)
+    errors = [f"{e.json_path}: {e.message}" for e in validator.iter_errors(rec)]
+    if errors:
+        return errors
+    if rec["id"] != path.stem:
+        errors.append(f"id '{rec['id']}' does not match file name")
+    nums = [b["n"] for b in rec["beats"]]
+    if nums != list(range(1, len(nums) + 1)):
+        errors.append(f"beats must be numbered 1..{len(nums)} in order, got {nums}")
+    vids = [v["id"] for v in rec["visuals"]]
+    if len(vids) != len(set(vids)):
+        errors.append("duplicate visual ids")
+    referenced = {vid for b in rec["beats"] for vid in b["visual_ids"]}
+    for vid in referenced - set(vids):
+        errors.append(f"beat references unknown visual {vid}")
+    for v in rec["visuals"]:
+        if v["beat"] not in nums:
+            errors.append(f"{v['id']} points at missing beat {v['beat']}")
+        elif v["id"] not in rec["beats"][v["beat"] - 1]["visual_ids"]:
+            errors.append(f"{v['id']} is not listed in beat {v['beat']}")
+    for w in rec["weaknesses"]:
+        if "beat" in w and w["beat"] not in nums:
+            errors.append(f"weakness points at missing beat {w['beat']}")
+    return errors
+
+
+def main():
+    failed = 0
+    rec_validator = Draft202012Validator(load(ROOT / "schema/reference-record.schema.json"))
+    records = sorted((ROOT / "library/records").glob("*.json"))
+    for path in records:
+        errs = check_record(path, rec_validator)
+        if errs:
+            failed += 1
+            print(f"FAIL {path.relative_to(ROOT)}")
+            for e in errs:
+                print(f"  - {e}")
+    tok_validator = Draft202012Validator(load(ROOT / "schema/design-tokens.schema.json"))
+    tok_errors = [f"{e.json_path}: {e.message}" for e in tok_validator.iter_errors(load(ROOT / "tokens/design-tokens.json"))]
+    if tok_errors:
+        failed += 1
+        print("FAIL tokens/design-tokens.json")
+        for e in tok_errors:
+            print(f"  - {e}")
+    print(f"{len(records)} records, 1 token file checked; {failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

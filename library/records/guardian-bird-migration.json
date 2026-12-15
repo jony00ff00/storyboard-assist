@@ -1,0 +1,212 @@
+{
+  "id": "guardian-bird-migration",
+  "status": "draft",
+  "source": {
+    "url": "https://www.theguardian.com/environment/ng-interactive/2025/oct/16/bird-migration-is-changing-what-does-this-reveal-about-our-planet-visualised-aoe",
+    "publisher": "The Guardian",
+    "title": "Bird migration is changing. What does this reveal about our planet?",
+    "published": "2025-10-16",
+    "credits": "Phoebe Weston, Ana Lucía González Paz, Prina Shah and Antonio Voce"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/gbirds/text.txt",
+      "project-files/article-reads/gbirds/sheet0.jpg",
+      "project-files/article-reads/gbirds/sheet1.jpg",
+      "project-files/article-reads/gbirds/sheet2.jpg",
+      "project-files/article-reads/gbirds/sheet3.jpg"
+    ],
+    "notes": "The opening WebGL map did not render in the capture; known from its captions and controls"
+  },
+  "archetype": {
+    "main": "concept-science-explainer"
+  },
+  "subject_tags": [
+    "climate",
+    "birds",
+    "migration",
+    "GPS tracking",
+    "ecology"
+  ],
+  "reader_question": "How is climate change reshaping bird migration?",
+  "format": "scrollytelling",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "location-movement",
+        "date-sequence"
+      ],
+      "summary": "World map of 45 species' flight paths stepped month by month",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "location-movement"
+      ],
+      "summary": "Vegetation (green-up) and temperature layers explain what drives the routes",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "case-study",
+      "evidence": [
+        "location-movement",
+        "narrative"
+      ],
+      "summary": "Desertas petrel: route, call, and a storm it had to chase",
+      "visual_ids": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "location-movement",
+        "narrative"
+      ],
+      "summary": "Nightingale: route to Africa and shrinking suitable habitat in west Africa",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "case-study",
+      "evidence": [
+        "location-movement",
+        "narrative"
+      ],
+      "summary": "Bewick's swan: wintering sites moving north-east as winters warm",
+      "visual_ids": [
+        "v8"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Full methodology and citations",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "interactive",
+      "shows": "45 species' flight paths by month over NDVI vegetation then temperature layers, with play, pause, back and next",
+      "anchor_timing": "before",
+      "build_size": "interactive",
+      "data_source": "GPS tracking; NASA NDVI; temperature data",
+      "built_with": "canvas / WebGL",
+      "static_fallback": false
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "humanise",
+      "type": "illustration",
+      "form": "static",
+      "shows": "Watercolour-and-collage portrait of the bird with Latin name",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "fact-box",
+      "form": "static",
+      "shows": "Diet, length and migration route",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "humanise",
+      "type": "audio-clip",
+      "form": "audio",
+      "shows": "The bird's call",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v5",
+      "beat": 3,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "animation",
+      "shows": "Wind-speed animation with the petrel's track chasing Tropical Storm Gabrielle",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "data_source": "ERA5"
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "prove",
+      "type": "map",
+      "form": "static",
+      "shows": "Annotated route with dated stops",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v7",
+      "beat": 4,
+      "role": "prove",
+      "type": "map",
+      "form": "static",
+      "shows": "Habitat suitability in west Africa",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v8",
+      "beat": 5,
+      "role": "prove",
+      "type": "map",
+      "form": "static",
+      "shows": "Wintering sites moving north-east",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    }
+  ],
+  "patterns": [
+    "system-then-individuals",
+    "same-kit-per-case",
+    "sound-of-the-subject"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-fallback",
+      "note": "The canvas opener showed blank in a headless capture; readers on weak devices may see the same",
+      "beat": 1
+    }
+  ],
+  "lesson": "For movement over space and time, show the whole system with its cause layers first, then follow named individuals, each with the same kit."
+}

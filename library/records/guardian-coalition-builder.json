@@ -1,0 +1,118 @@
+{
+  "id": "guardian-coalition-builder",
+  "status": "draft",
+  "source": {
+    "url": "https://www.theguardian.com/politics/ng-interactive/2015/may/07/election-2015-interactive-coalition-builder",
+    "publisher": "The Guardian",
+    "title": "Can you form a stable government?",
+    "published": "2015-05-07"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/gcoal/text.txt",
+      "project-files/article-reads/gcoal/sheet0.jpg"
+    ],
+    "notes": "Also read the interactive's own script (pairing notes, face states)"
+  },
+  "archetype": {
+    "main": "participatory-model"
+  },
+  "subject_tags": [
+    "elections",
+    "UK",
+    "coalitions",
+    "parliament"
+  ],
+  "reader_question": "Which parties could form a working government?",
+  "format": "interactive-tool",
+  "build_stack": [
+    "D3"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "number",
+        "scenario"
+      ],
+      "summary": "States the rule (about 323 votes to survive a confidence vote) and the hint that some parties get along better",
+      "visual_ids": []
+    },
+    {
+      "n": 2,
+      "function": "participation",
+      "evidence": [
+        "scenario"
+      ],
+      "summary": "Reader drags party leaders into the coalition box",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Running total against the majority line",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Faces react and a one-line note explains each pairing",
+      "visual_ids": [
+        "v3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "participate",
+      "type": "builder-game",
+      "form": "interactive",
+      "shows": "Round cut-out heads of party leaders sized by projected seats (Con 273, Lab 273, SNP 52, LD 27 and others)",
+      "anchor_timing": "after",
+      "build_size": "interactive",
+      "built_with": "D3"
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "interactive",
+      "shows": "Running total of seats against the majority",
+      "anchor_timing": "at",
+      "build_size": "interactive"
+    },
+    {
+      "id": "v3",
+      "beat": 4,
+      "role": "humanise",
+      "type": "cut-out",
+      "form": "interactive",
+      "shows": "Neutral, happy and angry faces plus pairing notes",
+      "anchor_timing": "at",
+      "build_size": "interactive"
+    }
+  ],
+  "patterns": [
+    "feedback-does-the-reporting"
+  ],
+  "weaknesses": [],
+  "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting."
+}

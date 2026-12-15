@@ -1,0 +1,142 @@
+{
+  "id": "malaysiakini-green-wave",
+  "status": "draft",
+  "source": {
+    "url": "https://newslab.malaysiakini.com/greenwave-state-polls/en/",
+    "publisher": "Malaysiakini",
+    "title": "How far can the green wave go?"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "medium",
+    "notes": "Calculator and map seen only by reference in the page markup"
+  },
+  "archetype": {
+    "main": "participatory-model"
+  },
+  "subject_tags": [
+    "elections",
+    "Malaysia",
+    "state polls",
+    "forecasting"
+  ],
+  "reader_question": "What happens to the six state polls if turnout and swing change?",
+  "format": "longform",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "scenario"
+      ],
+      "summary": "Sets up the green wave scenario across six state polls",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "person-speaking",
+        "background"
+      ],
+      "summary": "Introduces the leaders and coalitions, with cut-out portraits as section markers",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 3,
+      "function": "participation",
+      "evidence": [
+        "scenario",
+        "number"
+      ],
+      "summary": "Reader sets turnout and swing and sees the seat outcome",
+      "visual_ids": [
+        "v3"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "location-movement",
+        "number"
+      ],
+      "summary": "Constituency-level results on a map",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "outlook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Caveats and context, with footnote tooltips for detail",
+      "visual_ids": [],
+      "device": "tooltip"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "illustration",
+      "form": "static",
+      "shows": "Wave illustration",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "humanise",
+      "type": "cut-out",
+      "form": "static",
+      "shows": "Cut-out portraits of the leaders used as section markers",
+      "anchor_timing": "at",
+      "build_size": "photo"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "participate",
+      "type": "simulator",
+      "form": "interactive",
+      "shows": "Turnout and swing inputs produce a projected seat outcome",
+      "anchor_timing": "after",
+      "build_size": "interactive"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "map",
+      "form": "interactive",
+      "shows": "Constituency map",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "built_with": "Mapbox"
+    }
+  ],
+  "patterns": [
+    "assumption-as-control",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "decorative-image",
+      "note": "One portrait has no textual anchor",
+      "beat": 2
+    }
+  ],
+  "lesson": "When the core claim depends on an assumption (turnout), give the reader the assumption as a control. Portraits need a caption or a tie to the text."
+}

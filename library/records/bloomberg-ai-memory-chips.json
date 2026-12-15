@@ -1,0 +1,187 @@
+{
+  "id": "bloomberg-ai-memory-chips",
+  "status": "draft",
+  "source": {
+    "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage",
+    "publisher": "Bloomberg",
+    "title": "Why the AI boom is making everything more expensive"
+  },
+  "capture": {
+    "method": "page-text",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "notes": "Read through page text and graphic labels"
+  },
+  "archetype": {
+    "main": "economic-technical-explainer"
+  },
+  "subject_tags": [
+    "AI",
+    "semiconductors",
+    "memory chips",
+    "prices",
+    "supply chain"
+  ],
+  "reader_question": "Why is AI making everything more expensive, and what does it mean for me?",
+  "format": "explainer-qa",
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Executives warn of the shortage",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Why it matters: memory prices surge",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "What memory is, and how HBM differs, by analogy",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "What caused it: the customer mix shifts to data centres",
+      "visual_ids": [
+        "v5",
+        "v6"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Why there isn't more supply: how HBM is made",
+      "visual_ids": [
+        "v7"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "outlook",
+      "evidence": [
+        "number"
+      ],
+      "summary": "What next: revenue vs capex and the boom-bust cycle",
+      "visual_ids": [
+        "v8"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Wall of executive quote cards",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "DRAM spot vs contract prices",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "DDR5 module",
+      "anchor_timing": "before",
+      "build_size": "photo"
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "explain",
+      "type": "analogy-illustration",
+      "form": "static",
+      "shows": "Carpark analogy: CPU as a mall, HBM as a multi-storey carpark",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Customer mix, 2022 vs 2026",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Data-centre share",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Scale ladder from a hair to a TSV, then four manufacturing steps",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic"
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Revenue vs capex",
+      "anchor_timing": "at",
+      "build_size": "simple-chart"
+    }
+  ],
+  "patterns": [
+    "question-headings",
+    "analogy-before-abstraction"
+  ],
+  "weaknesses": [],
+  "lesson": "The cleanest explainer template: question headings in causal order, an analogy for the hard concept, one chart per quantitative claim."
+}
