@@ -1,0 +1,85 @@
+{
+ "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "live",
+   "y": 0,
+   "secs": 6
+  },
+  {
+   "id": "v2",
+   "mode": "live",
+   "y": 1350,
+   "secs": 8
+  },
+  {
+   "id": "v3",
+   "mode": "interact",
+   "y": 3650,
+   "secs": 2,
+   "clicks": [
+    "button:has-text('Video and voice')",
+    "button:has-text('Voice only')",
+    "button:has-text('All')"
+   ],
+   "gap": 2200
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 5600
+  },
+  {
+   "id": "v5",
+   "mode": "interact",
+   "y": 6250,
+   "secs": 3,
+   "click": "label:has-text('TECHNOLOGY-FACILITATED')"
+  },
+  {
+   "id": "v6",
+   "mode": "scroll",
+   "y0": 6600,
+   "y1": 10900,
+   "step": 28,
+   "wait": 200
+  },
+  {
+   "id": "v7",
+   "mode": "still",
+   "y": 11850
+  },
+  {
+   "id": "v8",
+   "mode": "still",
+   "y": 13250
+  },
+  {
+   "id": "v9",
+   "mode": "live",
+   "y": 15780,
+   "secs": 6
+  },
+  {
+   "id": "v10",
+   "mode": "live",
+   "y": 17200,
+   "secs": 6
+  },
+  {
+   "id": "v11",
+   "mode": "live",
+   "y": 18600,
+   "secs": 6
+  },
+  {
+   "id": "v12",
+   "mode": "scroll",
+   "y0": 21900,
+   "y1": 27300,
+   "step": 28,
+   "wait": 200
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "texty-female-journalists-fakes",
+  "status": "draft",
+  "source": {
+    "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+    "publisher": "Texty.org.ua",
+    "title": "Artificial intelligence and TikTok: how famous female journalists are being systematically used for undisclosed AI generated content",
+    "published": "2025-11-19",
+    "language": "en",
+    "credits": "Serhii Mikhalkov, Nikita Holovinskyi, Nadja Kelm, Nataliia Romanyshyn"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/texty-female-journalists-fakes/text.txt",
+      "project-files/article-reads/texty-female-journalists-fakes/contact0.jpg",
+      "project-files/article-reads/texty-female-journalists-fakes/contact1.jpg"
+    ],
+    "notes": "English edition; a Ukrainian version is linked from the top",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/texty-female-journalists-fakes/"
+    }
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "deepfakes",
+    "AI",
+    "TikTok",
+    "disinformation",
+    "journalists",
+    "gender-based violence",
+    "Ukraine"
+  ],
+  "reader_question": "How are AI copies of well-known women journalists being used on TikTok, and how can I spot one?",
+  "format": "data-essay",
+  "build_stack": [
+    "Svelte"
+  ],
+  "variation_model": "B",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Glitched collage of journalists' faces, then Texty's own presenter as a deepfake saying she is AI-generated",
+      "visual_ids": [
+        "v1",
+        "v2"
+      ],
+      "key_sentence": "I look like Valeria Pavlenko, but in reality, I am an artificially generated video from a photo."
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Scale: 595 AI videos, 24 million views; one presenter used in 100 videos; a wall of every video, filterable by kind of manipulation, with the methodology behind a toggle",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "We identified 328 TikTok videos that featured audio manipulation and another 267 videos where artificial intelligence was used to create or modify both the image and the voice.",
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "number",
+        "relationships"
+      ],
+      "summary": "Why journalists, why women: trust, reach, perceived empathy; which presenters are used most",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Explainer box: the cases as technology-facilitated gender-based violence, in four points",
+      "visual_ids": [
+        "v5"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence",
+        "number"
+      ],
+      "summary": "The most-viewed fakes, played one by one as the text gives their view counts, then the abusive comments the real women received",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "image-as-evidence"
+      ],
+      "summary": "What the fakes promote: a chart of topics, then a row of five videos per topic (petitions, social payments, destructive narratives) with date, channel and views",
+      "visual_ids": [
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "image-as-evidence"
+      ],
+      "summary": "How to recognise a fake: checklist, then one video stepped through second by second with the giveaway highlighted",
+      "visual_ids": [
+        "v12"
+      ],
+      "key_sentence": "Let’s do a quick surface-level analysis of one of the videos from our dataset.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 8,
+      "function": "policy",
+      "evidence": [
+        "number",
+        "background"
+      ],
+      "summary": "Survey of women journalists, what the research showed, TikTok's rules versus practice, advice for governments, platforms and newsrooms",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "video",
+      "shows": "Glitched collage of AI-generated copies of Ukrainian women presenters, with an unmute control",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v2",
+      "beat": 1,
+      "role": "explain",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Phone-sized deepfake of Texty's own presenter announcing that she is fake",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "anchor_sentence": "Here you see a fake host of the YouTube channel Texty.org.ua, Valeriia Pavlenko.",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v2.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v3",
+      "beat": 2,
+      "role": "prove",
+      "type": "thumbnail-grid",
+      "form": "interactive",
+      "shows": "Wall of all 595 video thumbnails, filterable by All, Video and voice, Voice only",
+      "anchor_timing": "after",
+      "build_size": "interactive",
+      "data_source": "Texty TikTok dataset, Aug to Sept 2025",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "prove",
+      "type": "cut-out",
+      "form": "static",
+      "shows": "Bubble chart of face cut-outs, each circle sized by how many fakes use that presenter",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "anchor_sentence": "Among the female journalists whose images are used most actively are Solomiia Vitvitska from 1+1",
+      "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "explain",
+      "type": "fact-box",
+      "form": "interactive",
+      "shows": "Collapsed box that opens into four points defining technology-facilitated gender-based violence",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "prove",
+      "type": "video-clip",
+      "form": "scroll-driven",
+      "shows": "Sticky row of three vertical phone videos; the one the text describes plays and is outlined as the reader scrolls",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "annotation_style": "Active video enlarged with a coloured border; caption gives channel, date and views",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v6.mp4",
+      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Collage of real TikTok comments abusing the presenter for what her fake said",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "static",
+      "shows": "One coloured dash per video, grouped by topic (petitions, payments, destructive narratives...)",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v9",
+      "beat": 6,
+      "role": "prove",
+      "type": "thumbnail-grid",
+      "form": "video",
+      "shows": "Five looping fake videos calling for petitions, each labelled with date, channel, topic and views",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v9.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v10",
+      "beat": 6,
+      "role": "prove",
+      "type": "thumbnail-grid",
+      "form": "video",
+      "shows": "Same five-video kit for fake social-payment offers",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v10.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v11",
+      "beat": 6,
+      "role": "prove",
+      "type": "thumbnail-grid",
+      "form": "video",
+      "shows": "Same five-video kit for destructive narratives",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v11.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v12",
+      "beat": 7,
+      "role": "explain",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "One fake stepped frame by frame beside the real presenter, with arrows and highlighted phrases at each giveaway (gaze, hair, posture, lighting, hands)",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "annotation_style": "Yellow text highlights in the paragraph matched to red arrows on the frame",
+      "clip": "project-files/reference-media/texty-female-journalists-fakes/v12.mp4",
+      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    }
+  ],
+  "patterns": [
+    "mark-up-the-evidence",
+    "same-kit-per-case",
+    "optional-depth",
+    "system-then-individuals"
+  ],
+  "weaknesses": [
+    {
+      "tag": "section-without-visual",
+      "beat": 8,
+      "note": "The survey figures and the advice section run as plain text after a highly visual piece"
+    }
+  ],
+  "lesson": "Open by faking your own presenter: the reader feels the problem before reading the numbers. Then show the whole dataset as a wall, give each claim a row of real examples in the same kit, and end with a stepped, annotated teardown so the reader leaves able to spot one."
+}

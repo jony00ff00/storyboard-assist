@@ -16,16 +16,20 @@
       "title": "How Russia hacked a former MI6 spy chief's emails",
       "publisher": "Computer Weekly",
       "url": "https://www.computerweekly.com/ezine/Computer-Weekly/How-Russia-hacked-a-former-MI6-spy-chief",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Cloudflare 'you have been blocked' page for headless Chrome on 2026-12-15. Needs an upload (PDF of the ezine or screenshots)."
     },
     {
       "id": "texty-female-journalists-fakes",
       "title": "How famous female journalists are being systematically used",
       "publisher": "Texty",
       "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/texty-female-journalists-fakes.json"
     },
     {
       "id": "outlier-just-energy-transition",
@@ -252,5 +256,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "theguardian.com"
+  "last_site": "texty.org.ua"
 }
