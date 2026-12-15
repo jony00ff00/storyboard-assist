@@ -40,7 +40,9 @@ const path = require("path");
   // Remove consent overlays that lock scrolling; find the element that scrolls.
   await page.evaluate(() => {
     document.querySelectorAll('[id^="sp_message_container"], #onetrust-consent-sdk, .fc-consent-root').forEach((e) => e.remove());
-    for (const el of [document.documentElement, document.body]) if (el) el.style.setProperty("overflow", "auto", "important");
+    // Only unlock a page a consent overlay left locked, and use "visible":
+    // any other overflow value on html/body breaks position:sticky graphics.
+    for (const el of [document.documentElement, document.body]) if (el && getComputedStyle(el).overflowY === "hidden") el.style.setProperty("overflow", "visible", "important");
     let best = document.scrollingElement, bh = best.scrollHeight;
     if (bh <= innerHeight + 50) {
       for (const el of document.querySelectorAll("*")) {
