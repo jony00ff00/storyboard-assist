@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const shotsArg = process.argv.indexOf("--shots");
 const SHOTS = shotsArg > 0 ? process.argv[shotsArg + 1] : null;
 const PORT = 8700 + Math.floor(Math.random() * 100);
-const BASE = `http://127.0.0.1:${PORT}/`;
+const BASE = process.env.SITE_URL || `http://127.0.0.1:${PORT}/`;
 
 let step = 0;
 function ok(cond, msg) {
