@@ -1,0 +1,111 @@
+{
+  "description": "Reference articles added to the list but not started: no capture and no library record yet. Each moves into library/records once it is captured and drafted.",
+  "added": "2026-12-15",
+  "articles": [
+    {
+      "id": "guardian-gaza-neighbourhoods",
+      "title": "How war destroyed Gaza's neighbourhoods",
+      "publisher": "The Guardian",
+      "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+      "status": "not-started"
+    },
+    {
+      "id": "computerweekly-mi6-emails",
+      "title": "How Russia hacked a former MI6 spy chief's emails",
+      "publisher": "Computer Weekly",
+      "url": "https://www.computerweekly.com/ezine/Computer-Weekly/How-Russia-hacked-a-former-MI6-spy-chief",
+      "status": "not-started"
+    },
+    {
+      "id": "texty-female-journalists-fakes",
+      "title": "How famous female journalists are being systematically used",
+      "publisher": "Texty",
+      "url": "https://texty.org.ua/projects/116307/cshtuchnyj-intelekt-i-tiktok-yak-vidomyx-zhurnalistok-peretvoryuyut-na-fejky/",
+      "status": "not-started"
+    },
+    {
+      "id": "outlier-just-energy-transition",
+      "title": "The road to a just energy transition",
+      "publisher": "The Outlier",
+      "url": "https://roadtojet.theoutlier.co.za/",
+      "status": "not-started"
+    },
+    {
+      "id": "espn-invisible-disabilities",
+      "title": "How stadiums can help fans with invisible disabilities",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
+      "status": "not-started"
+    },
+    {
+      "id": "ft-baltic-shadow-war",
+      "title": "Inside Russia's shadow war in the Baltics",
+      "publisher": "Financial Times",
+      "url": "https://ig.ft.com/baltic-sea/",
+      "status": "not-started"
+    },
+    {
+      "id": "pudding-screen-direction",
+      "title": "She giggles, he gallops",
+      "publisher": "The Pudding",
+      "url": "https://pudding.cool/2017/08/screen-direction",
+      "status": "not-started"
+    },
+    {
+      "id": "pudding-film-dialogue",
+      "title": "Film dialogue from 2,000 films, broken down by age and gender",
+      "publisher": "The Pudding",
+      "url": "https://pudding.cool/2017/03/film-dialogue/",
+      "status": "not-started"
+    },
+    {
+      "id": "istories-more-soldiers",
+      "title": "More soldiers at all costs",
+      "publisher": "Important Stories",
+      "url": "https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/",
+      "status": "not-started"
+    },
+    {
+      "id": "straitstimes-bus-waits",
+      "title": "Is your bus really late, or does it just feel like it? Inside Singapore's bus network",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
+      "status": "not-started"
+    },
+    {
+      "id": "straitstimes-hawker-signs",
+      "title": "How hawker signboards tell the story of Singapore",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
+      "status": "not-started"
+    },
+    {
+      "id": "bloomberg-iran-strike-targets",
+      "title": "Iranian retaliation widens as conflict escalates across the Middle East",
+      "publisher": "Bloomberg",
+      "url": "https://www.bloomberg.com/graphics/2026-iran-war-middle-east-strike-targets-map/",
+      "status": "not-started"
+    },
+    {
+      "id": "reuters-world-cup-big-five",
+      "title": "A World Cup dominated by the 'big five' European leagues",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/#a-world-cup-dominated-by-the-big-five-european-leagues",
+      "status": "not-started"
+    },
+    {
+      "id": "reuters-insect-collapse",
+      "title": "The collapse of insects",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
+      "status": "not-started"
+    },
+    {
+      "id": "reuters-spain-election",
+      "title": "Spain election results",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
+      "status": "not-started"
+    }
+  ]
+}
