@@ -1,13 +1,15 @@
 {
-  "description": "Reference articles added to the list but not started: no capture and no library record yet. Each moves into library/records once it is captured and drafted.",
+  "description": "Reference articles added to the list but not started: no capture and no library record yet. Each moves into library/records once it is captured and drafted. Since 2026-12-15 one article is processed per hour (never two from the same site in a row); last_site is the site of the most recent one.",
   "articles": [
     {
       "id": "guardian-gaza-neighbourhoods",
       "title": "How war destroyed Gaza's neighbourhoods",
       "publisher": "The Guardian",
       "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "record": "library/records/guardian-gaza-neighbourhoods.json",
+      "processed": "2026-12-15"
     },
     {
       "id": "computerweekly-mi6-emails",
@@ -249,5 +251,6 @@
       "status": "not-started",
       "added": "2026-12-15"
     }
-  ]
+  ],
+  "last_site": "theguardian.com"
 }

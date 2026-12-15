@@ -1,0 +1,316 @@
+{
+  "id": "guardian-gaza-neighbourhoods",
+  "status": "draft",
+  "source": {
+    "url": "https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation",
+    "publisher": "The Guardian",
+    "title": "How war destroyed Gaza's neighbourhoods – visual investigation",
+    "published": "2024-01-30",
+    "language": "en",
+    "credits": "Niels de Hoog, Antonio Voce, Elena Morresi, Manisha Ganguly and Ashley Kirk; damage analysis by Corey Scher and Jamon Van Den Hoek"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/guardian-gaza-neighbourhoods/text.txt",
+      "project-files/article-reads/guardian-gaza-neighbourhoods/contact0.jpg",
+      "project-files/article-reads/guardian-gaza-neighbourhoods/contact1.jpg"
+    ],
+    "notes": "One continuous scrollytelling satellite map runs for about 40,000 px; three neighbourhood chapters each repeat the same kit",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/guardian-gaza-neighbourhoods/"
+    }
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "war",
+    "Gaza",
+    "Israel",
+    "destruction",
+    "satellite imagery",
+    "urban damage"
+  ],
+  "reader_question": "What has the war physically done to Gaza's neighbourhoods?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Svelte",
+    "MapLibre"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Looping drone video of flattened blocks behind the headline",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Strip-wide damage: red overlay of damaged buildings across the whole of Gaza, then the three areas the piece will zoom into",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "As of 17 January, analysis of satellite data by Corey Scher of the City University of New York and Jamon Van Den Hoek of Oregon State University reveals that between 50% and 62% of all buildings in Gaza have likely been damaged or destroyed.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "case-study",
+      "evidence": [
+        "image-as-evidence",
+        "location-movement"
+      ],
+      "summary": "Beit Hanoun: text block and photo, then zoom into the satellite image with outlined buildings to hover for before and after, and inline ground video",
+      "visual_ids": [
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "key_sentence": "By zooming into Beit Hanoun further, the scale of the damage becomes clear.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "image-as-evidence",
+        "location-movement"
+      ],
+      "summary": "Al-Zahra and al-Mughraqa: same kit (text, photo, damage overlay, outlined before/after, ground video of the tower blocks falling)",
+      "visual_ids": [
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 5,
+      "function": "case-study",
+      "evidence": [
+        "image-as-evidence",
+        "location-movement"
+      ],
+      "summary": "Khan Younis: same kit again, panning across a dense city with many outlined sites",
+      "visual_ids": [
+        "v9",
+        "v10"
+      ],
+      "key_sentence": "Panning through the satellite imagery below, taken on 5 January 2024, reveals how swathes of northern Khan Younis have been destroyed.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "location-movement",
+        "number"
+      ],
+      "summary": "Pull back to the whole strip with the documented civilian sites, then experts on what the scale means",
+      "visual_ids": [
+        "v11"
+      ],
+      "key_sentence": "The Guardian has documented the destruction of hundreds of examples of civilian infrastructure vital to the lives of future returnees in the three areas of Gaza it analysed."
+    },
+    {
+      "n": 7,
+      "function": "outlook",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Experts on 'domicide' and whether people can return, with a closing photo of displaced families",
+      "visual_ids": [
+        "v12"
+      ]
+    },
+    {
+      "n": 8,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Methodology: Planet imagery dates, how damage was verified by two reporters",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Full-width looping drone footage of destroyed tower blocks in al-Zahra",
+      "anchor_timing": "before",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "satellite-image",
+      "form": "scroll-driven",
+      "shows": "Satellite base of the Gaza Strip with damaged buildings in red; scroll boxes zoom from the whole strip to the three study areas",
+      "anchor_sentence": "between 50% and 62% of all buildings in Gaza have likely been damaged or destroyed",
+      "anchor_timing": "at",
+      "data_source": "Scher and Van Den Hoek damage analysis; Planet Labs imagery",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Wire photo of the destroyed Burj al-Nada and Burj al-Awda buildings in Beit Hanoun",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "Close satellite image of Beit Hanoun; yellow outlines label each destroyed site (school, mosque, cemetery, hospital) and swap to the pre-war image on hover",
+      "anchor_timing": "at",
+      "annotation_style": "Thin yellow outlines with short white labels; a 'Hover over highlighted areas to see before' pill at the top",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v5",
+      "beat": 3,
+      "role": "prove",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Ground video verified against the satellite view (a strike on a building, a drive past flattened blocks), played inside the map frame with a caption box",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Screengrab of the al-Zahra tower blocks collapsing",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 4,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "Damage overlay over central Gaza, then outlined sites in al-Zahra and al-Mughraqa (universities, hospital, treatment plant, 25 apartment blocks)",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v8",
+      "beat": 4,
+      "role": "prove",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Videos of fire at the Turkish-Palestinian Friendship hospital and the apartment blocks being demolished, inside the map frame",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v8.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v9",
+      "beat": 5,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Palestinians cooking among destroyed houses in Khan Younis",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v10",
+      "beat": 5,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "Panning satellite image of northern Khan Younis with dozens of outlined mosques, schools and homes, broken by ground videos",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v10.mp4",
+      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v11",
+      "beat": 6,
+      "role": "prove",
+      "type": "map",
+      "form": "scroll-driven",
+      "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v12",
+      "beat": 7,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Tent camp of displaced Palestinians",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "zoom-ladder",
+    "mark-up-the-evidence",
+    "same-kit-per-case",
+    "system-then-individuals"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-fallback",
+      "beat": 3,
+      "note": "Before/after only works on hover, so on touch screens and in a static capture the reader sees only the after image"
+    }
+  ],
+  "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic."
+}

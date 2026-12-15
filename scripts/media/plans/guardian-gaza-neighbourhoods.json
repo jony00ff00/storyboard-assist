@@ -1,0 +1,13 @@
+{"url":"https://www.theguardian.com/world/ng-interactive/2024/jan/30/how-war-destroyed-gazas-neighbourhoods-visual-investigation","visuals":[
+ {"id":"v1","mode":"live","y":0,"secs":7},
+ {"id":"v2","mode":"scroll","y0":2187,"y1":4860,"step":24,"wait":200},
+ {"id":"v3","mode":"still","y":5300},
+ {"id":"v4","mode":"interact","y":7650,"secs":2},
+ {"id":"v5","mode":"live","y":9300,"secs":8},
+ {"id":"v6","mode":"still","y":18050},
+ {"id":"v7","mode":"scroll","y0":19000,"y1":23700,"step":30,"wait":200},
+ {"id":"v8","mode":"live","y":23800,"secs":8},
+ {"id":"v9","mode":"still","y":30050},
+ {"id":"v10","mode":"scroll","y0":31400,"y1":38700,"step":36,"wait":200},
+ {"id":"v11","mode":"scroll","y0":39600,"y1":41700,"step":24,"wait":200},
+ {"id":"v12","mode":"still","y":42600}]}
