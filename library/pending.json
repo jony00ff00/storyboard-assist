@@ -46,8 +46,10 @@
       "title": "How stadiums can help fans with invisible disabilities",
       "publisher": "ESPN",
       "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/espn-invisible-disabilities.json"
     },
     {
       "id": "ft-baltic-shadow-war",
@@ -258,5 +260,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "theoutlier.co.za"
+  "last_site": "espn.com"
 }
