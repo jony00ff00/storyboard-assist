@@ -56,8 +56,10 @@
       "title": "Inside Russia's shadow war in the Baltics",
       "publisher": "Financial Times",
       "url": "https://ig.ft.com/baltic-sea/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/ft-baltic-shadow-war.json"
     },
     {
       "id": "pudding-screen-direction",
@@ -260,5 +262,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "espn.com"
+  "last_site": "ft.com"
 }
