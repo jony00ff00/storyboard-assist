@@ -1,0 +1,49 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0,
+   "note": "Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead."
+  },
+  {
+   "id": "v2",
+   "mode": "scroll",
+   "y0": 1200,
+   "y1": 4600,
+   "step": 25,
+   "wait": 120
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 5000,
+   "y1": 10000,
+   "step": 25,
+   "wait": 120
+  },
+  {
+   "id": "v4",
+   "mode": "live",
+   "y": 5600,
+   "secs": 5,
+   "taps": [
+    [
+     880,
+     45
+    ]
+   ],
+   "gap": 1500,
+   "note": "Taps the piano to open its object page; the like and collage features were not used."
+  },
+  {
+   "id": "v5",
+   "mode": "scroll",
+   "y0": 61800,
+   "y1": 63900,
+   "step": 20,
+   "wait": 150
+  }
+ ]
+}

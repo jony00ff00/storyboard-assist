@@ -154,8 +154,10 @@
       "title": "60 Singapore objects",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-sg60-objects.json"
     },
     {
       "id": "straitstimes-womens-clothing-sizes",
@@ -278,5 +280,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "reuters.com"
+  "last_site": "straitstimes.com"
 }

@@ -1,0 +1,184 @@
+{
+  "id": "straitstimes-sg60-objects",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
+    "publisher": "The Straits Times",
+    "title": "60 Singapore Objects",
+    "published": "2025-07",
+    "language": "en",
+    "credits": "Clement Yong, Jesslyn Yovela, Nina Katrina Mohamed Hosain, Ong Sor Fern, Roman Sverdan, Sean Ho, Shannon Teoh, Shawn Hoo; with the National Heritage Board"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/straitstimes-sg60-objects/text.txt",
+      "project-files/article-reads/straitstimes-sg60-objects/contact0.jpg"
+    ],
+    "notes": "About 64,600 px but under 500 words of page text: each year shows one object and a one-line caption; the full story of each object opens on tap and was read for one object only",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-sg60-objects/"
+    }
+  },
+  "archetype": {
+    "main": "chronology-reference",
+    "secondary": "character-place-feature"
+  },
+  "subject_tags": [
+    "Singapore",
+    "SG60",
+    "heritage",
+    "museum objects",
+    "national history"
+  ],
+  "reader_question": "What 60 objects tell the story of Singapore's 60 years?",
+  "format": "timeline",
+  "build_stack": [
+    "Svelte"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence",
+        "reader-memory"
+      ],
+      "summary": "Cut-out objects (a Big Mac box, a playground dragon, Shanti Pereira's spikes) float around the title",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "ST and the National Heritage Board chose one object per year; a retro View-Master reel loads and projects the journey",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "From the dragon playground to a Big Mac styrofoam box, tap on each object to discover its little-known story."
+    },
+    {
+      "n": 3,
+      "function": "case-study",
+      "evidence": [
+        "date-sequence",
+        "image-as-evidence"
+      ],
+      "summary": "Year by year from 1965 (Zubir Said's piano) to 2024 (the Turf Club's last trophy): a year counter, a strip of objects and one line of context per year",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "participation",
+      "evidence": [
+        "object-with-parts",
+        "narrative"
+      ],
+      "summary": "Tap an object to open its story page with archive audio or photos; readers can like objects to build a collage",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 5,
+      "function": "return",
+      "evidence": [
+        "reader-memory"
+      ],
+      "summary": "The View-Master returns with a short poem asking the reader what the objects around them would say",
+      "visual_ids": [
+        "v5"
+      ],
+      "key_sentence": "Look around you, storyteller. You live among history’s objects."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "cut-out",
+      "form": "static",
+      "shows": "Title '60 Singapore Objects' with cut-out photos of the objects scattered around it and the SG60 logo",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-sg60-objects/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "scene",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "A View-Master reel of object thumbnails drops into a pink retro viewer that projects a beam upward",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "timeline",
+      "form": "scroll-driven",
+      "shows": "Big year number on the left, a vertical strip of neighbouring years' objects, and the current object large on the right with a one-line caption and 'Tap to open'",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "participate",
+      "type": "cut-out",
+      "form": "interactive",
+      "shows": "Object page for Zubir Said's piano: cut-out photo, a paragraph of history and an audio clip with a waveform",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v4.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Taps the piano to open its object page; the like and collage features were not used."
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "scene",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "Last objects scroll away, the reel disc flies out and the View-Master returns beneath the closing poem",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    }
+  ],
+  "patterns": [
+    "card-per-event",
+    "same-kit-per-case",
+    "bookend",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "note": "There is no view of all 60 objects at once until the reader opens the list menu"
+    }
+  ],
+  "lesson": "For an anniversary list, give every year the same small kit (year, object cut-out, one line) so the scroll feels like a reel, and hide the long stories behind a tap so the timeline stays fast."
+}
