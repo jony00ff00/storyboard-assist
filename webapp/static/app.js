@@ -214,6 +214,7 @@ async function newStoryboard() {
 }
 
 // ---------------------------------------------------------------- storyboard
+const REJECT_REASONS = ["wrong kind of visual", "wrong place in the story", "not needed here", "we can't get the material", "the text already does this"];
 const visKey = (v, f, vis) => `${v}:v:${vis.id}@${f.beat}`;
 const textKey = (v, f) => `${v}:t:${f.beat}`;
 
@@ -265,7 +266,9 @@ async function storyboard(id, opts = {}) {
               <div class="small"><b>Needs (${esc(nd.kind)}):</b> ${esc(nd.detail)}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</div>
               ${v.layout_note ? `<div class="small"><b>Layout:</b> ${esc(v.layout_note)}</div>` : ""}
               ${refs}
-              ${ro ? (st ? `<div class="small"><b>${st}</b></div>` : "") : `<div class="dec"><button class="acc ${st === "accepted" ? "on" : ""}" data-key="${esc(key)}" data-s="accepted">Accept</button><button class="rej ${st === "rejected" ? "on" : ""}" data-key="${esc(key)}" data-s="rejected">Reject</button></div>`}
+              ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="small muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
+              ${ro ? (st ? `<div class="small"><b>${st}</b></div>` : "") : `<div class="dec"><button class="acc ${st === "accepted" ? "on" : ""}" data-key="${esc(key)}" data-s="accepted">Accept</button><button class="rej ${st === "rejected" ? "on" : ""}" data-key="${esc(key)}" data-s="rejected">Reject</button>
+                ${st === "rejected" ? `<select class="why" data-key="${esc(key)}" aria-label="Why rejected"><option value="">Why? (optional)</option>${REJECT_REASONS.map((r) => `<option ${dec[key]?.note === r ? "selected" : ""}>${r}</option>`).join("")}</select>` : ""}</div>`}
             </div>`;
           })
           .join("")
@@ -353,7 +356,7 @@ async function storyboard(id, opts = {}) {
         draw();
       })
     );
-    $$("#view .dec button").forEach((b) =>
+    $$("#view .dec button[data-s]").forEach((b) =>
       b.addEventListener("click", async () => {
         const key = b.dataset.key;
         const state = dec[key]?.state === b.dataset.s ? "open" : b.dataset.s;
@@ -367,6 +370,11 @@ async function storyboard(id, opts = {}) {
       })
     );
     $$(".excerpt").forEach((e) => e.addEventListener("click", () => e.classList.toggle("open")));
+    $$("select.why").forEach((s) => s.addEventListener("change", async () => {
+      const r = await api(`/api/storyboards/${p.id}/decisions`, { key: s.dataset.key, state: "rejected", note: s.value });
+      Object.assign(dec, r.decisions);
+      toast("Reason saved");
+    }));
     $$(".exsel").forEach((sel) => {
       const box = sel.closest(".examples");
       const pick = exPicked[box.dataset.for];
@@ -672,4 +680,253 @@ async function queuePage() {
       refreshQueueCount();
     })
   );
+}
+
+// ---------------------------------------------------------------- library (phase 4)
+routes.push([/^#\/library$/, libraryPage], [/^#\/library\/draft\/(\w+)$/, draftPage], [/^#\/feedback$/, feedbackPage]);
+
+const nice = (s) => String(s ?? "").replace(/-/g, " ");
+
+async function libraryPage() {
+  const L = await api("/api/library");
+  const short = L.coverage.filter((c) => c.short);
+  view().innerHTML = `
+    <h1>Reference library</h1>
+    <p class="muted">${L.records.length} records. Every storyboard draws its examples and its rules from these. Add an article by its link: the app captures the page, finds its visuals and drafts a record for you to review.</p>
+    <div class="panel">
+      <h3>Add a reference article</h3>
+      <div class="tabs" id="addk"><button data-k="url" class="on">From a link</button><button data-k="upload">Upload instead</button></div>
+      <div data-add="url">
+        <div class="row"><input type="url" id="curl" size="70" placeholder="https://… a published visual story"><button class="primary" id="cgo" ${L.capture_available ? "" : "disabled"}>Capture</button></div>
+        ${L.capture_available ? `<p class="small muted">Opens the page in headless Chrome, scrolls it in half-screen steps with a pause so scroll-driven graphics run, saves the text and screenshots, and crops each visual. Takes a minute or two.</p>` : `<p class="small err">Capture needs Node and Playwright on this computer (npm i -g playwright). Use "Upload instead" meanwhile.</p>`}
+      </div>
+      <div data-add="upload" hidden>
+        <p class="small muted">For sites that block automated browsers (today the NYT and The Economist): paste the text or upload a PDF, and add screenshots of the visuals in reading order.</p>
+        <div class="row"><input type="text" id="utitle" size="50" placeholder="Headline"><input type="url" id="uurl" size="45" placeholder="Link to the story"></div>
+        <textarea id="utext" style="min-height:140px" placeholder="The article text"></textarea>
+        <div class="row small">PDF <input type="file" id="updf" accept=".pdf"> Screenshots of the visuals <input type="file" id="uimgs" accept="image/*" multiple></div>
+        <button class="primary" id="ugo">Draft the record</button>
+      </div>
+      <label class="small"><input type="checkbox" id="house"> One of our own past stories (shown first as "we did this before")</label>
+      <span id="addmsg"></span>
+    </div>
+    ${L.drafts.length ? `<h2>Drafts waiting for review</h2><div class="list">${L.drafts.map((d) => `<a class="item" href="#/library/draft/${d.id}"><b>${esc(d.url || "Uploaded article")}</b><br><span class="small muted">${esc(d.method)} · ${d.status === "running" ? `<span class="spinner"></span> capturing…` : d.status === "failed" ? `<span class="err">failed: ${esc(d.error)}</span>` : "ready to review"}</span></a>`).join("")}</div>` : ""}
+    <h2>Coverage</h2>
+    <p class="small muted">The plan asks for at least three main examples per archetype before the app's suggestions for it can be trusted.${short.length ? ` Short now: ${short.map((c) => esc(nice(c.archetype))).join(", ")}.` : ""}</p>
+    <table><tr><th>Archetype</th><th>Main examples</th></tr>${L.coverage.map((c) => `<tr><td>${esc(nice(c.archetype))}</td><td>${c.main}${c.short ? ` <span class="err small">needs ${3 - c.main} more</span>` : ""}</td></tr>`).join("")}</table>
+    <h2>Records</h2>
+    <table><tr><th>Article</th><th>Archetype</th><th>Beats</th><th>Visuals</th><th>Models</th><th>Status</th><th></th></tr>
+      ${L.records.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher)}: ${esc(r.title)}</a>${r.house_example ? ' <span class="pill" style="background:#2b8a3e">ours</span>' : ""}</td><td>${esc(nice(r.archetype))}</td><td>${r.beats}</td><td>${r.visuals}</td><td>${r.variation_model}</td><td>${esc(r.status)}</td><td><button class="sm" data-open="${esc(r.id)}">Review</button></td></tr>`).join("")}</table>
+    <h2>Vocabulary</h2>
+    <p class="small muted">When an article needs a new archetype, pattern or evidence type, add it here once. Older records are then listed for a re-check against it.</p>
+    <div class="row"><select id="vlist">${Object.entries(L.vocab).map(([k, v]) => `<option value="${k}">${esc(v.label)} (${v.values.length})</option>`).join("")}</select>
+      <input type="text" id="vval" placeholder="new value, e.g. split-screen" size="24"><input type="text" id="vnote" placeholder="why it's needed" size="34"><button id="vadd">Add</button> <span id="vmsg"></span></div>
+    ${L.vocab_log.length ? L.vocab_log.map((c) => {
+      const id = `${c.list}:${c.value}`;
+      const rs = L.rechecks.filter((r) => r.change_id === id);
+      const done = rs.filter((r) => r.done).length;
+      return `<details class="panel"><summary><b>${esc(nice(c.value))}</b> added to ${esc(L.vocab[c.list]?.label || c.list)} on ${esc(c.date)} · re-checked ${done} of ${rs.length}</summary>
+        <p class="small muted">${esc(c.note)}</p>${rs.map((r) => `<label class="small" style="display:block"><input type="checkbox" data-rc="${esc(id)}" data-rec="${esc(r.record)}" ${r.done ? "checked" : ""}> ${esc(r.record)}</label>`).join("")}</details>`;
+    }).join("") : ""}`;
+  $$("#addk button").forEach((b) => b.addEventListener("click", () => {
+    $$("#addk button").forEach((x) => x.classList.toggle("on", x === b));
+    $$("[data-add]").forEach((p) => (p.hidden = p.dataset.add !== b.dataset.k));
+  }));
+  $("#cgo").addEventListener("click", async () => {
+    try {
+      const r = await api("/api/library/capture", { url: $("#curl").value.trim(), house_example: $("#house").checked });
+      location.hash = `#/library/draft/${r.id}`;
+    } catch (e) {
+      $("#addmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $("#ugo").addEventListener("click", async () => {
+    $("#addmsg").innerHTML = `<span class="spinner"></span>`;
+    try {
+      const imgs = [];
+      for (const f of $("#uimgs").files) imgs.push({ name: f.name, data: await fileToBase64(f) });
+      const pdf = $("#updf").files[0] ? await fileToBase64($("#updf").files[0]) : undefined;
+      const r = await api("/api/library/upload", { title: $("#utitle").value.trim(), url: $("#uurl").value.trim(), text: $("#utext").value, pdf, images: imgs, house_example: $("#house").checked });
+      location.hash = `#/library/draft/${r.id}`;
+    } catch (e) {
+      $("#addmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $$("[data-open]").forEach((b) => b.addEventListener("click", async () => {
+    const r = await api(`/api/library/records/${b.dataset.open}/open`, {});
+    location.hash = `#/library/draft/${r.id}`;
+  }));
+  $("#vadd").addEventListener("click", async () => {
+    try {
+      const r = await api("/api/library/vocab", { list: $("#vlist").value, value: $("#vval").value, note: $("#vnote").value });
+      toast(`Added ${r.entry.value}; ${r.entry.recheck.length} records to re-check`);
+      libraryPage();
+    } catch (e) {
+      $("#vmsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  });
+  $$("[data-rc]").forEach((c) => c.addEventListener("change", () => api("/api/library/recheck", { change: c.dataset.rc, record: c.dataset.rec, done: c.checked })));
+  if (L.drafts.some((d) => d.status === "running")) setTimeout(() => location.hash === "#/library" && libraryPage(), 3000);
+}
+
+async function draftPage(cid) {
+  const D = await api(`/api/library/drafts/${cid}`);
+  if (D.status === "running") {
+    view().innerHTML = `<h1>Capturing</h1><p><span class="spinner"></span> ${esc(D.url)}</p><p class="small muted">Scrolling the page in half-screen steps and cropping each visual. This page updates by itself.</p>`;
+    setTimeout(() => location.hash === `#/library/draft/${cid}` && draftPage(cid), 2500);
+    return;
+  }
+  if (D.status === "failed") {
+    view().innerHTML = `<h1>Capture failed</h1><p class="err">${esc(D.error)}</p><p>Go back to the <a href="#/library">library</a> and use "Upload instead" with the text, a PDF or screenshots.</p>`;
+    return;
+  }
+  const R = D.draft;
+  const V = D.vocab;
+  const opt = (list, cur) => list.map((x) => `<option value="${esc(x)}" ${x === cur ? "selected" : ""}>${esc(nice(x))}</option>`).join("");
+  const draw = (problems = D.problems) => {
+    view().innerHTML = `
+      <div class="head"><div><h1>${D.status === "saved" ? "Saved: " : "Review: "}${esc(R.source.title)}</h1>
+        <div class="small muted">${esc(D.method === "edit" ? "Editing a library record" : `Drafted from ${D.method === "upload" ? "an upload" : "a headless-Chrome capture"}`)}. Check every role, type and beat against the screenshots, then save. Fields marked (draft) need writing.</div></div>
+        <div class="actions"><button id="dsave" class="primary">Save to the library</button><button id="ddiscard">Discard</button></div></div>
+      <div id="probs">${problems.length ? `<div class="sharebar" style="background:#fff3f3;border-color:#f0c5c5"><b>Fix before saving:</b><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}</div>
+      <div class="panel" style="max-width:1200px">
+        <div class="row"><label>Id <input type="text" data-f="id" value="${esc(R.id)}" size="40"></label><label>Status <select data-f="status">${opt(D.defs.status, R.status)}</select></label>
+          <label><input type="checkbox" data-f="house_example" ${R.house_example ? "checked" : ""}> our own story</label></div>
+        <div class="row"><label>Title <input type="text" data-f="source.title" value="${esc(R.source.title)}" size="50"></label><label>Publisher <input type="text" data-f="source.publisher" value="${esc(R.source.publisher)}" size="20"></label><label>Published <input type="text" data-f="source.published" value="${esc(R.source.published || "")}" size="10" placeholder="YYYY-MM"></label></div>
+        <div class="row"><label>Link <input type="url" data-f="source.url" value="${esc(R.source.url)}" size="70"></label></div>
+        <div class="row"><label>Archetype <select data-f="archetype.main">${opt(V.archetype.values, R.archetype.main)}</select></label>
+          <label>also <select data-f="archetype.secondary"><option value="">none</option>${opt(V.archetype.values, R.archetype.secondary)}</select></label>
+          <label>Format <select data-f="format">${opt(V.format.values, R.format)}</select></label>
+          <label>Best models <select data-f="variation_model">${opt(["A", "B", "C"], R.variation_model)}</select></label></div>
+        <div class="row"><label>Subject tags <input type="text" data-f="subject_tags" value="${esc(R.subject_tags.join(", "))}" size="60"></label></div>
+        <div class="row"><label>Reader's question <input type="text" data-f="reader_question" value="${esc(R.reader_question)}" size="90"></label></div>
+        <div class="row"><label>Lesson for the tool <input type="text" data-f="lesson" value="${esc(R.lesson)}" size="100"></label></div>
+        <div class="row small"><b>Patterns:</b> ${V.pattern.values.map((p) => `<label><input type="checkbox" data-pat="${esc(p)}" ${R.patterns.includes(p) ? "checked" : ""}> ${esc(nice(p))}</label>`).join(" ")}</div>
+      </div>
+      <h2>Beats and visuals</h2>
+      <p class="small muted">One card per beat in reading order, with the visuals placed in it. Move a visual to another beat with its beat menu.</p>
+      <div class="strip">${R.beats.map((b) => `<div class="frame" data-beat="${b.n}">
+          <div class="fh"><b>Beat ${b.n}</b><button class="sm" data-delbeat="${b.n}" title="Merge into the previous beat">merge up</button></div>
+          <div class="row small"><select data-bf="function">${opt(V.beat_function.values, b.function)}</select>
+            <select data-bf="evidence" multiple size="3">${opt(V.evidence_type.values, null).replace(/<option value="([^"]+)"/g, (m, v) => (b.evidence.includes(v.replace(/&amp;/g, "&")) ? `<option selected value="${v}"` : m))}</select></div>
+          <textarea data-bf="summary" style="min-height:50px;font-size:13px">${esc(b.summary)}</textarea>
+          <div class="small muted">Key sentence</div><textarea data-bf="key_sentence" style="min-height:50px;font-size:12px">${esc(b.key_sentence || "")}</textarea>
+          ${R.visuals.filter((v) => v.beat === b.n).map((v) => `<div class="vis" data-vid="${esc(v.id)}">
+            ${v._img ? `<img src="${esc(v._img)}" style="width:100%;border:1px solid #eee;border-radius:3px" alt="">` : `<div class="nov">no crop</div>`}
+            <div class="row small" style="margin:4px 0"><b>${esc(v.id)}</b>
+              <select data-vf="role">${opt(D.roles, v.role)}</select>
+              <select data-vf="type">${opt(V.visual_type.values, v.type)}</select></div>
+            <div class="row small" style="margin:4px 0"><select data-vf="form">${opt(D.defs.form, v.form)}</select>
+              <select data-vf="anchor_timing">${opt(D.defs.anchor_timing, v.anchor_timing)}</select>
+              <select data-vf="build_size">${opt(D.defs.build_size, v.build_size)}</select>
+              beat <select data-vf="beat">${R.beats.map((x) => `<option ${x.n === v.beat ? "selected" : ""}>${x.n}</option>`).join("")}</select>
+              <button class="sm" data-delvis="${esc(v.id)}">remove</button></div>
+            <input type="text" data-vf="shows" value="${esc(v.shows)}" style="width:100%;font-size:12px">
+          </div>`).join("")}
+          <button class="sm" data-addvis="${b.n}">+ visual</button>
+        </div>`).join("")}</div>
+      ${D.shots.length ? `<h2>Capture screenshots</h2><div class="strip">${D.shots.map((s) => `<img src="${esc(s)}" style="height:220px;border:1px solid #ddd" loading="lazy" alt="">`).join("")}</div>` : ""}`;
+    wire();
+  };
+  const collect = () => {
+    const get = (f) => $(`[data-f="${f}"]`);
+    R.id = get("id").value.trim();
+    R.status = get("status").value;
+    if (get("house_example").checked) R.house_example = true; else delete R.house_example;
+    R.source.title = get("source.title").value.trim();
+    R.source.publisher = get("source.publisher").value.trim();
+    R.source.url = get("source.url").value.trim();
+    const pub = get("source.published").value.trim();
+    if (pub) R.source.published = pub; else delete R.source.published;
+    R.archetype = { main: get("archetype.main").value };
+    if (get("archetype.secondary").value) R.archetype.secondary = get("archetype.secondary").value;
+    R.format = get("format").value;
+    R.variation_model = get("variation_model").value;
+    R.subject_tags = get("subject_tags").value.split(",").map((s) => s.trim()).filter(Boolean);
+    R.reader_question = get("reader_question").value.trim();
+    R.lesson = get("lesson").value.trim();
+    R.patterns = $$("[data-pat]:checked").map((c) => c.dataset.pat);
+    $$("[data-beat]").forEach((card) => {
+      const b = R.beats.find((x) => x.n === +card.dataset.beat);
+      b.function = $('[data-bf="function"]', card).value;
+      const ev = [...$('[data-bf="evidence"]', card).selectedOptions].map((o) => o.value);
+      b.evidence = ev.length ? ev : ["background"];
+      b.summary = $('[data-bf="summary"]', card).value.trim();
+      const ks = $('[data-bf="key_sentence"]', card).value.trim();
+      if (ks) b.key_sentence = ks; else delete b.key_sentence;
+    });
+    $$("[data-vid]").forEach((el) => {
+      const v = R.visuals.find((x) => x.id === el.dataset.vid);
+      for (const f of ["role", "type", "form", "anchor_timing", "build_size", "shows"]) v[f] = $(`[data-vf="${f}"]`, el).value;
+      v.beat = +$('[data-vf="beat"]', el).value;
+    });
+    R.beats.forEach((b) => (b.visual_ids = R.visuals.filter((v) => v.beat === b.n).map((v) => v.id)));
+  };
+  const wire = () => {
+    $("#dsave").addEventListener("click", async () => {
+      collect();
+      const r = await api(`/api/library/drafts/${cid}/save`, { record: R });
+      if (r.saved) {
+        toast(`Saved ${r.record}`);
+        location.hash = "#/library";
+      } else {
+        draw(r.problems);
+        scrollTo(0, 0);
+      }
+    });
+    $("#ddiscard").addEventListener("click", async () => {
+      await api(`/api/library/drafts/${cid}/discard`, {});
+      location.hash = "#/library";
+    });
+    $$("[data-vf=beat]").forEach((s) => s.addEventListener("change", () => (collect(), draw([]))));
+    $$("[data-delvis]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      R.visuals = R.visuals.filter((v) => v.id !== b.dataset.delvis);
+      draw([]);
+    }));
+    $$("[data-addvis]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      const n = Math.max(0, ...R.visuals.map((v) => +v.id.slice(1))) + 1;
+      R.visuals.push({ id: `v${n}`, beat: +b.dataset.addvis, role: "scene", type: "photo", form: "static", shows: "", anchor_timing: "at", build_size: "photo" });
+      draw([]);
+    }));
+    $$("[data-delbeat]").forEach((b) => b.addEventListener("click", () => {
+      collect();
+      const n = +b.dataset.delbeat;
+      if (n === 1 || R.beats.length <= 3) return toast("A record needs at least three beats");
+      const prev = R.beats.find((x) => x.n === n - 1);
+      const cur = R.beats.find((x) => x.n === n);
+      prev.summary = `${prev.summary} ${cur.summary}`.trim();
+      R.visuals.forEach((v) => v.beat === n && (v.beat = n - 1));
+      R.beats = R.beats.filter((x) => x.n !== n);
+      const map = Object.fromEntries(R.beats.map((x, i) => [x.n, i + 1]));
+      R.visuals.forEach((v) => (v.beat = map[v.beat] || 1));
+      R.beats.forEach((x, i) => (x.n = i + 1));
+      draw([]);
+    }));
+  };
+  draw();
+}
+
+// ---------------------------------------------------------------- feedback (phase 4)
+async function feedbackPage() {
+  const F = await api("/api/feedback");
+  const k = F.by_kind;
+  const rate = (o) => {
+    const a = o?.accepted || 0, r = o?.rejected || 0;
+    return a + r ? `${a} accepted, ${r} rejected (${Math.round((100 * a) / (a + r))}% accepted)` : "none yet";
+  };
+  view().innerHTML = `
+    <h1>Writers' feedback</h1>
+    <p class="muted">Every accept and reject is logged with what it was about. The engine reads the current decisions back: kinds of visual that writers keep accepting are suggested a little more often, and kinds they reject a little less. The log is also the data for tuning the rules later.</p>
+    <p><a class="btn" href="/api/feedback/export.jsonl">Download the log (JSONL)</a> <span class="small muted">${F.events} events from ${F.storyboards} storyboard${F.storyboards === 1 ? "" : "s"}</span></p>
+    <table><tr><th>Suggestion</th><th>Decisions</th></tr>
+      <tr><td>Visuals</td><td>${rate(k.visual)}</td></tr><tr><td>Text changes</td><td>${rate(k.text)}</td></tr>
+      <tr><td>Moves (B)</td><td>${rate(k.move)}</td></tr><tr><td>Drafted bridges</td><td>${rate(k.bridge)}</td></tr><tr><td>Cut to caption (C)</td><td>${rate(k.caption)}</td></tr>
+      <tr><td>Storyboard chosen as the plan</td><td>${Object.entries(F.chosen_variation).map(([v, n]) => `${esc(v)}: ${n}`).join(", ") || "none yet"}</td></tr></table>
+    <h2>By kind of visual</h2>
+    ${F.by_suggestion.length ? `<table><tr><th>Role · type</th><th>Accepted</th><th>Rejected</th></tr>${F.by_suggestion.map((r) => `<tr><td>${esc(r.suggestion)}</td><td>${r.accepted}</td><td>${r.rejected}</td></tr>`).join("")}</table>` : `<p class="small muted">No decisions on visuals yet.</p>`}
+    ${Object.keys(F.reject_reasons).length ? `<h2>Why visuals were rejected</h2><table>${Object.entries(F.reject_reasons).map(([r, n]) => `<tr><td>${esc(r)}</td><td>${n}</td></tr>`).join("")}</table>` : ""}
+    <h2>What the engine has learned</h2>
+    ${F.learned.length ? `<table><tr><th>When it suggests</th><th>Type</th><th>Net accepts</th></tr>${F.learned.map((l) => `<tr><td>${esc(l.when)}</td><td>${esc(nice(l.type))}</td><td>${l.net > 0 ? "+" : ""}${l.net}</td></tr>`).join("")}</table>` : `<p class="small muted">Nothing yet.</p>`}`;
 }

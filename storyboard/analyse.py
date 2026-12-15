@@ -293,8 +293,10 @@ def classify(paras, beats, lib, title=""):
     # Hand signals: keyword and feature rates per 1,000 words.
     raw = {}
     for a in ARCHETYPES:
-        kw = len(re.findall(KEYWORDS[a], text, re.I))
-        fs = sum(feats[k] * w for k, w in FEATURE_SIGNALS[a].items())
+        # An archetype added to the vocabulary later has no hand signals yet;
+        # it is found through the library records that use it.
+        kw = len(re.findall(KEYWORDS[a], text, re.I)) if a in KEYWORDS else 0
+        fs = sum(feats[k] * w for k, w in FEATURE_SIGNALS.get(a, {}).items())
         raw[a] = (kw + fs) * 1000 / words
     top = max(raw.values()) or 1
     rule = {a: v / top for a, v in raw.items()}

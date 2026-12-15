@@ -29,6 +29,11 @@ create table if not exists feedback(
   id integer primary key autoincrement, created real, storyboard text, visual text,
   vtype text, token text, comment text, status text default 'open');
 create table if not exists queue_state(key text primary key, status text, value text, updated real);
+create table if not exists captures(
+  id text primary key, created real, url text, method text, status text, error text, dir text, draft json, record_id text);
+create table if not exists events(
+  id integer primary key autoincrement, created real, storyboard text, key text, state text, note text, context json);
+create table if not exists rechecks(change_id text, record text, done integer default 0, primary key(change_id, record));
 create table if not exists token_log(
   id integer primary key autoincrement, created real, token text, old json, new json, status text, source text);
 """
@@ -90,6 +95,51 @@ class Store:
             self.q("delete from decisions where storyboard=? and key=?", (sid, key))
         else:
             self.q("insert or replace into decisions values(?,?,?,?,?)", (sid, key, state, note or "", time.time()))
+
+    def log_event(self, sid, key, state, note, context):
+        self.q("insert into events(created, storyboard, key, state, note, context) values(?,?,?,?,?,?)", (time.time(), sid, key, state, note or "", json.dumps(context)))
+
+    def events(self):
+        rows = self.q("select * from events order by id")
+        for r in rows:
+            r["context"] = json.loads(r["context"] or "{}")
+        return rows
+
+    def all_decisions(self):
+        return self.q("select * from decisions")
+
+    # -------------------------------------------------------------- captures (library growth)
+    def add_capture(self, url, method, cap_dir):
+        cid = self.new_id("cap")
+        self.q("insert into captures values(?,?,?,?,?,?,?,?,?)", (cid, time.time(), url, method, "running", None, str(cap_dir), None, None))
+        return cid
+
+    def update_capture(self, cid, **kw):
+        for k, v in kw.items():
+            if k == "draft":
+                v = json.dumps(v)
+            self.q(f"update captures set {k}=? where id=?", (v, cid))
+
+    def capture(self, cid):
+        r = self.q("select * from captures where id=?", (cid,))
+        if not r:
+            return None
+        r = r[0]
+        r["draft"] = json.loads(r["draft"]) if r["draft"] else None
+        return r
+
+    def captures(self):
+        return self.q("select id, created, url, method, status, error, record_id from captures order by created desc")
+
+    def rechecks(self):
+        return self.q("select * from rechecks")
+
+    def add_rechecks(self, change_id, records):
+        for r in records:
+            self.q("insert or ignore into rechecks values(?,?,0)", (change_id, r))
+
+    def set_recheck(self, change_id, record, done):
+        self.q("update rechecks set done=? where change_id=? and record=?", (1 if done else 0, change_id, record))
 
     def share(self, sid):
         r = self.q("select token from shares where storyboard=?", (sid,))

@@ -117,7 +117,7 @@ def choose_visual(b, lib, force_role=None):
         support += sup
         for r, s in rs.items():
             role_votes[r] += s
-        role_votes[ROLE_FALLBACK[e]] += 0.35  # rule prior
+        role_votes[ROLE_FALLBACK.get(e, "explain")] += 0.35  # rule prior
     if b.function == "human":
         role_votes["humanise"] += 0.4
     if b.function == "hook":
@@ -128,12 +128,18 @@ def choose_visual(b, lib, force_role=None):
         role_votes["explain"] += 0.3
     if b.function == "proof":
         role_votes["prove"] += 0.3
+    # Writers' decisions nudge the choice: each net accept adds a little.
+    fb_role = getattr(lib, "feedback", {}).get("role", {})
+    for e in ev_list:
+        for r, net in fb_role.get((b.function, e), {}).items():
+            role_votes[r] += 0.08 * max(-3, min(3, net))
     role = force_role or role_votes.most_common(1)[0][0]
-    ev = next((e for e in ev_list if ROLE_FALLBACK[e] == role), ev_list[0])
+    ev = next((e for e in ev_list if ROLE_FALLBACK.get(e) == role), ev_list[0])
     cands = _type_candidates(role, ev, b)
     seen = lib.types_for(role, ev)
     # Rules give the order; the library breaks near-ties toward what it has seen work.
-    scored = [(2.0 - 0.35 * k + 0.15 * min(seen.get(t, 0), 3), t) for k, t in enumerate(dict.fromkeys(cands))]
+    fb = getattr(lib, "feedback", {}).get("type", {}).get((role, ev), {})
+    scored = [(2.0 - 0.35 * k + 0.15 * min(seen.get(t, 0), 3) + 0.2 * max(-3, min(3, fb.get(t, 0))), t) for k, t in enumerate(dict.fromkeys(cands))]
     vtype = max(scored)[1]
     return {
         "role": role,

@@ -1,6 +1,7 @@
 """API tests without a browser: python3 -m unittest webapp.tests.test_api"""
 import base64
 import json
+import shutil
 import tempfile
 import threading
 import unittest
@@ -8,6 +9,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+from webapp import libflow
 from webapp.server import App, make_handler
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,6 +72,86 @@ class ApiTest(unittest.TestCase):
         self.call("/api/style/uploads", {"kind": "artifact", "name": "drift-chart.svg", "data": base64.b64encode((FIX / "drift-chart.svg").read_bytes()).decode()})
         q = self.call("/api/queue")["entries"]
         self.assertTrue(any(e["kind"] == "drift" and e["token"] == "color.highlight" for e in q))
+
+
+class LibraryTest(ApiTest):
+    """Phase 4 without a browser: upload a reference (the fallback for blocked
+    sites), review and save it, add a vocabulary value, and learn from
+    accept/reject. Works on a temporary copy of schema/ and library/ so the
+    repo's files never change."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lib_root = Path(tempfile.mkdtemp())
+        for d in ("schema", "library"):
+            shutil.copytree(ROOT / d, cls.lib_root / d)
+        cls.app = App(tempfile.mkdtemp(), lib_root=cls.lib_root)
+        cls.srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.app))
+        cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}"
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        libflow.configure(ROOT)
+
+    def test_writer_flow(self):  # covered by ApiTest
+        pass
+
+    def test_style_and_queue(self):  # covered by ApiTest
+        pass
+
+    def test_upload_review_save(self):
+        n0 = len(self.call("/api/library")["records"])
+        text = (FIX / "ref-article" / "index.html").read_text()
+        import re
+        paras = "\n\n".join(re.sub(r"<[^>]+>", "", p) for p in re.findall(r"<p>(.*?)</p>", text))
+        img = base64.b64encode((FIX / "house-chart-1.png").read_bytes()).decode()
+        cid = self.call("/api/library/upload", {"url": "https://example.org/news/flood-wall", "title": "The river that rose twice", "text": paras,
+                                                "images": [{"name": "chart.png", "data": img, "caption": "Chart of peak river levels, 1990 to 2024"}]})["id"]
+        d = self.call(f"/api/library/drafts/{cid}")
+        rec = d["draft"]
+        self.assertEqual(rec["status"], "draft")
+        self.assertGreaterEqual(len(rec["beats"]), 3)
+        self.assertEqual(len(rec["visuals"]), 1)
+        self.assertEqual(rec["visuals"][0]["role"], "prove")
+        rec["status"] = "reviewed"
+        res = self.call(f"/api/library/drafts/{cid}/save", {"record": rec})
+        self.assertFalse(res["saved"])
+        self.assertTrue(any("placeholder" in p for p in res["problems"]))
+        rec["reader_question"] = "Will the new wall keep the town dry?"
+        rec["lesson"] = "Lead with the person, then prove the trend."
+        res = self.call(f"/api/library/drafts/{cid}/save", {"record": rec})
+        self.assertTrue(res["saved"], res)
+        saved = json.loads((self.lib_root / "library" / "records" / f"{res['record']}.json").read_text())
+        self.assertEqual(saved["status"], "reviewed")
+        self.assertEqual(len(self.call("/api/library")["records"]), n0 + 1)
+        # A second draft may not overwrite it by accident.
+        cid2 = self.call("/api/library/upload", {"url": "https://example.org/x", "title": "Other", "text": paras})["id"]
+        rec2 = self.call(f"/api/library/drafts/{cid2}")["draft"]
+        rec2["id"] = res["record"]
+        self.assertFalse(self.call(f"/api/library/drafts/{cid2}/save", {"record": rec2})["saved"])
+
+    def test_vocab_and_feedback(self):
+        before = (ROOT / "schema" / "reference-record.schema.json").read_text()
+        e = self.call("/api/library/vocab", {"list": "visual_type", "value": "cross-section", "note": "test"})["entry"]
+        self.assertTrue(e["recheck"])
+        lib = self.call("/api/library")
+        self.assertTrue(any(x["value"] == "cross-section" for x in lib["vocab_log"]))
+        self.assertIn("cross-section", json.loads((self.lib_root / "schema" / "reference-record.schema.json").read_text())["$defs"]["visual_type"]["enum"])
+        self.assertEqual(before, (ROOT / "schema" / "reference-record.schema.json").read_text(), "repo schema must not change")
+        # Accept/reject feeds the feedback report and the JSONL export.
+        sid = self.call("/api/storyboards", {"kind": "text", "text": (ROOT / "examples" / "sample-article.txt").read_text()})["id"]
+        p = self.call(f"/api/storyboards/{sid}")
+        f = p["result"]["variations"]["A"]["frames"][0]
+        key = f"A:v:{f['visuals'][0]['id']}@{f['beat']}"
+        self.call(f"/api/storyboards/{sid}/decisions", {"key": key, "state": "rejected", "note": "Too much work for the reader"})
+        fb = self.call("/api/feedback")
+        self.assertEqual(fb["by_kind"]["visual"]["rejected"], 1)
+        self.assertTrue(fb["learned"])
+        self.assertTrue(fb["reject_reasons"])
+        jl = self.call("/api/feedback/export.jsonl")
+        self.assertIn("rejected", jl)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 A tool that helps writers storyboard a visual article. A writer uploads an article and gets up to three storyboards: **A** keeps the text as written, **B** re-orders it, and **C** rebuilds it around one central visual. Each frame shows a rough sketch of the visual, what the text around it should do, and real reference articles that did it well.
 
-The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards) and **phase 3, the web app** around it.
+The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards), **phase 3, the web app** around it, and **phase 4, library growth and feedback** (add reference articles by link from the app, and learn from writers' accept/reject decisions).
 
 ## Layout
 
@@ -20,7 +20,7 @@ The full plan lives in the project's plan doc ("Storyboard assist: app plan and 
 | `examples/` | An invented sample article and the engine's output for it. |
 | `eval/` | Leave-one-out test manifest and results. |
 | `scripts/leave_one_out.py`, `scripts/selftest.py` | The reconstruction test and a quick self-test. |
-| `webapp/` | The web app (phase 3). Run with `python3 -m webapp`. |
+| `webapp/` | The web app (phases 3 and 4). Run with `python3 -m webapp`. |
 
 ## Running the web app (phase 3)
 
@@ -44,7 +44,27 @@ What an editor does:
 
 The style extraction uses rules, not a model. The plan's model pass for reading style guides can replace `webapp/style.py:extract` later.
 
-Tests: `python3 -m unittest webapp.tests.test_api` (API, no browser) and `node webapp/tests/e2e.js` (the whole flow in headless Chromium with Playwright; set `SB_MEDIA=/mnt/project-files` to also check the example screenshots and clips: upload a .docx to a shared, exported storyboard, then build the style and work the queue). The fixtures in `webapp/tests/fixtures/` are invented.
+## Growing the library and learning from writers (phase 4)
+
+```
+python3 -m webapp --media /mnt/project-files   # saved records' crops go to <media>/reference-media/<record>/
+```
+
+- **Library** page, "Add a reference article": paste a link and the app captures it the same way the first 20 were read (headless Chrome, half-screen scroll steps with a pause so scroll-driven graphics run). It saves the text, a screenshot per step and a crop of every image, video, canvas, SVG, iframe and audio element with its caption and nearby paragraphs (`webapp/capture.js`; needs Node and Playwright). Sites that block automated browsers answer 403: the app says so and does not try to get around it. Use "Upload instead" with the text or a PDF plus screenshots of the visuals.
+- The engine then **drafts a record**: beats and their functions and evidence, the archetype, and each visual placed on the beat its neighbouring paragraphs belong to, with a guessed role and type from its tag, caption and beat. The reader's question and the lesson are left as "(draft)" placeholders.
+- **Review**: the draft page shows the record next to the capture's screenshots. Change any role, type, form, beat or status; add, remove or move visuals; merge beats. Saving checks the record against the schema; a record marked reviewed or verified can't keep a placeholder, and an existing id is never overwritten by accident. Saved records go to `library/records/<id>.json`, ready to commit. "Review" on any existing record opens it in the same editor. Tick "one of our own past stories" for the newsroom's own work.
+- **Vocabulary**: add a value to any list except the five roles. It goes into the schema's enum and `library/vocabulary-log.json` with a date and reason, and the page lists every existing record to re-check against it, with ticks that are kept.
+- **Feedback**: every accept and reject is logged (with an optional reason on rejects: wrong kind of visual, wrong place, not needed, can't get the material, the text already does it). The engine reads the current decisions back on each run: a kind of visual writers keep accepting for a given role and kind of evidence is chosen a little more often, and one they reject a little less. Frame cards say how writers decided on that kind of visual in other storyboards. The **Feedback** page shows acceptance rates, reject reasons and what has been learned, and downloads the full log as JSONL for tuning the rules later.
+
+Records the app saves are files in the working copy; nothing is committed or pushed by the app. `library/pending.json` is not touched.
+
+Tests, all in headless Chromium with Playwright except the first:
+
+- `python3 -m unittest webapp.tests.test_api`: the API, no browser, including the upload-a-reference, save, vocabulary and feedback paths.
+- `node webapp/tests/e2e.js`: the writer and editor flow. Upload a .docx through to a shared, exported storyboard, then build the style and work the queue. Set `SB_MEDIA=/mnt/project-files` to also check the example screenshots and clips.
+- `node webapp/tests/e2e_library.js`: capture an invented local article, review and save it, add a vocabulary value, then reject a suggestion and see it on the Feedback page. It works on a temporary copy of `schema/` and `library/`.
+
+The fixtures in `webapp/tests/fixtures/` are invented.
 
 ## Running the engine (phase 2)
 
@@ -109,6 +129,8 @@ Raw captures (text and screenshot contact sheets) are kept in the project files 
 `scripts/summary.py` flags archetypes with fewer than 3 main examples. On the current 17 records these are: economic or technical explainer (1), chronology or reference (1), character or place feature (2), and visual or forensic investigation (2).
 
 ## Adding a record
+
+In the web app: Library, "Add a reference article" (see phase 4 above). By hand:
 
 1. Capture the page (headless Chrome, scrolling in half-screen steps with a 2-second pause) or upload screenshots or a PDF.
 2. Fill a new `library/records/<id>.json` using only the schema's enums. Add a vocabulary value to the schema only when an article fits none of the existing ones.

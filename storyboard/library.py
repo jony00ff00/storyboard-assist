@@ -18,16 +18,25 @@ SCHEMA_PATH = ROOT / "schema" / "reference-record.schema.json"
 
 
 def _schema_defs():
-    with open(SCHEMA_PATH, encoding="utf-8") as f:
+    with open(globals()["SCHEMA_PATH"], encoding="utf-8") as f:
         return json.load(f)["$defs"]
 
 
 DEFS = _schema_defs()
-ARCHETYPES = DEFS["archetype"]["enum"]
-ROLES = DEFS["role"]["enum"]
-FUNCTIONS = DEFS["beat_function"]["enum"]
-EVIDENCE = DEFS["evidence_type"]["enum"]
-VISUAL_TYPES = DEFS["visual_type"]["enum"]
+ARCHETYPES = list(DEFS["archetype"]["enum"])
+ROLES = list(DEFS["role"]["enum"])
+FUNCTIONS = list(DEFS["beat_function"]["enum"])
+EVIDENCE = list(DEFS["evidence_type"]["enum"])
+VISUAL_TYPES = list(DEFS["visual_type"]["enum"])
+
+
+def reload_vocab():
+    """Re-read the vocabularies after a value is added to the schema. The
+    lists are updated in place so modules that imported them see the change."""
+    DEFS.clear()
+    DEFS.update(_schema_defs())
+    for lst, key in ((ARCHETYPES, "archetype"), (ROLES, "role"), (FUNCTIONS, "beat_function"), (EVIDENCE, "evidence_type"), (VISUAL_TYPES, "visual_type")):
+        lst[:] = DEFS[key]["enum"]
 
 WORD_RE = re.compile(r"[a-z][a-z'\-]+")
 STOP = set("""a an the and or but if of to in on at by for with from as is are was were be been being it its this that these those
@@ -40,9 +49,9 @@ def tokenize(text):
     return [w for w in WORD_RE.findall(text.lower()) if w not in STOP and len(w) > 2]
 
 
-def load_records(exclude=()):
+def load_records(exclude=(), records_dir=None):
     recs = []
-    for p in sorted(RECORDS_DIR.glob("*.json")):
+    for p in sorted(Path(records_dir or RECORDS_DIR).glob("*.json")):
         with open(p, encoding="utf-8") as f:
             r = json.load(f)
         if r["id"] in exclude:
@@ -88,10 +97,13 @@ def record_profile_text(r):
 class Library:
     """What the engine knows, derived from the records it was given."""
 
-    def __init__(self, exclude=()):
-        self.records = load_records(exclude)
+    def __init__(self, exclude=(), records_dir=None, feedback=None):
+        self.records = load_records(exclude, records_dir)
         self.excluded = list(exclude)
         self.tokens = load_tokens()
+        # Writers' accept/reject decisions, net counts (accepted minus rejected):
+        # {"type": {(role, evidence): Counter(type)}, "role": {(function, evidence): Counter(role)}}
+        self.feedback = feedback or {"type": {}, "role": {}}
         self._learn()
 
     # ------------------------------------------------------------------ learning
