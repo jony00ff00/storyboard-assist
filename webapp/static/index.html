@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard assist</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<nav class="top">
+  <a href="#/" class="brand">Storyboard assist</a>
+  <a href="#/new" data-nav="new">New storyboard</a>
+  <a href="#/" data-nav="home">Storyboards</a>
+  <a href="#/style" data-nav="style">Style</a>
+  <a href="#/queue" data-nav="queue">Tokens needing a decision <span id="qcount" class="pill" hidden></span></a>
+</nav>
+<main id="view"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

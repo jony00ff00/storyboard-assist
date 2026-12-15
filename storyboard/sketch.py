@@ -32,6 +32,8 @@ class Pen:
         self.grid = _tok(tokens, "color.gridline", "#E3E3E3")
         self.hi = _tok(tokens, "color.highlight", "#D9480F")
         self.cats = _tok(tokens, "color.categorical", ["#4E79A7", "#F28E2B", "#59A14F", "#B07AA1"])
+        self.marker = _tok(tokens, "map.place-marker", self.hi)
+        self.bg = _tok(tokens, "color.background", "#FFFFFF")
         self.land = _tok(tokens, "map.land", "#F2F0EB")
         self.water = _tok(tokens, "map.water", "#DCE6EE")
         sw = _tok(tokens, "sketch.stroke", "1.5px")
@@ -75,7 +77,7 @@ class Pen:
 
     def svg(self, title):
         body = "".join(self.parts)
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{escape(title)}</title><rect width="{W}" height="{H}" fill="#fff"/>{body}</svg>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{escape(title)}</title><rect width="{W}" height="{H}" fill="{self.bg}"/>{body}</svg>'
 
 
 def _clip(s, n):
@@ -187,7 +189,7 @@ def _map(pen, v, b, years, nums, places, people):
     for k, p in enumerate(spots):
         x, y = 60 + (k * 53) % 150, 55 + (k * 37) % 70
         pts.append((x, y))
-        pen.circle(x, y, 4 if k else 5, color=pen.hi, fill=pen.hi)
+        pen.circle(x, y, 4 if k else 5, color=pen.marker, fill=pen.marker)
         pen.text(x + 7, y + 3, _clip(p, 18), 9)
     if v["type"] == "animated-map" and len(pts) >= 1:
         a = pts[0]

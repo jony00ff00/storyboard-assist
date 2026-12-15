@@ -84,6 +84,12 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     vc["diff"] = _diff(order_c, [], beats_by_n, captions=[f for f in vc["frames"] if any(v["central"] for v in f["visuals"])])
     out_vars["C"] = vc
 
+    if platform:
+        for var in out_vars.values():
+            for f in var["frames"]:
+                for v in f["visuals"]:
+                    v["layout_note"] = _layout_note(v, platform)
+
     steps.append({"step": 7, "name": "write-and-check", "problems_after_repair": {k: len(v["check"]["problems"]) for k, v in out_vars.items()}})
 
     return {
@@ -119,7 +125,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
         "audit": _audit(out_vars["A"], numeric, flags),
         "references": overall,
         "variations": out_vars,
-        "tokens_needed": _tokens_needed(lib),
+        "tokens_needed": tokens_needed(lib.tokens, sorted({v["type"] for var in out_vars.values() for f in var["frames"] for v in f["visuals"]})),
         "steps": steps,
     }
 
@@ -145,6 +151,27 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
         "role_counts": roles,
         "check": {"problems": problems, "repairs": repairs, "numeric_claims": numeric},
     }
+
+
+def _layout_note(v, platform):
+    t, form = v["type"], v["form"]
+    photo = t in ("photo", "portrait", "archive-photo", "photo-grid", "photo-pair", "annotated-still", "cut-out")
+    chart = t in ("line-chart", "bar-chart", "strip-plot", "icon-grid", "timeline", "radial-chart", "scale-ladder")
+    if platform == "mobile":
+        if photo:
+            return "Mobile: crop 4:5 and keep the subject in the middle third; annotations inside the crop."
+        if chart:
+            return "Mobile: label lines and bars directly, five or fewer axis labels, the key figure above the chart."
+        if form in ("scroll-driven", "interactive"):
+            return "Mobile: one change per scroll step, text cards over the graphic, and a static fallback image."
+        return "Mobile: full width, caption below."
+    if platform == "print":
+        if form in ("scroll-driven", "interactive", "animation", "video", "audio"):
+            return "Print: show the key state as a static image or a small multiple of the steps."
+        return "Print: static, grayscale-safe colours, source line under the graphic."
+    if photo:
+        return "Desktop: 3:2 crop; can sit beside the text."
+    return "Desktop: can sit beside the text at two-thirds width; scroll steps can pin the graphic."
 
 
 def _diff(order, moves, beats_by_n, captions=()):
@@ -215,15 +242,23 @@ def _overall_refs(arch, lib, art_vec):
     return out
 
 
-def _tokens_needed(lib):
+ROLE_SUGGEST = {"scene": "#9C755F", "humanise": "#F28E2B", "explain": "#4E79A7", "prove": "#59A14F", "participate": "#B07AA1"}
+
+
+def tokens_needed(tokens, visual_types=()):
     """Values sketches needed that no token covers: these go to the
     'Tokens needing a decision' queue."""
-    t = lib.tokens["tokens"]
+    t = tokens["tokens"]
     needed = []
-    if "role" not in t.get("color", {}):
-        needed.append({"token": "color.role.*", "needed_for": "the coloured role tag on every frame (scene, humanise, explain, prove, participate)", "suggested": "categorical colours 1-5", "status": "missing"})
-    if "sketch" in t and "hand-font" not in t["sketch"]:
-        needed.append({"token": "sketch.hand-font", "needed_for": "labels inside sketches", "suggested": "type.family-chart", "status": "missing"})
+    roles = t.get("color", {}).get("role", {})
+    for r, hexv in ROLE_SUGGEST.items():
+        if r not in roles:
+            needed.append({"token": f"color.role.{r}", "type": "color", "needed_for": f"the '{r}' role tag on frames", "suggested": hexv, "status": "missing"})
+    maps = {"map", "animated-map", "dot-map"} & set(visual_types)
+    if maps and "place-marker" not in t.get("map", {}):
+        needed.append({"token": "map.place-marker", "type": "color", "needed_for": "place dots on map sketches", "suggested": t.get("color", {}).get("highlight", {}).get("fallback", "#D9480F"), "status": "missing"})
+    if len([v for v in visual_types if v in ("bar-chart", "line-chart", "radial-chart", "strip-plot")]) and len(t.get("color", {}).get("categorical", {}).get("fallback", [])) < 6:
+        needed.append({"token": "color.categorical", "type": "colorList", "needed_for": "a sixth category colour", "suggested": "add one colour", "status": "missing"})
     undecided = []
 
     def walk(d, p=""):

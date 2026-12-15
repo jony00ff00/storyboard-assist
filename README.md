@@ -2,7 +2,7 @@
 
 A tool that helps writers storyboard a visual article. A writer uploads an article and gets up to three storyboards: **A** keeps the text as written, **B** re-orders it, and **C** rebuilds it around one central visual. Each frame shows a rough sketch of the visual, what the text around it should do, and real reference articles that did it well.
 
-The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, and **phase 2, the engine prototype**: a command-line tool that turns article text into the three storyboards.
+The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards) and **phase 3, the web app** around it.
 
 ## Layout
 
@@ -20,6 +20,31 @@ The full plan lives in the project's plan doc ("Storyboard assist: app plan and 
 | `examples/` | An invented sample article and the engine's output for it. |
 | `eval/` | Leave-one-out test manifest and results. |
 | `scripts/leave_one_out.py`, `scripts/selftest.py` | The reconstruction test and a quick self-test. |
+| `webapp/` | The web app (phase 3). Run with `python3 -m webapp`. |
+
+## Running the web app (phase 3)
+
+```
+python3 -m webapp                     # http://127.0.0.1:8765
+python3 -m webapp --media /mnt/project-files   # also show reference screenshots and clips on frame cards
+```
+
+Python 3.10 or later, standard library only: no install step. Data (an SQLite file, style uploads and the app's working token file) goes in `data/`, which git ignores; `--data` moves it.
+
+What a writer does:
+
+1. **New storyboard.** Paste the text, upload a .docx, .txt, .md or .html file, or give a link (a published page, or a Google Doc shared as "anyone with the link"). Check the numbered paragraphs and click any that must stay put to lock them. Optionally list the photos, video, audio or data already on hand, and a platform priority.
+2. **The storyboard.** Tabs for A, B and C, each a strip of frame cards: the sketch, the role tag, what it shows, the claim it supports, what it needs (and whether it is on hand), a layout note for the platform, "done well in" references, the beat's text and what the writer should change. Every visual and every text change has Accept and Reject; B and C have a text-order diff whose moves and drafted bridges can be accepted or rejected too. "Use C as the plan" records the chosen variation.
+3. **Share and export.** "Share link" makes a read-only link that opens on the chosen plan. JSON export carries the storyboards and every decision; HTML export is a standalone strip; PDF opens a print view of all three variations for the browser's "Save as PDF".
+
+What an editor does:
+
+- **Style** page: drop in past graphics (PNG, JPG, SVG or PDF exports, screenshots, chart-tool theme files, or a published story's URL) or a style guide. Values read from SVG, HTML, CSS, JSON or PDF drawing commands are marked exact; colours from PNG or JPG are measured in the browser and marked approximate. The token board shows each proposed or undecided token with the uploads it came from, newer uploads counting more. Mark a one-off as an outlier, preview the sample storyboard in the proposed style, then confirm, edit or reject each token. Confirmed tokens are written to the working token file with their evidence and a change-log line; "Export the token file" gives the file to commit as `tokens/design-tokens.json`. Every storyboard redraws in the current style when opened.
+- **Tokens needing a decision**: values sketches needed that no token covers (role tag colours, map markers), comments from the "style feedback" button on any sketch, and later uploads that drift from a decided token. Each shows where it was needed, how often, a suggested value and what it would change. Decide or dismiss.
+
+The style extraction uses rules, not a model. The plan's model pass for reading style guides can replace `webapp/style.py:extract` later.
+
+Tests: `python3 -m unittest webapp.tests.test_api` (API, no browser) and `node webapp/tests/e2e.js` (the whole flow in headless Chromium with Playwright: upload a .docx to a shared, exported storyboard, then build the style and work the queue). The fixtures in `webapp/tests/fixtures/` are invented.
 
 ## Running the engine (phase 2)
 

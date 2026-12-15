@@ -9,8 +9,10 @@ ROLE_FALLBACK_COLOURS = {"scene": 4, "humanise": 1, "explain": 0, "prove": 2, "p
 
 
 def role_colours(tokens):
+    """Role tag colours: color.role.<role> when the house has set them,
+    otherwise the categorical colours in a fixed order."""
     cats = _tok(tokens, "color.categorical", ["#4E79A7", "#F28E2B", "#59A14F", "#B07AA1", "#9C755F"])
-    return {r: cats[i % len(cats)] for r, i in ROLE_FALLBACK_COLOURS.items()}
+    return {r: _tok(tokens, f"color.role.{r}", cats[i % len(cats)]) for r, i in ROLE_FALLBACK_COLOURS.items()}
 
 
 CSS = """
