@@ -1,0 +1,32 @@
+{
+ "url": "https://stories.theconversation.com/the-science-of-beautiful-buildings/",
+ "captured": "2026-12-15",
+ "results": [
+  {
+   "id": "v1",
+   "file": "v1.jpg"
+  },
+  {
+   "id": "v2",
+   "file": "v2.mp4"
+  },
+  {
+   "id": "v3",
+   "file": "v3.mp4",
+   "frames": 176
+  },
+  {
+   "id": "v4",
+   "file": "v4.mp4",
+   "frames": 328
+  },
+  {
+   "id": "v5",
+   "file": "v5.jpg"
+  },
+  {
+   "id": "v6",
+   "file": "v6.jpg"
+  }
+ ]
+}

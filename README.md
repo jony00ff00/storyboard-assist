@@ -4,9 +4,17 @@ A tool that helps writers storyboard a visual article. A writer uploads an artic
 
 The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards), **phase 3, the web app** around it, and **phase 4, library growth and feedback** (add reference articles by link from the app, and learn from writers' accept/reject decisions).
 
-## Try it online
+## For writers: the app on GitHub Pages
 
-GitHub Pages hosts a demo at https://jony00ff00.github.io/storyboard-assist/: paste an article and the engine runs in your browser (Python via Pyodide), with nothing sent to a server. It covers the engine only; the full web app runs locally (below). `scripts/build_site.py` builds the site from `site/` plus the engine, records, schema and tokens, and `.github/workflows/pages.yml` publishes it on every push to `main`.
+Writers use https://jony00ff00.github.io/storyboard-assist/ and install nothing. It is the same app as `python3 -m webapp`, limited to the writer's pages: new storyboard (paste text or upload .docx, .txt, .md or .html), the storyboard strip with sketches, examples from the library with their screenshots and clips, accept/reject, and JSON, HTML and PDF export. The Python app runs in the browser through Pyodide. Articles, storyboards and decisions stay in that browser (IndexedDB), so there are no share links and no fetching from a link.
+
+**Feedback.** The Feedback page has "Download my feedback": a JSONL file of the writer's accepts and rejects with reasons and context. Writers send it to the library editor, who runs `python3 scripts/import_feedback.py storyboard-feedback.jsonl --writer NAME`. That adds the new lines to `library/feedback/writers.jsonl`. The engine learns from that file on the site's next build, the same way it learns from local decisions. A shared form that posts straight to a collecting sheet could replace the emailed file later; the JSONL format stays the same.
+
+**Library and style.** Adding articles (capture by link, review, vocabulary) and the house style stay with the editor, in the local app or through Claude. Records, tokens and feedback are committed to `main`.
+
+**Publishing.** `.github/workflows/pages.yml` runs on every push to `main`: self-test, `scripts/build_site.py`, deploy. The build bundles the engine, `webapp/*.py`, the records, shared feedback, schema and tokens into `engine.json`, and copies `webapp/static/app.js` and `app.css`, `site/` (boot page) and `media/`.
+
+`media/reference-media/<record>/` holds the screenshots and clips of reference visuals (copied from the project files) so the site can show them. Test: `node webapp/tests/e2e_pages.js` builds the site, serves it and drives it in headless Chromium (needs the Pyodide CDN).
 
 ## Layout
 
@@ -26,6 +34,8 @@ GitHub Pages hosts a demo at https://jony00ff00.github.io/storyboard-assist/: pa
 | `eval/` | Leave-one-out test manifest and results. |
 | `scripts/leave_one_out.py`, `scripts/selftest.py` | The reconstruction test and a quick self-test. |
 | `webapp/` | The web app (phases 3 and 4). Run with `python3 -m webapp`. |
+| `site/`, `scripts/build_site.py`, `media/` | The writers' app on GitHub Pages and the reference screenshots and clips it shows. |
+| `library/feedback/`, `scripts/import_feedback.py` | Writers' accepts and rejects sent in from the Pages site. |
 
 ## Running the web app (phase 3)
 

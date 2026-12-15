@@ -1,10 +1,12 @@
 """Build the GitHub Pages site into _site/ (or a folder given as the first argument).
 
-The site is a static demo: the engine runs in the browser through Pyodide
-(Python compiled to WebAssembly), so a visitor can paste an article and get
-the three storyboards with sketches. The engine, library records, schema and
-design tokens are bundled into engine.json. The full web app (uploads,
-decisions, style board, library growth) needs `python3 -m webapp` locally.
+The site is the writer's app: the same pages as `python3 -m webapp` (new
+storyboard, the storyboard strip with decisions and examples, exports,
+feedback), with the Python app running in the browser through Pyodide and its
+data kept in the browser. The engine, the app's Python code, library records,
+shared feedback, schema and design tokens are bundled into engine.json, and
+the reference screenshots and clips in media/ are copied alongside. Capture by
+link, the style board and the token queue stay in the local app.
 """
 import json
 import shutil
@@ -19,16 +21,22 @@ def main():
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "site", out)
+    for name in ("app.js", "app.css"):
+        shutil.copy(ROOT / "webapp" / "static" / name, out / name)
     files = {}
-    for pattern in ("storyboard/*.py", "library/records/*.json", "tokens/*.json", "schema/*.json"):
+    for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json"):
         for p in sorted(ROOT.glob(pattern)):
             files[p.relative_to(ROOT).as_posix()] = p.read_text(encoding="utf-8")
-    (out / "engine.json").write_text(json.dumps(files), encoding="utf-8")
+    media = []
+    if (ROOT / "media").is_dir():
+        shutil.copytree(ROOT / "media", out / "media")
+        media = sorted(p.relative_to(ROOT / "media").as_posix() for p in (ROOT / "media").rglob("*") if p.is_file())
+    (out / "engine.json").write_text(json.dumps({"files": files, "media": media}), encoding="utf-8")
     (out / "sample-article.txt").write_text((ROOT / "examples" / "sample-article.txt").read_text(encoding="utf-8"), encoding="utf-8")
     shutil.copy(ROOT / "examples" / "sample-output" / "storyboards.html", out / "sample.html")
     (out / ".nojekyll").write_text("")
     n = sum(1 for k in files if k.startswith("library/records/"))
-    print(f"built {out}: {len(files)} bundled files, {n} library records")
+    print(f"built {out}: {len(files)} bundled files, {n} library records, {len(media)} media files")
 
 
 if __name__ == "__main__":

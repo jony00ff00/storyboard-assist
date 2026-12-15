@@ -153,6 +153,28 @@ class LibraryTest(ApiTest):
         jl = self.call("/api/feedback/export.jsonl")
         self.assertIn("rejected", jl)
 
+    def test_shared_feedback(self):
+        """Feedback exported from the Pages site and imported into
+        library/feedback/ nudges the engine for everyone."""
+        import subprocess
+        import sys
+
+        ctx = {"kind": "visual", "role": "prove", "type": "dot-map", "evidence": "number", "function": "proof", "archetype": "x"}
+        f = Path(tempfile.mkdtemp()) / "storyboard-feedback.jsonl"
+        f.write_text("".join(json.dumps({"created": 1.0 + i, "storyboard": f"sbx{i}", "key": f"A:v:v1@{i}", "state": "accepted", "note": "", "context": ctx}) + "\n" for i in range(3)))
+        script = ROOT / "scripts" / "import_feedback.py"
+        env_root = self.lib_root
+        # Run the importer against the temp library copy.
+        code = script.read_text().replace('ROOT = Path(__file__).resolve().parent.parent', f'ROOT = Path({str(env_root)!r})')
+        tmp_script = env_root / "import_feedback.py"
+        tmp_script.write_text(code)
+        out = subprocess.run([sys.executable, str(tmp_script), str(f)], capture_output=True, text=True, check=True).stdout
+        self.assertIn("added 3", out)
+        out = subprocess.run([sys.executable, str(tmp_script), str(f)], capture_output=True, text=True, check=True).stdout
+        self.assertIn("added 0, already there 3", out)
+        self.assertEqual(self.app.feedback_counts()["type"][("prove", "number")]["dot-map"], 3)
+        self.assertEqual(self.call("/api/feedback")["shared"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

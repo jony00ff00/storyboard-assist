@@ -6,7 +6,16 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const view = () => $("#view");
 
+// The Pages build sets window.SB: the same API, answered in the browser by
+// the Python app running in Pyodide, with data kept in this browser only.
+const STATIC = !!window.SB;
+
 async function api(path, body) {
+  if (STATIC) {
+    const r = await window.SB.call(path, body);
+    if (r.code >= 400) throw new Error(r.json.error || `Request failed (${r.code})`);
+    return r.json;
+  }
   const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
   const r = await fetch(path, opt);
   const j = await r.json().catch(() => ({}));
@@ -69,9 +78,26 @@ async function route() {
   view().innerHTML = "<p>Page not found.</p>";
 }
 window.addEventListener("hashchange", route);
+if (STATIC) {
+  // Downloads come from the in-browser API, not from a server.
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest('a[href^="/api/"]');
+    if (!a) return;
+    e.preventDefault();
+    const r = await window.SB.call(a.getAttribute("href"));
+    const name = (/filename=([^;]+)/.exec(r.headers["Content-Disposition"] || "") || [])[1] || "download";
+    const url = URL.createObjectURL(new Blob([r.text], { type: r.ctype }));
+    const link = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+}
 window.addEventListener("DOMContentLoaded", route);
 
 async function refreshQueueCount() {
+  if (STATIC) return;
   try {
     const q = await api("/api/queue");
     const el = $("#qcount");
@@ -104,7 +130,7 @@ async function newStoryboard() {
       <div class="tabs" id="src">
         <button data-k="text" class="on">Paste text</button>
         <button data-k="file">Upload a file</button>
-        <button data-k="url">From a link</button>
+        ${STATIC ? "" : `<button data-k="url">From a link</button>`}
       </div>
       <div data-pane="text"><textarea id="text" placeholder="Paste the article. Leave a blank line between paragraphs; put section headings on their own line."></textarea></div>
       <div data-pane="file" hidden><input type="file" id="file" accept=".txt,.md,.docx,.html,.htm"><p class="small muted">.docx, .txt, .md or .html. Headings in a Word file stay headings.</p></div>
@@ -325,7 +351,7 @@ async function storyboard(id, opts = {}) {
           <div class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</div>
         </div>
         <div class="actions noprint">
-          ${ro ? "" : `<button id="share">Share link</button>`}
+          ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
           <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.json`}" ${ro ? "hidden" : ""}>JSON</a>
           <a class="btn" href="${ro ? "#" : `/api/storyboards/${p.id}/export.html`}" ${ro ? "hidden" : ""}>HTML</a>
           <button id="pdf">PDF</button>
@@ -333,7 +359,7 @@ async function storyboard(id, opts = {}) {
         </div>
       </div>
       <div id="sharebox"></div>
-      <div class="summary noprint"><span>Visuals: ${c.acc} accepted, ${c.rej} rejected, ${c.open} open</span>${chosen ? `<span>Chosen storyboard: <b>${esc(chosen)}</b></span>` : ""}${tn.length && !ro ? `<span><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</span>` : ""}</div>
+      <div class="summary noprint"><span>Visuals: ${c.acc} accepted, ${c.rej} rejected, ${c.open} open</span>${chosen ? `<span>Chosen storyboard: <b>${esc(chosen)}</b></span>` : ""}${STATIC && !ro ? `<span><a href="#/feedback">Send your accepts and rejects to the library</a></span>` : ""}${tn.length && !ro && !STATIC ? `<span><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</span>` : ""}</div>
       <div class="vartabs noprint">${["A", "B", "C"].map((k) => `<button data-v="${k}" class="${k === cur ? "on" : ""}">${esc(VAR_NAMES[k])}${chosen === k ? `<span class="chosen">chosen</span>` : ""}</button>`).join("")}
         ${ro ? "" : `<button id="choose" class="primary">Use ${cur} as the plan</button>`}</div>
       <div id="vars">${opts.print ? ["A", "B", "C"].map(varBlock).join("") : varBlock(cur)}</div>
@@ -919,7 +945,10 @@ async function feedbackPage() {
   view().innerHTML = `
     <h1>Writers' feedback</h1>
     <p class="muted">Every accept and reject is logged with what it was about. The engine reads the current decisions back: kinds of visual that writers keep accepting are suggested a little more often, and kinds they reject a little less. The log is also the data for tuning the rules later.</p>
-    <p><a class="btn" href="/api/feedback/export.jsonl">Download the log (JSONL)</a> <span class="small muted">${F.events} events from ${F.storyboards} storyboard${F.storyboards === 1 ? "" : "s"}</span></p>
+    ${STATIC ? `<div class="panel"><h3>Send your feedback to the library</h3>
+      <p class="small">Your accepts and rejects are kept in this browser only. To help the suggestions improve for every writer, download them and send the file to the library editor (or attach it in the project). They are folded into the library, and the site learns from them on its next update.${F.shared ? ` It already learns from ${F.shared} decisions other writers sent in.` : ""}</p>
+      <p><a class="btn primary" href="/api/feedback/export.jsonl">Download my feedback (${F.events} decision${F.events === 1 ? "" : "s"})</a></p></div>` : ""}
+    <p>${STATIC ? "" : `<a class="btn" href="/api/feedback/export.jsonl">Download the log (JSONL)</a>`} <span class="small muted">${F.events} events from ${F.storyboards} storyboard${F.storyboards === 1 ? "" : "s"}</span></p>
     <table><tr><th>Suggestion</th><th>Decisions</th></tr>
       <tr><td>Visuals</td><td>${rate(k.visual)}</td></tr><tr><td>Text changes</td><td>${rate(k.text)}</td></tr>
       <tr><td>Moves (B)</td><td>${rate(k.move)}</td></tr><tr><td>Drafted bridges</td><td>${rate(k.bridge)}</td></tr><tr><td>Cut to caption (C)</td><td>${rate(k.caption)}</td></tr>

@@ -56,6 +56,7 @@ class App:
         if lib_root:
             libflow.configure(lib_root)
         self.capture_pause = capture_pause
+        self.media_url = "/media/"  # the in-browser build serves media from a relative path
         self.lib_lock = threading.Lock()
         self._sample = None
         self.refresh_lib()
@@ -84,13 +85,38 @@ class App:
             return base | {"kind": "choice"}
         return base | {"kind": "other"}
 
+    def shared_feedback(self):
+        """Writers' decisions exported from other copies of the app (the
+        Pages site) and committed to library/feedback/*.jsonl: the latest
+        state per storyboard and key."""
+        latest = {}
+        folder = libflow.PATHS["records"].parent / "feedback"
+        for f in sorted(folder.glob("*.jsonl")) if folder.is_dir() else []:
+            for line in f.read_text(encoding="utf-8").splitlines():
+                try:
+                    e = json.loads(line)
+                    latest[(e["storyboard"], e["key"])] = e
+                except (ValueError, KeyError):
+                    continue
+        return latest
+
     def feedback_counts(self):
         """Net accepts per (role, evidence) -> type and (function, evidence) ->
-        role, from every storyboard's current decisions."""
+        role, from every storyboard's current decisions, here and shared."""
         from collections import Counter
 
         fb = {"type": {}, "role": {}}
         cache = {}
+        local = set()
+        for d in self.store.all_decisions():
+            local.add((d["storyboard"], d["key"]))
+        for (sid, key), e in self.shared_feedback().items():
+            c = e.get("context") or {}
+            if (sid, key) in local or c.get("kind") != "visual" or not c.get("evidence") or e.get("state") not in ("accepted", "rejected"):
+                continue
+            sign = 1 if e["state"] == "accepted" else -1
+            fb["type"].setdefault((c["role"], c["evidence"]), Counter())[c["type"]] += sign
+            fb["role"].setdefault((c["function"], c["evidence"]), Counter())[c["role"]] += sign
         for d in self.store.all_decisions():
             if not re.fullmatch(r"[ABC]:v:\w+@\d+", d["key"]) or d["state"] not in ("accepted", "rejected"):
                 continue
@@ -122,6 +148,10 @@ class App:
         if body["key"] != "choice":
             self.refresh_lib()
         return {"decisions": self.store.decisions(sid)}
+
+    def feedback_jsonl(self):
+        keep = ("created", "storyboard", "key", "state", "note", "context")
+        return "".join(json.dumps({k: e[k] for k in keep}, ensure_ascii=False) + "\n" for e in self.store.events())
 
     def feedback_report(self):
         from collections import Counter, defaultdict
@@ -164,6 +194,7 @@ class App:
             "chosen_variation": dict(by_var),
             "reject_reasons": dict(reasons.most_common()),
             "learned": learned[:30],
+            "shared": len(self.shared_feedback()),
         }
 
     def history_for(self, role, vtype, sid):
@@ -263,7 +294,7 @@ class App:
             cands.append((key, f"reference-media/{rec['id']}/{v['id']}{ext}"))
         for key, rel in cands:
             if (self.media / rel).is_file():
-                return {"kind": key, "url": "/media/" + rel, "note": v.get("media_note")}
+                return {"kind": key, "url": self.media_url + rel, "note": v.get("media_note")}
         return None
 
     # ------------------------------------------------------------ style
@@ -576,9 +607,138 @@ def _today():
 
 
 # ---------------------------------------------------------------- HTTP
+class Reply:
+    """An API answer: status, body and content type, independent of HTTP, so the
+    same routes serve the local server and the in-browser (Pyodide) build."""
+
+    def __init__(self, code, body, ctype="application/json", headers=None):
+        self.code, self.body, self.ctype, self.headers = code, body, ctype, headers or {}
+
+    def text(self):
+        if isinstance(self.body, (dict, list)):
+            return json.dumps(self.body, ensure_ascii=False)
+        return self.body if isinstance(self.body, str) else self.body.decode()
+
+
+def _export(app, sid, fmt):
+    p = app.payload(sid)
+    if not p:
+        return Reply(404, {"error": "not found"})
+    title = re.sub(r"[^\w-]+", "-", p["result"]["article"]["title"] or "storyboard").strip("-").lower()[:60] or "storyboard"
+    if fmt == "json":
+        out = dict(p["result"], decisions=p["decisions"])
+        return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
+    html = render_html(p["result"], app.store.tokens())
+    return Reply(200, html, "text/html", {"Content-Disposition": f"attachment; filename={title}.html"})
+
+
+def api_get(app, path, qs):
+    if path == "/api/storyboards":
+        return Reply(200, app.store.storyboards())
+    m = re.fullmatch(r"/api/storyboards/(\w+)", path)
+    if m:
+        p = app.payload(m.group(1))
+        return Reply(200, p) if p else Reply(404, {"error": "not found"})
+    m = re.fullmatch(r"/api/share/([\w-]+)", path)
+    if m:
+        sid = app.store.shared(m.group(1))
+        p = app.payload(sid, shared=True) if sid else None
+        return Reply(200, p) if p else Reply(404, {"error": "This share link is not valid."})
+    m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html)", path)
+    if m:
+        return _export(app, m.group(1), m.group(2))
+    if path == "/api/style":
+        return Reply(200, app.board())
+    if path == "/api/style/preview":
+        return Reply(200, app.preview(use_board=qs.get("board", ["1"])[0] == "1"))
+    if path == "/api/tokens/export":
+        return Reply(200, json.dumps(app.store.tokens(), indent=2, ensure_ascii=False) + "\n", "application/json", {"Content-Disposition": "attachment; filename=design-tokens.json"})
+    if path == "/api/queue":
+        return Reply(200, app.queue())
+    if path == "/api/library":
+        return Reply(200, app.library())
+    m = re.fullmatch(r"/api/library/drafts/(\w+)", path)
+    if m:
+        d = app.draft_view(m.group(1))
+        return Reply(200, d) if d else Reply(404, {"error": "not found"})
+    if path == "/api/feedback":
+        return Reply(200, app.feedback_report())
+    if path == "/api/feedback/export.jsonl":
+        return Reply(200, app.feedback_jsonl(), "application/x-ndjson", {"Content-Disposition": "attachment; filename=storyboard-feedback.jsonl"})
+    return Reply(404, {"error": "not found"})
+
+
+def api_post(app, path, body):
+    if path == "/api/parse":
+        return Reply(200, app.parse(body))
+    if path == "/api/storyboards":
+        return Reply(200, app.make(body))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
+    if m:
+        return Reply(200, app.decide(m.group(1), body))
+    if path == "/api/library/capture":
+        return Reply(200, app.start_capture(body))
+    if path == "/api/library/upload":
+        return Reply(200, app.upload_reference(body))
+    m = re.fullmatch(r"/api/library/records/([\w-]+)/open", path)
+    if m:
+        return Reply(200, app.open_record(m.group(1)))
+    m = re.fullmatch(r"/api/library/drafts/(\w+)/save", path)
+    if m:
+        return Reply(200, app.save_draft(m.group(1), body))
+    m = re.fullmatch(r"/api/library/drafts/(\w+)/discard", path)
+    if m:
+        app.store.update_capture(m.group(1), status="discarded")
+        return Reply(200, {"ok": True})
+    if path == "/api/library/vocab":
+        return Reply(200, app.add_vocab(body))
+    if path == "/api/library/recheck":
+        app.store.set_recheck(body["change"], body["record"], body.get("done", True))
+        return Reply(200, {"ok": True})
+    m = re.fullmatch(r"/api/storyboards/(\w+)/share", path)
+    if m:
+        return Reply(200, {"token": app.store.share(m.group(1))})
+    m = re.fullmatch(r"/api/storyboards/(\w+)/delete", path)
+    if m:
+        app.store.delete_storyboard(m.group(1))
+        return Reply(200, {"ok": True})
+    m = re.fullmatch(r"/api/storyboards/(\w+)/feedback", path)
+    if m:
+        app.store.add_feedback(m.group(1), body.get("visual", ""), body.get("vtype", ""), body.get("token", ""), body.get("comment", ""))
+        return Reply(200, {"ok": True})
+    if path == "/api/style/uploads":
+        return Reply(200, app.add_upload(body))
+    m = re.fullmatch(r"/api/style/uploads/(\w+)/(outlier|delete)", path)
+    if m:
+        if m.group(2) == "outlier":
+            app.store.set_outlier(m.group(1), body.get("outlier", True))
+        else:
+            app.store.delete_upload(m.group(1))
+        return Reply(200, {"ok": True})
+    if path == "/api/style/decide":
+        return Reply(200, app.decide_token(body))
+    if path == "/api/queue/settle":
+        return Reply(200, app.settle(body))
+    return Reply(404, {"error": "not found"})
+
+
+def call(app, method, url, body=None):
+    """One API call, for the in-browser build: returns a Reply, never raises."""
+    u = urlparse(url)
+    try:
+        if method == "GET":
+            return api_get(app, u.path, parse_qs(u.query))
+        return api_post(app, u.path, body or {})
+    except (ValueError, KeyError) as e:
+        return Reply(400, {"error": str(e)})
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        return Reply(500, {"error": f"{type(e).__name__}: {e}"})
+
+
 def make_handler(app):
     class H(BaseHTTPRequestHandler):
-        server_version = "storyboard-assist/0.3"
+        server_version = "storyboard-assist/0.4"
 
         def log_message(self, fmt, *args):
             if "--quiet" not in sys.argv:
@@ -598,6 +758,9 @@ def make_handler(app):
             self.end_headers()
             self.wfile.write(body)
 
+        def _reply(self, r):
+            return self._send(r.code, r.body, r.ctype, r.headers)
+
         def _json(self):
             n = int(self.headers.get("Content-Length") or 0)
             if n > MAX_BODY:
@@ -615,128 +778,26 @@ def make_handler(app):
             self._send(200, p.read_bytes(), ctype)
 
         def do_GET(self):
-            try:
-                u = urlparse(self.path)
-                path, qs = u.path, parse_qs(u.query)
-                if path == "/" or path == "/index.html":
-                    return self._file(STATIC, "index.html")
-                if path.startswith("/static/"):
-                    return self._file(STATIC, path[len("/static/"):])
-                if path.startswith("/uploads/"):
-                    return self._file(app.store.dir / "uploads", path[len("/uploads/"):])
-                if path.startswith("/media/") and app.media:
-                    return self._file(app.media, path[len("/media/"):])
-                if path == "/api/storyboards":
-                    return self._send(200, app.store.storyboards())
-                m = re.fullmatch(r"/api/storyboards/(\w+)", path)
-                if m:
-                    p = app.payload(m.group(1))
-                    return self._send(200, p) if p else self._send(404, {"error": "not found"})
-                m = re.fullmatch(r"/api/share/([\w-]+)", path)
-                if m:
-                    sid = app.store.shared(m.group(1))
-                    p = app.payload(sid, shared=True) if sid else None
-                    return self._send(200, p) if p else self._send(404, {"error": "This share link is not valid."})
-                m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html)", path)
-                if m:
-                    return self._export(m.group(1), m.group(2))
-                if path == "/api/style":
-                    return self._send(200, app.board())
-                if path == "/api/style/preview":
-                    return self._send(200, app.preview(use_board=qs.get("board", ["1"])[0] == "1"))
-                if path == "/api/tokens/export":
-                    return self._send(200, json.dumps(app.store.tokens(), indent=2, ensure_ascii=False) + "\n", "application/json", {"Content-Disposition": "attachment; filename=design-tokens.json"})
-                if path == "/api/queue":
-                    return self._send(200, app.queue())
-                if path.startswith("/app-data/captures/"):
-                    return self._file(app.store.dir / "captures", path[len("/app-data/captures/"):])
-                if path == "/api/library":
-                    return self._send(200, app.library())
-                m = re.fullmatch(r"/api/library/drafts/(\w+)", path)
-                if m:
-                    d = app.draft_view(m.group(1))
-                    return self._send(200, d) if d else self._send(404, {"error": "not found"})
-                if path == "/api/feedback":
-                    return self._send(200, app.feedback_report())
-                if path == "/api/feedback/export.jsonl":
-                    lines = "\n".join(json.dumps({k: e[k] for k in ("created", "storyboard", "key", "state", "note", "context")}, ensure_ascii=False) for e in app.store.events())
-                    return self._send(200, lines + "\n", "application/x-ndjson", {"Content-Disposition": "attachment; filename=storyboard-feedback.jsonl"})
-                return self._send(404, {"error": "not found"})
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                return self._send(500, {"error": str(e)})
-
-        def _export(self, sid, fmt):
-            p = app.payload(sid)
-            if not p:
-                return self._send(404, {"error": "not found"})
-            title = re.sub(r"[^\w-]+", "-", p["result"]["article"]["title"] or "storyboard").strip("-").lower()[:60] or "storyboard"
-            if fmt == "json":
-                out = dict(p["result"], decisions=p["decisions"])
-                return self._send(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
-            html = render_html(p["result"], app.store.tokens())
-            return self._send(200, html, "text/html", {"Content-Disposition": f"attachment; filename={title}.html"})
+            u = urlparse(self.path)
+            path = u.path
+            if path == "/" or path == "/index.html":
+                return self._file(STATIC, "index.html")
+            if path.startswith("/static/"):
+                return self._file(STATIC, path[len("/static/"):])
+            if path.startswith("/uploads/"):
+                return self._file(app.store.dir / "uploads", path[len("/uploads/"):])
+            if path.startswith("/media/") and app.media:
+                return self._file(app.media, path[len("/media/"):])
+            if path.startswith("/app-data/captures/"):
+                return self._file(app.store.dir / "captures", path[len("/app-data/captures/"):])
+            return self._reply(call(app, "GET", self.path))
 
         def do_POST(self):
             try:
-                path = urlparse(self.path).path
                 body = self._json()
-                if path == "/api/parse":
-                    return self._send(200, app.parse(body))
-                if path == "/api/storyboards":
-                    return self._send(200, app.make(body))
-                m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
-                if m:
-                    return self._send(200, app.decide(m.group(1), body))
-                if path == "/api/library/capture":
-                    return self._send(200, app.start_capture(body))
-                if path == "/api/library/upload":
-                    return self._send(200, app.upload_reference(body))
-                m = re.fullmatch(r"/api/library/records/([\w-]+)/open", path)
-                if m:
-                    return self._send(200, app.open_record(m.group(1)))
-                m = re.fullmatch(r"/api/library/drafts/(\w+)/save", path)
-                if m:
-                    return self._send(200, app.save_draft(m.group(1), body))
-                m = re.fullmatch(r"/api/library/drafts/(\w+)/discard", path)
-                if m:
-                    app.store.update_capture(m.group(1), status="discarded")
-                    return self._send(200, {"ok": True})
-                if path == "/api/library/vocab":
-                    return self._send(200, app.add_vocab(body))
-                if path == "/api/library/recheck":
-                    app.store.set_recheck(body["change"], body["record"], body.get("done", True))
-                    return self._send(200, {"ok": True})
-                m = re.fullmatch(r"/api/storyboards/(\w+)/share", path)
-                if m:
-                    return self._send(200, {"token": app.store.share(m.group(1))})
-                m = re.fullmatch(r"/api/storyboards/(\w+)/delete", path)
-                if m:
-                    app.store.delete_storyboard(m.group(1))
-                    return self._send(200, {"ok": True})
-                m = re.fullmatch(r"/api/storyboards/(\w+)/feedback", path)
-                if m:
-                    app.store.add_feedback(m.group(1), body.get("visual", ""), body.get("vtype", ""), body.get("token", ""), body.get("comment", ""))
-                    return self._send(200, {"ok": True})
-                if path == "/api/style/uploads":
-                    return self._send(200, app.add_upload(body))
-                m = re.fullmatch(r"/api/style/uploads/(\w+)/(outlier|delete)", path)
-                if m:
-                    if m.group(2) == "outlier":
-                        app.store.set_outlier(m.group(1), body.get("outlier", True))
-                    else:
-                        app.store.delete_upload(m.group(1))
-                    return self._send(200, {"ok": True})
-                if path == "/api/style/decide":
-                    return self._send(200, app.decide_token(body))
-                if path == "/api/queue/settle":
-                    return self._send(200, app.settle(body))
-                return self._send(404, {"error": "not found"})
-            except (ValueError, KeyError) as e:
+            except ValueError as e:
                 return self._send(400, {"error": str(e)})
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                return self._send(500, {"error": f"{type(e).__name__}: {e}"})
+            return self._reply(call(app, "POST", self.path, body))
 
     return H
 
