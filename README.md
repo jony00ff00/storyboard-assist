@@ -4,6 +4,10 @@ A tool that helps writers storyboard a visual article. A writer uploads an artic
 
 The full plan lives in the project's plan doc ("Storyboard assist: app plan and reference-article inputs"). This repo holds **phase 1, the reference library**, **phase 2, the engine prototype** (a command-line tool that turns article text into the three storyboards), **phase 3, the web app** around it, and **phase 4, library growth and feedback** (add reference articles by link from the app, and learn from writers' accept/reject decisions).
 
+## Try it online
+
+GitHub Pages hosts a demo at https://jony00ff00.github.io/storyboard-assist/: paste an article and the engine runs in your browser (Python via Pyodide), with nothing sent to a server. It covers the engine only; the full web app runs locally (below). `scripts/build_site.py` builds the site from `site/` plus the engine, records, schema and tokens, and `.github/workflows/pages.yml` publishes it on every push to `main`.
+
 ## Layout
 
 | Path | What it holds |

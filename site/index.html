@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard assist: try the engine</title>
+<style>
+  :root { --ink:#1f1f1f; --muted:#666; --line:#ddd; --accent:#1d5fa7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#f6f5f2; }
+  header, main { max-width:1100px; margin:0 auto; padding:0 20px; }
+  header { padding-top:28px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p { margin:6px 0 12px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  textarea { width:100%; min-height:260px; font:15px/1.5 Georgia, serif; padding:10px; border:1px solid var(--line); border-radius:6px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  input[type=text] { padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; min-width:320px; }
+  select { padding:6px; font:inherit; }
+  button, .btn { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; color:inherit; text-decoration:none; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  #status { font-size:14px; color:var(--muted); }
+  iframe { width:100%; height:1400px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  footer { max-width:1100px; margin:30px auto; padding:0 20px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Storyboard assist</h1>
+  <p>Paste an article and get up to three storyboards: <b>A</b> keeps the text as written, <b>B</b> re-orders it, <b>C</b> rebuilds it around one central visual. Each frame has a rough sketch of the visual, what the text around it should do, and reference articles that did it well.</p>
+  <p class="muted">This page runs the prototype engine in your browser (Python via Pyodide); nothing you paste leaves your computer. It loads about 10 MB the first time. The full app, with uploads, accept/reject, the house-style board and library growth, runs locally with <code>python3 -m webapp</code>. <a href="sample.html">See a finished example</a> · <a href="https://github.com/jony00ff00/storyboard-assist">Code</a></p>
+</header>
+<main>
+  <div class="panel">
+    <div class="row"><input type="text" id="title" placeholder="Headline (optional: otherwise the first short line)"><button id="sample">Load the sample article</button></div>
+    <textarea id="text" placeholder="Paste the article text here. Separate paragraphs with a blank line."></textarea>
+    <div class="row">
+      <label>Platform <select id="platform"><option value="">any</option><option>mobile</option><option>desktop</option><option>print</option></select></label>
+      <label>Keep paragraphs in place <input type="text" id="lock" placeholder="e.g. 1 2" style="min-width:120px"></label>
+      <button class="primary" id="go" disabled>Make storyboards</button>
+      <span id="status">Loading the engine…</span>
+    </div>
+  </div>
+  <div id="out"></div>
+</main>
+<footer>Sketches are placeholders with the article's own labels; the house style is not decided yet, so they use neutral colours. The engine is a rules-plus-library prototype with no AI model call.</footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const status = (t) => ($("#status").textContent = t);
+let py;
+async function boot() {
+  try {
+    const [pyodide, bundle] = await Promise.all([loadPyodide(), fetch("engine.json").then((r) => r.json())]);
+    py = pyodide;
+    for (const [path, text] of Object.entries(bundle)) {
+      const full = "/repo/" + path;
+      py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+      py.FS.writeFile(full, text);
+    }
+    py.runPython(`
+import sys, json
+sys.path.insert(0, "/repo")
+from storyboard.library import Library
+from storyboard.pipeline import run
+from storyboard.html import render_html
+LIB = Library()
+def make(text, title, platform, locked):
+    res = run(text, title=title or None, locked=locked, platform=platform or None, lib=LIB)
+    return render_html(res, LIB.tokens)
+`);
+    status(`Ready: ${Object.keys(bundle).filter((k) => k.startsWith("library/records/")).length} reference articles loaded.`);
+    $("#go").disabled = false;
+  } catch (e) {
+    status("The engine failed to load: " + e.message);
+  }
+}
+$("#sample").addEventListener("click", async () => {
+  $("#text").value = await fetch("sample-article.txt").then((r) => r.text());
+  $("#title").value = "";
+});
+$("#go").addEventListener("click", async () => {
+  const text = $("#text").value.trim();
+  if (text.split(/\n\s*\n/).length < 4) { status("Paste at least four paragraphs, separated by blank lines."); return; }
+  $("#go").disabled = true;
+  status("Working…");
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    const locked = ($("#lock").value.match(/\d+/g) || []).map(Number);
+    const make = py.globals.get("make");
+    const html = make(text, $("#title").value.trim(), $("#platform").value, py.toPy(locked));
+    make.destroy();
+    $("#out").innerHTML = "";
+    const f = document.createElement("iframe");
+    f.title = "Storyboards";
+    f.srcdoc = html;
+    $("#out").appendChild(f);
+    f.addEventListener("load", () => { f.style.height = f.contentDocument.documentElement.scrollHeight + 40 + "px"; });
+    status("Done. Scroll down for the three storyboards.");
+    f.scrollIntoView({ behavior: "smooth" });
+  } catch (e) {
+    status("Something went wrong: " + String(e.message || e).split("\n").slice(-2).join(" "));
+  }
+  $("#go").disabled = false;
+});
+boot();
+</script>
+</body>
+</html>
