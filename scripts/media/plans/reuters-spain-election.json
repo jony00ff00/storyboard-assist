@@ -1,0 +1,56 @@
+{
+ "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "interact",
+   "y": 200,
+   "secs": 2,
+   "el": ".congress-chart__seats",
+   "clicks": [
+    "button:has-text('Vox 52 seats')",
+    "button:has-text('PP 134 seats')"
+   ],
+   "gap": 2000
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 800
+  },
+  {
+   "id": "v3",
+   "mode": "interact",
+   "y": 1800,
+   "secs": 2,
+   "el": ".map-overlay",
+   "clicks": [
+    "button:has-text('Vox 16.1%')",
+    "button:has-text('PSOE 28.9%')"
+   ],
+   "gap": 2200
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 2620
+  },
+  {
+   "id": "v5",
+   "mode": "live",
+   "y": 3620,
+   "secs": 3,
+   "taps": [
+    [
+     1053,
+     41
+    ],
+    [
+     974,
+     41
+    ]
+   ],
+   "gap": 3000
+  }
+ ]
+}

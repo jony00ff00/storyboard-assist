@@ -146,8 +146,10 @@
       "title": "Spain election results",
       "publisher": "Reuters",
       "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/reuters-spain-election.json"
     },
     {
       "id": "straitstimes-sg60-objects",
@@ -280,5 +282,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "straitstimes.com"
+  "last_site": "reuters.com"
 }

@@ -1,0 +1,184 @@
+{
+  "id": "reuters-spain-election",
+  "status": "draft",
+  "source": {
+    "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
+    "publisher": "Reuters",
+    "title": "Spain election results",
+    "published": "2026-11",
+    "language": "en",
+    "credits": "Reuters Graphics"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/reuters-spain-election/text.txt",
+      "project-files/article-reads/reuters-spain-election/contact0.jpg"
+    ],
+    "notes": "Results page, about 6,100 px: five graphics and three paragraphs; final data as of Nov 30, 2026",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/reuters-spain-election/"
+    }
+  },
+  "archetype": {
+    "main": "chronology-reference",
+    "secondary": "participatory-model"
+  },
+  "subject_tags": [
+    "Spain",
+    "election",
+    "results",
+    "Congress of Deputies",
+    "Vox",
+    "PP"
+  ],
+  "reader_question": "Who won Spain's election, and where?",
+  "format": "news-feature",
+  "build_stack": [
+    "Svelte",
+    "D3",
+    "canvas"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "number",
+        "policy-at-moment"
+      ],
+      "summary": "Seats in Congress first: PP 134, PSOE 116, Vox 52 against the 176 needed for a majority; PP could govern with Vox",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "The centre-right People’s Party (PP) was on course to win the most seats in Spain’s election on Sunday and could have a majority if it formed a coalition with Vox"
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Share of the national vote by party, 2026 against 2023",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "location-movement",
+        "number"
+      ],
+      "summary": "Leading party in each of 8,132 municipalities, filterable by party, with a province seat map and a province-by-province table",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "tooltip"
+    },
+    {
+      "n": 4,
+      "function": "context",
+      "evidence": [
+        "person-speaking",
+        "background"
+      ],
+      "summary": "Profiles of the four main candidates",
+      "visual_ids": [
+        "v4"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "context",
+      "evidence": [
+        "date-sequence",
+        "number"
+      ],
+      "summary": "Every general election since 1977 as stacked bars, joined by bands of party families, switchable between seats and vote share",
+      "visual_ids": [
+        "v5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "interactive",
+      "shows": "Grid of 350 seat squares coloured by party with a majority line at 176; party buttons highlight one party's seats",
+      "anchor_timing": "before",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/reuters-spain-election/v1.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Table of parties with votes and paired bars for 2026 and 2023 vote share",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/reuters-spain-election/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "participate",
+      "type": "map",
+      "form": "interactive",
+      "shows": "Municipality map shaded by winning party and margin; party buttons isolate one party, a toggle switches to a province seat map with tooltips",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/reuters-spain-election/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "Four candidate cards: headshot, party tag and a short paragraph",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/reuters-spain-election/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "explain",
+      "type": "bar-chart",
+      "form": "interactive",
+      "shows": "One stacked bar per election from 1977 to 2026, with bands linking party families between years and a seats / vote share toggle",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-spain-election/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    }
+  ],
+  "patterns": [
+    "optional-depth",
+    "one-tool-per-section"
+  ],
+  "weaknesses": [
+    {
+      "tag": "section-without-visual",
+      "beat": 1,
+      "note": "The coalition maths (PP plus Vox against the 176 majority) is in text only; the seat grid does not show combined blocs"
+    }
+  ],
+  "lesson": "A results page leads with the answer (seats against the majority line), then lets readers go to their own town on the map, and ends with history so the result reads as a trend."
+}
