@@ -154,6 +154,12 @@ async function newStoryboard() {
         <button id="aadd">Add</button>
       </div>
       <div class="row"><label>Platform priority <select id="platform"><option value="">No preference</option><option>mobile</option><option>desktop</option><option>print</option></select></label></div>
+      <h3>4. Ask Claude to read it first (optional)</h3>
+      <p class="small muted">With your own Anthropic API key, Claude reads the article and suggests its story type and up to five visuals before the storyboards are made. The key stays in this browser and goes only to Anthropic; your article text is sent to Anthropic too. Without a key the storyboards are made by the rules alone.</p>
+      <div class="row"><label><input type="checkbox" id="usemodel"> Use Claude for this article</label>
+        <input type="password" id="apikey" size="40" placeholder="sk-ant-..." autocomplete="off">
+        <label class="small"><input type="checkbox" id="keepkey"> Remember the key in this browser</label>
+        <button class="sm" id="forgetkey" type="button">Forget key</button></div>
       <button class="primary" id="make">Make storyboards</button> <span id="makemsg"></span>
     </div>`;
   $$("#src button").forEach((b) =>
@@ -213,10 +219,34 @@ async function newStoryboard() {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
   });
+  const saved = localStorage.getItem(KEY_STORE) || "";
+  $("#apikey").value = saved;
+  $("#keepkey").checked = !!saved;
+  $("#usemodel").checked = !!saved;
+  $("#forgetkey").addEventListener("click", () => {
+    localStorage.removeItem(KEY_STORE);
+    $("#apikey").value = "";
+    $("#keepkey").checked = $("#usemodel").checked = false;
+    toast("Key removed from this browser");
+  });
+  $("#apikey").addEventListener("input", () => { if ($("#apikey").value.trim()) $("#usemodel").checked = true; });
   $("#make").addEventListener("click", async () => {
     $("#make").disabled = true;
     $("#makemsg").innerHTML = `<span class="spinner"></span> Building storyboards…`;
     try {
+      let hints, modelNote = "";
+      const key = $("#apikey").value.trim();
+      if ($("#keepkey").checked && key) localStorage.setItem(KEY_STORE, key);
+      else localStorage.removeItem(KEY_STORE);
+      if ($("#usemodel").checked && key) {
+        $("#makemsg").innerHTML = `<span class="spinner"></span> Claude is reading the article (this can take a minute)…`;
+        try {
+          hints = await modelHints(key, $("#title").value.trim() || st.parsed.title, st.parsed.paragraphs);
+        } catch (e) {
+          modelNote = `Claude could not read it (${e.message}); made with the rules alone.`;
+        }
+        $("#makemsg").innerHTML = `<span class="spinner"></span> Building storyboards…`;
+      }
       // The text the writer checked is what gets storyboarded.
       const body = {
         kind: "text",
@@ -229,14 +259,67 @@ async function newStoryboard() {
         source_kind: st.body.kind,
         url: st.body.url,
         name: st.body.name,
+        hints,
       };
       const r = await api("/api/storyboards", body);
+      if (modelNote) toast(modelNote);
       location.hash = `#/sb/${r.id}`;
     } catch (e) {
       $("#make").disabled = false;
       $("#makemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
   });
+}
+
+// ------------------------------------------------------------ Claude pass
+// Stage 6: an optional model pass with the writer's own API key. The browser
+// calls Anthropic directly (the Pages site has no server); the app only
+// supplies the prompt and schema (/api/model-request) and takes the hints.
+const KEY_STORE = "sb.anthropicKey";
+let sdkLoading;
+function loadSdk() {
+  if (window.Anthropic) return Promise.resolve();
+  sdkLoading ||= new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = (STATIC ? "" : "/static/") + "vendor/anthropic-sdk.js";
+    s.onload = ok;
+    s.onerror = () => { sdkLoading = null; no(new Error("could not load the Claude library")); };
+    document.head.appendChild(s);
+  });
+  return sdkLoading;
+}
+
+async function modelHints(apiKey, title, paragraphs) {
+  const spec = await api("/api/model-request", { title, paragraphs });
+  await loadSdk();
+  const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+  // Streaming avoids request timeouts on long articles; server-side fallbacks
+  // re-run a declined request on another model inside the same call.
+  const stream = client.beta.messages.stream({
+    model: spec.model,
+    max_tokens: spec.max_tokens,
+    thinking: { type: "adaptive" },
+    output_config: { effort: spec.effort, format: { type: "json_schema", schema: spec.schema } },
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    system: spec.system,
+    messages: [{ role: "user", content: spec.user }],
+  });
+  let msg;
+  try {
+    msg = await stream.finalMessage();
+  } catch (e) {
+    const st = e && e.status;
+    if (st === 401) throw new Error("the API key was not accepted");
+    if (st === 429) throw new Error("rate limited, try again shortly");
+    throw new Error((e && e.message) || "request failed");
+  }
+  if (msg.stop_reason === "refusal") throw new Error("Claude declined this article");
+  if (msg.stop_reason === "max_tokens") throw new Error("the answer was cut off");
+  const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const out = JSON.parse(text);
+  out.model = msg.model;
+  return out;
 }
 
 // ---------------------------------------------------------------- storyboard
@@ -348,7 +431,7 @@ async function storyboard(id, opts = {}) {
           .join("")}</div>`
       : "";
     return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
-      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
+      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
       ${chips}
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}</figcaption>
@@ -357,6 +440,7 @@ async function storyboard(id, opts = {}) {
       ${isOpen ? `<div class="figdet">
         <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
         ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
+        ${v.model ? `<div><b>Claude suggested it.</b> ${esc(v.model_why || "")}</div>` : ""}
         ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
         <div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}
       </div>` : ""}
@@ -484,7 +568,7 @@ async function storyboard(id, opts = {}) {
     const tn = R.tokens_needed?.missing || [];
     const probs = (k) => [...R.variations[k].check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...R.variations[k].check.problems.map((x) => x.note)];
     return `<details class="about noprint"><summary>About this analysis</summary>
-      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, confidence ${arch.confidence}</p>
+      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, ${arch.source === "model" ? `, chosen by Claude (the rules said ${esc(arch.rules_main.replace(/-/g, " "))})` : arch.source ? ", Claude and the rules agree" : `, confidence ${arch.confidence}`}</p>
       <p class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</p>
       <p class="small muted">Rule check for ${cur}: ${probs(cur).length ? esc(probs(cur).join("; ")) : "passed"}.</p>
       ${tn.length && !ro && !STATIC ? `<p class="small"><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</p>` : ""}

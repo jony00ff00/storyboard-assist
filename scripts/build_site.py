@@ -23,6 +23,7 @@ def main():
     shutil.copytree(ROOT / "site", out)
     for name in ("app.js", "app.css"):
         shutil.copy(ROOT / "webapp" / "static" / name, out / name)
+    shutil.copytree(ROOT / "webapp" / "static" / "vendor", out / "vendor")
     files = {}
     for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json"):
         for p in sorted(ROOT.glob(pattern)):

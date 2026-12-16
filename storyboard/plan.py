@@ -12,6 +12,7 @@ from collections import Counter
 from .analyse import key_number_beat, sentences
 from . import sketchdata as sd
 from .library import TfIdf, tokenize
+from .hints import MODEL_BONUS
 from .visuals import audit_numbers, choose_visual, needs_visual, what_it_shows
 
 # Central-visual families for variation C: evidence type -> visual type.
@@ -225,6 +226,9 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "central": vv.get("central", False),
         "filler": vv.get("filler", False),
         "cue": vv.get("cue"),
+        "model": vv.get("model", False),
+        "model_why": vv.get("model_why"),
+        "model_rank": vv.get("model_rank"),
         "claim": b.key_sentence,
         "needs": needs_for(vv, b),
         "references": references_for(vv, b, arch, lib, art_vec),
@@ -571,6 +575,8 @@ def impact(fv, b):
     s += 0.4 * min(fv.get("steps", 1) - 1, 3)
     if fv.get("filler"):
         s -= 1.0
+    if fv.get("model"):
+        s += MODEL_BONUS - 0.1 * (fv.get("model_rank") or 1)  # stage 6: the model asked for it
     if role in ("scene", "humanise") and not (b.people or b.places or sd.objects(getattr(b, "text", "") or b.key_sentence)):
         s -= 1.2  # nothing concrete to picture
     if fv.get("type") in ("audio-clip", "video-clip"):

@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from storyboard import hints as model_hints  # noqa: E402
 from storyboard.html import render_html, role_colours  # noqa: E402
 from storyboard.ingest import ingest  # noqa: E402
 from storyboard.library import Library  # noqa: E402
@@ -226,9 +227,18 @@ class App:
             assets=body.get("assets", []),
             platform=body.get("platform") or None,
             lib=self.lib,
+            hints=body.get("hints") or None,
         )
         sid = self.store.add_storyboard(res["article"]["title"] or "Untitled", kind, {k: v for k, v in body.items() if k != "data"}, res)
         return {"id": sid}
+
+    def model_request(self, body):
+        """What the browser sends to Claude for the optional model pass (stage 6).
+        The key never reaches this app: the browser calls the API itself."""
+        spec = model_hints.prompt_spec()
+        paras = [(int(p["n"]), str(p["text"])) for p in body.get("paragraphs", []) if not p.get("heading")]
+        spec["user"] = model_hints.user_message(body.get("title"), paras)
+        return spec
 
     def parse(self, body):
         """Step one of the upload: show the numbered paragraphs so the writer
@@ -684,6 +694,8 @@ def api_post(app, path, body):
         return Reply(200, app.parse(body))
     if path == "/api/storyboards":
         return Reply(200, app.make(body))
+    if path == "/api/model-request":
+        return Reply(200, app.model_request(body))
     m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
     if m:
         return Reply(200, app.decide(m.group(1), body))

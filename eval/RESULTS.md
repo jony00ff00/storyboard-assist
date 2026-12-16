@@ -13,7 +13,18 @@ Pass = story type right, top-5 recall >= 0.6, precision >= 0.5. Holdout rows are
 | holdout (13) | baseline | 1 | 4 | 0.31 | 0.41 | 0.12 | 11/13 | 1 |
 | holdout (13) | stages 1-3 | 1 | 5 | 0.35 | 0.39 | 0.21 | 12/13 | 1 |
 | holdout (13) | + stage 4 cues | 1 | 5 | 0.35 | 0.38 | 0.25 | 12/13 | 1 |
+| tuning (20) | ceiling: story type always right (no visual hints) | 7 | 20 | 0.45 | 0.60 | 0.25 | 16/20 | 7 |
+| holdout (13) | ceiling: story type always right (no visual hints) | 2 | 13 | 0.37 | 0.40 | 0.25 | 12/13 | 2 |
 
 Spacing in the measured library: median words between visuals is 17 in short pieces (under 1,500 words), 68 in medium and 128 in long. Summary visuals are marked on 6 visuals (5 of 33 pieces), too few yet to learn a rule for long pieces.
 
 Stage 4 (map, choice and opening-image candidates) is neutral: the rules have reached their limit on this set. The largest remaining gaps are story type on unseen articles (5/13) and maps and diagrams the publisher used that the engine places in the wrong section or role.
+
+## Stage 6: Claude model pass (not yet measured)
+
+The app can now ask Claude (the writer's own API key, in the browser) for the story type and up to five visual hints before the rules run; see `storyboard/hints.py`. It has not been scored because the test machine has no API key. To measure it:
+
+    python3 scripts/model_eval.py fetch --captures /mnt/project-files/article-reads --out /tmp/hints
+    python3 scripts/leave_one_out.py --captures /mnt/project-files/article-reads --hints /tmp/hints
+
+The "ceiling" rows above feed each record's true story type in as a hint, with no visual hints: a perfect story type alone lifts the pass count by one on each set (7/20, 2/13). The rest of any gain has to come from the visual hints (which section, role and kind).
