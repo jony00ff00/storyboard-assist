@@ -50,7 +50,7 @@ async function shot(page, name) {
     ok((await page.locator('#src button[data-k="url"]').count()) === 0, "no 'from a link' source (no server to fetch it)");
     await page.fill("#text", fs.readFileSync(path.join(ROOT, "examples/sample-article.txt"), "utf8"));
     await page.click("#parse");
-    await page.waitForSelector("#vtypes input");
+    await page.waitForSelector("#setline button");
     // The Claude pass works on Pages too: the browser loads the bundled SDK
     // and calls Anthropic itself (faked here, so no key or cost).
     const hints = { story_type: "character-place-feature", visuals: [{ paragraph: 8, role: "explain", type: "map", why: "The crossing." }] };

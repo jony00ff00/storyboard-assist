@@ -189,3 +189,10 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 .itemrow{display:flex;align-items:center;gap:10px;max-width:900px}
 .itemrow a.item{flex:1}
 .delsb.confirm{background:#c92a2a;color:#fff;border-color:#c92a2a}
+.gear{margin-left:auto;background:none;border:1px solid transparent;border-radius:6px;padding:4px 6px;cursor:pointer;color:var(--ink);display:flex}
+.gear:hover,.gear[aria-expanded="true"]{border-color:var(--line);background:#f4f3ef}
+.settingspanel{position:fixed;top:52px;right:12px;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:14px 18px;z-index:20}
+.settingspanel[hidden]{display:none}
+.sphead{display:flex;justify-content:space-between;align-items:center}.sphead h2{margin:0;font-size:18px}
+.settingspanel h3{font-size:15px;margin:14px 0 4px}
+.vtypes legend .grp{display:inline;font-weight:600}

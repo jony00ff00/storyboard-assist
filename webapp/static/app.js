@@ -106,6 +106,97 @@ async function refreshQueueCount() {
   } catch (_) {}
 }
 
+// ---------------------------------------------------------------- settings
+// App settings, behind the gear at the top right on every page, remembered in
+// this browser: which kinds of visual may be suggested (all by default) and
+// whether new storyboards start with the paragraph lock (off by default).
+const SET_STORE = "sb.settings";
+let TYPE_GROUPS = null;
+function settings() {
+  const s = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
+  return { offTypes: s.offTypes || [], useLock: !!s.useLock };
+}
+function saveSettings(s) {
+  localStorage.setItem(SET_STORE, JSON.stringify(s));
+  window.dispatchEvent(new Event("sb-settings"));
+}
+async function loadTypes() {
+  TYPE_GROUPS ||= (await api("/api/visual-types")).groups;
+  return TYPE_GROUPS;
+}
+const allTypes = () => (TYPE_GROUPS || []).flatMap((g) => g.types);
+function allowedTypes() {
+  const off = new Set(settings().offTypes);
+  return off.size ? allTypes().filter((t) => !off.has(t)) : undefined;
+}
+async function drawSettings() {
+  await loadTypes();
+  const S = settings();
+  const off = new Set(S.offTypes);
+  const all = allTypes();
+  const panel = $("#settingsPanel");
+  panel.innerHTML = `<div class="sphead"><h2>Settings</h2><button class="sm" id="closesettings" aria-label="Close settings">Close</button></div>
+    <p class="small muted">These apply to every new storyboard made in this browser.</p>
+    <h3>Kinds of visual to suggest</h3>
+    <p class="small muted">Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
+    <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount">${all.length - all.filter((t) => off.has(t)).length} of ${all.length} kinds on</span></div>
+    <div id="vtypes" class="vtypes">${TYPE_GROUPS.map((g) => `<fieldset><legend><label class="grp"><input type="checkbox" data-g="${esc(g.name)}" ${g.types.every((t) => !off.has(t)) ? "checked" : ""}> ${esc(g.name)}</label> <span class="small muted">${g.types.filter((t) => !off.has(t)).length}/${g.types.length}</span></legend>${g.types.map((t) => `<label><input type="checkbox" data-t="${esc(t)}" ${off.has(t) ? "" : "checked"}> ${esc(t.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}</label>`).join("")}</fieldset>`).join("")}</div>
+    <h3>Paragraph lock</h3>
+    <label><input type="checkbox" id="uselock" ${S.useLock ? "checked" : ""}> Lock paragraphs before making storyboards</label>
+    <p class="small muted">When on, new storyboards show the paragraphs so you can lock any that must stay put. Versions B and C never move locked text.</p>`;
+  const save = (fn) => { const cur = settings(); fn(cur); saveSettings(cur); drawSettings(); };
+  $("#closesettings").addEventListener("click", closeSettings);
+  $$("#vtypes input[data-t]").forEach((el) => el.addEventListener("change", () => save((c) => {
+    const o = new Set(c.offTypes);
+    if (el.checked) o.delete(el.dataset.t);
+    else o.add(el.dataset.t);
+    c.offTypes = [...o];
+  })));
+  // One tick per category selects or clears every kind in it.
+  $$("#vtypes input[data-g]").forEach((el) => {
+    const g = TYPE_GROUPS.find((x) => x.name === el.dataset.g);
+    el.indeterminate = g.types.some((t) => off.has(t)) && g.types.some((t) => !off.has(t));
+    el.addEventListener("change", () => save((c) => {
+      const o = new Set(c.offTypes);
+      g.types.forEach((t) => (el.checked ? o.delete(t) : o.add(t)));
+      c.offTypes = [...o];
+    }));
+  });
+  $("#tall").addEventListener("click", () => save((c) => { c.offTypes = []; }));
+  $("#tnone").addEventListener("click", () => save((c) => { c.offTypes = allTypes(); }));
+  $("#uselock").addEventListener("change", () => save((c) => { c.useLock = $("#uselock").checked; }));
+}
+async function openSettings() {
+  $("#settingsPanel").hidden = false;
+  $("#gear").setAttribute("aria-expanded", "true");
+  await drawSettings();
+}
+function closeSettings() {
+  $("#settingsPanel").hidden = true;
+  $("#gear").setAttribute("aria-expanded", "false");
+}
+(function mountGear() {
+  const nav = document.querySelector("nav.top");
+  if (!nav || $("#gear")) return;
+  const g = document.createElement("button");
+  g.id = "gear";
+  g.className = "gear";
+  g.type = "button";
+  g.title = "Settings";
+  g.setAttribute("aria-label", "Settings");
+  g.setAttribute("aria-expanded", "false");
+  g.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>`;
+  g.addEventListener("click", () => ($("#settingsPanel").hidden ? openSettings() : closeSettings()));
+  nav.appendChild(g);
+  const panel = document.createElement("aside");
+  panel.id = "settingsPanel";
+  panel.className = "settingspanel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Settings");
+  document.body.appendChild(panel);
+  document.addEventListener("keydown", (e) => e.key === "Escape" && !panel.hidden && closeSettings());
+})();
+
 // ---------------------------------------------------------------- home
 async function home() {
   const list = await api("/api/storyboards");
@@ -160,16 +251,11 @@ async function newStoryboard() {
       <button class="primary" id="parse">Next: check the paragraphs</button> <span id="parsemsg"></span>
     </div>
     <div class="panel" id="step2" hidden>
-      <h3>2. Settings</h3>
-      <div id="settings">
-        <p class="small muted"><span id="parasfound"></span> Choose which kinds of visual the storyboards may suggest. Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
-        <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount"></span></div>
-        <div id="vtypes" class="vtypes"></div>
-        <div class="row"><label><input type="checkbox" id="uselock"> Lock paragraphs before making storyboards</label> <span class="small muted">Locked paragraphs never move in versions B and C.</span></div>
-        <div id="lockwrap" hidden>
-          <p class="small muted">Click a paragraph to lock it. Every frame points back to these numbers.</p>
-          <div class="paras" id="paras"></div>
-        </div>
+      <p class="small" id="setline"></p>
+      <div id="lockwrap" hidden>
+        <h3>2. Lock any paragraphs that must stay put</h3>
+        <p class="small muted">Click a paragraph to lock it. Versions B and C never move locked text. Every frame points back to these numbers.</p>
+        <div class="paras" id="paras"></div>
       </div>
       <h3>3. What you already have (optional)</h3>
       <p class="small muted">Photos, video, audio, data or maps on hand. Frames that can use them say so; the rest are marked as needing new material. Nothing here limits the storyboards.</p>
@@ -207,47 +293,16 @@ async function newStoryboard() {
     }
     return body;
   };
-  // Settings, remembered in this browser: the kinds of visual allowed (all
-  // by default) and whether to lock paragraphs (off by default).
-  const SET_STORE = "sb.settings";
-  const saved0 = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
-  st.offTypes = new Set(saved0.offTypes || []);
-  st.useLock = !!saved0.useLock;
-  const saveSettings = () => localStorage.setItem(SET_STORE, JSON.stringify({ offTypes: [...st.offTypes], useLock: st.useLock }));
-  const drawTypes = async () => {
-    st.groups ||= (await api("/api/visual-types")).groups;
-    const all = st.groups.flatMap((g) => g.types);
-    $("#vtypes").innerHTML = st.groups
-      .map((g) => `<fieldset><legend>${esc(g.name)}</legend>${g.types.map((t) => `<label><input type="checkbox" data-t="${esc(t)}" ${st.offTypes.has(t) ? "" : "checked"}> ${esc(t.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}</label>`).join("")}</fieldset>`)
-      .join("");
-    $("#tcount").textContent = `${all.length - all.filter((t) => st.offTypes.has(t)).length} of ${all.length} kinds on`;
-    $$("#vtypes input").forEach((el) =>
-      el.addEventListener("change", () => {
-        if (el.checked) st.offTypes.delete(el.dataset.t);
-        else st.offTypes.add(el.dataset.t);
-        saveSettings();
-        drawTypes();
-      })
-    );
+  const reflectSettings = () => {
+    const S = settings();
+    $("#lockwrap").hidden = !S.useLock;
+    const n = allTypes().length;
+    const on = n ? n - S.offTypes.length : 37;
+    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 37} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
+    if (st.parsed) $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
+    $("#opensettings").addEventListener("click", openSettings);
   };
-  const allowedTypes = () => (st.offTypes.size ? st.groups.flatMap((g) => g.types).filter((t) => !st.offTypes.has(t)) : undefined);
-  $("#tall").addEventListener("click", () => {
-    st.offTypes = new Set();
-    saveSettings();
-    drawTypes();
-  });
-  $("#tnone").addEventListener("click", () => {
-    st.offTypes = new Set(st.groups.flatMap((g) => g.types));
-    saveSettings();
-    drawTypes();
-  });
-  $("#uselock").checked = st.useLock;
-  $("#lockwrap").hidden = !st.useLock;
-  $("#uselock").addEventListener("change", () => {
-    st.useLock = $("#uselock").checked;
-    $("#lockwrap").hidden = !st.useLock;
-    saveSettings();
-  });
+  window.addEventListener("sb-settings", () => document.body.contains($("#setline")) && reflectSettings());
   const drawParas = () => {
     $("#paras").innerHTML = st.parsed.paragraphs
       .map((p) => `<div class="para ${p.heading ? "h" : ""} ${st.locks.has(p.n) ? "locked" : ""}" data-n="${p.n}"><span class="n">¶${p.n}${st.locks.has(p.n) ? " 🔒" : ""}</span><span>${esc(p.text)}</span></div>`)
@@ -279,10 +334,10 @@ async function newStoryboard() {
       if (!st.parsed.paragraphs.length) throw new Error("No paragraphs found in that source.");
       if (!$("#title").value && st.parsed.title) $("#title").value = st.parsed.title;
       $("#parsemsg").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
-      $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
       $("#step2").hidden = false;
       drawParas();
-      await drawTypes();
+      await loadTypes();
+      reflectSettings();
       $("#step2").scrollIntoView({ behavior: "smooth" });
     } catch (e) {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
@@ -322,7 +377,7 @@ async function newStoryboard() {
         text: st.parsed.text,
         title: $("#title").value.trim() || st.parsed.title || undefined,
         standfirst: $("#standfirst").value.trim() || undefined,
-        locks: st.useLock ? [...st.locks] : [],
+        locks: settings().useLock ? [...st.locks] : [],
         allowed_types: allowedTypes(),
         assets: st.assets,
         platform: $("#platform").value || undefined,
