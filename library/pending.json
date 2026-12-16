@@ -286,10 +286,10 @@
       "title": "How Ebola spreads",
       "publisher": "The Washington Post",
       "url": "https://www.washingtonpost.com/health/2026/08/19/congo-ebola-what-to-know/66deb014-9bdf-11f1-9cc4-2dc9b46e2d5c_story.html",
-      "status": "not-started",
+      "status": "blocked",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Retry queued 2026-12-16 (Jon). Earlier: Washington Post resets the connection (ERR_HTTP2_PROTOCOL_ERROR) for headless Chrome on 2026-12-15 and 2026-12-16; needs uploaded screenshots or PDF"
+      "note": "Retried 2026-12-17 02:02 SGT: still drops the connection for headless Chrome (ERR_HTTP2_PROTOCOL_ERROR). Needs uploaded screenshots or PDF."
     },
     {
       "id": "bellingcat-grain-smuggling-libya",
