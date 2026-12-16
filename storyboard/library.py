@@ -7,12 +7,15 @@ record out (the leave-one-out test) really removes what it taught.
 """
 import json
 import math
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORDS_DIR = ROOT / "library" / "records"
+# SB_RECORDS points the engine at another records folder (for example a
+# branch's records, to test before they are merged).
+RECORDS_DIR = Path(os.environ["SB_RECORDS"]) if os.environ.get("SB_RECORDS") else ROOT / "library" / "records"
 TOKENS_PATH = ROOT / "tokens" / "design-tokens.json"
 SCHEMA_PATH = ROOT / "schema" / "reference-record.schema.json"
 
@@ -94,6 +97,10 @@ def record_profile_text(r):
     return " ".join(parts)
 
 
+def length_band(words):
+    return "short" if words < 1500 else "medium" if words < 3000 else "long"
+
+
 class Library:
     """What the engine knows, derived from the records it was given."""
 
@@ -149,6 +156,20 @@ class Library:
             for v in r["visuals"]:
                 self.type_by_role[v["role"]][v["type"]] += 1
                 self.form_by_type[v["type"]][v["form"]] += 1
+        # Visual budget and spacing (fix 7): which roles each story type
+        # spends its visuals on, and how far apart visuals sit by length.
+        self.role_mix = defaultdict(Counter)
+        self.gap_words = defaultdict(list)
+        self.summary_rate = defaultdict(lambda: [0, 0])
+        for r in recs:
+            for v in r["visuals"]:
+                self.role_mix[r["archetype"]["main"]][v["role"]] += 1
+            L = (r.get("length") or {}).get("words")
+            if L:
+                band = length_band(L)
+                self.gap_words[band] += [v["words_before"] for v in r["visuals"] if v.get("words_before") is not None]
+                self.summary_rate[band][1] += 1
+                self.summary_rate[band][0] += any(v.get("summary") for v in r["visuals"])
         self.templates = {}
         for a, fns in fn_pos.items():
             self.templates[a] = {f: sum(p) / len(p) for f, p in fns.items()}
@@ -197,6 +218,20 @@ class Library:
         if not c:
             c = Counter(self.type_by_role.get(role, Counter()))
         return c
+
+    def role_share(self, archetype):
+        """Share of visuals per role for a story type, smoothed toward the whole library."""
+        c = self.role_mix.get(archetype, Counter())
+        allc = Counter()
+        for x in self.role_mix.values():
+            allc.update(x)
+        n, na = sum(c.values()), sum(allc.values()) or 1
+        return {r: (c[r] + 3 * allc[r] / na) / (n + 3) for r in ROLES}
+
+    def typical_gap(self, words):
+        """Median words between visuals in pieces of this length; None until measured."""
+        g = sorted(self.gap_words.get(length_band(words), []))
+        return g[len(g) // 2] if len(g) >= 8 else None
 
     def form_for(self, vtype):
         c = self.form_by_type.get(vtype)

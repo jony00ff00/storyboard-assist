@@ -14,6 +14,7 @@ from .library import Library, tokenize
 from .plan import (
     MAX_VISUALS,
     _frames,
+    budget_candidates,
     cap_visuals,
     check,
     numeric_claims,
@@ -47,6 +48,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
 
     # 2. Classify
     arch = classify(paras, beats, lib, title)
+    arch.pop("_components", None)
     steps.append({"step": 2, "name": "classify", "main": arch["main"], "confidence": arch["confidence"]})
     steps.append({"step": 3, "name": "tag", "beats": len(beats)})
 
@@ -56,6 +58,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
 
     # 5. Visual coverage
     visuals = place_visuals(beats, lib, title)
+    visuals += budget_candidates(beats, visuals, lib, arch["main"], title)
     numeric = numeric_claims(beats, paras)
     steps.append({"step": 5, "name": "visual-audit", "visuals": len(visuals), "numeric_claims": len(numeric)})
 
@@ -172,7 +175,7 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
     if problems:
         repairs = repair(problems, frames, numeric, beats_by_n, lib, title, name)
         problems = check(name, order, frames, beats, paras, locked, numeric)
-    capped = cap_visuals(frames, beats_by_n, numeric)
+    capped = cap_visuals(frames, beats_by_n, numeric, lib=lib, archetype=arch["main"])
     if capped["dropped"]:
         for f in frames:
             f["text_guidance"] = text_guidance(f["visuals"][0] if f["visuals"] else None, beats_by_n[f["beat"]], name, central=f["beat"] in central_beats)

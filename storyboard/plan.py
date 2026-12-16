@@ -540,6 +540,9 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
 # ------------------------------------------------------------------ limit
 MAX_VISUALS = 5
 MIN_IMPACT = 1.0
+BUDGET_WEIGHT = 1.5  # pull toward the story type's usual mix of roles
+SPREAD_WEIGHT = 3.0  # pull toward shortening the longest stretch with no visual
+BUDGET_MIN_P = 0.15  # how well a beat must suit a role to get an extra candidate
 
 
 def impact(fv, b):
@@ -573,20 +576,54 @@ def impact(fv, b):
     return round(s, 2)
 
 
-def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS):
+def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS, lib=None, archetype=None, order=None):
     """Keep at most `limit` visuals (a visual that runs over several beats
-    counts once), the most impactful ones, and none that adds too little. A
-    piece may end with no visuals at all. Numbers left without a chart get a
-    stated reason."""
-    best = {}
-    for f in frames:
+    counts once). Picked one at a time: each pick weighs the visual's impact,
+    how far it brings the story type's usual mix of roles (from the library),
+    and how much it shortens the longest stretch of text with no visual. None
+    that adds too little is kept, so a piece may end with no visuals. Numbers
+    left without a chart get a stated reason."""
+    best, role, starts = {}, {}, {}
+    words = {f["beat"]: beats_by_n[f["beat"]].words for f in frames}
+    seq = [f["beat"] for f in frames]
+    for k, f in enumerate(frames):
         b = beats_by_n[f["beat"]]
         for v in f["visuals"]:
             sc = impact(v, b)
-            best[v["id"]] = max(best.get(v["id"], -1e9), sc)
-    ranked = sorted(best, key=lambda k: -best[k])
-    keep = {k for k in ranked[:limit] if best[k] >= MIN_IMPACT}
-    dropped = [k for k in ranked if k not in keep]
+            if sc > best.get(v["id"], -1e9):
+                best[v["id"]] = sc
+            role[v["id"]] = v["role"]
+            starts.setdefault(v["id"], k)
+    share = lib.role_share(archetype) if lib is not None and archetype else None
+    total = sum(words.values()) or 1
+
+    def bare(ids):
+        run, top = 0, 0
+        at = {starts[i] for i in ids}
+        for k, n in enumerate(seq):
+            if k in at:
+                top, run = max(top, run), 0
+            run += words[n]
+        return max(top, run) / total
+
+    keep, picked_roles = [], Counter()
+    cand = {k for k in best if best[k] >= MIN_IMPACT}
+    while cand and len(keep) < limit:
+        def gain(k):
+            g = best[k]
+            if best[k] >= 100:
+                return g
+            if share:
+                want = share.get(role[k], 0) * limit
+                g += BUDGET_WEIGHT * max(-1.0, min(1.0, want - picked_roles[role[k]]))
+            g += SPREAD_WEIGHT * (bare(keep) - bare(keep + [k]))
+            return g
+        k = max(sorted(cand), key=gain)
+        keep.append(k)
+        picked_roles[role[k]] += 1
+        cand.discard(k)
+    keep = set(keep)
+    dropped = [k for k in sorted(best, key=lambda k: -best[k]) if k not in keep]
     if not dropped:
         return {"kept": len(keep), "dropped": [], "scores": best}
     for f in frames:
@@ -596,6 +633,36 @@ def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS):
         if c["paragraph"] not in covered and not c.get("reason"):
             c["reason"] = f"Left in the text: the storyboard keeps to the {limit} most useful visuals."
     return {"kept": len(keep), "dropped": dropped, "scores": best}
+
+
+def budget_candidates(beats, visuals, lib, archetype, title):
+    """Extra candidates for roles the story type usually spends visuals on but
+    the beat rules did not propose (often explaining maps and diagrams). They
+    only survive if the 5-visual selection picks them."""
+    share = lib.role_share(archetype)
+    have = Counter(v["role"] for v in visuals)
+    taken = {(n, v["role"]) for v in visuals for n in v["beats"]}
+    out = []
+    vid = max([int(v["id"][1:]) for v in visuals if v["id"][1:].isdigit()] + [0])
+    for r in sorted(share, key=lambda r: -share[r]):
+        want = round(share[r] * MAX_VISUALS)
+        if want <= have[r] or r == "participate":
+            continue
+        fits = []
+        for b in beats:
+            if (b.n, r) in taken or b.function == "method":
+                continue
+            p = max((lib.role_scores(b.function, e)[0].get(r, 0) for e in b.evidence), default=0)
+            if p >= BUDGET_MIN_P:
+                fits.append((p, b))
+        for p, b in sorted(fits, key=lambda x: -x[0])[: want - have[r]]:
+            v = choose_visual(b, lib, force_role=r)
+            vid += 1
+            v = dict(v, id=f"v{vid}", beats=[b.n], budget=True)
+            v["shows"] = what_it_shows(v, b, title)
+            v["options"] = [dict(o, shows=what_it_shows(dict(v, **o), b, title)) for o in (v.get("options") or [])] or [{"type": v["type"], "form": v["form"], "shows": v["shows"]}]
+            out.append(v)
+    return out
 
 
 def numeric_claims(beats, paras):
