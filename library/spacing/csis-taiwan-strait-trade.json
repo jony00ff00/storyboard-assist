@@ -1,0 +1,132 @@
+{
+ "page_height_px": 25416,
+ "viewport": [
+  1280,
+  800
+ ],
+ "text_words": 2110,
+ "words_after_last_visual": 369,
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y_px": 0,
+   "end_px": 800,
+   "height_px": 800,
+   "screens": 1.0,
+   "word_offset": 0,
+   "words_before": 0
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y_px": 1540,
+   "end_px": 2051,
+   "height_px": 511,
+   "screens": 0.6,
+   "word_offset": 113,
+   "words_before": 113
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y_px": 3300,
+   "end_px": 10800,
+   "height_px": 7500,
+   "screens": 9.4,
+   "word_offset": 252,
+   "words_before": 139
+  },
+  {
+   "id": "v4",
+   "mode": "live",
+   "y_px": 10300,
+   "end_px": 11100,
+   "height_px": 800,
+   "screens": 1.0,
+   "word_offset": 408,
+   "words_before": 0
+  },
+  {
+   "id": "v5",
+   "mode": "still",
+   "y_px": 11750,
+   "end_px": 12203,
+   "height_px": 453,
+   "screens": 0.6,
+   "word_offset": 542,
+   "words_before": 73
+  },
+  {
+   "id": "v6",
+   "mode": "still",
+   "y_px": 14150,
+   "end_px": 14567,
+   "height_px": 417,
+   "screens": 0.5,
+   "word_offset": 807,
+   "words_before": 265
+  },
+  {
+   "id": "v7",
+   "mode": "live",
+   "y_px": 15000,
+   "end_px": 15460,
+   "height_px": 460,
+   "screens": 0.6,
+   "word_offset": 901,
+   "words_before": 94
+  },
+  {
+   "id": "v8",
+   "mode": "still",
+   "y_px": 16800,
+   "end_px": 17253,
+   "height_px": 453,
+   "screens": 0.6,
+   "word_offset": 1134,
+   "words_before": 233
+  },
+  {
+   "id": "v9",
+   "mode": "still",
+   "y_px": 17830,
+   "end_px": 18315,
+   "height_px": 485,
+   "screens": 0.6,
+   "word_offset": 1277,
+   "words_before": 143
+  },
+  {
+   "id": "v10",
+   "mode": "still",
+   "y_px": 19570,
+   "end_px": 20123,
+   "height_px": 553,
+   "screens": 0.7,
+   "word_offset": 1497,
+   "words_before": 220
+  },
+  {
+   "id": "v11",
+   "mode": "still",
+   "y_px": 20450,
+   "end_px": 21143,
+   "height_px": 693,
+   "screens": 0.9,
+   "word_offset": 1553,
+   "words_before": 56
+  },
+  {
+   "id": "v12",
+   "mode": "still",
+   "y_px": 22020,
+   "end_px": 22556,
+   "height_px": 536,
+   "screens": 0.7,
+   "word_offset": 1741,
+   "words_before": 188
+  }
+ ],
+ "source": "survey.js text map + capture plan"
+}
