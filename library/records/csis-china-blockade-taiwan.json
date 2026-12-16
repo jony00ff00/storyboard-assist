@@ -1,0 +1,496 @@
+{
+  "id": "csis-china-blockade-taiwan",
+  "status": "draft",
+  "source": {
+    "url": "https://features.csis.org/chinapower/china-blockade-taiwan/",
+    "publisher": "CSIS ChinaPower Project",
+    "title": "How China Could Blockade Taiwan",
+    "published": "2024-08-22",
+    "language": "en",
+    "credits": "Bonny Lin, Brian Hart, Matthew P. Funaiole, Samantha Lu, Truly Tinsley; production Michael Kohler; maps Mariel de la Garza, Michael Kohler; data visualization Fabio Murgia; video Cameron Glass"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/csis-china-blockade-taiwan/text.txt",
+      "project-files/article-reads/csis-china-blockade-taiwan/contact0.jpg"
+    ],
+    "notes": "Shorthand story, part 2 of a ChinaPower series. About 2,800 words, 13 visuals: a 3D title map, two scroll-driven map embeds (intro and scenario 1), Flourish charts, a forces card grid, a Chinese-doctrine quote on torn paper, a short video and three static scenario maps. The forces grid's click-for-details panels and Flourish tooltips were not opened.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/csis-china-blockade-taiwan/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "Taiwan",
+    "China",
+    "PLA",
+    "blockade",
+    "military scenarios",
+    "China Coast Guard",
+    "sea mines"
+  ],
+  "reader_question": "How would China actually blockade Taiwan, and what would the options look like?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Shorthand",
+    "Flourish"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "policy-at-moment",
+        "scenario"
+      ],
+      "summary": "3D map of Taiwan inside an orange cordon with warships; Beijing has options short of invasion, one of them a blockade",
+      "visual_ids": [
+        "v1",
+        "v2"
+      ],
+      "word_count": 253
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "background",
+        "number"
+      ],
+      "summary": "Why China might blockade: PLA doctrine, Taiwan's trade dependence and 97% imported energy, with charts",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ],
+      "device": "chapter-break",
+      "word_count": 242
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Pros and cons for Beijing, and why experts see a blockade as slightly likelier than invasion near term",
+      "visual_ids": [
+        "v5"
+      ],
+      "word_count": 261
+    },
+    {
+      "n": 4,
+      "function": "mechanism",
+      "evidence": [
+        "object-with-parts",
+        "background"
+      ],
+      "summary": "How China could implement it: six PLA force types, the three dominances, coast guard and maritime militia, Russian support",
+      "visual_ids": [
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "device": "chapter-break",
+      "word_count": 540
+    },
+    {
+      "n": 5,
+      "function": "case-study",
+      "evidence": [
+        "scenario",
+        "location-movement"
+      ],
+      "summary": "Scenario 1, all-out kinetic blockade: strikes, exclusion zone over the whole strait, pauses for talks",
+      "visual_ids": [
+        "v9"
+      ],
+      "device": "chapter-break",
+      "word_count": 418
+    },
+    {
+      "n": 6,
+      "function": "case-study",
+      "evidence": [
+        "scenario",
+        "location-movement"
+      ],
+      "summary": "Scenario 2, mining blockade: drills, covert mines at port entrances, a smaller zone, cyberattacks instead of strikes",
+      "visual_ids": [
+        "v10",
+        "v11"
+      ],
+      "device": "chapter-break",
+      "word_count": 490
+    },
+    {
+      "n": 7,
+      "function": "case-study",
+      "evidence": [
+        "scenario",
+        "location-movement"
+      ],
+      "summary": "Scenario 3, limited blockade without mines: least escalatory and least likely; comparison table of the three",
+      "visual_ids": [
+        "v12",
+        "v13"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 8,
+      "function": "outlook",
+      "evidence": [
+        "scenario"
+      ],
+      "summary": "Conclusion: the kinetic blockade is the most plausible; outlying-island seizures could be added; success depends on Taiwan and its allies",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "3D white relief of Taiwan with an orange hexagonal cordon and a grey warship, title on dark teal",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v1.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
+    },
+    {
+      "id": "v2",
+      "beat": 1,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "Embedded map of the Taiwan Strait with text cards scrolling over it, ending on the orange summary box",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csis-china-blockade-taiwan/v2.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. The map is an iframe; any animation inside it is only as captured. No sound.",
+      "position": {
+        "y_px": 1100,
+        "word_offset": 78,
+        "pct": 2.8
+      },
+      "size": {
+        "height_px": 2200,
+        "screens": 2.8,
+        "steps": 4
+      },
+      "words_before": 75,
+      "complexity": "involved"
+    },
+    {
+      "id": "v3",
+      "beat": 2,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Bubble scatter of imports vs exports as a share of GDP, Taiwan far above other leading economies",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v3.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 3500,
+        "word_offset": 253,
+        "pct": 9.0
+      },
+      "size": {
+        "height_px": 575,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v4",
+      "beat": 2,
+      "role": "prove",
+      "type": "radial-chart",
+      "form": "interactive",
+      "shows": "Donut of Taiwan's energy supply by source in 2023, dominated by imported oil, coal and gas",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v4.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 4870,
+        "word_offset": 421,
+        "pct": 15.0
+      },
+      "size": {
+        "height_px": 405,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 168,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v5",
+      "beat": 3,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "static",
+      "shows": "Two-column card: pros and cons of a blockade for Beijing",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v5.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 5650,
+        "word_offset": 495,
+        "pct": 17.6
+      },
+      "size": {
+        "height_px": 522,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 74,
+      "complexity": "simple"
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "explain",
+      "type": "icon-grid",
+      "form": "interactive",
+      "shows": "Six tiles with ship, submarine, aircraft and missile illustrations for China's blockade forces, 'click for more details'",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v6.jpg",
+      "media_note": "Screenshot at 1280x800; detail panels were not opened.",
+      "position": {
+        "y_px": 7860,
+        "word_offset": 756,
+        "pct": 26.9
+      },
+      "size": {
+        "height_px": 632,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 261,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v7",
+      "beat": 4,
+      "role": "prove",
+      "type": "annotated-document",
+      "form": "static",
+      "shows": "Torn-paper excerpt of the Chinese textbook with the key passage highlighted orange, English translation as a pull quote",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v7.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 9150,
+        "word_offset": 885,
+        "pct": 31.5
+      },
+      "size": {
+        "height_px": 422,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 129,
+      "complexity": "simple"
+    },
+    {
+      "id": "v8",
+      "beat": 4,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Short captioned video of a Chinese warship at sea: 'China's military has repeatedly practiced blockading Taiwan in recent years'",
+      "anchor_timing": "standalone",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/csis-china-blockade-taiwan/v8.mp4",
+      "media_note": "Real-time recording at 1280x800 after pressing play. No sound.",
+      "position": {
+        "y_px": 10600,
+        "word_offset": 1123,
+        "pct": 40.0
+      },
+      "size": {
+        "height_px": 405,
+        "screens": 0.5,
+        "steps": 2
+      },
+      "words_before": 169,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v9",
+      "beat": 5,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "Scenario 1 map embed: text cards over a map of Taiwan and the strait describing strikes and the exclusion zone",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csis-china-blockade-taiwan/v9.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 12400,
+        "word_offset": 1296,
+        "pct": 46.1
+      },
+      "size": {
+        "height_px": 2700,
+        "screens": 3.4,
+        "steps": 6
+      },
+      "words_before": 173,
+      "complexity": "involved"
+    },
+    {
+      "id": "v10",
+      "beat": 6,
+      "role": "explain",
+      "type": "map",
+      "form": "static",
+      "shows": "Scenario 2 map: Taiwan with red mined port approaches and the smaller exclusion zone",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v10.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 15600,
+        "word_offset": 1714,
+        "pct": 61.0
+      },
+      "size": {
+        "height_px": 543,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 84,
+      "complexity": "simple"
+    },
+    {
+      "id": "v11",
+      "beat": 6,
+      "role": "explain",
+      "type": "map",
+      "form": "static",
+      "shows": "Scenario 2 map: orange cordon of Chinese navy, coast guard and militia ships around Taiwan, with legend",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v11.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 16820,
+        "word_offset": 1816,
+        "pct": 64.6
+      },
+      "size": {
+        "height_px": 543,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 102,
+      "complexity": "simple"
+    },
+    {
+      "id": "v12",
+      "beat": 7,
+      "role": "explain",
+      "type": "map",
+      "form": "static",
+      "shows": "Scenario 3 map: the same cordon without mines",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v12.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 19630,
+        "word_offset": 2204,
+        "pct": 78.4
+      },
+      "size": {
+        "height_px": 543,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 388,
+      "complexity": "simple"
+    },
+    {
+      "id": "v13",
+      "beat": 7,
+      "role": "explain",
+      "type": "fact-box",
+      "form": "interactive",
+      "shows": "Table comparing the three scenarios with checkmarks for strikes, cyber, zones, mining and closing the strait",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-china-blockade-taiwan/v13.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "summary": true,
+      "position": {
+        "y_px": 21150,
+        "word_offset": 2418,
+        "pct": 86.0
+      },
+      "size": {
+        "height_px": 429,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 214,
+      "complexity": "involved"
+    }
+  ],
+  "patterns": [
+    "same-kit-per-case",
+    "framework-spine",
+    "bookend"
+  ],
+  "weaknesses": [
+    {
+      "tag": "repeated-image",
+      "beat": 7,
+      "note": "Scenario 3's map differs from scenario 2's only by the missing mines; an overlay or toggle would show the difference faster"
+    },
+    {
+      "tag": "section-without-visual",
+      "beat": 8,
+      "note": "The conclusion's outlying-island option (Kinmen, Matsu, Penghu) is not mapped"
+    }
+  ],
+  "lesson": "When the story is a set of hypotheticals, give each scenario the same map kit so readers compare forces and zones, and close with a checkmark table that sums up the differences.",
+  "length": {
+    "words": 2810,
+    "page_screens": 30.7,
+    "visual_count": 13
+  }
+}
