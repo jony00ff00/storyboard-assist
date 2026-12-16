@@ -1,0 +1,333 @@
+{
+  "id": "csis-taiwan-strait-trade",
+  "status": "draft",
+  "source": {
+    "url": "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
+    "publisher": "CSIS ChinaPower Project",
+    "title": "Crossroads of Commerce: How the Taiwan Strait Propels the Global Economy",
+    "published": "2025",
+    "language": "en",
+    "credits": "Matthew P. Funaiole, Brian Hart, David Peng, Bonny Lin, Jasper Verschuur; production Michael Kohler, Fabio Murgia"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/csis-taiwan-strait-trade/text.txt",
+      "project-files/article-reads/csis-taiwan-strait-trade/contact0.jpg"
+    ],
+    "notes": "Shorthand story, third in a CSIS series. About 2,200 words, 12 visuals: a full-screen title map, a scroll-driven shipping-route map, two looping route GIFs and eight Flourish charts and maps. Flourish tooltips and the chart filters were not exercised. Published year taken from the 2024 data; exact date not on the page.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/csis-taiwan-strait-trade/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "Taiwan Strait",
+    "China",
+    "shipping",
+    "trade",
+    "chokepoints",
+    "blockade",
+    "Japan",
+    "South Korea",
+    "Australia",
+    "BRICS"
+  ],
+  "reader_question": "How much of the world's trade depends on the Taiwan Strait, and who would be hurt if China disrupted it?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Shorthand",
+    "Flourish"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "scenario",
+        "policy-at-moment"
+      ],
+      "summary": "Title over a satellite map of Taiwan; Xi keeps force on the table, but a coast guard quarantine is likelier and would still threaten trillions in trade",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "While lower in intensity, such contingencies could still threaten the trillions of dollars' worth of trade that moves through the Taiwan Strait each year."
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Taiwan makes over 90% of cutting-edge chips and its ports handled about $517 billion of trade in 2024; world map of each country's reliance on the strait",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "location-movement",
+        "scenario",
+        "process"
+      ],
+      "summary": "One container ship from Singapore to Busan: normal route through the strait, a Luzon Strait detour, then a 1,000-mile route south of the Philippines and up through the Miyako Strait, drawn step by step",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Japan and South Korea: about $413 billion and $300 billion of trade transit the strait, mostly Gulf oil, gas, coal and chips",
+      "visual_ids": [
+        "v5"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 5,
+      "function": "case-study",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Australia flips the picture: 28% of exports, mostly iron ore from Port Hedland to northern China; the ore-carrier route animates",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 6,
+      "function": "case-study",
+      "evidence": [
+        "number",
+        "relationships"
+      ],
+      "summary": "The four most reliant countries are African raw-material exporters; Gulf oil states send over 30% of exports; BRICS rely on the strait twice as much as the G7",
+      "visual_ids": [
+        "v8",
+        "v9"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 7,
+      "function": "case-study",
+      "evidence": [
+        "number"
+      ],
+      "summary": "China itself: $1.3 trillion of trade through the strait, three-quarters of imports are raw materials, half of all voyages are between Chinese ports",
+      "visual_ids": [
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "device": "chapter-break"
+    },
+    {
+      "n": 8,
+      "function": "outlook",
+      "evidence": [
+        "policy-at-moment",
+        "scenario"
+      ],
+      "summary": "Beijing's options (reroute via Miyako, close the strait only to foreign ships) and the case for allies keeping trade open",
+      "visual_ids": []
+    },
+    {
+      "n": 9,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Links to updated methodology, data and the rest of the series; credits",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "Full-screen satellite map of Taiwan and the Chinese coast in teal, title 'Crossroads of Commerce' set over the sea",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v1.jpg",
+      "media_note": "Screenshot at 1280x800."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "map",
+      "form": "interactive",
+      "shows": "World choropleth: share of each country's total trade passing through the Taiwan Strait, in shades of green",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v2.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "White map of East and Southeast Asia; text cards scroll over it while the Singapore-Busan route is redrawn for each detour",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csis-taiwan-strait-trade/v3.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "animation",
+      "shows": "Looping GIF of the longest detour south of the Philippines and through the Miyako Strait, with the closing text card over it",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csis-taiwan-strait-trade/v4.mp4",
+      "media_note": "Real-time recording at 1280x800; the text card covers part of the map."
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Bubble scatter of share of imports vs exports through the strait, Japan and South Korea highlighted",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v5.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v6",
+      "beat": 5,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Same scatter with Australia highlighted, far out on the exports axis",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v6.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "animation",
+      "shows": "Looping GIF of ore carriers sailing from Port Hedland through the strait to northern China",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csis-taiwan-strait-trade/v7.mp4",
+      "media_note": "Real-time recording at 1280x800. No sound."
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Same scatter with Middle East exporters highlighted",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v8.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v9",
+      "beat": 6,
+      "role": "prove",
+      "type": "fact-box",
+      "form": "static",
+      "shows": "Table of BRICS and G7 members with import and export shares through the strait, shaded green",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v9.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v10",
+      "beat": 7,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "interactive",
+      "shows": "Horizontal bars: value of trade through the strait by country, China far ahead of Japan and South Korea",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v10.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v11",
+      "beat": 7,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Treemap of Chinese imports through the strait by industry, with an imports/exports toggle; fuels and ores dominate",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v11.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    },
+    {
+      "id": "v12",
+      "beat": 7,
+      "role": "explain",
+      "type": "dot-map",
+      "form": "interactive",
+      "shows": "Map of China's coast with its top container ports sized by TEU",
+      "anchor_timing": "before",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v12.jpg",
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+    }
+  ],
+  "patterns": [
+    "same-kit-per-case",
+    "system-then-individuals",
+    "zoom-ladder"
+  ],
+  "weaknesses": [
+    {
+      "tag": "repeated-image",
+      "beat": 6,
+      "note": "The same bubble scatter appears three times with a different highlight; a small-multiple or one stepped chart would save scrolling"
+    },
+    {
+      "tag": "section-without-visual",
+      "beat": 8,
+      "note": "The outlook's two Chinese options (Miyako reroute, Chinese-only passage) are scenarios that could reuse the route map, but have no visual"
+    },
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 4,
+      "note": "Japan's 94% Gulf-oil dependence and the chip imports have no chart of their own"
+    }
+  ],
+  "lesson": "One route drawn three ways teaches the cost of disruption before any country numbers arrive; then a single reused chart kit per country section keeps the cases comparable, though highlights on one stepped chart would beat repeating it."
+}
