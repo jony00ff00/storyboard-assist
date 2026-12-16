@@ -1,20 +1,138 @@
 {
-  "description": "Which raw page capture belongs to which library record. Paths are relative to the captures folder (the project's article-reads/ folder; pass it with --captures). Captures are not kept in this public repo because they are the publishers' full text. 'dev' captures were looked at while the rules were written; 'holdout' captures were taken afterwards and only run, never read, before the rules were frozen.",
+  "description": "Which raw page capture belongs to which library record. Paths are relative to the captures folder (the project's article-reads/ folder; pass it with --captures). Captures are not kept in this public repo because they are the publishers' full text. 'dev' captures were looked at while the rules were written; 'holdout' captures were taken afterwards and only run, never read, before the rules were frozen. From 2026-12-16 the set holds every record with a capture; new articles are split by story type, one in three to holdout (by a hash of the id), and the holdout is frozen: its failures are only read as totals.",
   "captures": {
-    "airwars-year-of-the-shahed": {"path": "airwars/text.txt", "set": "dev"},
-    "guardian-bird-migration": {"path": "gbirds/text.txt", "set": "dev"},
-    "guardian-coalition-builder": {"path": "gcoal/text.txt", "set": "dev"},
-    "nikkei-north-korea-daughter": {"path": "nikkei/text.txt", "set": "dev"},
-    "sihang-passport-mobility": {"path": "sihang/text.txt", "set": "dev"},
-    "straitstimes-light-pollution": {"path": "stlight/text.txt", "set": "dev"},
-    "straitstimes-mamak-shops": {"path": "stmamak/text.txt", "set": "dev"},
-    "cfr-us-iran-relations": {"path": "cfr/text.txt", "set": "holdout"},
-    "conversation-beautiful-buildings": {"path": "conversation/text.txt", "set": "holdout"},
-    "eluniversal-interoceanic-corridor": {"path": "eluniversal/text.txt", "set": "holdout"},
-    "hcn-rural-power": {"path": "hcn/text.txt", "set": "holdout"},
-    "malaysiakini-green-wave": {"path": "malaysiakini/text.txt", "set": "holdout"},
-    "uq-great-court-race": {"path": "uq/text.txt", "set": "holdout"},
-    "urbanjournalism-housing-games": {"path": "urbanj/text.txt", "set": "holdout"}
+    "airwars-year-of-the-shahed": {
+      "path": "airwars/text.txt",
+      "set": "dev"
+    },
+    "guardian-bird-migration": {
+      "path": "gbirds/text.txt",
+      "set": "dev"
+    },
+    "guardian-coalition-builder": {
+      "path": "gcoal/text.txt",
+      "set": "dev"
+    },
+    "nikkei-north-korea-daughter": {
+      "path": "nikkei/text.txt",
+      "set": "dev"
+    },
+    "sihang-passport-mobility": {
+      "path": "sihang/text.txt",
+      "set": "dev"
+    },
+    "straitstimes-light-pollution": {
+      "path": "stlight/text.txt",
+      "set": "dev"
+    },
+    "straitstimes-mamak-shops": {
+      "path": "stmamak/text.txt",
+      "set": "dev"
+    },
+    "cfr-us-iran-relations": {
+      "path": "cfr/text.txt",
+      "set": "holdout"
+    },
+    "conversation-beautiful-buildings": {
+      "path": "conversation/text.txt",
+      "set": "holdout"
+    },
+    "eluniversal-interoceanic-corridor": {
+      "path": "eluniversal/text.txt",
+      "set": "holdout"
+    },
+    "hcn-rural-power": {
+      "path": "hcn/text.txt",
+      "set": "holdout"
+    },
+    "malaysiakini-green-wave": {
+      "path": "malaysiakini/text.txt",
+      "set": "holdout"
+    },
+    "uq-great-court-race": {
+      "path": "uq/text.txt",
+      "set": "holdout"
+    },
+    "urbanjournalism-housing-games": {
+      "path": "urbanj/text.txt",
+      "set": "holdout"
+    },
+    "texty-female-journalists-fakes": {
+      "path": "texty-female-journalists-fakes/text.txt",
+      "set": "dev"
+    },
+    "ft-baltic-shadow-war": {
+      "path": "ft-baltic-shadow-war/text.txt",
+      "set": "holdout"
+    },
+    "guardian-gaza-neighbourhoods": {
+      "path": "guardian-gaza-neighbourhoods/text.txt",
+      "set": "dev"
+    },
+    "bellingcat-ukraine-timemap": {
+      "path": "bellingcat-ukraine-timemap/text.txt",
+      "set": "dev"
+    },
+    "istories-more-soldiers": {
+      "path": "istories-more-soldiers/text.txt",
+      "set": "dev"
+    },
+    "outlier-just-energy-transition": {
+      "path": "outlier-just-energy-transition/text.txt",
+      "set": "holdout"
+    },
+    "ft-emperors-men": {
+      "path": "ft-emperors-men/text.txt",
+      "set": "dev"
+    },
+    "straitstimes-womens-clothing-sizes": {
+      "path": "straitstimes-womens-clothing-sizes/text.txt",
+      "set": "dev"
+    },
+    "reuters-world-cup-big-five": {
+      "path": "reuters-world-cup-big-five/text.txt",
+      "set": "holdout"
+    },
+    "csis-taiwan-strait-trade": {
+      "path": "csis-taiwan-strait-trade/text.txt",
+      "set": "dev"
+    },
+    "straitstimes-hawker-signs": {
+      "path": "straitstimes-hawker-signs/text.txt",
+      "set": "dev"
+    },
+    "espn-invisible-disabilities": {
+      "path": "espn-invisible-disabilities/text.txt",
+      "set": "holdout"
+    },
+    "reuters-spain-election": {
+      "path": "reuters-spain-election/text.txt",
+      "set": "dev"
+    },
+    "inss-us-forces-middle-east": {
+      "path": "inss-us-forces-middle-east/text.txt",
+      "set": "holdout"
+    },
+    "straitstimes-sg60-objects": {
+      "path": "straitstimes-sg60-objects/text.txt",
+      "set": "dev"
+    },
+    "pudding-screen-direction": {
+      "path": "pudding-screen-direction/text.txt",
+      "set": "dev"
+    },
+    "pudding-film-dialogue": {
+      "path": "pudding-film-dialogue/text.txt",
+      "set": "holdout"
+    },
+    "reuters-insect-collapse": {
+      "path": "reuters-insect-collapse/text.txt",
+      "set": "dev"
+    },
+    "straitstimes-bus-waits": {
+      "path": "straitstimes-bus-waits/text.txt",
+      "set": "dev"
+    }
   },
   "no_capture": {
     "bloomberg-ai-memory-chips": "403 bot check on 2026-12-15",

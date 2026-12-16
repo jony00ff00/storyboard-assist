@@ -7,12 +7,15 @@ record out (the leave-one-out test) really removes what it taught.
 """
 import json
 import math
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORDS_DIR = ROOT / "library" / "records"
+# SB_RECORDS points the engine at another records folder (for example a
+# branch's records, to test before they are merged).
+RECORDS_DIR = Path(os.environ["SB_RECORDS"]) if os.environ.get("SB_RECORDS") else ROOT / "library" / "records"
 TOKENS_PATH = ROOT / "tokens" / "design-tokens.json"
 SCHEMA_PATH = ROOT / "schema" / "reference-record.schema.json"
 

@@ -21,6 +21,9 @@ from .pipeline import run
 from .strip import strip_capture
 
 PASS_RECALL = 0.6
+PASS_PRECISION = 0.5
+TOP_N = 5  # the engine proposes at most 5 visuals, so only the publisher's 5 most prominent are expected
+COMPLEXITY_RANK = {"involved": 3, "moderate": 2, "simple": 1}
 
 
 def _norm(s):
@@ -150,6 +153,101 @@ def score_variation(record, variation, beats, paragraphs):
     }
 
 
+def prominence(v, first=False):
+    """How much a visual weighs in the publisher's piece: its size on the page
+    (when measured), how involved it is, whether it is scroll-driven or
+    interactive, whether it sums up the story, and whether it opens the piece."""
+    sz = (v.get("size") or {}).get("screens") or 0
+    form = {"scroll-driven": 1.0, "interactive": 1.0, "animated": 0.6, "video": 0.6}.get(v.get("form"), 0.0)
+    return min(sz, 6) / 2 + COMPLEXITY_RANK.get(v.get("complexity"), 1.5) + form + (1.5 if v.get("summary") else 0) + (0.8 if first else 0)
+
+
+def longest_bare(variation, paragraphs):
+    """Longest run of words with no visual, as a share of the article: a
+    visual sits at the start of the first frame that carries it."""
+    words = {p["n"]: p["words"] for p in paragraphs}
+    tot = sum(words.values()) or 1
+    run, best = 0, 0
+    for f in variation["frames"]:
+        if any(not v.get("continues") or v.get("central") for v in f["visuals"]):
+            best = max(best, run)
+            run = 0
+        run += sum(words.get(i, 0) for i in f["paragraphs"])
+    return max(best, run) / tot
+
+
+def publisher_bare(record):
+    """The same share for the publisher's piece, from the measured positions."""
+    L = (record.get("length") or {}).get("words")
+    vs = [v for v in record["visuals"] if (v.get("position") or {}).get("word_offset") is not None]
+    if not L or not vs:
+        return None
+    offs = sorted(v["position"]["word_offset"] for v in vs)
+    gaps = [offs[0]] + [b - a for a, b in zip(offs, offs[1:])] + [L - offs[-1]]
+    return max(gaps) / L
+
+
+def score_v2(record, variation, beats, paragraphs):
+    """The scores the accuracy plan asks for: one match per suggested visual
+    (a central visual over many sections counts once), recall over the
+    publisher's 5 most prominent visuals, precision of the suggestions, whether
+    the publisher's kind of visual is among the options, and spacing."""
+    windows, anchored = record_beat_windows(record, paragraphs)
+    pos = frame_positions(variation, beats, paragraphs)
+    sugg = {}  # id -> {"role", "positions", "types"}
+    for f in variation["frames"]:
+        for v in f["visuals"]:
+            s = sugg.setdefault(v["id"], {"role": v["role"], "positions": [], "types": set()})
+            s["positions"].append((pos[f["frame"]], v["role"]))
+            s["types"].update(o["type"] for o in (v.get("options") or [{"type": v["type"]}]))
+            s["types"].add(v["type"])
+    nb = len(record["beats"])
+    real = []
+    for k, rv in enumerate(record["visuals"]):
+        b = min(max(rv["beat"], 1), nb)
+        lo, hi = windows[max(1, b - 1)][0], windows[min(nb, b + 1)][1]
+        real.append((rv, lo, hi, sum(windows[b]) / 2, prominence(rv, first=k == 0)))
+    ranked = sorted(range(len(real)), key=lambda i: -real[i][4])
+    top = set(ranked[:TOP_N])
+
+    def match(cands):
+        pairs = []
+        for ri in cands:
+            rv, lo, hi, mid, _ = real[ri]
+            for sid, s in sugg.items():
+                for p, role in s["positions"]:
+                    if role == rv["role"] and lo - 1e-9 <= p <= hi + 1e-9:
+                        pairs.append((abs(p - mid), ri, sid))
+        pairs.sort()
+        ur, us, m = set(), set(), []
+        for d, ri, sid in pairs:
+            if ri in ur or sid in us:
+                continue
+            ur.add(ri)
+            us.add(sid)
+            m.append((ri, sid))
+        return m
+
+    m_top = match(sorted(top))
+    m_all = match(range(len(real)))
+    kind_ok = sum(real[ri][0]["type"] in sugg[sid]["types"] for ri, sid in m_all)
+    pb = publisher_bare(record)
+    eb = longest_bare(variation, paragraphs)
+    return {
+        "top_recall": round(len(m_top) / len(top), 2) if top else 1.0,
+        "precision": round(len({sid for _, sid in m_all}) / len(sugg), 2) if sugg else (1.0 if not real else 0.0),
+        "kind_in_options": round(kind_ok / len(m_all), 2) if m_all else None,
+        "suggested": len(sugg),
+        "real": len(real),
+        "top": [real[i][0]["id"] for i in sorted(top)],
+        "missed_top": [{"id": real[i][0]["id"], "role": real[i][0]["role"], "type": real[i][0]["type"]} for i in sorted(top) if i not in {ri for ri, _ in m_top}],
+        "unmatched_suggestions": sorted(set(sugg) - {sid for _, sid in m_all}),
+        "bare_engine": round(eb, 2),
+        "bare_publisher": round(pb, 2) if pb is not None else None,
+        "spacing_ok": (eb <= 1.5 * pb + 0.05) if pb is not None else None,
+    }
+
+
 def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
     manifest = json.loads(Path(manifest_path).read_text())
     full = Library()
@@ -170,6 +268,7 @@ def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
             (Path(out_dir) / f"{rid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         paragraphs = out["article"]["paragraphs"]
         per_var = {k: score_variation(record, v, out["beats"], paragraphs) for k, v in out["variations"].items()}
+        v2 = {k: score_v2(record, v, out["beats"], paragraphs) for k, v in out["variations"].items()}
         model = record["variation_model"]
         arch_ok = out["archetype"]["main"] == record["archetype"]["main"]
         arch_partial = record["archetype"]["main"] in (out["archetype"]["main"], out["archetype"].get("secondary")) or out["archetype"]["main"] == record["archetype"].get("secondary")
@@ -184,7 +283,10 @@ def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
             "archetype_partial": arch_partial,
             "variation_compared": model,
             "recall": per_var[model]["recall"],
-            "pass": arch_ok and per_var[model]["recall"] >= PASS_RECALL,
+            "pass_old": arch_ok and per_var[model]["recall"] >= PASS_RECALL,
+            "pass": arch_ok and v2[model]["top_recall"] >= PASS_RECALL and v2[model]["precision"] >= PASS_PRECISION,
+            "v2": v2[model],
+            "v2_by_variation": v2,
             "by_variation": per_var,
         }
         results.append(res)
