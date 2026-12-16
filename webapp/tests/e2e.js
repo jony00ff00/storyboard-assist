@@ -50,8 +50,17 @@ async function shot(page, name) {
     await page.click("text=Upload a file");
     await page.setInputFiles("#file", path.join(FIX, "sample-article.docx"));
     await page.click("#parse");
-    await page.waitForSelector("#paras .para");
+    await page.waitForSelector("#setline button");
     const nParas = await page.locator("#paras .para").count();
+    ok((await page.textContent("#setline")).includes("37 of 37 kinds of visual on, paragraph lock off") && (await page.locator("#paras").isHidden()), "new storyboard shows the settings: all kinds on, lock off, paragraphs hidden");
+    await page.click("#gear");
+    await page.waitForSelector("#vtypes input[data-t]");
+    const nTypes = await page.locator("#vtypes input[data-t]").count();
+    ok(nTypes === 37 && (await page.locator("#vtypes input[data-t]:checked").count()) === nTypes, "the gear opens settings listing all 37 kinds, all on");
+    ok((await page.locator("#vtypes input[data-g]").count()) === 6, "each category has its own select-all tick");
+    await page.click("#uselock");
+    await page.click("#closesettings");
+    ok(await page.locator("#paras").isVisible(), "turning the lock on shows the paragraphs to lock");
     ok(nParas === 12, `the .docx gave ${nParas} numbered paragraphs`);
     ok((await page.inputValue("#title")) === "The last ferry to Pulau Kecil", "headline taken from the first line");
     await page.click('#paras .para[data-n="2"]');
@@ -159,6 +168,51 @@ async function shot(page, name) {
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, "05-storyboard.pdf"), pdf);
 
     // ---- Editor: build the style from past graphics and a style guide.
+    // Settings: switch off charts and the storyboards suggest none.
+    await page.goto(`${BASE}/#/new`);
+    await page.fill("#text", fs.readFileSync(path.join(ROOT, "examples", "sample-article.txt"), "utf8"));
+    await page.click("#parse");
+    await page.waitForSelector("#setline button");
+    await page.click("#opensettings");
+    await page.click('#vtypes input[data-g="Charts"]');
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 37"));
+    ok((await page.locator('#vtypes input[data-t="bar-chart"]:checked').count()) === 0, "the Charts tick clears every chart kind at once");
+    await page.click('#vtypes input[data-t="bar-chart"]');
+    await page.waitForFunction(() => document.querySelector('#vtypes input[data-g="Charts"]').indeterminate);
+    ok(true, "a part-selected category shows a part-ticked box");
+    await page.click('#vtypes input[data-t="bar-chart"]');
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 37"));
+    await page.keyboard.press("Escape");
+    ok(await page.locator("#settingsPanel").isHidden(), "Escape closes the settings");
+    await page.click("#make");
+    await page.waitForURL(/#\/sb\/\w+/);
+    await page.waitForSelector(".paper");
+    const kinds = await page.$$eval(".fig .fighead b", (els) => els.map((e) => e.textContent.toLowerCase()));
+    ok(kinds.length > 0 && !kinds.some((k) => /chart|icon grid|scale ladder|strip plot/.test(k)), `no switched-off kinds suggested (${kinds.join(", ")})`);
+    await page.goto(`${BASE}/#/new`);
+    await page.goto(`${BASE}/#/new`);
+    await page.fill("#text", "One paragraph about a ferry.");
+    await page.click("#parse");
+    await page.waitForSelector("#setline button");
+    ok((await page.textContent("#setline")).includes("30 of 37 kinds of visual on, paragraph lock on"), "settings are remembered in this browser");
+    await page.goto(`${BASE}/#/feedback`);
+    await page.click("#gear");
+    await page.waitForSelector("#tall");
+    ok(true, "the gear works on other pages too");
+    await page.click("#tall");
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("37 of 37"));
+    await page.click("#uselock");
+    await page.click("#closesettings");
+    // Delete from the list: two clicks, no pop-up.
+    await page.goto(`${BASE}/#/`);
+    await page.waitForSelector(".itemrow");
+    const nList = await page.locator(".itemrow").count();
+    await page.locator(".delsb").first().click();
+    ok((await page.locator(".delsb").first().textContent()).includes("Click again"), "first click on Delete asks to confirm");
+    await page.locator(".delsb").first().click();
+    await page.waitForFunction((n) => document.querySelectorAll(".itemrow").length === n - 1, nList);
+    ok(true, "second click deletes the storyboard from the list");
+
     console.log("style flow");
     await page.goto(`${BASE}/#/style`);
     await page.waitForSelector("#drop");

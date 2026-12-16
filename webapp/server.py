@@ -228,6 +228,7 @@ class App:
             platform=body.get("platform") or None,
             lib=self.lib,
             hints=body.get("hints") or None,
+            allowed_types=body.get("allowed_types"),
         )
         sid = self.store.add_storyboard(res["article"]["title"] or "Untitled", kind, {k: v for k, v in body.items() if k != "data"}, res)
         return {"id": sid}
@@ -239,6 +240,22 @@ class App:
         paras = [(int(p["n"]), str(p["text"])) for p in body.get("paragraphs", []) if not p.get("heading")]
         spec["user"] = model_hints.user_message(body.get("title"), paras)
         return spec
+
+    def wording_request(self, sid):
+        p = self.store.storyboard(sid)
+        if not p:
+            raise KeyError(sid)
+        return {"spec": model_hints.wording_spec(p["result"])}
+
+    def save_wording(self, sid, body):
+        p = self.store.storyboard(sid)
+        if not p:
+            raise KeyError(sid)
+        res = p["result"]
+        n = model_hints.apply_wording(res, body.get("wording"))
+        if n:
+            self.store.update_result(sid, res)
+        return {"changed": n}
 
     def parse(self, body):
         """Step one of the upload: show the numbered paragraphs so the writer
@@ -649,11 +666,13 @@ def _export(app, sid, fmt):
     if fmt == "json":
         out = dict(p["result"], decisions=p["decisions"])
         return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
-    html = render_html(p["result"], app.store.tokens())
+    html = render_html(p["result"], app.store.tokens(), p["decisions"])
     return Reply(200, html, "text/html", {"Content-Disposition": f"attachment; filename={title}.html"})
 
 
 def api_get(app, path, qs):
+    if path == "/api/visual-types":
+        return Reply(200, visual_types())
     if path == "/api/storyboards":
         return Reply(200, app.store.storyboards())
     m = re.fullmatch(r"/api/storyboards/(\w+)", path)
@@ -689,6 +708,10 @@ def api_get(app, path, qs):
     return Reply(404, {"error": "not found"})
 
 
+def visual_types():
+    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS]}
+
+
 def api_post(app, path, body):
     if path == "/api/parse":
         return Reply(200, app.parse(body))
@@ -696,6 +719,12 @@ def api_post(app, path, body):
         return Reply(200, app.make(body))
     if path == "/api/model-request":
         return Reply(200, app.model_request(body))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/wording-request", path)
+    if m:
+        return Reply(200, app.wording_request(m.group(1)))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/wording", path)
+    if m:
+        return Reply(200, app.save_wording(m.group(1), body))
     m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
     if m:
         return Reply(200, app.decide(m.group(1), body))

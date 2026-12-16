@@ -25,6 +25,15 @@ VISUAL_TYPES = [
     "3d-model", "annotated-still", "annotated-document", "quote-card", "fact-box", "calculator", "simulator",
     "builder-game", "embedded-tracker", "video-clip", "audio-clip", "title-graphic", "teaser-cards",
 ]
+# The settings panel lists every kind of visual, grouped for the writer.
+TYPE_GROUPS = [
+    ("Photos, video and audio", ["photo", "photo-grid", "photo-pair", "archive-photo", "portrait", "cut-out", "video-clip", "audio-clip", "satellite-image", "annotated-still"]),
+    ("Charts", ["line-chart", "bar-chart", "strip-plot", "radial-chart", "icon-grid", "scale-ladder", "framework-chart"]),
+    ("Maps", ["map", "animated-map", "dot-map", "globe"]),
+    ("Diagrams and illustration", ["illustration", "analogy-illustration", "step-diagram", "exploded-diagram", "3d-model", "timeline", "annotated-document"]),
+    ("Text cards", ["quote-card", "fact-box", "title-graphic", "teaser-cards", "thumbnail-grid"]),
+    ("Interactive", ["calculator", "simulator", "builder-game", "embedded-tracker"]),
+]
 MAX_HINTS = 5
 # How much a model hint adds to a visual's impact in the 5-visual selection.
 # Large enough that a hinted visual is usually kept, small enough that a
@@ -179,3 +188,75 @@ def _prefer(v, vtype, lib, b, title):
     v["options"] = [{"type": vtype, "form": v["form"]}, old] + rest[:1]
     if "shows" in v:
         v["shows"] = what_it_shows(v, b, title)
+
+
+# ---------------------------------------------------------------- wording
+# A second, optional call after the engine has run: Claude rewrites the
+# drafted wording (C's step captions and B's bridge sentences) from the
+# writer's own text. Rule drafts stay when there is no key.
+
+WORDING_SYSTEM = """You edit drafts for a newsroom writer. The writer's article is being restructured, and a rules engine has drafted some short connecting text. Rewrite each draft so it reads naturally in the writer's own voice.
+
+Rules:
+- Use only facts, names and numbers that appear in the writer's paragraphs you are given. Never add a fact.
+- Step captions sit beside one step of a scroll-driven visual. Each replaces the paragraphs listed for it: keep the key fact or number from them, name any person or place on first mention, and stay under 40 words.
+- Bridge sentences sit before a section that was moved. One sentence, under 20 words, that carries the reader from the paragraph before into the moved section. Return an empty string if the text reads on fine without one.
+- Plain words, no headline style, no exclamation marks."""
+
+
+def wording_schema():
+    return {
+        "type": "object",
+        "properties": {
+            "captions": {"type": "array", "items": {"type": "object", "properties": {"step": {"type": "integer"}, "text": {"type": "string"}}, "required": ["step", "text"], "additionalProperties": False}},
+            "bridges": {"type": "array", "items": {"type": "object", "properties": {"before_paragraph": {"type": "integer"}, "text": {"type": "string"}}, "required": ["before_paragraph", "text"], "additionalProperties": False}},
+        },
+        "required": ["captions", "bridges"],
+        "additionalProperties": False,
+    }
+
+
+def wording_spec(result):
+    """The request for the wording call, or None when nothing is drafted."""
+    paras = {p["n"]: p["text"] for p in result["article"]["paragraphs"]}
+    C, B = result["variations"]["C"], result["variations"]["B"]
+    steps = C.get("plan", {}).get("steps", []) if C.get("offered") is not False else []
+    bridges = [b for b in (B.get("diff") or {}).get("bridges", [])]
+    if not steps and not bridges:
+        return None
+    lines = [f"Title: {result['article']['title'] or '(none)'}", ""]
+    if steps:
+        lines.append("STEP CAPTIONS")
+        for s in steps:
+            lines.append(f"Step {s['step']} ({s['title']}). Draft: {s['caption']}")
+            lines += [f"  replaces [{n}] {paras[n]}" for n in s["replaces"]]
+        lines.append("")
+    if bridges:
+        lines.append("BRIDGE SENTENCES")
+        for b in bridges:
+            a, z = b["between_paragraphs"]
+            lines.append(f"Before paragraph {b['before_paragraph']}. Draft: {b['draft'] or '(none)'}")
+            lines.append(f"  paragraph before [{a}] {paras.get(a, '')}")
+            lines.append(f"  moved section starts [{z}] {paras.get(z, '')}")
+    spec = prompt_spec()
+    spec.update(system=WORDING_SYSTEM, schema=wording_schema(), user="\n".join(lines))
+    return spec
+
+
+def apply_wording(result, wording):
+    """Put Claude's wording in place of the rule drafts. Drafts it did not
+    return stay; each changed item is marked so the writer knows its source."""
+    if not isinstance(wording, dict):
+        return 0
+    n = 0
+    caps = {int(c["step"]): str(c["text"]).strip() for c in wording.get("captions") or [] if isinstance(c, dict) and str(c.get("text", "")).strip()}
+    for s in (result["variations"]["C"].get("plan") or {}).get("steps", []):
+        if s["step"] in caps:
+            s["rule_caption"], s["caption"], s["caption_status"] = s["caption"], caps[s["step"]][:400], "claude"
+            n += 1
+    brs = {int(b["before_paragraph"]): str(b["text"]).strip() for b in wording.get("bridges") or [] if isinstance(b, dict)}
+    for b in (result["variations"]["B"].get("diff") or {}).get("bridges", []):
+        if b["before_paragraph"] in brs:
+            b["rule_draft"], b["draft"], b["status"] = b["draft"], brs[b["before_paragraph"]][:300], "claude"
+            n += 1
+    return n

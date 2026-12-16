@@ -97,6 +97,9 @@ def record_profile_text(r):
     return " ".join(parts)
 
 
+SUMMARY_MIN_RATE = 0.25
+
+
 def length_band(words):
     return "short" if words < 1500 else "medium" if words < 3000 else "long"
 
@@ -161,6 +164,7 @@ class Library:
         self.role_mix = defaultdict(Counter)
         self.gap_words = defaultdict(list)
         self.summary_rate = defaultdict(lambda: [0, 0])
+        self.summary_visuals = []  # (band, pct through the piece, type, role)
         for r in recs:
             for v in r["visuals"]:
                 self.role_mix[r["archetype"]["main"]][v["role"]] += 1
@@ -170,6 +174,7 @@ class Library:
                 self.gap_words[band] += [v["words_before"] for v in r["visuals"] if v.get("words_before") is not None]
                 self.summary_rate[band][1] += 1
                 self.summary_rate[band][0] += any(v.get("summary") for v in r["visuals"])
+                self.summary_visuals += [(band, (v.get("position") or {}).get("pct"), v["type"], v["role"]) for v in r["visuals"] if v.get("summary")]
         self.templates = {}
         for a, fns in fn_pos.items():
             self.templates[a] = {f: sum(p) / len(p) for f, p in fns.items()}
@@ -227,6 +232,27 @@ class Library:
             allc.update(x)
         n, na = sum(c.values()), sum(allc.values()) or 1
         return {r: (c[r] + 3 * allc[r] / na) / (n + 3) for r in ROLES}
+
+    def summary_plan(self, words):
+        """Whether pieces of this length usually carry an overview visual, and
+        where and what kind, learned from the measured records. None while
+        the band has fewer than 3 measured pieces or overviews in under a
+        quarter of them."""
+        band = length_band(words)
+        have, n = self.summary_rate.get(band, (0, 0))
+        if n < 3 or have / n < SUMMARY_MIN_RATE:
+            return None
+        pcts = sorted(p for _, p, _, _ in self.summary_visuals if p is not None)
+        types = Counter(t for _, _, t, _ in self.summary_visuals)
+        roles = Counter(r for _, _, _, r in self.summary_visuals)
+        return {
+            "band": band,
+            "rate": round(have / n, 2),
+            "measured": n,
+            "pct": pcts[len(pcts) // 2] if pcts else 50.0,
+            "role": roles.most_common(1)[0][0] if roles else "explain",
+            "types": [t for t, _ in types.most_common()],
+        }
 
     def typical_gap(self, words):
         """Median words between visuals in pieces of this length; None until measured."""

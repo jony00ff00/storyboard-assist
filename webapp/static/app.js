@@ -106,6 +106,97 @@ async function refreshQueueCount() {
   } catch (_) {}
 }
 
+// ---------------------------------------------------------------- settings
+// App settings, behind the gear at the top right on every page, remembered in
+// this browser: which kinds of visual may be suggested (all by default) and
+// whether new storyboards start with the paragraph lock (off by default).
+const SET_STORE = "sb.settings";
+let TYPE_GROUPS = null;
+function settings() {
+  const s = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
+  return { offTypes: s.offTypes || [], useLock: !!s.useLock };
+}
+function saveSettings(s) {
+  localStorage.setItem(SET_STORE, JSON.stringify(s));
+  window.dispatchEvent(new Event("sb-settings"));
+}
+async function loadTypes() {
+  TYPE_GROUPS ||= (await api("/api/visual-types")).groups;
+  return TYPE_GROUPS;
+}
+const allTypes = () => (TYPE_GROUPS || []).flatMap((g) => g.types);
+function allowedTypes() {
+  const off = new Set(settings().offTypes);
+  return off.size ? allTypes().filter((t) => !off.has(t)) : undefined;
+}
+async function drawSettings() {
+  await loadTypes();
+  const S = settings();
+  const off = new Set(S.offTypes);
+  const all = allTypes();
+  const panel = $("#settingsPanel");
+  panel.innerHTML = `<div class="sphead"><h2>Settings</h2><button class="sm" id="closesettings" aria-label="Close settings">Close</button></div>
+    <p class="small muted">These apply to every new storyboard made in this browser.</p>
+    <h3>Kinds of visual to suggest</h3>
+    <p class="small muted">Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
+    <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount">${all.length - all.filter((t) => off.has(t)).length} of ${all.length} kinds on</span></div>
+    <div id="vtypes" class="vtypes">${TYPE_GROUPS.map((g) => `<fieldset><legend><label class="grp"><input type="checkbox" data-g="${esc(g.name)}" ${g.types.every((t) => !off.has(t)) ? "checked" : ""}> ${esc(g.name)}</label> <span class="small muted">${g.types.filter((t) => !off.has(t)).length}/${g.types.length}</span></legend>${g.types.map((t) => `<label><input type="checkbox" data-t="${esc(t)}" ${off.has(t) ? "" : "checked"}> ${esc(t.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}</label>`).join("")}</fieldset>`).join("")}</div>
+    <h3>Paragraph lock</h3>
+    <label><input type="checkbox" id="uselock" ${S.useLock ? "checked" : ""}> Lock paragraphs before making storyboards</label>
+    <p class="small muted">When on, new storyboards show the paragraphs so you can lock any that must stay put. Versions B and C never move locked text.</p>`;
+  const save = (fn) => { const cur = settings(); fn(cur); saveSettings(cur); drawSettings(); };
+  $("#closesettings").addEventListener("click", closeSettings);
+  $$("#vtypes input[data-t]").forEach((el) => el.addEventListener("change", () => save((c) => {
+    const o = new Set(c.offTypes);
+    if (el.checked) o.delete(el.dataset.t);
+    else o.add(el.dataset.t);
+    c.offTypes = [...o];
+  })));
+  // One tick per category selects or clears every kind in it.
+  $$("#vtypes input[data-g]").forEach((el) => {
+    const g = TYPE_GROUPS.find((x) => x.name === el.dataset.g);
+    el.indeterminate = g.types.some((t) => off.has(t)) && g.types.some((t) => !off.has(t));
+    el.addEventListener("change", () => save((c) => {
+      const o = new Set(c.offTypes);
+      g.types.forEach((t) => (el.checked ? o.delete(t) : o.add(t)));
+      c.offTypes = [...o];
+    }));
+  });
+  $("#tall").addEventListener("click", () => save((c) => { c.offTypes = []; }));
+  $("#tnone").addEventListener("click", () => save((c) => { c.offTypes = allTypes(); }));
+  $("#uselock").addEventListener("change", () => save((c) => { c.useLock = $("#uselock").checked; }));
+}
+async function openSettings() {
+  $("#settingsPanel").hidden = false;
+  $("#gear").setAttribute("aria-expanded", "true");
+  await drawSettings();
+}
+function closeSettings() {
+  $("#settingsPanel").hidden = true;
+  $("#gear").setAttribute("aria-expanded", "false");
+}
+(function mountGear() {
+  const nav = document.querySelector("nav.top");
+  if (!nav || $("#gear")) return;
+  const g = document.createElement("button");
+  g.id = "gear";
+  g.className = "gear";
+  g.type = "button";
+  g.title = "Settings";
+  g.setAttribute("aria-label", "Settings");
+  g.setAttribute("aria-expanded", "false");
+  g.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>`;
+  g.addEventListener("click", () => ($("#settingsPanel").hidden ? openSettings() : closeSettings()));
+  nav.appendChild(g);
+  const panel = document.createElement("aside");
+  panel.id = "settingsPanel";
+  panel.className = "settingspanel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Settings");
+  document.body.appendChild(panel);
+  document.addEventListener("keydown", (e) => e.key === "Escape" && !panel.hidden && closeSettings());
+})();
+
 // ---------------------------------------------------------------- home
 async function home() {
   const list = await api("/api/storyboards");
@@ -115,9 +206,27 @@ async function home() {
     <p><a class="btn primary" href="#/new">New storyboard</a></p>
     <div class="list">${
       list.length
-        ? list.map((s) => `<a class="item" href="#/sb/${s.id}"><b>${esc(s.title)}</b><br><span class="small muted">${new Date(s.created * 1000).toLocaleString()} · from ${esc(s.source)}</span></a>`).join("")
+        ? list.map((s) => `<div class="itemrow"><a class="item" href="#/sb/${s.id}"><b>${esc(s.title)}</b><br><span class="small muted">${new Date(s.created * 1000).toLocaleString()} · from ${esc(s.source)}</span></a><button class="sm delsb" data-sb="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">Delete</button></div>`).join("")
         : `<p class="muted">No storyboards yet.</p>`
     }</div>`;
+  // Two clicks to delete: the first asks, the second deletes (no pop-up).
+  $$(".delsb").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (!b.classList.contains("confirm")) {
+        b.classList.add("confirm");
+        b.textContent = "Click again to delete";
+        setTimeout(() => {
+          b.classList.remove("confirm");
+          b.textContent = "Delete";
+        }, 4000);
+        return;
+      }
+      b.disabled = true;
+      await api(`/api/storyboards/${b.dataset.sb}/delete`, {});
+      toast("Storyboard deleted");
+      home();
+    })
+  );
 }
 
 // ---------------------------------------------------------------- new storyboard
@@ -142,9 +251,12 @@ async function newStoryboard() {
       <button class="primary" id="parse">Next: check the paragraphs</button> <span id="parsemsg"></span>
     </div>
     <div class="panel" id="step2" hidden>
-      <h3>2. Check the paragraphs and lock any that must stay put</h3>
-      <p class="small muted">Click a paragraph to lock it. Variations B and C never move locked text. Every frame points back to these numbers.</p>
-      <div class="paras" id="paras"></div>
+      <p class="small" id="setline"></p>
+      <div id="lockwrap" hidden>
+        <h3>2. Lock any paragraphs that must stay put</h3>
+        <p class="small muted">Click a paragraph to lock it. Versions B and C never move locked text. Every frame points back to these numbers.</p>
+        <div class="paras" id="paras"></div>
+      </div>
       <h3>3. What you already have (optional)</h3>
       <p class="small muted">Photos, video, audio, data or maps on hand. Frames that can use them say so; the rest are marked as needing new material. Nothing here limits the storyboards.</p>
       <div id="assets"></div>
@@ -181,6 +293,16 @@ async function newStoryboard() {
     }
     return body;
   };
+  const reflectSettings = () => {
+    const S = settings();
+    $("#lockwrap").hidden = !S.useLock;
+    const n = allTypes().length;
+    const on = n ? n - S.offTypes.length : 37;
+    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 37} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
+    if (st.parsed) $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
+    $("#opensettings").addEventListener("click", openSettings);
+  };
+  window.addEventListener("sb-settings", () => document.body.contains($("#setline")) && reflectSettings());
   const drawParas = () => {
     $("#paras").innerHTML = st.parsed.paragraphs
       .map((p) => `<div class="para ${p.heading ? "h" : ""} ${st.locks.has(p.n) ? "locked" : ""}" data-n="${p.n}"><span class="n">¶${p.n}${st.locks.has(p.n) ? " 🔒" : ""}</span><span>${esc(p.text)}</span></div>`)
@@ -214,6 +336,8 @@ async function newStoryboard() {
       $("#parsemsg").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
       $("#step2").hidden = false;
       drawParas();
+      await loadTypes();
+      reflectSettings();
       $("#step2").scrollIntoView({ behavior: "smooth" });
     } catch (e) {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
@@ -253,7 +377,8 @@ async function newStoryboard() {
         text: st.parsed.text,
         title: $("#title").value.trim() || st.parsed.title || undefined,
         standfirst: $("#standfirst").value.trim() || undefined,
-        locks: [...st.locks],
+        locks: settings().useLock ? [...st.locks] : [],
+        allowed_types: allowedTypes(),
         assets: st.assets,
         platform: $("#platform").value || undefined,
         source_kind: st.body.kind,
@@ -262,6 +387,14 @@ async function newStoryboard() {
         hints,
       };
       const r = await api("/api/storyboards", body);
+      if (hints) {
+        $("#makemsg").innerHTML = `<span class="spinner"></span> Claude is rewriting the drafted captions and bridges…`;
+        try {
+          await modelWording(key, r.id);
+        } catch (e) {
+          modelNote = `Claude could not rewrite the drafts (${e.message}); the rule drafts are shown.`;
+        }
+      }
       if (modelNote) toast(modelNote);
       location.hash = `#/sb/${r.id}`;
     } catch (e) {
@@ -289,8 +422,7 @@ function loadSdk() {
   return sdkLoading;
 }
 
-async function modelHints(apiKey, title, paragraphs) {
-  const spec = await api("/api/model-request", { title, paragraphs });
+async function claudeJSON(apiKey, spec) {
   await loadSdk();
   const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   // Streaming avoids request timeouts on long articles; server-side fallbacks
@@ -317,9 +449,21 @@ async function modelHints(apiKey, title, paragraphs) {
   if (msg.stop_reason === "refusal") throw new Error("Claude declined this article");
   if (msg.stop_reason === "max_tokens") throw new Error("the answer was cut off");
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  const out = JSON.parse(text);
-  out.model = msg.model;
-  return out;
+  return JSON.parse(text);
+}
+
+async function modelHints(apiKey, title, paragraphs) {
+  const spec = await api("/api/model-request", { title, paragraphs });
+  return claudeJSON(apiKey, spec);
+}
+
+// Second call, after the engine: Claude rewrites the drafted captions (C)
+// and bridge sentences (B) from the writer's own paragraphs.
+async function modelWording(apiKey, sid) {
+  const { spec } = await api(`/api/storyboards/${sid}/wording-request`, {});
+  if (!spec) return 0;
+  const wording = await claudeJSON(apiKey, spec);
+  return (await api(`/api/storyboards/${sid}/wording`, { wording })).changed;
 }
 
 // ---------------------------------------------------------------- storyboard
@@ -431,7 +575,7 @@ async function storyboard(id, opts = {}) {
           .join("")}</div>`
       : "";
     return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
-      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
+      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}${v.summary ? `<span class="pill overview" title="Long pieces in the library often carry one overview visual">Overview</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
       ${chips}
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}</figcaption>
@@ -537,7 +681,7 @@ async function storyboard(id, opts = {}) {
       out.push(`<div class="step">
         <div class="stepsk">${sk}</div>
         <div class="stepbody">
-          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}</div>
+          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}${s.caption_status === "claude" ? ` · <span class="pill claude">Claude</span> wording` : ""}</div>
           <p class="stepcap">${seg(s.caption, "ins")}</p>
           ${mode === "changes" && s.replaces.length ? `<div class="small muted">Replaces your ${s.replaces.length === 1 ? "paragraph" : s.replaces.length + " paragraphs"}:</div><div class="stepsrc">${s.replaces.map((n) => seg(paras[n].text, "del")).join(" ")}</div>` : ""}
         </div></div>`);
@@ -568,7 +712,7 @@ async function storyboard(id, opts = {}) {
     const tn = R.tokens_needed?.missing || [];
     const probs = (k) => [...R.variations[k].check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...R.variations[k].check.problems.map((x) => x.note)];
     return `<details class="about noprint"><summary>About this analysis</summary>
-      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, ${arch.source === "model" ? `, chosen by Claude (the rules said ${esc(arch.rules_main.replace(/-/g, " "))})` : arch.source ? ", Claude and the rules agree" : `, confidence ${arch.confidence}`}</p>
+      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, ${arch.source === "model" ? `chosen by Claude (the rules said ${esc(arch.rules_main.replace(/-/g, " "))})` : arch.source ? "Claude and the rules agree" : `confidence ${arch.confidence}`}</p>
       <p class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</p>
       <p class="small muted">Rule check for ${cur}: ${probs(cur).length ? esc(probs(cur).join("; ")) : "passed"}.</p>
       ${tn.length && !ro && !STATIC ? `<p class="small"><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</p>` : ""}
