@@ -107,10 +107,16 @@
           "static_fallback": { "type": "boolean" },
           "screenshot": { "type": "string", "description": "Path to a screenshot of this visual (static visuals), in the project files" },
           "clip": { "type": "string", "description": "Path to a short MP4 clip of this visual (scroll-driven, animated, video, audio or interactive visuals), in the project files" },
-          "media_note": { "type": "string", "description": "How the clip or screenshot was made, and anything it misses (for example: no sound)" }
+          "media_note": { "type": "string", "description": "How the clip or screenshot was made, and anything it misses (for example: no sound)" },
+          "position": {"type": "object", "additionalProperties": false, "description": "Where the visual starts on the page", "properties": {"y_px": {"type": "integer", "minimum": 0}, "word_offset": {"type": "integer", "minimum": 0, "description": "Body words before the visual"}, "pct": {"type": "number", "minimum": 0, "maximum": 100, "description": "word_offset as a share of length.words"}}},
+          "size": {"type": "object", "additionalProperties": false, "description": "How much of the reader's time and screen the visual takes", "properties": {"height_px": {"type": "integer", "minimum": 0, "description": "Height of the element on the page; for scroll-driven visuals, the whole scroll run"}, "screens": {"type": "number", "minimum": 0, "description": "height_px / 800"}, "steps": {"type": "integer", "minimum": 1, "description": "States the reader moves through (scroll steps, slides, tabs); 1 for a still"}}},
+          "words_before": {"type": "integer", "minimum": 0, "description": "Body words since the previous visual (or the start of the article for the first)"},
+          "complexity": {"enum": ["simple", "moderate", "involved"], "description": "simple = one still message, about one screen or less (a photo, a single chart, a quote card); moderate = several panels, layers or a short interaction, or 1-3 screens; involved = a scroll-driven or interactive piece over 3 screens or with several controls, or a visual that summarises a large part of the story"},
+          "summary": {"type": "boolean", "description": "True when the visual summarises the whole piece or a large part of it (an overview map, a summary card, a chapter menu, a central visual that returns)"}
         }
       }
     },
+    "length": {"type": "object", "additionalProperties": false, "description": "Measured from the capture (1280x800 viewport). Optional; recorded for every capture from 2026-12-16.", "properties": {"words": {"type": "integer", "minimum": 0, "description": "Body text words, captions and credits excluded"}, "page_screens": {"type": "number", "minimum": 0, "description": "Page height in viewport screens (800 px)"}, "visual_count": {"type": "integer", "minimum": 0}}},
     "patterns": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
     "weaknesses": {
       "type": "array",
