@@ -276,10 +276,10 @@
       "title": "Who marries whom",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2016-who-marries-whom/",
-      "status": "not-started",
+      "status": "blocked",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Retry queued 2026-12-16 (Jon). Earlier: Bloomberg bot check (unusual activity / click the box) blocks headless Chrome on 2026-12-16; needs uploaded screenshots or PDF"
+      "note": "Retried 2026-12-17 01:02 SGT: still Bloomberg's 'unusual activity, click the box' bot check. Needs uploaded screenshots or PDF."
     },
     {
       "id": "wapo-how-ebola-spreads",
