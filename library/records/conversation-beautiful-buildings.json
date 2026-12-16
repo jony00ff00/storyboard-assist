@@ -142,8 +142,8 @@
       },
       "words_before": 96,
       "complexity": "simple",
-      "clip": "project-files/reference-media/conversation-beautiful-buildings/v2.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from a frame of the earlier clip; the graphic itself does not move."
     },
     {
       "id": "v3",

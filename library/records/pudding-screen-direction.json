@@ -198,7 +198,7 @@
       "words_before": 23,
       "complexity": "moderate",
       "clip": "project-files/reference-media/pudding-screen-direction/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time. The chart is static but taller than one screen, so it was filmed scrolling."
     },
     {
       "id": "v4",

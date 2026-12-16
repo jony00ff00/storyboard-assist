@@ -273,8 +273,8 @@
       },
       "words_before": 196,
       "complexity": "moderate",
-      "clip": "project-files/reference-media/outlier-just-energy-transition/v6.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from a frame of the earlier clip; the graphic itself does not move."
     }
   ],
   "patterns": [

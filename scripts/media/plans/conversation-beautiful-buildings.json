@@ -1,7 +1,40 @@
-{"url":"https://stories.theconversation.com/the-science-of-beautiful-buildings/","visuals":[
- {"id":"v1","mode":"still","y":1450},
- {"id":"v2","mode":"live","y":2950,"secs":6},
- {"id":"v3","mode":"scroll","y0":3600,"y1":8500,"step":28},
- {"id":"v4","mode":"scroll","y0":8600,"y1":20400,"step":36},
- {"id":"v5","mode":"still","y":10500},
- {"id":"v6","mode":"still","y":23300}]}
+{
+ "url": "https://stories.theconversation.com/the-science-of-beautiful-buildings/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 1450
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 2950,
+   "note": "Taken from a frame of the earlier clip; the graphic itself does not move."
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 3600,
+   "y1": 8500,
+   "step": 28
+  },
+  {
+   "id": "v4",
+   "mode": "scroll",
+   "y0": 8600,
+   "y1": 20400,
+   "step": 36
+  },
+  {
+   "id": "v5",
+   "mode": "still",
+   "y": 10500
+  },
+  {
+   "id": "v6",
+   "mode": "still",
+   "y": 23300
+  }
+ ]
+}

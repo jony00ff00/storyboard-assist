@@ -19,7 +19,8 @@
    "y0": 1300,
    "y1": 1800,
    "step": 10,
-   "wait": 120
+   "wait": 120,
+   "note": "The chart is static but taller than one screen, so it was filmed scrolling."
   },
   {
    "id": "v4",
