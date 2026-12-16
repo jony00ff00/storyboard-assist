@@ -176,10 +176,10 @@
       "title": "Bedtime stories of Hong Kong's helpers",
       "publisher": "SCMP",
       "url": "https://multimedia.scmp.com/infographics/news/hong-kong/article/3290257/helpers-bedtime-stories/",
-      "status": "not-started",
+      "status": "blocked",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Retry queued 2026-12-16 (Jon). Earlier: SCMP slide-to-verify bot check blocks headless Chrome; needs uploaded screenshots or PDF"
+      "note": "Retried 2026-12-17 00:02 SGT: still SCMP's 'slide to verify' check. Needs uploaded screenshots or PDF."
     },
     {
       "id": "bellingcat-ukraine-timemap",
