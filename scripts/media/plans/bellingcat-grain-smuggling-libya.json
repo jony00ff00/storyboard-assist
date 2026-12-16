@@ -1,0 +1,12 @@
+{
+ "url": "https://www.bellingcat.com/news/2026/06/12/shadow-fleet-russian-grain-stolen-ukraine-libya-ais-technique-grumant/",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 800, "y1": 10300, "step": 40, "wait": 140},
+  {"id": "v2", "mode": "still", "y": 11250},
+  {"id": "v3", "mode": "live", "y": 11950, "secs": 8},
+  {"id": "v4", "mode": "still", "y": 12560},
+  {"id": "v5", "mode": "live", "y": 12780, "secs": 8},
+  {"id": "v6", "mode": "still", "y": 15250},
+  {"id": "v7", "mode": "still", "y": 16130}
+ ]
+}

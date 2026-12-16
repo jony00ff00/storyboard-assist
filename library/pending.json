@@ -276,24 +276,30 @@
       "title": "Who marries whom",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2016-who-marries-whom/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Bloomberg bot check (unusual activity / click the box) blocks headless Chrome on 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "wapo-how-ebola-spreads",
       "title": "How Ebola spreads",
       "publisher": "The Washington Post",
       "url": "https://www.washingtonpost.com/health/2026/08/19/congo-ebola-what-to-know/66deb014-9bdf-11f1-9cc4-2dc9b46e2d5c_story.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Washington Post resets the connection (ERR_HTTP2_PROTOCOL_ERROR) for headless Chrome on 2026-12-15 and 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-grain-smuggling-libya",
       "title": "Heading off: new technique helps track grain smuggling expansion to Libya",
       "publisher": "Bellingcat",
       "url": "https://www.bellingcat.com/news/2026/06/12/shadow-fleet-russian-grain-stolen-ukraine-libya-ais-technique-grumant/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/bellingcat-grain-smuggling-libya.json"
     },
     {
       "id": "nbc-generasians-speaking-out",
@@ -304,5 +310,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "csh.ac.at"
+  "last_site": "bellingcat.com"
 }
