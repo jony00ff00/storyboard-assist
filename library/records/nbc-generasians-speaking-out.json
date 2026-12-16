@@ -1,0 +1,225 @@
+{
+  "id": "nbc-generasians-speaking-out",
+  "status": "draft",
+  "source": {
+    "url": "https://www.nbcnews.com/specials/aapi-gen-z-to-greatest-generation-on-racism-standing-up/",
+    "publisher": "NBC News",
+    "title": "GenerAsians of speaking out",
+    "published": "2021-04-30",
+    "language": "en",
+    "credits": "Rima Abdelkader, Jareen Imam, Sakshi Venkatraman, Kimmy Yam; design and development Robin Muccari, Jiachuan Wu"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/nbc-generasians-speaking-out/text.txt",
+      "project-files/article-reads/nbc-generasians-speaking-out/contact0.jpg",
+      "project-files/article-reads/nbc-generasians-speaking-out/contact1.jpg"
+    ],
+    "notes": "A testimony collection of about 4,500 words: 52 Asian Americans and Pacific Islanders, ordered by age from 14 to the oldest, each with a photo card (name, town, age) and a first-person account of racism and how they stood up to it. Beside the cards, a sticky panel of black-and-white portrait thumbnails rearranges for each generation (circle, columns, diagonal bands) and colours the current speaker. The page's art header reads 'GenerAsians of invisibility' (series artwork). The second, capture pass was refused by the site, so media come from the first pass's screenshots.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/nbc-generasians-speaking-out/",
+      "notes": "Built from survey screenshots after the site denied the capture pass."
+    }
+  },
+  "archetype": {
+    "main": "human-impact-investigation",
+    "secondary": "character-place-feature"
+  },
+  "subject_tags": [
+    "Asian Americans",
+    "AAPI",
+    "racism",
+    "discrimination",
+    "generations",
+    "testimony",
+    "Stop Asian Hate"
+  ],
+  "reader_question": "How have Asian Americans of every generation experienced racism, and how did they stand up to it?",
+  "format": "series-hub",
+  "build_stack": [
+    "custom (NBC News)"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Title over a collage of portraits; from Gen Z to the Greatest Generation, AAPI people share stories of racism and standing up",
+      "visual_ids": [
+        "v1"
+      ],
+      "word_count": 35
+    },
+    {
+      "n": 2,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "reader-memory"
+      ],
+      "summary": "Gen Z and millennial voices: school taunts, gaslighting, pandemic harassment",
+      "visual_ids": [
+        "v2",
+        "v4"
+      ],
+      "device": "scroll-step",
+      "word_count": 0
+    },
+    {
+      "n": 3,
+      "function": "human",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Gen X voices: workplace and community discrimination, protest signs",
+      "visual_ids": [
+        "v2",
+        "v3"
+      ],
+      "device": "scroll-step",
+      "word_count": 0
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "date-sequence"
+      ],
+      "summary": "Baby boomers and the oldest generation: internment memories, civil rights era, still speaking out",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step",
+      "word_count": 4899
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "Cut-out black-and-white portraits scattered with yellow and orange shapes beside the title and dek",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/nbc-generasians-speaking-out/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "humanise",
+      "type": "thumbnail-grid",
+      "form": "scroll-driven",
+      "shows": "Sticky panel of 52 portrait thumbnails beside the scrolling cards: grouped by generation into a circle, columns or diagonal bands, with the current speaker in colour",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "summary": true,
+      "clip": "project-files/reference-media/nbc-generasians-speaking-out/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 800 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time. Slideshow of survey screenshots taken every 800 px, at 3 frames a second; not a smooth scroll capture, so the portrait panel's transitions are skipped.",
+      "position": {
+        "y_px": 800,
+        "word_offset": 35,
+        "pct": 0.7
+      },
+      "size": {
+        "height_px": 53000,
+        "screens": 66.2,
+        "steps": 87
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "One testimony card: a colour portrait, then name, town and age on a yellow-orange block with the first-person account below",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/nbc-generasians-speaking-out/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 27200,
+        "word_offset": 2262,
+        "pct": 45.8
+      },
+      "size": {
+        "height_px": 637,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
+    },
+    {
+      "id": "v4",
+      "beat": 2,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "The card kit at the switch to the next generation: the panel has re-formed into columns",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/nbc-generasians-speaking-out/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 16000,
+        "word_offset": 1338,
+        "pct": 27.1
+      },
+      "size": {
+        "height_px": 637,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
+    }
+  ],
+  "patterns": [
+    "same-kit-per-case",
+    "system-then-individuals",
+    "photo-per-beat"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "note": "No count, summary or generation labels on screen; the panel's grouping is never explained in words"
+    },
+    {
+      "tag": "repeated-image",
+      "note": "52 cards in one kit with no breaks or chapter headings; long to scroll"
+    }
+  ],
+  "lesson": "For a collection of testimonies, one sticky 'who's speaking' panel that regroups by generation gives the scroll a map, but it needs labels to say what the groups are.",
+  "length": {
+    "words": 4934,
+    "page_screens": 68.0,
+    "visual_count": 4
+  }
+}

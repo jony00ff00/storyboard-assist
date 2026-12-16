@@ -306,9 +306,11 @@
       "title": "GenerAsians of speaking out",
       "publisher": "NBC News",
       "url": "https://www.nbcnews.com/specials/aapi-gen-z-to-greatest-generation-on-racism-standing-up/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/nbc-generasians-speaking-out.json"
     }
   ],
-  "last_site": "bellingcat.com"
+  "last_site": "nbcnews.com"
 }
