@@ -209,7 +209,7 @@
       "beat": 2,
       "role": "humanise",
       "type": "photo-grid",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Scrapbook of offset photos and small soundless video loops (jersey, Steelers logo, game action) with short captions",
       "anchor_timing": "at",
       "build_size": "photo",
@@ -224,7 +224,7 @@
         "steps": 4
       },
       "words_before": 0,
-      "complexity": "moderate",
+      "complexity": "involved",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },

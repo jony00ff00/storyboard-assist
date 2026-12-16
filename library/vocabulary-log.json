@@ -1,0 +1,27 @@
+{
+  "description": "Vocabulary values added after phase 1, with the records that were re-checked against each.",
+  "changes": [
+    {
+      "date": "2026-12-16",
+      "list": "visual_type",
+      "value": "scatter-plot",
+      "note": "Library audit 2026-12-16: scatter and bubble charts were filed as framework-chart, which stays for concept graphics.",
+      "recheck": [
+        "csis-china-blockade-taiwan",
+        "csis-taiwan-strait-trade",
+        "pudding-screen-direction",
+        "straitstimes-hawker-signs"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "list": "visual_type",
+      "value": "treemap",
+      "note": "Library audit 2026-12-16: treemaps were filed as framework-chart.",
+      "recheck": [
+        "csis-taiwan-strait-trade",
+        "reuters-world-cup-big-five"
+      ]
+    }
+  ]
+}

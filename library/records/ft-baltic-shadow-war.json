@@ -407,8 +407,8 @@
       "id": "v11",
       "beat": 8,
       "role": "explain",
-      "type": "step-diagram",
-      "form": "static",
+      "type": "exploded-diagram",
+      "form": "scroll-driven",
       "shows": "Isometric seabed scene showing cable protection measures (monitoring, burying, armour, redundancy, repair ships)",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
@@ -423,7 +423,7 @@
         "steps": 21
       },
       "words_before": 88,
-      "complexity": "moderate",
+      "complexity": "involved",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v11.mp4",
       "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },

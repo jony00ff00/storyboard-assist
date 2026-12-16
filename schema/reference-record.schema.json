@@ -185,6 +185,8 @@
         "line-chart",
         "bar-chart",
         "strip-plot",
+        "scatter-plot",
+        "treemap",
         "radial-chart",
         "framework-chart",
         "icon-grid",

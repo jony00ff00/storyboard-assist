@@ -150,7 +150,7 @@
       "beat": 3,
       "role": "explain",
       "type": "framework-chart",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Berlyne curve, arousal vs pleasure",
       "anchor_timing": "at",
       "build_size": "simple-chart",
@@ -165,7 +165,7 @@
         "steps": 8
       },
       "words_before": 16,
-      "complexity": "moderate",
+      "complexity": "involved",
       "clip": "project-files/reference-media/conversation-beautiful-buildings/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },

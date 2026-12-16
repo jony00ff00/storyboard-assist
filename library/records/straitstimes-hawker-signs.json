@@ -315,7 +315,7 @@
       "id": "v7",
       "beat": 5,
       "role": "prove",
-      "type": "framework-chart",
+      "type": "scatter-plot",
       "form": "scroll-driven",
       "shows": "Every analysed sign placed on two axes (share of colour and images against share of text), then zooms to the most and least colourful",
       "anchor_timing": "at",

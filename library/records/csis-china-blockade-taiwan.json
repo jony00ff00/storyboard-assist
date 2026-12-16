@@ -208,7 +208,7 @@
       "id": "v3",
       "beat": 2,
       "role": "prove",
-      "type": "framework-chart",
+      "type": "scatter-plot",
       "form": "interactive",
       "shows": "Bubble scatter of imports vs exports as a share of GDP, Taiwan far above other leading economies",
       "anchor_timing": "after",

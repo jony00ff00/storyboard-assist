@@ -154,7 +154,7 @@
       "beat": 1,
       "role": "scene",
       "type": "thumbnail-grid",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "State-TV stills with blue face-recognition boxes labelled 'Daughter'",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
@@ -170,7 +170,7 @@
         "steps": 8
       },
       "words_before": 0,
-      "complexity": "moderate",
+      "complexity": "involved",
       "clip": "project-files/reference-media/nikkei-north-korea-daughter/v1.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -324,7 +324,7 @@
       "beat": 7,
       "role": "prove",
       "type": "annotated-document",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Front pages with magnified circles on 'loved child', 'respected child' and 'guide'",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
@@ -339,7 +339,7 @@
         "steps": 7
       },
       "words_before": 13,
-      "complexity": "moderate",
+      "complexity": "involved",
       "clip": "project-files/reference-media/nikkei-north-korea-daughter/v8.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },

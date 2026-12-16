@@ -105,7 +105,7 @@
       "id": "v2",
       "beat": 3,
       "role": "explain",
-      "type": "step-diagram",
+      "type": "map",
       "form": "static",
       "shows": "Infographic of Operation Midnight Hammer",
       "anchor_timing": "at",

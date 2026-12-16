@@ -228,7 +228,7 @@
       "id": "v5",
       "beat": 5,
       "role": "participate",
-      "type": "framework-chart",
+      "type": "scatter-plot",
       "form": "interactive",
       "shows": "Quadrant scatter: use by female writers against male writers, circle size by frequency, with buttons for females, males, opposite gender, same gender",
       "anchor_timing": "at",

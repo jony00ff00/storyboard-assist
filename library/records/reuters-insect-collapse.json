@@ -214,7 +214,7 @@
       "id": "v3",
       "beat": 3,
       "role": "explain",
-      "type": "step-diagram",
+      "type": "framework-chart",
       "form": "scroll-driven",
       "shows": "Tall branching tree from the animal kingdom through phyla and classes, with the insect branch drawn thickest down to the orders",
       "anchor_timing": "at",
