@@ -297,8 +297,8 @@ async function newStoryboard() {
     const S = settings();
     $("#lockwrap").hidden = !S.useLock;
     const n = allTypes().length;
-    const on = n ? n - S.offTypes.length : 37;
-    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 37} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
+    const on = n ? n - S.offTypes.length : 39;
+    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 39} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
     if (st.parsed) $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
     $("#opensettings").addEventListener("click", openSettings);
   };
@@ -550,7 +550,7 @@ async function storyboard(id, opts = {}) {
             ? `<video src="${esc(r.media.url)}" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`
             : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`
           : `<span class="nomedia">No capture yet</span>`;
-        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
+        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><span class="exk">${esc(r.type.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}${r.form ? ` · ${esc(r.form)}` : ""}${(r.why || []).some((w) => w.startsWith("a related kind")) ? " · related kind" : ""}</span><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
       })
       .join("")}</div>`;
   }

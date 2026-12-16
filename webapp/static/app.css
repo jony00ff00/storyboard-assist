@@ -196,3 +196,4 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 .sphead{display:flex;justify-content:space-between;align-items:center}.sphead h2{margin:0;font-size:18px}
 .settingspanel h3{font-size:15px;margin:14px 0 4px}
 .vtypes legend .grp{display:inline;font-weight:600}
+.exk{display:block;font-size:11px;color:var(--muted,#6b6b6b);text-transform:none;margin-bottom:2px}

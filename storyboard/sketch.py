@@ -296,6 +296,61 @@ def _strip_plot(pen, v, b, years, nums, places, people):
     _shape_only(pen)
 
 
+def _scatter(pen, v, b, years, nums, places, people):
+    vals, unit = _bar_values(b, nums)
+    _axes(pen)
+    if len(vals) >= 2:
+        vals = vals[:8]
+        lo, hi = min(x[1] for x in vals), max(x[1] for x in vals)
+        span = (hi - lo) or 1
+        top = max(range(len(vals)), key=lambda k: vals[k][1])
+        for k, (lab, val, txt) in enumerate(vals):
+            x = 52 + 180 * k / max(len(vals) - 1, 1) + pen.r.uniform(-8, 8)
+            y = 130 - 100 * (val - lo) / span
+            c = pen.hi if k == top else pen.cats[0]
+            pen.circle(x, y, 5, color=c, fill=c + "88")
+            if k == top or len(vals) <= 4:
+                pen.text(x, y - 9, _clip(lab, 12), 8, c, "middle", "bold" if k == top else "normal")
+        _unit_note(pen, unit)
+        return
+    for k in range(16):
+        x = 52 + pen.r.uniform(0, 180)
+        y = 128 - (x - 52) * 0.5 + pen.r.uniform(-18, 18)
+        pen.circle(x, max(24, min(134, y)), 3.5, color=pen.cats[0], fill=pen.cats[0] + "66", w=1)
+    pen.line(52, 128, 232, 38, color=pen.hi, w=1.2, dash="4 3")
+    _shape_only(pen)
+
+
+def _treemap(pen, v, b, years, nums, places, people):
+    vals, unit = _bar_values(b, nums)
+    vals = [x for x in vals if x[1] > 0][:6]
+    if len(vals) < 2:
+        vals = [("", w, "") for w in (45, 25, 15, 10, 5)]
+    vals.sort(key=lambda x: -x[1])
+    total = sum(x[1] for x in vals) or 1
+    x0, y0, w, h = 16.0, 16.0, W - 32.0, H - 32.0
+    for k, (lab, val, txt) in enumerate(vals):
+        frac = val / total
+        rest = sum(x[1] for x in vals[k:]) or 1
+        share = val / rest
+        last = k == len(vals) - 1
+        if w >= h:
+            cw = w if last else w * share
+            box = (x0, y0, cw, h)
+            x0, w = x0 + cw, w - cw
+        else:
+            ch = h if last else h * share
+            box = (x0, y0, w, ch)
+            y0, h = y0 + ch, h - ch
+        c = pen.hi if k == 0 else pen.cats[k % len(pen.cats)]
+        pen.rect(box[0] + 1.5, box[1] + 1.5, max(box[2] - 3, 2), max(box[3] - 3, 2), color=c, fill=c + ("55" if k == 0 else "33"))
+        if box[2] > 36 and box[3] > 22 and (lab or txt):
+            pen.text(box[0] + 6, box[1] + 15, _clip(lab, max(4, int(box[2] / 6))), 8.5, c, "start", "bold" if k == 0 else "normal")
+            pen.text(box[0] + 6, box[1] + 27, _label(txt, val, unit) if txt else f"{frac:.0%}", 8, pen.muted, "start")
+    if not any(x[0] for x in vals):
+        _shape_only(pen)
+
+
 def _icon_grid(pen, v, b, years, nums, places, people):
     sh = b["data"].get("share")
     if not sh:
@@ -724,6 +779,8 @@ TEMPLATES = {
     "line-chart": _line_chart,
     "bar-chart": _bar_chart,
     "strip-plot": _strip_plot,
+    "scatter-plot": _scatter,
+    "treemap": _treemap,
     "icon-grid": _icon_grid,
     "map": _map,
     "animated-map": _map,

@@ -20,7 +20,7 @@ ARCHETYPES = [
 ROLES = ["scene", "humanise", "explain", "prove", "participate"]
 VISUAL_TYPES = [
     "photo", "photo-grid", "photo-pair", "archive-photo", "portrait", "cut-out", "illustration", "analogy-illustration",
-    "line-chart", "bar-chart", "strip-plot", "radial-chart", "framework-chart", "icon-grid", "thumbnail-grid", "map",
+    "line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "radial-chart", "framework-chart", "icon-grid", "thumbnail-grid", "map",
     "animated-map", "dot-map", "satellite-image", "globe", "timeline", "step-diagram", "scale-ladder", "exploded-diagram",
     "3d-model", "annotated-still", "annotated-document", "quote-card", "fact-box", "calculator", "simulator",
     "builder-game", "embedded-tracker", "video-clip", "audio-clip", "title-graphic", "teaser-cards",
@@ -28,7 +28,7 @@ VISUAL_TYPES = [
 # The settings panel lists every kind of visual, grouped for the writer.
 TYPE_GROUPS = [
     ("Photos, video and audio", ["photo", "photo-grid", "photo-pair", "archive-photo", "portrait", "cut-out", "video-clip", "audio-clip", "satellite-image", "annotated-still"]),
-    ("Charts", ["line-chart", "bar-chart", "strip-plot", "radial-chart", "icon-grid", "scale-ladder", "framework-chart"]),
+    ("Charts", ["line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "radial-chart", "icon-grid", "scale-ladder", "framework-chart"]),
     ("Maps", ["map", "animated-map", "dot-map", "globe"]),
     ("Diagrams and illustration", ["illustration", "analogy-illustration", "step-diagram", "exploded-diagram", "3d-model", "timeline", "annotated-document"]),
     ("Text cards", ["quote-card", "fact-box", "title-graphic", "teaser-cards", "thumbnail-grid"]),

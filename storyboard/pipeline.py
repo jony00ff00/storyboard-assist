@@ -218,7 +218,7 @@ def _shows_from_data(vtype, d):
         what = ser["unit"] or "the figure"
         when = lambda l: "now" if l == "now" else f"in {l}"
         return f"{what.capitalize()}: {t0} {when(l0)} to {t1} {when(l1)}" + (f", {len(ser['points'])} points from the text" if len(ser["points"]) > 2 else "")
-    if vtype in ("bar-chart", "strip-plot") and d.get("bars"):
+    if vtype in ("bar-chart", "strip-plot", "scatter-plot", "treemap") and d.get("bars"):
         return "Compares " + ", ".join(f"{lab} ({t})" for lab, _, t in d["bars"][:4])
     if vtype == "icon-grid" and d.get("share"):
         return f"{d['share']['text']} as a grid of icons the reader can count"
@@ -269,7 +269,7 @@ def _c_plan(plan, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets):
 def _layout_note(v, platform):
     t, form = v["type"], v["form"]
     photo = t in ("photo", "portrait", "archive-photo", "photo-grid", "photo-pair", "annotated-still", "cut-out")
-    chart = t in ("line-chart", "bar-chart", "strip-plot", "icon-grid", "timeline", "radial-chart", "scale-ladder")
+    chart = t in ("line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "icon-grid", "timeline", "radial-chart", "scale-ladder")
     if platform == "mobile":
         if photo:
             return "Mobile: crop 4:5 and keep the subject in the middle third; annotations inside the crop."
