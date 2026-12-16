@@ -1,0 +1,45 @@
+{
+ "url": "https://pudding.cool/2017/08/screen-direction",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "live",
+   "y": 0,
+   "secs": 6
+  },
+  {
+   "id": "v2",
+   "mode": "live",
+   "y": 1050,
+   "secs": 8
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 1300,
+   "y1": 1800,
+   "step": 10,
+   "wait": 120
+  },
+  {
+   "id": "v4",
+   "mode": "interact",
+   "y": 2700,
+   "secs": 2,
+   "el": "text=The top 800 words >> xpath=../..",
+   "note": "The mouse sweep highlights words; the example script lines did not open in the capture."
+  },
+  {
+   "id": "v5",
+   "mode": "interact",
+   "y": 3830,
+   "secs": 2,
+   "clicks": [
+    "button:has-text('MALES') >> nth=1",
+    "button:has-text('OPPOSITE GENDER')",
+    "button:has-text('SAME GENDER')"
+   ],
+   "gap": 2200
+  }
+ ]
+}

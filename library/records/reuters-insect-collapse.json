@@ -1,0 +1,265 @@
+{
+  "id": "reuters-insect-collapse",
+  "status": "draft",
+  "source": {
+    "url": "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
+    "publisher": "Reuters",
+    "title": "The collapse of insects",
+    "published": "2022",
+    "language": "en",
+    "credits": "Julia Janicki, Gloria Dickie, Simon Scarr and Jitesh Chowdhury; illustrations by Catherine Tai"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/reuters-insect-collapse/text.txt",
+      "project-files/article-reads/reuters-insect-collapse/contact0.jpg"
+    ],
+    "notes": "About 28,500 px; hand-drawn insect illustrations in the margins throughout. Publication date not on the captured page text (assumed 2022).",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/reuters-insect-collapse/"
+    }
+  },
+  "archetype": {
+    "main": "concept-science-explainer",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "insects",
+    "biodiversity",
+    "extinction",
+    "ecology",
+    "IUCN"
+  ],
+  "reader_question": "How diverse are insects, and how fast are we losing them?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "D3",
+    "Svelte"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative",
+        "person-speaking"
+      ],
+      "summary": "Title over a field of drawn insects; entomologist David Wagner's childhood jars of fireflies are gone",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "The most diverse group of organisms on the planet are in trouble"
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Insects are the base of the food chain: a North American food web drawn from insects up to the red-tailed hawk",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "Insects are the food that make all the birds and make all the fish"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "relationships",
+        "number"
+      ],
+      "summary": "The tree of life narrows from the animal kingdom to insects and beetles; insects are two-thirds of animal species",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "context",
+      "evidence": [
+        "number"
+      ],
+      "summary": "What insects are worth: 75% of crops pollinated, $57 billion of US services, $380 million from dung beetles",
+      "visual_ids": []
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Diversity by comparison: beetles are 24% of all animals; there are more longhorn beetle species than bird species",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "There are more longhorn beetle species than bird species."
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "person-speaking"
+      ],
+      "summary": "Bugs in decline: 5 to 10% of species lost in 150 years, abundance falling about 1% a year",
+      "visual_ids": []
+    },
+    {
+      "n": 7,
+      "function": "mechanism",
+      "evidence": [
+        "process"
+      ],
+      "summary": "Causes: habitat loss, pesticides, light, invasive plants and climate change",
+      "visual_ids": []
+    },
+    {
+      "n": 8,
+      "function": "case-study",
+      "evidence": [
+        "number",
+        "date-sequence"
+      ],
+      "summary": "Winners and losers by order: bees, butterflies (the western monarch count collapses despite more surveys), beetles, freshwater insects",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 9,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Research bias: only 1% of insects have been assessed, yet that is as many species as all birds; one in five assessed is threatened",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ],
+      "key_sentence": "Out of all insects assessed, one in five — or 2,270 in total — is considered threatened."
+    },
+    {
+      "n": 10,
+      "function": "outlook",
+      "evidence": [
+        "number",
+        "person-speaking"
+      ],
+      "summary": "Losses beyond insects: North America's birds have fallen by 29% since 1970",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "Headline on cream background surrounded by detailed colour illustrations of beetles, butterflies and dragonflies",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "illustration",
+      "form": "static",
+      "shows": "Pencil-style food web: insects at the bottom feeding shrews, birds, fish and frogs up to a hawk",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "step-diagram",
+      "form": "scroll-driven",
+      "shows": "Tall branching tree from the animal kingdom through phyla and classes, with the insect branch drawn thickest down to the orders",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v4",
+      "beat": 5,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Voronoi circle of all animal species that zooms from invertebrates to insects to beetles to beetle families, highlighting a comparison group (birds, mammals, fish) each step",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v5",
+      "beat": 8,
+      "role": "prove",
+      "type": "line-chart",
+      "form": "static",
+      "shows": "Pair of charts: the western monarch count plummeting beside the number of survey sites rising",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v6",
+      "beat": 9,
+      "role": "prove",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Nested diamonds sized by species count: assessed vertebrates beside the vast insect diamond and the tiny 1% of insects assessed",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v6.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v7",
+      "beat": 9,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "scroll-driven",
+      "shows": "Clouds of dots per insect order, unassessed species in pale grey around a dark core of assessed and threatened species",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    }
+  ],
+  "patterns": [
+    "zoom-ladder",
+    "bookend",
+    "analogy-before-abstraction"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 6,
+      "note": "The headline decline figures (5 to 10% of species lost, 1% a year) are only in text"
+    },
+    {
+      "tag": "decorative-image",
+      "beat": 7,
+      "note": "Margin insect drawings decorate the causes section without explaining any cause"
+    }
+  ],
+  "lesson": "Make an unimaginable count feel real by comparison: zoom the same species circle step by step and set each insect group against a familiar animal group (birds, mammals) of the same size."
+}

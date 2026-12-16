@@ -46,136 +46,170 @@
       "title": "How stadiums can help fans with invisible disabilities",
       "publisher": "ESPN",
       "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/espn-invisible-disabilities.json"
     },
     {
       "id": "ft-baltic-shadow-war",
       "title": "Inside Russia's shadow war in the Baltics",
       "publisher": "Financial Times",
       "url": "https://ig.ft.com/baltic-sea/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/ft-baltic-shadow-war.json"
     },
     {
       "id": "pudding-screen-direction",
       "title": "She giggles, he gallops",
       "publisher": "The Pudding",
       "url": "https://pudding.cool/2017/08/screen-direction",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/pudding-screen-direction.json"
     },
     {
       "id": "pudding-film-dialogue",
       "title": "Film dialogue from 2,000 films, broken down by age and gender",
       "publisher": "The Pudding",
       "url": "https://pudding.cool/2017/03/film-dialogue/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/pudding-film-dialogue.json"
     },
     {
       "id": "istories-more-soldiers",
       "title": "More soldiers at all costs",
       "publisher": "Important Stories",
       "url": "https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/istories-more-soldiers.json"
     },
     {
       "id": "straitstimes-bus-waits",
       "title": "Is your bus really late, or does it just feel like it? Inside Singapore's bus network",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-bus-waits.json"
     },
     {
       "id": "straitstimes-hawker-signs",
       "title": "How hawker signboards tell the story of Singapore",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-hawker-signs.json"
     },
     {
       "id": "bloomberg-iran-strike-targets",
       "title": "Iranian retaliation widens as conflict escalates across the Middle East",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2026-iran-war-middle-east-strike-targets-map/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Bloomberg bot check (press-and-hold) blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "reuters-world-cup-big-five",
       "title": "A World Cup dominated by the 'big five' European leagues",
       "publisher": "Reuters",
       "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/#a-world-cup-dominated-by-the-big-five-european-leagues",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/reuters-world-cup-big-five.json"
     },
     {
       "id": "reuters-insect-collapse",
       "title": "The collapse of insects",
       "publisher": "Reuters",
       "url": "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/reuters-insect-collapse.json"
     },
     {
       "id": "reuters-spain-election",
       "title": "Spain election results",
       "publisher": "Reuters",
       "url": "https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/reuters-spain-election.json"
     },
     {
       "id": "straitstimes-sg60-objects",
       "title": "60 Singapore objects",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-sg60-objects.json"
     },
     {
       "id": "straitstimes-womens-clothing-sizes",
       "title": "Inside the confusing world of women's clothing sizes",
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/straitstimes-womens-clothing-sizes.json"
     },
     {
       "id": "scmp-helpers-bedtime-stories",
       "title": "Bedtime stories of Hong Kong's helpers",
       "publisher": "SCMP",
       "url": "https://multimedia.scmp.com/infographics/news/hong-kong/article/3290257/helpers-bedtime-stories/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "SCMP slide-to-verify bot check blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-ukraine-timemap",
       "title": "Civilian harm in Ukraine TimeMap",
       "publisher": "Bellingcat",
       "url": "https://ukraine.bellingcat.com/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/bellingcat-ukraine-timemap.json"
     },
     {
       "id": "ft-emperors-men",
       "title": "All the Emperor's men",
       "publisher": "Financial Times",
       "url": "https://ig.ft.com/xi-jinping-emperors-men/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/ft-emperors-men.json"
     },
     {
       "id": "inss-us-forces-middle-east",
       "title": "Interactive live map: U.S. forces posture in the Middle East",
       "publisher": "INSS",
       "url": "https://www.inss.org.il/publication/us-forces-middle-east/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/inss-us-forces-middle-east.json"
     },
     {
       "id": "csis-taiwan-strait-trade",
@@ -258,5 +292,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "theoutlier.co.za"
+  "last_site": "inss.org.il"
 }

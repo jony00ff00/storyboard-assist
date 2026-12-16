@@ -1,0 +1,50 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
+ "captured": "2026-12-15",
+ "results": [
+  {
+   "id": "v1",
+   "file": "v1.mp4",
+   "frames": 141
+  },
+  {
+   "id": "v2",
+   "file": "v2.jpg"
+  },
+  {
+   "id": "v3",
+   "file": "v3.mp4"
+  },
+  {
+   "id": "v4",
+   "file": "v4.jpg"
+  },
+  {
+   "id": "v5",
+   "file": "v5.jpg"
+  },
+  {
+   "id": "v6",
+   "file": "v6.jpg"
+  },
+  {
+   "id": "v7",
+   "file": "v7.mp4",
+   "frames": 167
+  },
+  {
+   "id": "v8",
+   "file": "v8.mp4",
+   "frames": 247
+  },
+  {
+   "id": "v9",
+   "file": "v9.jpg"
+  },
+  {
+   "id": "v10",
+   "file": "v10.mp4",
+   "frames": 178
+  }
+ ]
+}

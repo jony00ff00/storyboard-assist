@@ -1,0 +1,50 @@
+{
+ "url": "https://pudding.cool/2017/03/film-dialogue/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "scroll",
+   "y0": 900,
+   "y1": 2900,
+   "step": 20,
+   "wait": 120
+  },
+  {
+   "id": "v2",
+   "mode": "interact",
+   "y": 2400,
+   "secs": 2,
+   "clicks": [
+    "text=Drama >> nth=0",
+    "text=Horror >> nth=0",
+    "text=All Genres >> nth=0"
+   ],
+   "gap": 2200,
+   "el": ".star-chart",
+   "note": "The chart opens in its compact state with one film selected; the mouse sweep picks other films and shows their top characters and lines by minute."
+  },
+  {
+   "id": "v3",
+   "mode": "still",
+   "y": 3480
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 3900
+  },
+  {
+   "id": "v5",
+   "mode": "interact",
+   "y": 4800,
+   "secs": 2,
+   "clicks": [
+    "text=Comedy >> nth=1",
+    "text=1990s >> nth=0",
+    "text=Action >> nth=1"
+   ],
+   "gap": 2200,
+   "note": "Only the 1990s decade filter registered in the capture; the genre clicks did not."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"url":"https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/","visuals":[
+ {"id":"v1","mode":"still","y":700},
+ {"id":"v2","mode":"still","y":1990},
+ {"id":"v3","mode":"still","y":4300},
+ {"id":"v4","mode":"interact","y":5440,"secs":2,"clicks":["frame=iframe >> nth=2|text=Contractors","frame=iframe >> nth=2|text=Mobilized"],"gap":2200},
+ {"id":"v5","mode":"still","y":6650},
+ {"id":"v6","mode":"still","y":7150},
+ {"id":"v7","mode":"still","y":8050}]}

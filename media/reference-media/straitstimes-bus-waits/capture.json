@@ -1,0 +1,41 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
+ "captured": "2026-12-15",
+ "results": [
+  {
+   "id": "v1",
+   "file": "v1.mp4",
+   "frames": 126
+  },
+  {
+   "id": "v2",
+   "file": "v2.jpg"
+  },
+  {
+   "id": "v3",
+   "file": "v3.mp4"
+  },
+  {
+   "id": "v4",
+   "file": "v4.mp4"
+  },
+  {
+   "id": "v5",
+   "file": "v5.mp4",
+   "frames": 171
+  },
+  {
+   "id": "v6",
+   "file": "v6.jpg"
+  },
+  {
+   "id": "v7",
+   "file": "v7.mp4"
+  },
+  {
+   "id": "v8",
+   "file": "v8.mp4",
+   "frames": 151
+  }
+ ]
+}
