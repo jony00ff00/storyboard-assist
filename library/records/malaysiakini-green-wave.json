@@ -101,8 +101,6 @@
       "shows": "Wave illustration",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -114,7 +112,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -125,8 +125,6 @@
       "shows": "Cut-out portraits of the leaders used as section markers",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1750,
         "word_offset": 81,
@@ -138,7 +136,9 @@
         "steps": 1
       },
       "words_before": 73,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/malaysiakini-green-wave/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -149,8 +149,6 @@
       "shows": "Turnout and swing inputs produce a projected seat outcome",
       "anchor_timing": "after",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/malaysiakini-green-wave/v3.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 9550,
         "word_offset": 194,
@@ -162,7 +160,9 @@
         "steps": 4
       },
       "words_before": 20,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/malaysiakini-green-wave/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v4",
@@ -174,8 +174,6 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "built_with": "Mapbox",
-      "clip": "project-files/reference-media/malaysiakini-green-wave/v4.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 2400,
         "word_offset": 111,
@@ -187,7 +185,9 @@
         "steps": 4
       },
       "words_before": 15,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/malaysiakini-green-wave/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

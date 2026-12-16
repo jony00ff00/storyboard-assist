@@ -76,8 +76,6 @@
       "shows": "Header graphic",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/urbanjournalism-housing-games/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -89,7 +87,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/urbanjournalism-housing-games/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -100,8 +100,6 @@
       "shows": "Housing-affordability calculator embedded per city",
       "anchor_timing": "after",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/urbanjournalism-housing-games/v2.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 2400,
         "word_offset": 70,
@@ -113,7 +111,9 @@
         "steps": 4
       },
       "words_before": 70,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/urbanjournalism-housing-games/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
   ],
   "patterns": [

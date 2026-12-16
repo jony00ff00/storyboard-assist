@@ -138,8 +138,6 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "annotation_style": "Handwritten white labels with drawn arrows",
-      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -151,7 +149,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -162,8 +162,6 @@
       "shows": "Strip of polaroid-style province photos labelled 'Click to view photos'",
       "anchor_timing": "before",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 750,
         "word_offset": 0,
@@ -175,7 +173,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -187,8 +187,6 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "data_source": "Ember",
-      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 2450,
         "word_offset": 299,
@@ -200,7 +198,9 @@
         "steps": 1
       },
       "words_before": 299,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -212,8 +212,6 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "anchor_sentence": "Almost half of the pledges are in the form of concessional loans.",
-      "clip": "project-files/reference-media/outlier-just-energy-transition/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 4000,
         "word_offset": 497,
@@ -225,7 +223,9 @@
         "steps": 1
       },
       "words_before": 198,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/outlier-just-energy-transition/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v5",
@@ -237,8 +237,6 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "data_source": "Presidency grant register",
-      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 4750,
         "word_offset": 509,
@@ -250,7 +248,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -261,8 +261,6 @@
       "shows": "Grouped columns of installed capacity by source for the current mix, 2030 and five 2050 scenarios",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "clip": "project-files/reference-media/outlier-just-energy-transition/v6.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 6000,
         "word_offset": 739,
@@ -274,7 +272,9 @@
         "steps": 8
       },
       "words_before": 196,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/outlier-just-energy-transition/v6.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

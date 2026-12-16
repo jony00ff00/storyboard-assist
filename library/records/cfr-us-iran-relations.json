@@ -86,8 +86,6 @@
       "shows": "Archival or wire photo for each entry, with captions naming people and places",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1380,
         "word_offset": 27,
@@ -99,7 +97,9 @@
         "steps": 1
       },
       "words_before": 27,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -110,8 +110,6 @@
       "shows": "Infographic of Operation Midnight Hammer",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 36300,
         "word_offset": 631,
@@ -123,7 +121,9 @@
         "steps": 1
       },
       "words_before": 604,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -134,8 +134,6 @@
       "shows": "Video still for the latest event",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 38420,
         "word_offset": 662,
@@ -147,7 +145,9 @@
         "steps": 1
       },
       "words_before": 31,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/cfr-us-iran-relations/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

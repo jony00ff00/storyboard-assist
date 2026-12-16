@@ -1,0 +1,15 @@
+{
+ "url": "https://www.abc.net.au/news/2023-04-28/stage-three-tax-cuts-to-scale/102268304",
+ "noPrepass": true,
+ "note": "The fast lazy-load pass reaches the end, where the piece zooms out and collapses the chart, so it is skipped.",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 1000, "y1": 2400, "step": 20, "wait": 100},
+  {"id": "v2", "mode": "scroll", "y0": 2100, "y1": 6000, "step": 30, "wait": 100},
+  {"id": "v3", "mode": "scroll", "y0": 6400, "y1": 15200, "step": 40, "wait": 80},
+  {"id": "v4", "mode": "scroll", "y0": 15200, "y1": 25000, "step": 40, "wait": 80},
+  {"id": "v5", "mode": "scroll", "y0": 26600, "y1": 56000, "step": 100, "wait": 80},
+  {"id": "v6", "mode": "scroll", "y0": 56300, "y1": 95000, "step": 120, "wait": 80},
+  {"id": "v7", "mode": "scroll", "y0": 95000, "y1": 120000, "step": 90, "wait": 80},
+  {"id": "v8", "mode": "live", "y": 122000, "secs": 2, "stops": [122000, 123200, 124400], "hold": 5, "note": "Scrolling on makes the page collapse into the zoomed-out view, so this is a real-time recording from the trigger point."}
+ ]
+}

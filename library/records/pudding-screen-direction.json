@@ -136,8 +136,6 @@
       "shows": "Full-screen black-and-white loop of film clips behind the headline",
       "anchor_timing": "before",
       "build_size": "photo",
-      "clip": "project-files/reference-media/pudding-screen-direction/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -149,7 +147,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/pudding-screen-direction/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -160,8 +160,6 @@
       "shows": "Short Titanic clip beside the script, split into a DIALOGUE column and a SCREEN DIRECTION column",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/pudding-screen-direction/v2.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 1050,
         "word_offset": 134,
@@ -173,7 +171,9 @@
         "steps": 1
       },
       "words_before": 33,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/pudding-screen-direction/v2.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v3",
@@ -185,8 +185,6 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "anchor_sentence": "Likelihood that certain words appear after “she” vs. “he” in screen direction.",
-      "clip": "project-files/reference-media/pudding-screen-direction/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 1300,
         "word_offset": 185,
@@ -198,7 +196,9 @@
         "steps": 5
       },
       "words_before": 23,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/pudding-screen-direction/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -209,8 +209,6 @@
       "shows": "Wall of 800 words coloured from pink to blue by gender skew; hovering an underlined word shows script lines that use it",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/pudding-screen-direction/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The mouse sweep highlights words; the example script lines did not open in the capture.",
       "position": {
         "y_px": 2700,
         "word_offset": 311,
@@ -222,7 +220,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/pudding-screen-direction/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The mouse sweep highlights words; the example script lines did not open in the capture."
     },
     {
       "id": "v5",
@@ -233,8 +233,6 @@
       "shows": "Quadrant scatter: use by female writers against male writers, circle size by frequency, with buttons for females, males, opposite gender, same gender",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/pudding-screen-direction/v5.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 3830,
         "word_offset": 389,
@@ -246,7 +244,9 @@
         "steps": 4
       },
       "words_before": 78,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/pudding-screen-direction/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
   ],
   "patterns": [

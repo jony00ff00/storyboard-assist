@@ -125,8 +125,6 @@
       "shows": "Hero photo",
       "anchor_timing": "before",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/hcn-rural-power/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -138,7 +136,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -149,8 +149,6 @@
       "shows": "Pull quote from the camp owner, repeated through the piece",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1900,
         "word_offset": 91,
@@ -162,7 +160,9 @@
         "steps": 1
       },
       "words_before": 91,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -174,8 +174,6 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "built_with": "MapTiler / OpenStreetMap",
-      "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 8400,
         "word_offset": 451,
@@ -187,7 +185,9 @@
         "steps": 18
       },
       "words_before": 318,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -200,8 +200,6 @@
       "build_size": "simple-chart",
       "data_source": "PG&E outage records",
       "annotation_style": "Story events labelled on the line",
-      "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 15850,
         "word_offset": 581,
@@ -213,7 +211,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -224,8 +224,6 @@
       "shows": "Documentary photos of residents",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 34150,
         "word_offset": 1323,
@@ -237,7 +235,9 @@
         "steps": 1
       },
       "words_before": 519,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -248,8 +248,6 @@
       "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
       "anchor_timing": "at",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 25050,
         "word_offset": 789,
@@ -261,7 +259,9 @@
         "steps": 1
       },
       "words_before": 70,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

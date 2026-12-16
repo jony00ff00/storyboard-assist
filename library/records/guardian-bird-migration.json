@@ -133,8 +133,6 @@
       "data_source": "GPS tracking; NASA NDVI; temperature data",
       "built_with": "canvas / WebGL",
       "static_fallback": false,
-      "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -146,7 +144,9 @@
         "steps": 6
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/guardian-bird-migration/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -157,8 +157,6 @@
       "shows": "Watercolour-and-collage portrait of the bird with Latin name",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/guardian-bird-migration/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5450,
         "word_offset": 79,
@@ -170,7 +168,9 @@
         "steps": 1
       },
       "words_before": 79,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-bird-migration/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -181,8 +181,6 @@
       "shows": "Diet, length and migration route",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/guardian-bird-migration/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5450,
         "word_offset": 79,
@@ -194,7 +192,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-bird-migration/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -205,8 +205,6 @@
       "shows": "The bird's call",
       "anchor_timing": "at",
       "build_size": "photo",
-      "clip": "project-files/reference-media/guardian-bird-migration/v4.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 5450,
         "word_offset": 79,
@@ -218,7 +216,9 @@
         "steps": 2
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-bird-migration/v4.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v5",
@@ -230,8 +230,6 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "data_source": "ERA5",
-      "clip": "project-files/reference-media/guardian-bird-migration/v5.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 8450,
         "word_offset": 221,
@@ -243,7 +241,9 @@
         "steps": 1
       },
       "words_before": 79,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-bird-migration/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v6",
@@ -254,8 +254,6 @@
       "shows": "Annotated route with dated stops",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 6420,
         "word_offset": 142,
@@ -267,7 +265,9 @@
         "steps": 1
       },
       "words_before": 49,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-bird-migration/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -278,8 +278,6 @@
       "shows": "Habitat suitability in west Africa",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/guardian-bird-migration/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 10200,
         "word_offset": 298,
@@ -291,7 +289,9 @@
         "steps": 1
       },
       "words_before": 60,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-bird-migration/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -302,8 +302,6 @@
       "shows": "Wintering sites moving north-east",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/guardian-bird-migration/v8.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 11600,
         "word_offset": 428,
@@ -315,7 +313,9 @@
         "steps": 1
       },
       "words_before": 118,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-bird-migration/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

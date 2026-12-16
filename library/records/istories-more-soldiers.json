@@ -130,8 +130,6 @@
       "shows": "Wide photo of a street recruitment billboard",
       "anchor_timing": "before",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 700,
         "word_offset": 17,
@@ -143,7 +141,9 @@
         "steps": 1
       },
       "words_before": 17,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -155,8 +155,6 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "anchor_sentence": "The Defense Ministry’s data on the number of contract recruits may be overstated by one and a half times",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1990,
         "word_offset": 61,
@@ -168,7 +166,9 @@
         "steps": 1
       },
       "words_before": 44,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -179,8 +179,6 @@
       "shows": "Horizontal bars for the regions that mobilised more men than they recruited as contractors",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 4300,
         "word_offset": 281,
@@ -192,7 +190,9 @@
         "steps": 1
       },
       "words_before": 220,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -203,8 +203,6 @@
       "shows": "Tile-grid map of Russia's regions shaded by share of men sent to war, with buttons for all, contractors and mobilised",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/istories-more-soldiers/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 5440,
         "word_offset": 306,
@@ -216,7 +214,9 @@
         "steps": 3
       },
       "words_before": 25,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/istories-more-soldiers/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v5",
@@ -227,8 +227,6 @@
       "shows": "Stacked bars: conscripts and mobilised as a share of new contractors in selected regions",
       "anchor_timing": "at",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 6650,
         "word_offset": 397,
@@ -240,7 +238,9 @@
         "steps": 1
       },
       "words_before": 91,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -251,8 +251,6 @@
       "shows": "Big-number callout: 426 000 people could have received contract payments; the ministry claims 1.5 times more",
       "anchor_timing": "at",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 7150,
         "word_offset": 397,
@@ -264,7 +262,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -275,8 +275,6 @@
       "shows": "Large red pull quote from a regional official about competing for volunteers",
       "anchor_timing": "standalone",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/istories-more-soldiers/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 8050,
         "word_offset": 459,
@@ -288,7 +286,9 @@
         "steps": 1
       },
       "words_before": 32,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

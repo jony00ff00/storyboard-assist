@@ -138,8 +138,6 @@
       "shows": "Cut-out photos of nostalgic objects (Milo tin, magazines, gachapon machine, biscuit tins)",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -151,7 +149,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -163,8 +163,6 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "static_fallback": false,
-      "clip": "project-files/reference-media/straitstimes-mamak-shops/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 4700,
         "word_offset": 104,
@@ -176,7 +174,9 @@
         "steps": 12
       },
       "words_before": 65,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-mamak-shops/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -187,8 +187,6 @@
       "shows": "Framed photos of the real fridges, eggs, biscuit tins and sweets beside each caption",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 6500,
         "word_offset": 134,
@@ -200,7 +198,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -211,8 +211,6 @@
       "shows": "Polaroid-style photo stacks with handwritten tags",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 14400,
         "word_offset": 276,
@@ -224,7 +222,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -236,8 +236,6 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "data_source": "Geocoded ACRA records",
-      "clip": "project-files/reference-media/straitstimes-mamak-shops/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 17100,
         "word_offset": 474,
@@ -249,7 +247,9 @@
         "steps": 11
       },
       "words_before": 180,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-mamak-shops/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v6",
@@ -260,8 +260,6 @@
       "shows": "What traditional shops and modern minimarts sell",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 26700,
         "word_offset": 969,
@@ -273,7 +271,9 @@
         "steps": 1
       },
       "words_before": 25,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -284,8 +284,6 @@
       "shows": "Owner and shop photos",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 23850,
         "word_offset": 752,
@@ -297,7 +295,9 @@
         "steps": 1
       },
       "words_before": 104,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -308,8 +308,6 @@
       "shows": "Archive photos from 1980 and 1984",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v8.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 25900,
         "word_offset": 944,
@@ -321,7 +319,9 @@
         "steps": 1
       },
       "words_before": 178,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

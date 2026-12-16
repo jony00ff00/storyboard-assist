@@ -116,8 +116,6 @@
       "shows": "Treemap of where the 1,248 players are employed: five blue tiles for the Big Five leagues beside one large grey block for all other leagues",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5780,
         "word_offset": 697,
@@ -129,7 +127,9 @@
         "steps": 1
       },
       "words_before": 697,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -140,8 +140,6 @@
       "shows": "Tournament bracket drawn as a funnel from the Round of 32 to the final; each team is a blue/grey bar of Big Five players, with the share at each round (50%, 56%, 79%, 91%, 88%)",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 6620,
         "word_offset": 853,
@@ -153,7 +151,9 @@
         "steps": 1
       },
       "words_before": 156,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -164,8 +164,6 @@
       "shows": "Grid of ring charts, one per squad: 26 dots around a flag, blue for homegrown, grey for foreign-based, a badge for knockout teams",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 7800,
         "word_offset": 981,
@@ -177,7 +175,9 @@
         "steps": 1
       },
       "words_before": 128,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -188,8 +188,6 @@
       "shows": "Row of eight all-grey rings for squads with no homegrown players",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 8650,
         "word_offset": 1094,
@@ -201,7 +199,9 @@
         "steps": 1
       },
       "words_before": 113,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -212,8 +212,6 @@
       "shows": "Diamond-shaped heatmap of league confederation against national-team confederation, with counts in each cell and hover labels",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-world-cup-big-five/v5.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Mouse sweep across the matrix to show its hover labels.",
       "position": {
         "y_px": 9180,
         "word_offset": 1210,
@@ -225,7 +223,9 @@
         "steps": 1
       },
       "words_before": 116,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/reuters-world-cup-big-five/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Mouse sweep across the matrix to show its hover labels."
     }
   ],
   "patterns": [

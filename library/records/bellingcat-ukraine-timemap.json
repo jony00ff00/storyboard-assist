@@ -93,8 +93,6 @@
       "shows": "Dark intro panel with two photos of bombed buildings and the project description, over the dimmed incident map",
       "anchor_timing": "before",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/bellingcat-ukraine-timemap/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 362,
@@ -106,7 +104,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/bellingcat-ukraine-timemap/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -117,8 +117,6 @@
       "shows": "Map of Ukraine with purple incident dots sized by count, an event counter and date range, a timeline strip with zoom buttons, and a filter panel for area type and weapon system",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/bellingcat-ukraine-timemap/v2.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Closes the intro, zooms the timeline to one year, opens and closes the filter panel, then sweeps the mouse over the map; no single incident was opened.",
       "position": {
         "y_px": 0,
         "word_offset": 362,
@@ -130,7 +128,9 @@
         "steps": 5
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/bellingcat-ukraine-timemap/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Closes the intro, zooms the timeline to one year, opens and closes the filter panel, then sweeps the mouse over the map; no single incident was opened."
     }
   ],
   "patterns": [

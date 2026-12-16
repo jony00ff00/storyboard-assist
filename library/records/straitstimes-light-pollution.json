@@ -143,8 +143,6 @@
       "shows": "All-sky star map of Singapore's sky dissolving into a fisheye time-lapse of the real sky",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-light-pollution/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -156,7 +154,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -167,8 +167,6 @@
       "shows": "Photos of the F1 circuit, turtle hatchlings and fireflies",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 20450,
         "word_offset": 668,
@@ -180,7 +178,9 @@
         "steps": 1
       },
       "words_before": 185,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -192,8 +192,6 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "data_source": "VIIRS",
-      "clip": "project-files/reference-media/straitstimes-light-pollution/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 3900,
         "word_offset": 110,
@@ -205,7 +203,9 @@
         "steps": 7
       },
       "words_before": 69,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -216,8 +216,6 @@
       "shows": "Satellite image of the island",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 9800,
         "word_offset": 193,
@@ -229,7 +227,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -241,8 +241,6 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "data_source": "NUS Urban Analytics Lab",
-      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 11300,
         "word_offset": 224,
@@ -254,7 +252,9 @@
         "steps": 1
       },
       "words_before": 14,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -265,8 +265,6 @@
       "shows": "ISS photos, 2016 and 2024",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 18000,
         "word_offset": 483,
@@ -278,7 +276,9 @@
         "steps": 1
       },
       "words_before": 193,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -289,8 +289,6 @@
       "shows": "Fisheye survey of Marina Bay with labelled light sources (street lamp, bench lights, construction lights, building lights) and sky-meter and lux readings",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 14300,
         "word_offset": 273,
@@ -302,7 +300,9 @@
         "steps": 1
       },
       "words_before": 34,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-light-pollution/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -313,8 +313,6 @@
       "shows": "Pavilion scene that changes with each fix (shielded downward lamp, warmer LED)",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-light-pollution/v8.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 22800,
         "word_offset": 879,
@@ -326,7 +324,9 @@
         "steps": 10
       },
       "words_before": 196,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-light-pollution/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

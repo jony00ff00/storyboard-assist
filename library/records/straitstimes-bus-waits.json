@@ -194,8 +194,6 @@
       "shows": "Illustrated bus at a stop, then one bus route's month of waits as a red circle that grows spikes for each delay, then a wall of circles for 300+ routes behind the headline",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -207,7 +205,9 @@
         "steps": 8
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -218,8 +218,6 @@
       "shows": "Dropdown to choose a bus service; its spiky circle with average frequency and the share of delays over 1, 3, 5 and 10 minutes",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5980,
         "word_offset": 287,
@@ -231,7 +229,9 @@
         "steps": 1
       },
       "words_before": 36,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -242,8 +242,6 @@
       "shows": "Animated drawing of a bus pulling away down an empty road",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 8500,
         "word_offset": 785,
@@ -255,7 +253,9 @@
         "steps": 1
       },
       "words_before": 478,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v4",
@@ -266,8 +266,6 @@
       "shows": "Three lanes (peak, morning off-peak, evening off-peak) where small buses pass in real time and a counter shows how many have arrived since the reader got there",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v4.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Real-time simulation: buses pass at the speed set for each period, so the clip holds on each slide for 6 seconds.",
       "position": {
         "y_px": 10000,
         "word_offset": 970,
@@ -279,7 +277,9 @@
         "steps": 4
       },
       "words_before": 185,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v4.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Real-time simulation: buses pass at the speed set for each period, so the clip holds on each slide for 6 seconds."
     },
     {
       "id": "v5",
@@ -290,8 +290,6 @@
       "shows": "Circles for buses 145, 143 and 5 that merge into one small 'combined shorter waiting time' circle",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 15900,
         "word_offset": 1314,
@@ -303,7 +301,9 @@
         "steps": 3
       },
       "words_before": 327,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v6",
@@ -314,8 +314,6 @@
       "shows": "Bus 3's circle, labelled with its 10-minute frequency and 3.7% chance of delays over five minutes",
       "anchor_timing": "at",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 20800,
         "word_offset": 1558,
@@ -327,7 +325,9 @@
         "steps": 1
       },
       "words_before": 183,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-bus-waits/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -338,8 +338,6 @@
       "shows": "Animated figures walking, carrying bags and waiting in a crowd, each with how much longer the time feels",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v7.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 22250,
         "word_offset": 1757,
@@ -351,7 +349,9 @@
         "steps": 1
       },
       "words_before": 158,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v7.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v8",
@@ -362,8 +362,6 @@
       "shows": "Singapore's MRT lines and bus network; one long route is highlighted, then the new and extended routes in new towns",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-bus-waits/v8.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 25400,
         "word_offset": 2213,
@@ -375,7 +373,9 @@
         "steps": 9
       },
       "words_before": 440,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-bus-waits/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

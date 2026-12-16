@@ -169,8 +169,6 @@
       "shows": "Dark Mapbox map of the Baltic: ship dots, then yellow infrastructure lines, then red damaged cables, with an inset globe and a legend",
       "anchor_timing": "before",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/ft-baltic-shadow-war/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -182,7 +180,9 @@
         "steps": 14
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -193,8 +193,6 @@
       "shows": "Night photos of the Eagle S and the boarding team",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 8700,
         "word_offset": 556,
@@ -206,7 +204,9 @@
         "steps": 1
       },
       "words_before": 48,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -218,8 +218,6 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "anchor_sentence": "Most communication cables in Northern European seas are at vulnerable depths",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 10550,
         "word_offset": 910,
@@ -231,7 +229,9 @@
         "steps": 1
       },
       "words_before": 354,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -243,8 +243,6 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "annotation_style": "Pink track and highlighted cable names in the step text, clock top right",
-      "clip": "project-files/reference-media/ft-baltic-shadow-war/v4.mp4",
-      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 13300,
         "word_offset": 1430,
@@ -256,7 +254,9 @@
         "steps": 12
       },
       "words_before": 507,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v5",
@@ -267,8 +267,6 @@
       "shows": "Two small track maps side by side with play buttons, timestamps and what each ship damaged",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/ft-baltic-shadow-war/v5.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 21050,
         "word_offset": 1682,
@@ -280,7 +278,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v6",
@@ -291,8 +291,6 @@
       "shows": "Sonar image of the 90km drag mark, with photos of the anchor and hull damage called out",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 22350,
         "word_offset": 1932,
@@ -304,7 +302,9 @@
         "steps": 1
       },
       "words_before": 172,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -316,8 +316,6 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "data_source": "Helcom",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 23250,
         "word_offset": 1999,
@@ -329,7 +327,9 @@
         "steps": 1
       },
       "words_before": 44,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -340,8 +340,6 @@
       "shows": "Same two-map kit for the Mulan tanker and the Yantar spy ship",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/ft-baltic-shadow-war/v8.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 24996,
         "word_offset": 2208,
@@ -353,7 +351,9 @@
         "steps": 3
       },
       "words_before": 157,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v8.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v9",
@@ -364,8 +364,6 @@
       "shows": "Yellow line drawings of two underwater drones with their parts labelled and a human to scale",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 26300,
         "word_offset": 2413,
@@ -377,7 +375,9 @@
         "steps": 1
       },
       "words_before": 205,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v10",
@@ -388,8 +388,6 @@
       "shows": "Nato minehunters on patrol",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v10.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 27150,
         "word_offset": 2508,
@@ -401,7 +399,9 @@
         "steps": 1
       },
       "words_before": 55,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v10.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v11",
@@ -412,8 +412,6 @@
       "shows": "Isometric seabed scene showing cable protection measures (monitoring, burying, armour, redundancy, repair ships)",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/ft-baltic-shadow-war/v11.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 28400,
         "word_offset": 2628,
@@ -425,7 +423,9 @@
         "steps": 21
       },
       "words_before": 88,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v11.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v12",
@@ -436,8 +436,6 @@
       "shows": "Cut-away cross-sections of a communications cable, a power cable and a gas pipe",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v12.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 30300,
         "word_offset": 2831,
@@ -449,7 +447,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v12.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

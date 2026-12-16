@@ -181,8 +181,6 @@
       "shows": "Illustrated figure trying on clothes, then a front body outline with each brand's size M bust, waist and hip drawn as stacked red lines that spread further at XXL",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -194,7 +192,9 @@
         "steps": 7
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -205,8 +205,6 @@
       "shows": "Persona illustration becomes a 3D avatar, then dots of her measurements against each brand's size scale for bust, waist and hip, ending on a table of 3D-printed mini mannequins",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 7200,
         "word_offset": 514,
@@ -218,7 +216,9 @@
         "steps": 8
       },
       "words_before": 365,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -229,8 +229,6 @@
       "shows": "Subtitled videos of colleagues choosing a mannequin from rows of 3D-printed figures, then the reveal of their true matches",
       "anchor_timing": "at",
       "build_size": "photo",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound.",
       "position": {
         "y_px": 14500,
         "word_offset": 703,
@@ -242,7 +240,9 @@
         "steps": 5
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound."
     },
     {
       "id": "v4",
@@ -253,8 +253,6 @@
       "shows": "Measurement inputs beside a 3D avatar; results show the size you would wear at each brand, with a brand dropdown",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm.",
       "position": {
         "y_px": 19050,
         "word_offset": 825,
@@ -266,7 +264,9 @@
         "steps": 2
       },
       "words_before": 122,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm."
     },
     {
       "id": "v5",
@@ -277,8 +277,6 @@
       "shows": "Survey respondents as lines grouped by how many sizes they wear, then the range of real bust, waist and hip measurements behind each size label",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 20300,
         "word_offset": 960,
@@ -290,7 +288,9 @@
         "steps": 7
       },
       "words_before": 131,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v6",
@@ -301,8 +301,6 @@
       "shows": "Collage of brands' product pages and size charts with labels for the dresses and jeans chosen",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 24750,
         "word_offset": 1585,
@@ -314,7 +312,9 @@
         "steps": 1
       },
       "words_before": 291,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -325,8 +325,6 @@
       "shows": "Subtitled try-on videos: a colleague in a dress at a clothes rack, another checking a size chart on a laptop",
       "anchor_timing": "at",
       "build_size": "photo",
-      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v7.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled try-on videos for the dress and the jeans; no sound.",
       "position": {
         "y_px": 27300,
         "word_offset": 1585,
@@ -338,7 +336,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v7.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled try-on videos for the dress and the jeans; no sound."
     },
     {
       "id": "v8",
@@ -349,8 +349,6 @@
       "shows": "Pink drawings of tops with arrows to each problem area and the share of women who struggle with it",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v8.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 30620,
         "word_offset": 1638,
@@ -362,7 +360,9 @@
         "steps": 1
       },
       "words_before": 53,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v8.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v9",
@@ -373,8 +373,6 @@
       "shows": "Pink drawings of pants with the most common fit problems labelled",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 31520,
         "word_offset": 1673,
@@ -386,7 +384,9 @@
         "steps": 1
       },
       "words_before": 35,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

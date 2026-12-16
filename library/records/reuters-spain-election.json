@@ -122,8 +122,6 @@
       "shows": "Grid of 350 seat squares coloured by party with a majority line at 176; party buttons highlight one party's seats",
       "anchor_timing": "before",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/reuters-spain-election/v1.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 200,
         "word_offset": 0,
@@ -135,7 +133,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/reuters-spain-election/v1.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v2",
@@ -146,8 +146,6 @@
       "shows": "Table of parties with votes and paired bars for 2026 and 2023 vote share",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/reuters-spain-election/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 800,
         "word_offset": 122,
@@ -159,7 +157,9 @@
         "steps": 1
       },
       "words_before": 97,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-spain-election/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -170,8 +170,6 @@
       "shows": "Municipality map shaded by winning party and margin; party buttons isolate one party, a toggle switches to a province seat map with tooltips",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/reuters-spain-election/v3.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 1800,
         "word_offset": 148,
@@ -183,7 +181,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/reuters-spain-election/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v4",
@@ -194,8 +194,6 @@
       "shows": "Four candidate cards: headshot, party tag and a short paragraph",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/reuters-spain-election/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 2620,
         "word_offset": 222,
@@ -207,7 +205,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-spain-election/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -218,8 +218,6 @@
       "shows": "One stacked bar per election from 1977 to 2026, with bands linking party families between years and a seats / vote share toggle",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-spain-election/v5.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 3620,
         "word_offset": 487,
@@ -231,7 +229,9 @@
         "steps": 3
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/reuters-spain-election/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     }
   ],
   "patterns": [

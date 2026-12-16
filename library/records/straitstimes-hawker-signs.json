@@ -176,8 +176,6 @@
       "shows": "White line drawing of a hawker centre on black; photographed signboards hang over the stalls, then three signs come forward before the headline",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-hawker-signs/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -189,7 +187,9 @@
         "steps": 6
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -200,8 +200,6 @@
       "shows": "One signboard with labels for each part: name, languages, colours, food photos, establishment date, social handle",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 4420,
         "word_offset": 187,
@@ -213,7 +211,9 @@
         "steps": 1
       },
       "words_before": 18,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -224,8 +224,6 @@
       "shows": "Quiz card: a blurred sign and its colour palette, with two answer buttons for the food it sells",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/straitstimes-hawker-signs/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Palette quiz: each palette is a short video; the answer buttons were not clicked.",
       "position": {
         "y_px": 5400,
         "word_offset": 247,
@@ -237,7 +235,9 @@
         "steps": 3
       },
       "words_before": 60,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Palette quiz: each palette is a short video; the answer buttons were not clicked."
     },
     {
       "id": "v4",
@@ -248,8 +248,6 @@
       "shows": "Yellow Kheng Hai Hui drink stall sign beside a portrait of its hawker",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 7430,
         "word_offset": 288,
@@ -261,7 +259,9 @@
         "steps": 1
       },
       "words_before": 41,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -272,8 +272,6 @@
       "shows": "Rows by colour family (red, yellow, black and white, green, blue, bright), each a swatch, a note on the foods it signals, and three example signs",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 8650,
         "word_offset": 402,
@@ -285,7 +283,9 @@
         "steps": 1
       },
       "words_before": 80,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -296,8 +296,6 @@
       "shows": "Four layout types, each with a definition and an example sign",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 10250,
         "word_offset": 445,
@@ -309,7 +307,9 @@
         "steps": 1
       },
       "words_before": 43,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -320,8 +320,6 @@
       "shows": "Every analysed sign placed on two axes (share of colour and images against share of text), then zooms to the most and least colourful",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-hawker-signs/v7.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 12300,
         "word_offset": 634,
@@ -334,7 +332,9 @@
       },
       "words_before": 141,
       "complexity": "involved",
-      "summary": true
+      "summary": true,
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v8",
@@ -345,8 +345,6 @@
       "shows": "Signs sorted into columns by script, then step by step through language pairings, with each script on a sign labelled",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-hawker-signs/v8.mp4",
-      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 17950,
         "word_offset": 841,
@@ -358,7 +356,9 @@
         "steps": 15
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v9",
@@ -369,8 +369,6 @@
       "shows": "Three photos: the second-generation owner, his clipping-covered stall and its bak kut teh",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 29560,
         "word_offset": 1407,
@@ -382,7 +380,9 @@
         "steps": 1
       },
       "words_before": 122,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v10",
@@ -393,8 +393,6 @@
       "shows": "Crowd of white person icons that walk under the sign style or colour they prefer, forming a bar for each answer",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-hawker-signs/v10.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 31850,
         "word_offset": 1694,
@@ -406,7 +404,9 @@
         "steps": 9
       },
       "words_before": 287,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v10.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

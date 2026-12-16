@@ -116,8 +116,6 @@
       "shows": "Strip of passport covers",
       "anchor_timing": "before",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/sihang-passport-mobility/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -129,7 +127,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/sihang-passport-mobility/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -142,8 +142,6 @@
       "build_size": "interactive",
       "data_source": "Henley Passport Index, June 2025",
       "built_with": "Svelte, SVG",
-      "clip": "project-files/reference-media/sihang-passport-mobility/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 1300,
         "word_offset": 103,
@@ -155,7 +153,9 @@
         "steps": 23
       },
       "words_before": 60,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/sihang-passport-mobility/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -166,8 +166,6 @@
       "shows": "Explore mode with hover and a sort-by menu",
       "anchor_timing": "after",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/sihang-passport-mobility/v3.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 10680,
         "word_offset": 394,
@@ -179,7 +177,9 @@
         "steps": 4
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/sihang-passport-mobility/v3.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
   ],
   "patterns": [

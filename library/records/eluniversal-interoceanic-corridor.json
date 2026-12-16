@@ -102,8 +102,6 @@
       "shows": "Looping background video",
       "anchor_timing": "before",
       "build_size": "photo",
-      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -115,7 +113,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -126,8 +126,6 @@
       "shows": "Full-width gallery of 14 residents' portraits",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 13300,
         "word_offset": 215,
@@ -139,7 +137,9 @@
         "steps": 1
       },
       "words_before": 215,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -150,8 +150,6 @@
       "shows": "Two testimony clips",
       "anchor_timing": "at",
       "build_size": "photo",
-      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 13300,
         "word_offset": 215,
@@ -163,7 +161,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/eluniversal-interoceanic-corridor/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v4",
@@ -174,8 +174,6 @@
       "shows": "Six cards pairing contrasting images (train vs forest)",
       "anchor_timing": "standalone",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 14900,
         "word_offset": 215,
@@ -187,7 +185,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/eluniversal-interoceanic-corridor/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [],

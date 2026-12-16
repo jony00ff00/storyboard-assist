@@ -103,8 +103,6 @@
       "shows": "Champion photo",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/uq-great-court-race/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 250,
         "word_offset": 0,
@@ -116,7 +114,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/uq-great-court-race/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -127,8 +127,6 @@
       "shows": "1988 archive trophy photo",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/uq-great-court-race/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1850,
         "word_offset": 180,
@@ -140,7 +138,9 @@
         "steps": 1
       },
       "words_before": 170,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/uq-great-court-race/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -151,8 +151,6 @@
       "shows": "Caller interview photo",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 4480,
         "word_offset": 523,
@@ -164,7 +162,9 @@
         "steps": 1
       },
       "words_before": 126,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -175,8 +175,6 @@
       "shows": "2018 photo finish",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/uq-great-court-race/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5400,
         "word_offset": 584,
@@ -188,7 +186,9 @@
         "steps": 1
       },
       "words_before": 45,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/uq-great-court-race/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -199,8 +199,6 @@
       "shows": "Embedded film clip",
       "anchor_timing": "standalone",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/uq-great-court-race/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view. YouTube embed of a film scene; captured as a screenshot of the player, not played.",
       "position": {
         "y_px": 3250,
         "word_offset": 376,
@@ -212,7 +210,9 @@
         "steps": 1
       },
       "words_before": 165,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/uq-great-court-race/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. YouTube embed of a film scene; captured as a screenshot of the player, not played."
     }
   ],
   "patterns": [

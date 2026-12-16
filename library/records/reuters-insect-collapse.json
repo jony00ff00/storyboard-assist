@@ -171,8 +171,6 @@
       "shows": "Headline on cream background surrounded by detailed colour illustrations of beetles, butterflies and dragonflies",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/reuters-insect-collapse/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -184,7 +182,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v2",
@@ -195,8 +195,6 @@
       "shows": "Pencil-style food web: insects at the bottom feeding shrews, birds, fish and frogs up to a hawk",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/reuters-insect-collapse/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 1960,
         "word_offset": 209,
@@ -208,7 +206,9 @@
         "steps": 1
       },
       "words_before": 185,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -219,8 +219,6 @@
       "shows": "Tall branching tree from the animal kingdom through phyla and classes, with the insect branch drawn thickest down to the orders",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-insect-collapse/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 3300,
         "word_offset": 306,
@@ -232,7 +230,9 @@
         "steps": 25
       },
       "words_before": 74,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -243,8 +243,6 @@
       "shows": "Voronoi circle of all animal species that zooms from invertebrates to insects to beetles to beetle families, highlighting a comparison group (birds, mammals, fish) each step",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-insect-collapse/v4.mp4",
-      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 6600,
         "word_offset": 743,
@@ -256,7 +254,9 @@
         "steps": 10
       },
       "words_before": 56,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v5",
@@ -267,8 +267,6 @@
       "shows": "Pair of charts: the western monarch count plummeting beside the number of survey sites rising",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/reuters-insect-collapse/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 20250,
         "word_offset": 1761,
@@ -280,7 +278,9 @@
         "steps": 1
       },
       "words_before": 900,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/reuters-insect-collapse/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -291,8 +291,6 @@
       "shows": "Nested diamonds sized by species count: assessed vertebrates beside the vast insect diamond and the tiny 1% of insects assessed",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-insect-collapse/v6.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 22600,
         "word_offset": 2110,
@@ -304,7 +302,9 @@
         "steps": 15
       },
       "words_before": 270,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v6.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v7",
@@ -315,8 +315,6 @@
       "shows": "Clouds of dots per insect order, unassessed species in pale grey around a dark core of assessed and threatened species",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/reuters-insect-collapse/v7.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 25350,
         "word_offset": 2216,
@@ -328,7 +326,9 @@
         "steps": 30
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/reuters-insect-collapse/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

@@ -234,8 +234,10 @@
       "title": "These tax cuts are set to reshape Australia's budget",
       "publisher": "ABC",
       "url": "https://www.abc.net.au/news/2023-04-28/stage-three-tax-cuts-to-scale/102268304",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/abc-stage-three-tax-cuts.json"
     },
     {
       "id": "guardian-unaffordable-country",
@@ -294,5 +296,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "csis.org"
+  "last_site": "abc.net.au"
 }

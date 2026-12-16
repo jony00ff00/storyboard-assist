@@ -1,0 +1,390 @@
+{
+  "id": "abc-stage-three-tax-cuts",
+  "status": "draft",
+  "source": {
+    "url": "https://www.abc.net.au/news/2023-04-28/stage-three-tax-cuts-to-scale/102268304",
+    "publisher": "ABC News (Australia), Story Lab",
+    "title": "These tax cuts are set to reshape Australia's budget",
+    "published": "2023-04-28",
+    "language": "en",
+    "credits": "Julian Fell (reporter, developer), Ben Spraggon (designer); editors Matt Liddy, Cristen Tilley, Tim Leslie"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/abc-stage-three-tax-cuts/text.txt",
+      "project-files/article-reads/abc-stage-three-tax-cuts/contact0.jpg"
+    ],
+    "notes": "One continuous scale chart about 130,000 px tall (ABC 'Odyssey' format): every square is a fixed sum, and short text cards ride over it. Captured as 8 clips. The fast lazy-load pass reaches the end, where the piece zooms out and the page collapses, so the capture plan skips it (noPrepass). Updated 12 May 2023.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/abc-stage-three-tax-cuts/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "concept-science-explainer"
+  },
+  "subject_tags": [
+    "Australia",
+    "tax cuts",
+    "federal budget",
+    "stage 3",
+    "JobSeeker",
+    "inequality",
+    "scale"
+  ],
+  "reader_question": "How big is $243 billion, who gets it, and what else could it buy?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Svelte",
+    "LayerCake"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "context",
+      "evidence": [
+        "policy-at-moment",
+        "number"
+      ],
+      "summary": "Lower taxes mean less money for services; the three-stage tax cuts and the $243 billion cost of stage 3 over 10 years",
+      "visual_ids": [],
+      "key_sentence": "The cost of the stage 3 cuts to the national budget is estimated at $243 billion over the next 10 years.",
+      "word_count": 184
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Build up the unit: a tiny block for the average salary, a Rose Bay house, 20 houses for a private jet",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "word_count": 128
+    },
+    {
+      "n": 3,
+      "function": "turning-point",
+      "evidence": [
+        "number"
+      ],
+      "summary": "'Think again': the $243 billion wall of blue squares fills screen after screen",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step",
+      "word_count": 19
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "Expensive things shrink inside it: a $190m Brisbane bridge, the $2.4b Royal Adelaide Hospital, the $220,000 BOM rebrand as a needle to spot",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ],
+      "device": "scroll-step",
+      "word_count": 125
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "relationships"
+      ],
+      "summary": "Who benefits: the first $53 billion goes to people under $120,000; the wall turns orange for the $189 billion going to the top 14 per cent, and keeps going",
+      "visual_ids": [
+        "v5"
+      ],
+      "device": "scroll-step",
+      "word_count": 120
+    },
+    {
+      "n": 6,
+      "function": "policy",
+      "evidence": [
+        "policy-at-moment",
+        "number"
+      ],
+      "summary": "The trade-off: raising JobSeeker would cost $75 billion over 10 years, drawn as a dark block that fits three times in the tax cuts",
+      "visual_ids": [
+        "v6"
+      ],
+      "device": "scroll-step",
+      "word_count": 197
+    },
+    {
+      "n": 7,
+      "function": "policy",
+      "evidence": [
+        "scenario",
+        "number"
+      ],
+      "summary": "What else $243 billion buys: free university, tripled transport spending, 50 cents off petrol",
+      "visual_ids": [
+        "v7"
+      ],
+      "device": "scroll-step",
+      "word_count": 158
+    },
+    {
+      "n": 8,
+      "function": "return",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The zoom-out: the whole $243 billion collapses into one line with every comparison marked on it",
+      "visual_ids": [
+        "v8"
+      ]
+    },
+    {
+      "n": 9,
+      "function": "outlook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Budget choices are like a holiday versus a schnitzel night; it's worth understanding the scale and who benefits",
+      "visual_ids": []
+    },
+    {
+      "n": 10,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Credits and a source for every figure in About the data",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Blue blocks on white grow from a speck ($92,000 salary) to a $5 million house to a $100 million bar, each labelled",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v1.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 1000,
+        "word_offset": 184,
+        "pct": 12.6
+      },
+      "size": {
+        "height_px": 2200,
+        "screens": 2.8,
+        "steps": 8
+      },
+      "words_before": 184,
+      "complexity": "involved"
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "The $243 billion wall: a full-width grid of blue squares that fills every screen while short white captions pass over it",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v2.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 2100,
+        "word_offset": 312,
+        "pct": 21.3
+      },
+      "size": {
+        "height_px": 4700,
+        "screens": 5.9,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v3",
+      "beat": 4,
+      "role": "prove",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Dark-blue blocks for the Brisbane bridge and the Royal Adelaide Hospital sit inside the wall and look small",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v3.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 6400,
+        "word_offset": 331,
+        "pct": 22.6
+      },
+      "size": {
+        "height_px": 9600,
+        "screens": 12.0,
+        "steps": 5
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "participate",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Find the $220,000 BOM rebrand: one tiny mark in screens of blue, with an invitation to spot it",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v4.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 15200,
+        "word_offset": 399,
+        "pct": 27.2
+      },
+      "size": {
+        "height_px": 10600,
+        "screens": 13.2,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "prove",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "A '$53 BILLION' marker line, then the wall turns orange for the share going to people earning over $120,000",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v5.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 26600,
+        "word_offset": 456,
+        "pct": 31.1
+      },
+      "size": {
+        "height_px": 30200,
+        "screens": 37.8,
+        "steps": 10
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v6",
+      "beat": 6,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "A dark-red $75 billion JobSeeker block inside the orange wall, with the cost argument in captions",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v6.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 56300,
+        "word_offset": 576,
+        "pct": 39.3
+      },
+      "size": {
+        "height_px": 39500,
+        "screens": 49.4,
+        "steps": 14
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v7",
+      "beat": 7,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Alternative spending as blocks in the wall: free university, transport, petrol excise",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v7.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 95000,
+        "word_offset": 773,
+        "pct": 52.8
+      },
+      "size": {
+        "height_px": 25800,
+        "screens": 32.2,
+        "steps": 12
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v8",
+      "beat": 8,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "The zoom-out: the wall collapses into one vertical line, blue $53 billion above red $189 billion, with the hospital and the $75 billion JobSeeker increase marked beside it",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/abc-stage-three-tax-cuts/v8.mp4",
+      "media_note": "Real-time recording at 1280x800: the piece zooms out once the reader passes 'Here we go', and the page collapses. No sound.",
+      "summary": true,
+      "position": {
+        "y_px": 122000,
+        "word_offset": 931,
+        "pct": 63.5
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    }
+  ],
+  "patterns": [
+    "analogy-before-abstraction",
+    "zoom-ladder",
+    "bookend",
+    "feedback-does-the-reporting"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-fallback",
+      "note": "About 130,000 px of scrolling with no skip or jump-to-summary; the overview only arrives at the very end"
+    },
+    {
+      "tag": "no-running-tally",
+      "beat": 5,
+      "note": "Apart from the $53 billion marker, readers can't see how far through the $243 billion they are"
+    }
+  ],
+  "lesson": "Make a big number felt by turning scrolling distance into money: build the unit from a salary, then let one chart carry every comparison, and end with a zoom-out that sums up the whole piece in a single view.",
+  "length": {
+    "words": 1465,
+    "page_screens": 168.5,
+    "visual_count": 8
+  }
+}

@@ -121,8 +121,6 @@
       "shows": "Title '60 Singapore Objects' with cut-out photos of the objects scattered around it and the SG60 logo",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "screenshot": "project-files/reference-media/straitstimes-sg60-objects/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -134,7 +132,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/straitstimes-sg60-objects/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead."
     },
     {
       "id": "v2",
@@ -145,8 +145,6 @@
       "shows": "A View-Master reel of object thumbnails drops into a pink retro viewer that projects a beam upward",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-sg60-objects/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 1200,
         "word_offset": 34,
@@ -158,7 +156,9 @@
         "steps": 3
       },
       "words_before": 34,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -169,8 +169,6 @@
       "shows": "Big year number on the left, a vertical strip of neighbouring years' objects, and the current object large on the right with a one-line caption and 'Tap to open'",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-sg60-objects/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 5000,
         "word_offset": 85,
@@ -182,7 +180,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v4",
@@ -193,8 +193,6 @@
       "shows": "Object page for Zubir Said's piano: cut-out photo, a paragraph of history and an audio clip with a waveform",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/straitstimes-sg60-objects/v4.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Taps the piano to open its object page; the like and collage features were not used.",
       "position": {
         "y_px": 5600,
         "word_offset": 85,
@@ -206,7 +204,9 @@
         "steps": 2
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v4.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Taps the piano to open its object page; the like and collage features were not used."
     },
     {
       "id": "v5",
@@ -217,8 +217,6 @@
       "shows": "Last objects scroll away, the reel disc flies out and the View-Master returns beneath the closing poem",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/straitstimes-sg60-objects/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 61800,
         "word_offset": 85,
@@ -231,7 +229,9 @@
       },
       "words_before": 0,
       "complexity": "involved",
-      "summary": true
+      "summary": true,
+      "clip": "project-files/reference-media/straitstimes-sg60-objects/v5.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
   ],
   "patterns": [

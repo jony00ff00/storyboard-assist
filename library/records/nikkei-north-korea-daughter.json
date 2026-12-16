@@ -159,8 +159,6 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "data_source": "Korean Central Television via KCNAWatch.org",
-      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -172,7 +170,9 @@
         "steps": 8
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v2",
@@ -184,8 +184,6 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "data_source": "AI facial recognition over 14,115 hours of KCTV footage",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 6330,
         "word_offset": 106,
@@ -197,7 +195,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v3",
@@ -208,8 +208,6 @@
       "shows": "Annotated clips",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 7050,
         "word_offset": 136,
@@ -221,7 +219,9 @@
         "steps": 1
       },
       "words_before": 30,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v4",
@@ -232,8 +232,6 @@
       "shows": "Frames aired 31 Oct 2022 and 7 Mar 2025",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 8580,
         "word_offset": 185,
@@ -245,7 +243,9 @@
         "steps": 1
       },
       "words_before": 49,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v5",
@@ -256,8 +256,6 @@
       "shows": "Grid of 41 events by year, colour-coded by type",
       "anchor_timing": "at",
       "build_size": "simple-chart",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 9450,
         "word_offset": 220,
@@ -269,7 +267,9 @@
         "steps": 1
       },
       "words_before": 27,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v6",
@@ -280,8 +280,6 @@
       "shows": "Profile cards of four women seen with her",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 12230,
         "word_offset": 258,
@@ -293,7 +291,9 @@
         "steps": 1
       },
       "words_before": 38,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -304,8 +304,6 @@
       "shows": "Line-up of her outfits, 2022 to 2025",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 15420,
         "word_offset": 448,
@@ -317,7 +315,9 @@
         "steps": 1
       },
       "words_before": 95,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v8",
@@ -328,8 +328,6 @@
       "shows": "Front pages with magnified circles on 'loved child', 'respected child' and 'guide'",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v8.mp4",
-      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 16400,
         "word_offset": 461,
@@ -341,7 +339,9 @@
         "steps": 7
       },
       "words_before": 13,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/nikkei-north-korea-daughter/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v9",
@@ -352,8 +352,6 @@
       "shows": "Interview portraits",
       "anchor_timing": "at",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 24250,
         "word_offset": 576,
@@ -365,7 +363,9 @@
         "steps": 1
       },
       "words_before": 17,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [

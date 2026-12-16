@@ -166,8 +166,6 @@
       "shows": "Full-width looping drone footage of destroyed tower blocks in al-Zahra",
       "anchor_timing": "before",
       "build_size": "photo",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 0,
         "word_offset": 0,
@@ -179,7 +177,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v2",
@@ -192,8 +192,6 @@
       "anchor_timing": "at",
       "data_source": "Scher and Van Den Hoek damage analysis; Planet Labs imagery",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 2187,
         "word_offset": 99,
@@ -206,7 +204,9 @@
       },
       "words_before": 99,
       "complexity": "involved",
-      "summary": true
+      "summary": true,
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v3",
@@ -217,8 +217,6 @@
       "shows": "Wire photo of the destroyed Burj al-Nada and Burj al-Awda buildings in Beit Hanoun",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 5300,
         "word_offset": 186,
@@ -230,7 +228,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v4",
@@ -242,8 +242,6 @@
       "anchor_timing": "at",
       "annotation_style": "Thin yellow outlines with short white labels; a 'Hover over highlighted areas to see before' pill at the top",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
       "position": {
         "y_px": 7650,
         "word_offset": 233,
@@ -255,7 +253,9 @@
         "steps": 1
       },
       "words_before": 47,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
     {
       "id": "v5",
@@ -266,8 +266,6 @@
       "shows": "Ground video verified against the satellite view (a strike on a building, a drive past flattened blocks), played inside the map frame with a caption box",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v5.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 9300,
         "word_offset": 248,
@@ -279,7 +277,9 @@
         "steps": 1
       },
       "words_before": 15,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v6",
@@ -290,8 +290,6 @@
       "shows": "Screengrab of the al-Zahra tower blocks collapsing",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 18050,
         "word_offset": 353,
@@ -303,7 +301,9 @@
         "steps": 1
       },
       "words_before": 105,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v7",
@@ -314,8 +314,6 @@
       "shows": "Damage overlay over central Gaza, then outlined sites in al-Zahra and al-Mughraqa (universities, hospital, treatment plant, 25 apartment blocks)",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v7.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 19000,
         "word_offset": 413,
@@ -327,7 +325,9 @@
         "steps": 2
       },
       "words_before": 60,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v8",
@@ -338,8 +338,6 @@
       "shows": "Videos of fire at the Turkish-Palestinian Friendship hospital and the apartment blocks being demolished, inside the map frame",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v8.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound.",
       "position": {
         "y_px": 23800,
         "word_offset": 443,
@@ -351,7 +349,9 @@
         "steps": 1
       },
       "words_before": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v8.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
     },
     {
       "id": "v9",
@@ -362,8 +362,6 @@
       "shows": "Palestinians cooking among destroyed houses in Khan Younis",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 30050,
         "word_offset": 524,
@@ -375,7 +373,9 @@
         "steps": 1
       },
       "words_before": 81,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
     {
       "id": "v10",
@@ -386,8 +386,6 @@
       "shows": "Panning satellite image of northern Khan Younis with dozens of outlined mosques, schools and homes, broken by ground videos",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v10.mp4",
-      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 31400,
         "word_offset": 556,
@@ -399,7 +397,9 @@
         "steps": 2
       },
       "words_before": 32,
-      "complexity": "involved"
+      "complexity": "involved",
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v10.mp4",
+      "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v11",
@@ -410,8 +410,6 @@
       "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
       "anchor_timing": "at",
       "build_size": "interactive",
-      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
       "position": {
         "y_px": 39600,
         "word_offset": 588,
@@ -424,7 +422,9 @@
       },
       "words_before": 0,
       "complexity": "involved",
-      "summary": true
+      "summary": true,
+      "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
     {
       "id": "v12",
@@ -435,8 +435,6 @@
       "shows": "Tent camp of displaced Palestinians",
       "anchor_timing": "after",
       "build_size": "photo",
-      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
       "position": {
         "y_px": 42600,
         "word_offset": 658,
@@ -448,7 +446,9 @@
         "steps": 1
       },
       "words_before": 12,
-      "complexity": "simple"
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
   ],
   "patterns": [
