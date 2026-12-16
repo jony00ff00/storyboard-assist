@@ -246,8 +246,10 @@
       "title": "Unaffordable country: where can you afford to buy a house?",
       "publisher": "The Guardian",
       "url": "https://www.theguardian.com/society/ng-interactive/2015/sep/02/unaffordable-country-where-can-you-afford-to-buy-a-house",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/guardian-unaffordable-country.json"
     },
     {
       "id": "verge-cloud-under-the-sea",
@@ -298,5 +300,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "csis.org"
+  "last_site": "theguardian.com"
 }

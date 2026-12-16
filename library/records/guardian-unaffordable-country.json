@@ -1,0 +1,169 @@
+{
+  "id": "guardian-unaffordable-country",
+  "status": "draft",
+  "source": {
+    "url": "https://www.theguardian.com/society/ng-interactive/2015/sep/02/unaffordable-country-where-can-you-afford-to-buy-a-house",
+    "publisher": "The Guardian",
+    "title": "Unaffordable country: where can you afford to buy a house?",
+    "published": "2015-09-02",
+    "language": "en",
+    "credits": "Guardian Visuals (no byline on the archived page)"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/guardian-unaffordable-country/text.txt",
+      "project-files/article-reads/guardian-unaffordable-country/contact0.jpg"
+    ],
+    "notes": "A one-screen tool with no article text: a salary box, 'national average' and 'minimum wage' presets, a 1995-2014 slider and a choropleth of England and Wales coloured by house price as a multiple of salary, plus a postcode search. Archived by the Guardian in 2021; the Mapbox base tiles no longer load (grey squares behind the map), the choropleth still works. The short pre-read was correct: the page really is about 60 words.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/guardian-unaffordable-country/"
+    }
+  },
+  "archetype": {
+    "main": "participatory-model",
+    "secondary": "economic-technical-explainer"
+  },
+  "subject_tags": [
+    "housing",
+    "affordability",
+    "house prices",
+    "wages",
+    "England",
+    "Wales",
+    "personalisation"
+  ],
+  "reader_question": "On my salary, where in England and Wales could I afford to buy a home?",
+  "format": "interactive-tool",
+  "build_stack": [
+    "Leaflet",
+    "Mapbox"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "reader-memory"
+      ],
+      "summary": "Headline question and a sentence the reader completes with their own salary",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "If you wanted to buy a house at the median price and earned",
+      "word_count": 0
+    },
+    {
+      "n": 2,
+      "function": "participation",
+      "evidence": [
+        "own-measurement"
+      ],
+      "summary": "Type a salary or pick national average / minimum wage; the map and headline figure update",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "click-to-reveal",
+      "word_count": 0
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "The share of England and Wales beyond your means (91% on £26,500 in 2014), a small area chart over time and a year slider back to 1995",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "participation",
+      "evidence": [
+        "own-measurement",
+        "location-movement"
+      ],
+      "summary": "Postcode search to see the median price and multiple for one area",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "participate",
+      "type": "calculator",
+      "form": "interactive",
+      "shows": "Full-width choropleth of England and Wales in reds and creams, with a white side panel: title, salary box (£26,500), preset buttons, '91% of England and Wales would be beyond your means in 2014', a mini map and an area chart with a year handle",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "screenshot": "project-files/reference-media/guardian-unaffordable-country/v1.jpg",
+      "media_note": "Screenshot at 1280x800. Base map tiles fail to load (grey squares).",
+      "summary": true,
+      "position": {
+        "y_px": 0,
+        "word_offset": 9,
+        "pct": 6.6
+      },
+      "size": {
+        "height_px": 256,
+        "screens": 0.3,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "participate",
+      "type": "calculator",
+      "form": "interactive",
+      "shows": "Pressing 'minimum wage' sets £14,000 and the map turns almost all dark red (99%); dragging the year handle back to 1996 lightens it to 87%",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/guardian-unaffordable-country/v2.mp4",
+      "media_note": "Real-time recording at 1280x800: one button tap, then the year slider dragged left. Map hover tooltips not captured. No sound.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 9,
+        "pct": 6.6
+      },
+      "size": {
+        "height_px": 256,
+        "screens": 0.3,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "moderate"
+    }
+  ],
+  "patterns": [
+    "feedback-does-the-reporting",
+    "assumption-as-control"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-fallback",
+      "note": "Archived page: base map tiles no longer load, and there is no static version or text summary of the findings"
+    },
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 4,
+      "note": "The postcode result gives one area's multiple with no comparison to the national figure on screen"
+    }
+  ],
+  "lesson": "Let the reader's own salary drive the headline number: one input box, two presets for people who won't type, and a sentence that rewrites itself make the map personal without any article text.",
+  "length": {
+    "words": 137,
+    "page_screens": 1.9,
+    "visual_count": 2
+  }
+}
