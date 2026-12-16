@@ -196,8 +196,10 @@
       "title": "All the Emperor's men",
       "publisher": "Financial Times",
       "url": "https://ig.ft.com/xi-jinping-emperors-men/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/ft-emperors-men.json"
     },
     {
       "id": "inss-us-forces-middle-east",
@@ -288,5 +290,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "bellingcat.com"
+  "last_site": "ft.com"
 }
