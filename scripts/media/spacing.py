@@ -57,7 +57,7 @@ def measure(v, sv, body):
         steps = max(1, sum(1 for y, _, _ in body if y0 <= y <= y1 + SCREEN))
     else:
         y0 = v.get("y", 0)
-        near = [m for m in sv["media"] if abs(m["y"] - y0) < 400 and 100 < m["h"] < sv["height"] / 2
+        near = [m for m in sv["media"] if abs(m["y"] - y0) < 400 and 100 < m["h"] <= max(sv["height"] / 2, SCREEN)
                 and m["tag"] not in CONTAINERS]
         h = max((m["h"] for m in near), default=SCREEN)
         steps = 1

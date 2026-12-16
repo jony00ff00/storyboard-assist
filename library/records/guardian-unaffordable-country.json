@@ -113,8 +113,8 @@
         "pct": 6.6
       },
       "size": {
-        "height_px": 256,
-        "screens": 0.3,
+        "height_px": 752,
+        "screens": 0.9,
         "steps": 1
       },
       "words_before": 0,
@@ -137,8 +137,8 @@
         "pct": 6.6
       },
       "size": {
-        "height_px": 256,
-        "screens": 0.3,
+        "height_px": 752,
+        "screens": 0.9,
         "steps": 3
       },
       "words_before": 0,
