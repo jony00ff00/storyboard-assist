@@ -1,0 +1,9 @@
+{
+ "url": "https://www.inss.org.il/publication/us-forces-middle-east/",
+ "hideText": ["This website uses cookies"],
+ "visuals": [
+  {"id": "v1", "mode": "live", "y": 0, "secs": 12},
+  {"id": "v2", "mode": "interact", "y": 250, "secs": 4, "taps": [[763, 545]], "gap": 4000,
+   "drags": [[1000, 400, 900, 360]], "el": "iframe"}
+ ]
+}

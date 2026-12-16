@@ -1,0 +1,123 @@
+{
+  "id": "inss-us-forces-middle-east",
+  "status": "draft",
+  "source": {
+    "url": "https://www.inss.org.il/publication/us-forces-middle-east/",
+    "publisher": "Institute for National Security Studies (INSS)",
+    "title": "Interactive Live Map: U.S. Forces Posture in the Middle East (CENTCOM)",
+    "published": "2026-12",
+    "language": "en",
+    "credits": "Stephane Cohen; advisory team Avishay Ben Sasson Gordis, Mora Deitch, Raz Zimmt, Hannah Bettan, Avihu Marom"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/inss-us-forces-middle-east/text.txt",
+      "project-files/article-reads/inss-us-forces-middle-east/contact0.jpg"
+    ],
+    "notes": "A live-updated map page, not a story: title and one paragraph beside an embedded ArcGIS Experience map (last updated 6 Dec 2026), links to full screen, a situation report and a story map. Only the embedded map was captured; the linked story map and report were not read. Published date is the last update.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/inss-us-forces-middle-east/"
+    }
+  },
+  "archetype": {
+    "main": "chronology-reference",
+    "secondary": "visual-forensic-investigation"
+  },
+  "subject_tags": [
+    "Middle East",
+    "US military",
+    "CENTCOM",
+    "Iran",
+    "deployment",
+    "OSINT",
+    "live map"
+  ],
+  "reader_question": "Where are US forces and their allies deployed in the Middle East right now?",
+  "format": "interactive-tool",
+  "build_stack": [
+    "ArcGIS Experience Builder"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "context",
+      "evidence": [
+        "policy-at-moment",
+        "background"
+      ],
+      "summary": "One paragraph: the posture signals deterrence and readiness for strikes while preferring to avoid a long conflict; updated from open-source intelligence and media",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "The current U.S. posture signals deterrence and readiness for offensive military operations, while reflecting a strong preference to avoid a protracted conflict."
+    },
+    {
+      "n": 2,
+      "function": "participation",
+      "evidence": [
+        "location-movement"
+      ],
+      "summary": "Explore the map: bases, carrier strike groups and warships as icons on a dark map, with search, layer list and legend",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 3,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Links out to a full-screen map, a weekly situation report and a story map; credits, sources (open-source intelligence and media) and a contact",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "map",
+      "form": "interactive",
+      "shows": "Split screen: title, buttons and intro text on black at left; the embedded map loading at right with its header 'US & Allies Deployment in the Mideast'",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/inss-us-forces-middle-east/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "participate",
+      "type": "map",
+      "form": "interactive",
+      "shows": "Dark map of the Gulf and Arabian Sea with ship silhouettes for US carriers (named) and warships, blue squares for bases and red borders around Iran",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/inss-us-forces-middle-east/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    }
+  ],
+  "patterns": [
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "note": "No count or summary of forces on the page; the reader has to read numbers off the map icons"
+    },
+    {
+      "tag": "embed-keeps-foreign-header",
+      "beat": 2,
+      "note": "The ArcGIS embed keeps its own header, search bar and toolbar inside the article"
+    }
+  ],
+  "lesson": "A living deployment map works as a reference when the icons carry identity (named carriers, ship silhouettes), but it needs a short running summary beside it so readers know what changed since the last update."
+}

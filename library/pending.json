@@ -206,8 +206,10 @@
       "title": "Interactive live map: U.S. forces posture in the Middle East",
       "publisher": "INSS",
       "url": "https://www.inss.org.il/publication/us-forces-middle-east/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/inss-us-forces-middle-east.json"
     },
     {
       "id": "csis-taiwan-strait-trade",
@@ -290,5 +292,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "ft.com"
+  "last_site": "inss.org.il"
 }
