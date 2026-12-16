@@ -15,6 +15,7 @@ from .plan import (
     MAX_VISUALS,
     _frames,
     budget_candidates,
+    cue_candidates,
     cap_visuals,
     check,
     numeric_claims,
@@ -59,6 +60,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     # 5. Visual coverage
     visuals = place_visuals(beats, lib, title)
     visuals += budget_candidates(beats, visuals, lib, arch["main"], title)
+    visuals += cue_candidates(beats, visuals, lib, arch["main"], title)
     numeric = numeric_claims(beats, paras)
     steps.append({"step": 5, "name": "visual-audit", "visuals": len(visuals), "numeric_claims": len(numeric)})
 
