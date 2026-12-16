@@ -176,16 +176,20 @@
       "title": "Bedtime stories of Hong Kong's helpers",
       "publisher": "SCMP",
       "url": "https://multimedia.scmp.com/infographics/news/hong-kong/article/3290257/helpers-bedtime-stories/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "SCMP slide-to-verify bot check blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-ukraine-timemap",
       "title": "Civilian harm in Ukraine TimeMap",
       "publisher": "Bellingcat",
       "url": "https://ukraine.bellingcat.com/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/bellingcat-ukraine-timemap.json"
     },
     {
       "id": "ft-emperors-men",
@@ -284,5 +288,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "straitstimes.com"
+  "last_site": "bellingcat.com"
 }
