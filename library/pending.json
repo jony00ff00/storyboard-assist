@@ -266,8 +266,10 @@
       "title": "Zoonotic web",
       "publisher": "Liuhuaying Yang, University of Veterinary Medicine Vienna and Complexity Science Hub",
       "url": "https://vis.csh.ac.at/zoonotic-web/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/csh-zoonotic-web.json"
     },
     {
       "id": "bloomberg-who-marries-whom",
@@ -302,5 +304,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "theverge.com"
+  "last_site": "csh.ac.at"
 }

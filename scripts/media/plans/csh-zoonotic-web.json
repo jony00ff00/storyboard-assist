@@ -1,0 +1,11 @@
+{
+ "url": "https://vis.csh.ac.at/zoonotic-web/",
+ "note": "One sticky network graph behind 28 scrolly text pages; the graph re-forms for each step.",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 0, "y1": 5800, "step": 30, "wait": 120},
+  {"id": "v2", "mode": "scroll", "y0": 5800, "y1": 10800, "step": 30, "wait": 120},
+  {"id": "v3", "mode": "scroll", "y0": 10800, "y1": 17500, "step": 40, "wait": 120},
+  {"id": "v4", "mode": "scroll", "y0": 17500, "y1": 28200, "step": 50, "wait": 120},
+  {"id": "v5", "mode": "interact", "y": 28300, "secs": 3, "el": "svg.graph"}
+ ]
+}
