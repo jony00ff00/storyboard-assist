@@ -16,10 +16,10 @@
       "title": "How Russia hacked a former MI6 spy chief's emails",
       "publisher": "Computer Weekly",
       "url": "https://www.computerweekly.com/ezine/Computer-Weekly/How-Russia-hacked-a-former-MI6-spy-chief",
-      "status": "blocked",
+      "status": "not-started",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Cloudflare 'you have been blocked' page for headless Chrome on 2026-12-15. Needs an upload (PDF of the ezine or screenshots)."
+      "note": "Retry queued 2026-12-16 (Jon). Earlier: Cloudflare 'you have been blocked' page for headless Chrome on 2026-12-15. Needs an upload (PDF of the ezine or screenshots)."
     },
     {
       "id": "texty-female-journalists-fakes",
@@ -116,10 +116,10 @@
       "title": "Iranian retaliation widens as conflict escalates across the Middle East",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2026-iran-war-middle-east-strike-targets-map/",
-      "status": "blocked",
+      "status": "not-started",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Bloomberg bot check (press-and-hold) blocks headless Chrome; needs uploaded screenshots or PDF"
+      "note": "Retry queued 2026-12-16 (Jon). Earlier: Bloomberg bot check (press-and-hold) blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "reuters-world-cup-big-five",
@@ -176,10 +176,10 @@
       "title": "Bedtime stories of Hong Kong's helpers",
       "publisher": "SCMP",
       "url": "https://multimedia.scmp.com/infographics/news/hong-kong/article/3290257/helpers-bedtime-stories/",
-      "status": "blocked",
+      "status": "not-started",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "SCMP slide-to-verify bot check blocks headless Chrome; needs uploaded screenshots or PDF"
+      "note": "Retry queued 2026-12-16 (Jon). Earlier: SCMP slide-to-verify bot check blocks headless Chrome; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-ukraine-timemap",
@@ -276,20 +276,20 @@
       "title": "Who marries whom",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2016-who-marries-whom/",
-      "status": "blocked",
+      "status": "not-started",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Bloomberg bot check (unusual activity / click the box) blocks headless Chrome on 2026-12-16; needs uploaded screenshots or PDF"
+      "note": "Retry queued 2026-12-16 (Jon). Earlier: Bloomberg bot check (unusual activity / click the box) blocks headless Chrome on 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "wapo-how-ebola-spreads",
       "title": "How Ebola spreads",
       "publisher": "The Washington Post",
       "url": "https://www.washingtonpost.com/health/2026/08/19/congo-ebola-what-to-know/66deb014-9bdf-11f1-9cc4-2dc9b46e2d5c_story.html",
-      "status": "blocked",
+      "status": "not-started",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Washington Post resets the connection (ERR_HTTP2_PROTOCOL_ERROR) for headless Chrome on 2026-12-15 and 2026-12-16; needs uploaded screenshots or PDF"
+      "note": "Retry queued 2026-12-16 (Jon). Earlier: Washington Post resets the connection (ERR_HTTP2_PROTOCOL_ERROR) for headless Chrome on 2026-12-15 and 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-grain-smuggling-libya",
