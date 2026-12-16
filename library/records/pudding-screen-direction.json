@@ -1,0 +1,200 @@
+{
+  "id": "pudding-screen-direction",
+  "status": "draft",
+  "source": {
+    "url": "https://pudding.cool/2017/08/screen-direction",
+    "publisher": "The Pudding",
+    "title": "She Giggles, He Gallops",
+    "published": "2017-08",
+    "language": "en",
+    "credits": "Julia Silge, with Russell Samora, Amber Thomas and Hanah Anderson"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/pudding-screen-direction/text.txt",
+      "project-files/article-reads/pudding-screen-direction/contact0.jpg"
+    ],
+    "notes": "Short essay: four graphics in about 5,000 px",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/pudding-screen-direction/"
+    }
+  },
+  "archetype": {
+    "main": "concept-science-explainer",
+    "secondary": "participatory-model"
+  },
+  "subject_tags": [
+    "film",
+    "gender",
+    "screenplays",
+    "language",
+    "text analysis"
+  ],
+  "reader_question": "Do screenplays describe what women and men do differently?",
+  "format": "data-essay",
+  "build_stack": [
+    "D3"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence"
+      ],
+      "summary": "Title over looping film clips",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "background",
+        "image-as-evidence"
+      ],
+      "summary": "Follows the earlier dialogue study; the Titanic 'I'm flying' scene shows the difference between dialogue and screen direction",
+      "visual_ids": [
+        "v2"
+      ],
+      "key_sentence": "The curious data here is less what Rose says (“I’m flying”) and more what the screen direction prescribes"
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The most lopsided verbs: she snuggles, giggles, squeals; he straps, gallops, shoots, kills",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "There is a high likelihood that women will snuggle, giggle, squeal, and sob, relative to men."
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "relationships"
+      ],
+      "summary": "The top 800 pronoun pairs as a colour-graded wall of words; underlined words open real script lines",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "tooltip"
+    },
+    {
+      "n": 5,
+      "function": "mechanism",
+      "evidence": [
+        "relationships",
+        "number"
+      ],
+      "summary": "Does the writer's gender change it? A quadrant chart of female versus male writers, filterable",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "outlook",
+      "evidence": [
+        "scenario"
+      ],
+      "summary": "Only 15% of writers were women; with parity, fewer women characters would respond, kiss and cry",
+      "visual_ids": []
+    },
+    {
+      "n": 7,
+      "function": "method",
+      "evidence": [
+        "background"
+      ],
+      "summary": "1,966 scripts, log odds ratios, how writer gender was assigned, code on GitHub",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Full-screen black-and-white loop of film clips behind the headline",
+      "anchor_timing": "before",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/pudding-screen-direction/v1.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "annotated-still",
+      "form": "video",
+      "shows": "Short Titanic clip beside the script, split into a DIALOGUE column and a SCREEN DIRECTION column",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/pudding-screen-direction/v2.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Diverging bars of how much likelier each verb follows 'she' (pink, left) or 'he' (blue, right)",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "anchor_sentence": "Likelihood that certain words appear after “she” vs. “he” in screen direction.",
+      "clip": "project-files/reference-media/pudding-screen-direction/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "participate",
+      "type": "icon-grid",
+      "form": "interactive",
+      "shows": "Wall of 800 words coloured from pink to blue by gender skew; hovering an underlined word shows script lines that use it",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/pudding-screen-direction/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The mouse sweep highlights words; the example script lines did not open in the capture."
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "participate",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "Quadrant scatter: use by female writers against male writers, circle size by frequency, with buttons for females, males, opposite gender, same gender",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/pudding-screen-direction/v5.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    }
+  ],
+  "patterns": [
+    "teach-chart-then-hand-over",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 6,
+      "note": "The 15% female-writer share and the parity scenario are only in text"
+    }
+  ],
+  "lesson": "Teach the unit of analysis with one famous scene before any chart, show the extremes in a simple chart, then hand the full data to the reader as an explorable wall with real examples on demand."
+}

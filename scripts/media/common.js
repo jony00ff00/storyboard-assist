@@ -6,11 +6,15 @@ const VIEW = { width: 1280, height: 800 };
 // and pick the element that actually scrolls (some pages scroll an inner element).
 async function prepare(page) {
   await page.waitForTimeout(5000);
+  // Some pages have frames that never answer; give each frame a few seconds at most.
+  const withTimeout = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
   for (const frame of page.frames()) {
-    try {
-      const btn = frame.locator('button, a[role=button]').filter({ hasText: /^\s*(accept( all)?|i agree|agree|allow all|ok|got it|yes, i.?m happy)\s*$/i }).first();
-      if (await btn.count()) await btn.click({ timeout: 2000 });
-    } catch (e) {}
+    await withTimeout((async () => {
+      try {
+        const btn = frame.locator('button, a[role=button]').filter({ hasText: /^\s*(accept( all)?|i agree|agree|allow all|ok|got it|yes, i.?m happy)\s*$/i }).first();
+        if (await btn.count()) await btn.click({ timeout: 2000 });
+      } catch (e) {}
+    })(), 4000);
   }
   await page.waitForTimeout(1000);
   await page.evaluate(() => {

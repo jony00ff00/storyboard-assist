@@ -1,0 +1,298 @@
+{
+  "id": "straitstimes-hawker-signs",
+  "status": "draft",
+  "source": {
+    "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/singapore-hawker-signs/index.html",
+    "publisher": "The Straits Times",
+    "title": "How hawker signboards tell the story of Singapore",
+    "published": "2025-09",
+    "language": "en",
+    "credits": "Alyssa Mungcal, Charles Tampus, Cherie Lok, Lim Zu Ning, Nikita Pereira, Shannon Teoh, Tara Trang"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/straitstimes-hawker-signs/text.txt",
+      "project-files/article-reads/straitstimes-hawker-signs/contact0.jpg",
+      "project-files/article-reads/straitstimes-hawker-signs/contact1.jpg"
+    ],
+    "notes": "About 38,800 px on a dark page: drawn hawker-centre opener, sections on colour, layout, text and scripts, claims to fame, a survey and the future",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/straitstimes-hawker-signs/"
+    }
+  },
+  "archetype": {
+    "main": "character-place-feature",
+    "secondary": "concept-science-explainer"
+  },
+  "subject_tags": [
+    "Singapore",
+    "hawker centres",
+    "signage",
+    "design",
+    "language",
+    "culture"
+  ],
+  "reader_question": "What do hawker stall signs say about the stall, and do they work?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Svelte",
+    "D3",
+    "video"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "reader-memory",
+        "image-as-evidence"
+      ],
+      "summary": "A line drawing of a hawker centre fills with real signboards; the reader is asked which sign they would pick, then the headline",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "key_sentence": "Walk through any hawker centre and you immediately notice: No two signs are the same."
+    },
+    {
+      "n": 2,
+      "function": "context",
+      "evidence": [
+        "object-with-parts",
+        "background"
+      ],
+      "summary": "A sign has to do the work of a menu; one sign annotated part by part, and how sign-makers design them",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "image-as-evidence",
+        "person-speaking"
+      ],
+      "summary": "Colour: a guess-the-food palette quiz, older hawkers' reds and golds, then which colours go with which foods",
+      "visual_ids": [
+        "v3",
+        "v4",
+        "v5"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "mechanism",
+      "evidence": [
+        "image-as-evidence",
+        "person-speaking"
+      ],
+      "summary": "Layout: text-driven, image-driven, minimalist and synergistic signs, with two hawkers' opposite choices",
+      "visual_ids": [
+        "v6"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "own-measurement",
+        "number"
+      ],
+      "summary": "ST scored 250+ signs for colour against text; the most and least colourful examples",
+      "visual_ids": [
+        "v7"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "mechanism",
+      "evidence": [
+        "image-as-evidence",
+        "background"
+      ],
+      "summary": "Text and scripts: Roman, Chinese, Tamil and Arabic, the common pairings, and blessings on signs",
+      "visual_ids": [
+        "v8"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 7,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "image-as-evidence"
+      ],
+      "summary": "Claims to fame: press clippings, founding dates, health claims and social handles",
+      "visual_ids": [
+        "v9"
+      ]
+    },
+    {
+      "n": 8,
+      "function": "proof",
+      "evidence": [
+        "own-measurement",
+        "number"
+      ],
+      "summary": "Survey of 100+ diners: balanced signs and legible text win, but only 29% say design sways their choice",
+      "visual_ids": [
+        "v10"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 9,
+      "function": "outlook",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "Signs of the future: English spreads and dialects fade as younger hawkers take over",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "White line drawing of a hawker centre on black; photographed signboards hang over the stalls, then three signs come forward before the headline",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "One signboard with labels for each part: name, languages, colours, food photos, establishment date, social handle",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "participate",
+      "type": "video-clip",
+      "form": "interactive",
+      "shows": "Quiz card: a blurred sign and its colour palette, with two answer buttons for the food it sells",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound. Palette quiz: each palette is a short video; the answer buttons were not clicked."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "humanise",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Yellow Kheng Hai Hui drink stall sign beside a portrait of its hawker",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 3,
+      "role": "explain",
+      "type": "thumbnail-grid",
+      "form": "static",
+      "shows": "Rows by colour family (red, yellow, black and white, green, blue, bright), each a swatch, a note on the foods it signals, and three example signs",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "explain",
+      "type": "thumbnail-grid",
+      "form": "static",
+      "shows": "Four layout types, each with a definition and an example sign",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Every analysed sign placed on two axes (share of colour and images against share of text), then zooms to the most and least colourful",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v7.mp4",
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v8",
+      "beat": 6,
+      "role": "explain",
+      "type": "thumbnail-grid",
+      "form": "scroll-driven",
+      "shows": "Signs sorted into columns by script, then step by step through language pairings, with each script on a sign labelled",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v8.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v9",
+      "beat": 7,
+      "role": "humanise",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Three photos: the second-generation owner, his clipping-covered stall and its bak kut teh",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/straitstimes-hawker-signs/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v10",
+      "beat": 8,
+      "role": "prove",
+      "type": "icon-grid",
+      "form": "scroll-driven",
+      "shows": "Crowd of white person icons that walk under the sign style or colour they prefer, forming a bar for each answer",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/straitstimes-hawker-signs/v10.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    }
+  ],
+  "patterns": [
+    "recognition-opener",
+    "one-tool-per-section",
+    "same-kit-per-case",
+    "photo-per-beat"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 8,
+      "note": "The closing figures (29% say design matters, 45% only somewhat) are only in text"
+    }
+  ],
+  "lesson": "When the subject is itself visual, make the real objects the data points: every chart here is built from sign photos, so each section teaches one design element with the reader's own memory of hawker centres."
+}

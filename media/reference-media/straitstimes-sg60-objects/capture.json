@@ -1,0 +1,29 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2025/07/SG60-objects/index.html",
+ "captured": "2026-12-15",
+ "results": [
+  {
+   "id": "v1",
+   "file": "v1.jpg"
+  },
+  {
+   "id": "v2",
+   "file": "v2.mp4",
+   "frames": 137
+  },
+  {
+   "id": "v3",
+   "file": "v3.mp4",
+   "frames": 201
+  },
+  {
+   "id": "v4",
+   "file": "v4.mp4"
+  },
+  {
+   "id": "v5",
+   "file": "v5.mp4",
+   "frames": 106
+  }
+ ]
+}

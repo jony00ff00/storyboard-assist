@@ -1,0 +1,67 @@
+{
+ "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "scroll",
+   "y0": 0,
+   "y1": 3000,
+   "step": 20,
+   "wait": 150
+  },
+  {
+   "id": "v2",
+   "mode": "live",
+   "y": 2500,
+   "secs": 4,
+   "click": "button:has-text('Play Audio') >> nth=0"
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 3000,
+   "y1": 4900,
+   "step": 20,
+   "wait": 150
+  },
+  {
+   "id": "v4",
+   "mode": "scroll",
+   "y0": 4800,
+   "y1": 7000,
+   "step": 24,
+   "wait": 150
+  },
+  {
+   "id": "v5",
+   "mode": "live",
+   "y": 6950,
+   "secs": 8,
+   "click": "button:has-text('Play video') >> nth=0"
+  },
+  {
+   "id": "v6",
+   "mode": "still",
+   "y": 18700
+  },
+  {
+   "id": "v7",
+   "mode": "still",
+   "y": 12650
+  },
+  {
+   "id": "v8",
+   "mode": "interact",
+   "y": 8400,
+   "secs": 3,
+   "click": "button:has-text('Expand to read more') >> nth=0"
+  },
+  {
+   "id": "v9",
+   "mode": "interact",
+   "y": 15000,
+   "secs": 4,
+   "click": "button:has-text('What it') >> nth=0"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "istories-more-soldiers",
+  "status": "draft",
+  "source": {
+    "url": "https://istories.media/en/stories/2024/08/01/more-soldiers-at-all-costs/",
+    "publisher": "iStories (Important Stories) with CIT",
+    "title": "More Soldiers at All Costs",
+    "published": "2024-08-01",
+    "language": "en",
+    "credits": "Katya Bonch-Osmolovskaya and colleagues; editor Alesya Marokhovskaya; research with the Conflict Intelligence Team"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/istories-more-soldiers/text.txt",
+      "project-files/article-reads/istories-more-soldiers/contact0.jpg"
+    ],
+    "notes": "Charts are embedded iframes in the house chart style",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/istories-more-soldiers/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "Russia",
+    "war in Ukraine",
+    "military recruitment",
+    "budget data",
+    "regions"
+  ],
+  "reader_question": "Is Russia really recruiting as many contract soldiers as it claims, and who is signing up?",
+  "format": "data-essay",
+  "build_stack": [
+    "iframe chart embeds"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "number",
+        "image-as-evidence"
+      ],
+      "summary": "Claim up front: the ministry's recruitment figure may be 1.5 times too high; photo of a recruitment billboard",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "The Russian army could recruit one and a half times fewer new contract soldiers than the Defense Ministry claims."
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "own-measurement"
+      ],
+      "summary": "Under-recruited: payments recorded in the budget against the ministry's claims, with the calculation behind a toggle",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 3,
+      "function": "proof",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Mobilized vs. contractors: regions that drafted more than they recruited, and a tile map of where each group came from",
+      "visual_ids": [
+        "v3",
+        "v4"
+      ]
+    },
+    {
+      "n": 4,
+      "function": "mechanism",
+      "evidence": [
+        "number",
+        "person-speaking"
+      ],
+      "summary": "Who joins: conscripts and mobilized men pushed to sign, then prisoners and people in debt; recruiter quotes",
+      "visual_ids": [
+        "v5",
+        "v6"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "context",
+      "evidence": [
+        "number",
+        "person-speaking"
+      ],
+      "summary": "A scarce resource for three trillion rubles: what the state and regions spend, and why payments keep rising",
+      "visual_ids": [
+        "v7"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "outlook",
+      "evidence": [
+        "person-speaking"
+      ],
+      "summary": "The pool of people willing to fight for less is running out while the plan stays",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Wide photo of a street recruitment billboard",
+      "anchor_timing": "before",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Columns comparing one-time contract payments recorded in budget data with the ministry's claimed recruits, by period",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "anchor_sentence": "The Defense Ministry’s data on the number of contract recruits may be overstated by one and a half times",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Horizontal bars for the regions that mobilised more men than they recruited as contractors",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "prove",
+      "type": "map",
+      "form": "interactive",
+      "shows": "Tile-grid map of Russia's regions shaded by share of men sent to war, with buttons for all, contractors and mobilised",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/istories-more-soldiers/v4.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v5",
+      "beat": 4,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "static",
+      "shows": "Stacked bars: conscripts and mobilised as a share of new contractors in selected regions",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "prove",
+      "type": "fact-box",
+      "form": "static",
+      "shows": "Big-number callout: 426 000 people could have received contract payments; the ministry claims 1.5 times more",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 5,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Large red pull quote from a regional official about competing for volunteers",
+      "anchor_timing": "standalone",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/istories-more-soldiers/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "explainer-box-at-impact",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 5,
+      "note": "The 1.1 trillion rubles of spending and its split between federal and regional budgets have no chart"
+    }
+  ],
+  "lesson": "For a data check on an official claim, lead with the gap, prove it with one simple comparison chart, keep the method one click away, then move from national totals to regions to people."
+}

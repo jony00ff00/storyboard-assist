@@ -1,0 +1,122 @@
+{
+  "id": "bellingcat-ukraine-timemap",
+  "status": "draft",
+  "source": {
+    "url": "https://ukraine.bellingcat.com/",
+    "publisher": "Bellingcat",
+    "title": "Civilian Harm in Ukraine",
+    "published": "2022-03",
+    "language": "en",
+    "credits": "Bellingcat researchers and Volunteer Community; built on Forensic Architecture's TimeMap"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/bellingcat-ukraine-timemap/text.txt",
+      "project-files/article-reads/bellingcat-ukraine-timemap/contact0.jpg"
+    ],
+    "notes": "A full-screen database tool, not a scrolling story: intro panel, map, timeline, filters and a methodology page. 2,517 incidents from Feb 2022 to Aug 2025; no new incidents after Aug 2025. Start date assumed from the first incidents.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/bellingcat-ukraine-timemap/"
+    }
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "Ukraine",
+    "Russia",
+    "war",
+    "civilian harm",
+    "open source",
+    "OSINT",
+    "geolocation"
+  ],
+  "reader_question": "Where and when have Russian attacks harmed civilians in Ukraine, and what is the evidence?",
+  "format": "interactive-tool",
+  "build_stack": [
+    "TimeMap",
+    "Leaflet",
+    "React"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "image-as-evidence",
+        "background"
+      ],
+      "summary": "Intro panel over the map: two news photos of destroyed buildings and what the map plots (incidents with visible civilian harm since Feb 24, 2022)",
+      "visual_ids": [
+        "v1"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "participation",
+      "evidence": [
+        "location-movement",
+        "date-sequence"
+      ],
+      "summary": "Explore every verified incident by place and date: map dots sized by count, a brushable timeline, filters by area type and weapon",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 3,
+      "function": "method",
+      "evidence": [
+        "background",
+        "process"
+      ],
+      "summary": "About and methodology: open-source footage, volunteer geolocation, verification level, what descriptions do and don't claim, privacy and respect for the dead",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Dark intro panel with two photos of bombed buildings and the project description, over the dimmed incident map",
+      "anchor_timing": "before",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/bellingcat-ukraine-timemap/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "participate",
+      "type": "embedded-tracker",
+      "form": "interactive",
+      "shows": "Map of Ukraine with purple incident dots sized by count, an event counter and date range, a timeline strip with zoom buttons, and a filter panel for area type and weapon system",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/bellingcat-ukraine-timemap/v2.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Closes the intro, zooms the timeline to one year, opens and closes the filter panel, then sweeps the mouse over the map; no single incident was opened."
+    }
+  ],
+  "patterns": [
+    "optional-depth",
+    "mark-up-the-evidence"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "note": "No summary of totals by area type, weapon or region; the reader must build every comparison with filters"
+    }
+  ],
+  "lesson": "For a living evidence database, lead with a short framing panel, then give place and time equal weight (map plus timeline) and keep the verification method one click away."
+}

@@ -90,6 +90,7 @@ async function settle(page, ms) {
           try { await loc(page, c).click({ timeout: 4000 }); } catch (e) { console.log(v.id, 'click failed', c); }
           await page.waitForTimeout(v.gap || 1800);
         }
+        for (const [tx, ty] of v.taps || []) { await page.mouse.click(tx, ty); await page.waitForTimeout(v.gap || 1800); }
         for (const [ax, ay, bx, by] of v.drags || []) {
           await page.mouse.move(ax, ay); await page.mouse.down();
           for (let i = 1; i <= 25; i++) { await page.mouse.move(ax + (bx - ax) * i / 25, ay + (by - ay) * i / 25); await page.waitForTimeout(30); }

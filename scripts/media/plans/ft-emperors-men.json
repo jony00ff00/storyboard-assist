@@ -1,0 +1,10 @@
+{
+ "url": "https://ig.ft.com/xi-jinping-emperors-men/",
+ "visuals": [
+  {"id": "v1", "mode": "still", "y": 0},
+  {"id": "v2", "mode": "scroll", "y0": 1500, "y1": 6600, "step": 40, "wait": 120},
+  {"id": "v3", "mode": "scroll", "y0": 6600, "y1": 14800, "step": 50, "wait": 120},
+  {"id": "v4", "mode": "scroll", "y0": 14800, "y1": 24400, "step": 50, "wait": 120},
+  {"id": "v5", "mode": "still", "y": 25230}
+ ]
+}

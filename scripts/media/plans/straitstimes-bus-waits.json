@@ -1,0 +1,14 @@
+{
+ "url": "https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 0, "y1": 5000, "step": 40, "wait": 120},
+  {"id": "v2", "mode": "still", "y": 5980},
+  {"id": "v3", "mode": "live", "y": 8500, "secs": 5},
+  {"id": "v4", "mode": "live", "y": 10000, "secs": 2, "stops": [10000, 11000, 12100, 13100], "hold": 6,
+   "note": "Real-time simulation: buses pass at the speed set for each period, so the clip holds on each slide for 6 seconds."},
+  {"id": "v5", "mode": "scroll", "y0": 15900, "y1": 19300, "step": 20, "wait": 120},
+  {"id": "v6", "mode": "still", "y": 20800},
+  {"id": "v7", "mode": "live", "y": 22250, "secs": 5},
+  {"id": "v8", "mode": "scroll", "y0": 25400, "y1": 29900, "step": 30, "wait": 120}
+ ]
+}

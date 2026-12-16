@@ -1,0 +1,52 @@
+{
+ "url": "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 1960
+  },
+  {
+   "id": "v3",
+   "mode": "scroll",
+   "y0": 3300,
+   "y1": 5500,
+   "step": 30,
+   "wait": 120
+  },
+  {
+   "id": "v4",
+   "mode": "scroll",
+   "y0": 6600,
+   "y1": 14500,
+   "step": 40,
+   "wait": 120
+  },
+  {
+   "id": "v5",
+   "mode": "still",
+   "y": 20250
+  },
+  {
+   "id": "v6",
+   "mode": "scroll",
+   "y0": 22600,
+   "y1": 25000,
+   "step": 30,
+   "wait": 120
+  },
+  {
+   "id": "v7",
+   "mode": "scroll",
+   "y0": 25350,
+   "y1": 26600,
+   "step": 20,
+   "wait": 120
+  }
+ ]
+}

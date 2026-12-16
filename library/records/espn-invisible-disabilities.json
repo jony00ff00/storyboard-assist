@@ -1,0 +1,254 @@
+{
+  "id": "espn-invisible-disabilities",
+  "status": "draft",
+  "source": {
+    "url": "https://www.espn.com/espn/feature/story/_/id/40276381/how-stadiums-help-fans-invisible-disabilities",
+    "publisher": "ESPN",
+    "title": "Invisible: how stadiums can help fans with invisible disabilities",
+    "language": "en",
+    "credits": "Reporting by Sam Borden; edited by Elaine Teng; video by Lyndsey Armacost; produced by ESPN Creative Studio"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/espn-invisible-disabilities/text.txt",
+      "project-files/article-reads/espn-invisible-disabilities/contact0.jpg",
+      "project-files/article-reads/espn-invisible-disabilities/contact1.jpg"
+    ],
+    "notes": "Four chapters with the same kit; each has a narrated audio track with transcript, which the clips do not record",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/espn-invisible-disabilities/"
+    }
+  },
+  "archetype": {
+    "main": "character-place-feature",
+    "secondary": "human-impact-investigation"
+  },
+  "subject_tags": [
+    "disability",
+    "sport",
+    "stadiums",
+    "accessibility",
+    "fans",
+    "autism",
+    "lupus",
+    "deafness",
+    "visual impairment"
+  ],
+  "reader_question": "What is going to a game like for fans whose disabilities you can't see, and what would help?",
+  "format": "longform",
+  "build_stack": [
+    "React"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "Illustrated crowd that pulls back to a whole stadium under the title, with a narrated intro",
+      "visual_ids": [
+        "v1",
+        "v2"
+      ]
+    },
+    {
+      "n": 2,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "image-as-evidence"
+      ],
+      "summary": "Chapter 1, Mikey (lupus): name over a looping portrait, scrapbook of photos and soundless loops, an interview clip, a quote card, and expandable facts",
+      "visual_ids": [
+        "v3",
+        "v4",
+        "v5",
+        "v7",
+        "v8"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "policy",
+      "evidence": [
+        "process"
+      ],
+      "summary": "'Unseen issues, clear fixes': a dialog walks through her game day step by step, with the fix at each pain point",
+      "visual_ids": [
+        "v9"
+      ],
+      "device": "click-to-reveal"
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "number"
+      ],
+      "summary": "Chapter 2, the Ykoruks (two sons with autism): same kit, with a big-number callout (1 in 36)",
+      "visual_ids": [
+        "v6"
+      ]
+    },
+    {
+      "n": 5,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "number"
+      ],
+      "summary": "Chapter 3, Amy (Deaf): same kit, signing in the interview, big number 90",
+      "visual_ids": []
+    },
+    {
+      "n": 6,
+      "function": "human",
+      "evidence": [
+        "person-speaking",
+        "number"
+      ],
+      "summary": "Chapter 4, Rick (visual impairment): same kit, big number 21",
+      "visual_ids": []
+    },
+    {
+      "n": 7,
+      "function": "method",
+      "evidence": [
+        "own-measurement"
+      ],
+      "summary": "ESPN canvassed 136 teams in the NFL, NBA, WNBA, MLB and NHL (120 answered) about accommodations for invisible disabilities",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "illustration",
+      "form": "scroll-driven",
+      "shows": "Flat illustration of a crowd in which a few fans are drawn in colour, pulling back on scroll to a whole stadium",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 1,
+      "role": "scene",
+      "type": "audio-clip",
+      "form": "audio",
+      "shows": "Sticky 'Play Audio' bar with the narrator's track and transcript button, one track per chapter",
+      "anchor_timing": "standalone",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v2.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v3",
+      "beat": 2,
+      "role": "humanise",
+      "type": "video-clip",
+      "form": "scroll-driven",
+      "shows": "Chapter title over a dark frame that fades into a full-screen looping portrait video",
+      "anchor_timing": "before",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v4",
+      "beat": 2,
+      "role": "humanise",
+      "type": "photo-grid",
+      "form": "static",
+      "shows": "Scrapbook of offset photos and small soundless video loops (jersey, Steelers logo, game action) with short captions",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v5",
+      "beat": 2,
+      "role": "humanise",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Seated interview clip with captions",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "prove",
+      "type": "fact-box",
+      "form": "static",
+      "shows": "Big-number callout ('36': one in 36 US children has autism) beside a family photo",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/espn-invisible-disabilities/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 2,
+      "role": "humanise",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Large pull quote in her words, set between photos",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/espn-invisible-disabilities/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v8",
+      "beat": 2,
+      "role": "explain",
+      "type": "fact-box",
+      "form": "interactive",
+      "shows": "'Expand' button on a photo opens a side panel with the medical background and a big number (90% of people with lupus are women)",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v8.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    },
+    {
+      "id": "v9",
+      "beat": 3,
+      "role": "explain",
+      "type": "step-diagram",
+      "form": "interactive",
+      "shows": "Dialog with an illustrated walk through her game day; each step names a barrier and a fix",
+      "anchor_timing": "standalone",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/espn-invisible-disabilities/v9.mp4",
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+    }
+  ],
+  "patterns": [
+    "same-kit-per-case",
+    "photo-per-beat",
+    "optional-depth",
+    "sound-of-the-subject"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-running-tally",
+      "note": "Each chapter's fixes live in its own dialog; nothing gathers all the fixes stadiums could make in one place"
+    }
+  ],
+  "lesson": "For a feature about people, give every person the same kit (title portrait, scrapbook, interview, number, quote, a walk-through of their day) and push the medical and statistical detail into optional panels, so the person stays in front and the facts are there for whoever wants them."
+}

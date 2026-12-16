@@ -1,0 +1,199 @@
+{
+  "id": "ft-emperors-men",
+  "status": "draft",
+  "source": {
+    "url": "https://ig.ft.com/xi-jinping-emperors-men/",
+    "publisher": "Financial Times",
+    "title": "All the Emperor’s men",
+    "published": "2022-10",
+    "language": "en",
+    "credits": "Andy Lin, Edward White, Dan Clark, Caroline Nevitt and Sam Joiner"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/ft-emperors-men/text.txt",
+      "project-files/article-reads/ft-emperors-men/contact0.jpg"
+    ],
+    "notes": "About 27,000 px of story: one pinned canvas graphic carries most of the piece (about 23,000 px of scroll), then profile cards",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/ft-emperors-men/"
+    }
+  },
+  "archetype": {
+    "main": "economic-technical-explainer",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "China",
+    "Xi Jinping",
+    "Communist party",
+    "politburo",
+    "power",
+    "factions"
+  ],
+  "reader_question": "How did Xi Jinping take control of China's party leadership, and who will he promote?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "canvas",
+    "D3"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Politics is personnel: Xi heads into the 20th congress set for a third term, having dismantled the party's limits on one man's power",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "Politics is personnel, especially in China’s Communist party system."
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "relationships"
+      ],
+      "summary": "The party hierarchy built up dot by dot: Xi, the seven-man standing committee, the 25-member politburo, the 205-member central committee",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "relationships",
+        "date-sequence"
+      ],
+      "summary": "Factions before Xi: Jiang Zemin's Shanghai faction and Hu Jintao's technocrats, shown as rings of leaders' portraits",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 4,
+      "function": "turning-point",
+      "evidence": [
+        "date-sequence",
+        "number"
+      ],
+      "summary": "The anti-corruption campaign removes rivals: 25 of the 205 central committee members purged within a few years",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "Within just a few years of Xi taking power, 25 of the 205-member CCP central committee ... were removed"
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "relationships",
+        "date-sequence"
+      ],
+      "summary": "2017 and after: no successor named, term limits scrapped, loyalists in law enforcement, the politburo filled with allies",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 6,
+      "function": "outlook",
+      "evidence": [
+        "person-speaking",
+        "relationships"
+      ],
+      "summary": "Threats facing the new leadership, then profile cards of Xi's rising stars by group",
+      "visual_ids": [
+        "v5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "static",
+      "shows": "Title with Xi's cut-out portrait in a large red circle and smaller portraits of other leaders in coloured circles",
+      "anchor_timing": "before",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/ft-emperors-men/v1.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Parliament-style hemicycle of dots that lights up from Xi outward: standing committee, politburo, then central committee",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-emperors-men/v2.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "explain",
+      "type": "portrait",
+      "form": "scroll-driven",
+      "shows": "Grid of leader portraits in faction colours (Shanghai, technocrats, Xi allies) that fade and swap as people rise, retire or are purged",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-emperors-men/v3.mp4",
+      "media_note": "Scroll clip: the page is stepped 50 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v4",
+      "beat": 5,
+      "role": "prove",
+      "type": "portrait",
+      "form": "scroll-driven",
+      "shows": "The 2017 and 2022 line-ups: portraits and hemicycle dots recoloured as Xi loyalists fill each tier",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-emperors-men/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 50 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v5",
+      "beat": 6,
+      "role": "humanise",
+      "type": "teaser-cards",
+      "form": "static",
+      "shows": "Profile cards with headshot and short bio, grouped as standing committee candidates, political and economic rising stars",
+      "anchor_timing": "after",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/ft-emperors-men/v5.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "system-then-individuals",
+    "framework-spine",
+    "then-and-now"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-running-tally",
+      "beat": 5,
+      "note": "The canvas shows each moment but no persistent count of how many seats Xi loyalists hold at each tier"
+    }
+  ],
+  "lesson": "Build the institution first as an abstract dot diagram, then swap the dots for faces so the reader watches one man's allies fill it over time."
+}

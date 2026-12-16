@@ -1,0 +1,33 @@
+{
+ "url": "https://www.reuters.com/graphics/SOCCER-WORLDCUP/zgvolqqoypd/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 5780
+  },
+  {
+   "id": "v2",
+   "mode": "still",
+   "y": 6620
+  },
+  {
+   "id": "v3",
+   "mode": "still",
+   "y": 7800
+  },
+  {
+   "id": "v4",
+   "mode": "still",
+   "y": 8650
+  },
+  {
+   "id": "v5",
+   "mode": "interact",
+   "y": 9180,
+   "secs": 2,
+   "el": ".league-confederation__svg",
+   "note": "Mouse sweep across the matrix to show its hover labels."
+  }
+ ]
+}

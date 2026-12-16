@@ -1,0 +1,37 @@
+{
+ "url": "https://ukraine.bellingcat.com/",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0
+  },
+  {
+   "id": "v2",
+   "mode": "interact",
+   "y": 0,
+   "secs": 3,
+   "el": ".map-wrapper",
+   "taps": [
+    [
+     920,
+     122
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     173,
+     36
+    ],
+    [
+     173,
+     36
+    ]
+   ],
+   "gap": 2500,
+   "note": "Closes the intro, zooms the timeline to one year, opens and closes the filter panel, then sweeps the mouse over the map; no single incident was opened."
+  }
+ ]
+}

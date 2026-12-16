@@ -1,0 +1,317 @@
+{
+  "id": "ft-baltic-shadow-war",
+  "status": "draft",
+  "source": {
+    "url": "https://ig.ft.com/baltic-sea/",
+    "publisher": "Financial Times",
+    "title": "Inside Russia's shadow war in the Baltics",
+    "published": "2025-03-10",
+    "language": "en",
+    "credits": "Richard Milne, Sam Learner, Lucy Rodgers, Irene de la Torre Arenas, Dan Clark, Ian Bott and Bob Haslett"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-15",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/ft-baltic-shadow-war/text.txt",
+      "project-files/article-reads/ft-baltic-shadow-war/contact0.jpg",
+      "project-files/article-reads/ft-baltic-shadow-war/contact1.jpg"
+    ],
+    "notes": "Opens with a map scrolly before the headline",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-15",
+      "folder": "project-files/reference-media/ft-baltic-shadow-war/"
+    }
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "economic-technical-explainer"
+  },
+  "subject_tags": [
+    "Russia",
+    "Nato",
+    "Baltic Sea",
+    "sabotage",
+    "undersea cables",
+    "shadow fleet",
+    "hybrid warfare"
+  ],
+  "reader_question": "Who is damaging the Baltic Sea's undersea cables, how, and what can Nato do about it?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "Mapbox"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "location-movement",
+        "number"
+      ],
+      "summary": "Before the headline: a dark map of the Baltic fills with 1,500 ships, then the pipelines and cables, then the damaged links, then Nato's response",
+      "visual_ids": [
+        "v1"
+      ],
+      "key_sentence": "Three vessels have been accused of dragging their anchors, with at least 11 incidents of cable damage since October 2023.",
+      "device": "scroll-step"
+    },
+    {
+      "n": 2,
+      "function": "human",
+      "evidence": [
+        "narrative",
+        "image-as-evidence"
+      ],
+      "summary": "Boxing Day: Finnish border guards abseil from a helicopter onto the Eagle S",
+      "visual_ids": [
+        "v2"
+      ]
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Why the Baltic is exposed: almost all of it is shallow enough to reach cables",
+      "visual_ids": [
+        "v3"
+      ],
+      "key_sentence": "Most communication cables in Northern European seas are at vulnerable depths"
+    },
+    {
+      "n": 4,
+      "function": "case-study",
+      "evidence": [
+        "location-movement",
+        "date-sequence"
+      ],
+      "summary": "Accidents or sabotage? The Eagle S's track replayed with a clock as it slows, crosses cables that go offline, turns and is seized",
+      "visual_ids": [
+        "v4"
+      ],
+      "key_sentence": "It is impossible to drag an anchor for 150km without knowing you’re doing it",
+      "device": "scroll-step"
+    },
+    {
+      "n": 5,
+      "function": "case-study",
+      "evidence": [
+        "location-movement",
+        "date-sequence"
+      ],
+      "summary": "The two earlier incidents, both Chinese-registered ships, as small playable track maps in the same style",
+      "visual_ids": [
+        "v5"
+      ]
+    },
+    {
+      "n": 6,
+      "function": "policy",
+      "evidence": [
+        "image-as-evidence",
+        "location-movement"
+      ],
+      "summary": "Maritime law: the anchor and drag marks found by sonar, and a map of territorial seas versus economic zones that limits what Nato can do",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "policy",
+      "evidence": [
+        "location-movement",
+        "object-with-parts"
+      ],
+      "summary": "Nato rallies: tracks of a sanctioned tanker and a spy ship, the underwater drones used to watch cables, a patrol photo",
+      "visual_ids": [
+        "v8",
+        "v9",
+        "v10"
+      ]
+    },
+    {
+      "n": 8,
+      "function": "outlook",
+      "evidence": [
+        "process",
+        "object-with-parts"
+      ],
+      "summary": "Building resilience: network and physical measures, and what is inside each kind of cable",
+      "visual_ids": [
+        "v11",
+        "v12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "Dark Mapbox map of the Baltic: ship dots, then yellow infrastructure lines, then red damaged cables, with an inset globe and a legend",
+      "anchor_timing": "before",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "humanise",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Night photos of the Eagle S and the boarding team",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 3,
+      "role": "prove",
+      "type": "bar-chart",
+      "form": "interactive",
+      "shows": "Bars of the share of each sea shallower than 150m (Baltic 93%), linked to a map of the selected sea's cables",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "anchor_sentence": "Most communication cables in Northern European seas are at vulnerable depths",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v3.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v4",
+      "beat": 4,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "The Eagle S's AIS track drawn step by step with a date and time stamp; cables flash as they break and a circle marks the U-turn and seizure",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "annotation_style": "Pink track and highlighted cable names in the step text, clock top right",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v4.mp4",
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "interactive",
+      "shows": "Two small track maps side by side with play buttons, timestamps and what each ship damaged",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v6",
+      "beat": 6,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Sonar image of the 90km drag mark, with photos of the anchor and hull damage called out",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 6,
+      "role": "explain",
+      "type": "map",
+      "form": "static",
+      "shows": "Territorial seas and economic zones of the Nato countries around the Baltic, with the Eagle S incident marked",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "data_source": "Helcom",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v8",
+      "beat": 7,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "interactive",
+      "shows": "Same two-map kit for the Mulan tanker and the Yantar spy ship",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v8.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v9",
+      "beat": 7,
+      "role": "explain",
+      "type": "exploded-diagram",
+      "form": "static",
+      "shows": "Yellow line drawings of two underwater drones with their parts labelled and a human to scale",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v9.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v10",
+      "beat": 7,
+      "role": "scene",
+      "type": "photo",
+      "form": "static",
+      "shows": "Nato minehunters on patrol",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v10.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v11",
+      "beat": 8,
+      "role": "explain",
+      "type": "step-diagram",
+      "form": "static",
+      "shows": "Isometric seabed scene showing cable protection measures (monitoring, burying, armour, redundancy, repair ships)",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/ft-baltic-shadow-war/v11.mp4",
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v12",
+      "beat": 8,
+      "role": "explain",
+      "type": "exploded-diagram",
+      "form": "static",
+      "shows": "Cut-away cross-sections of a communications cable, a power cable and a gas pipe",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v12.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "zoom-ladder",
+    "same-kit-per-case",
+    "mark-up-the-evidence",
+    "card-per-event"
+  ],
+  "weaknesses": [
+    {
+      "tag": "no-overview",
+      "beat": 5,
+      "note": "Each incident gets its own map; no single map puts all the suspect tracks and broken cables together for comparison"
+    }
+  ],
+  "lesson": "Put the map before the headline so the reader has the geography before the story. Then reconstruct the main incident with a clocked track and use the same small-map kit for each further case, so the pattern of incidents reads like evidence rather than assertion."
+}
