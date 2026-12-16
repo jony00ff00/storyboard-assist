@@ -133,14 +133,51 @@ class Beat2:
         return getattr(self._b, k)
 
 
+# Examples must look like the suggestion: the same kind of visual (or, when
+# the library has too few, a kind from the same family), shown the same way.
+# A scroll-driven suggestion gets scroll-driven or animated examples, an
+# interactive one gets interactive examples, never a still graphic.
+MOTION_FORMS = ("scroll-driven", "animation", "video")
+
+
+def _family(t):
+    from .hints import TYPE_GROUPS
+    return next((name for name, ts in TYPE_GROUPS if t in ts), None)
+
+
+def form_fit(want, have):
+    """How well an example's form fits the suggestion's: None means it doesn't."""
+    want, have = want or "static", have or "static"
+    if want == have:
+        return 2.5
+    if want in MOTION_FORMS and have in MOTION_FORMS:
+        return 1.5
+    if want in MOTION_FORMS + ("interactive",):
+        return 0.8 if have in MOTION_FORMS + ("interactive",) else None
+    if want == "static":
+        return -0.5  # a moving example of a still suggestion still teaches the kind
+    return None
+
+
 def references_for(visual, beat, arch, lib, art_vec, k=3):
     scored = []
+    fam = _family(visual["type"])
     for r in lib.records:
         best = None
         beats = {b["n"]: b for b in r["beats"]}
         sim = TfIdf.cos(art_vec, lib.profile_vecs[r["id"]])
         for rv in r["visuals"]:
-            s = 3.0 * (rv["type"] == visual["type"]) + 1.5 * (rv["role"] == visual["role"])
+            same = rv["type"] == visual["type"]
+            if not same and (fam is None or _family(rv["type"]) != fam):
+                continue
+            ff = form_fit(visual.get("form"), rv.get("form"))
+            if ff is None:
+                if not same:
+                    continue
+                ff = -1.0  # the same kind shown still: kept, but after examples that move the same way
+            s = (5.0 if same else 1.5) + ff + 1.0 * (rv["role"] == visual["role"])
+            if visual.get("form") in MOTION_FORMS and rv.get("clip"):
+                s += 0.5  # a moving example should come with its clip
             rb = beats.get(rv["beat"], {})
             s += 1.0 * (visual["evidence"] in rb.get("evidence", []))
             s += 0.8 * (r["archetype"]["main"] == arch) + 0.3 * (r["archetype"].get("secondary") == arch)
@@ -148,7 +185,7 @@ def references_for(visual, beat, arch, lib, art_vec, k=3):
             s += 0.3 * (r.get("house_example", False))
             if best is None or s > best[0]:
                 best = (s, rv)
-        if best and best[0] >= 3.0:
+        if best and best[0] >= 4.0:
             scored.append((best[0], r, best[1]))
     # Say why each example was picked, so the writer can judge it.
     scored.sort(key=lambda x: -x[0])
@@ -158,6 +195,10 @@ def references_for(visual, beat, arch, lib, art_vec, k=3):
         why = []
         if rv["type"] == visual["type"]:
             why.append(f"same visual type ({rv['type'].replace('-', ' ')})")
+        else:
+            why.append(f"a related kind ({rv['type'].replace('-', ' ')})")
+        if (rv.get("form") or "static") == (visual.get("form") or "static"):
+            why.append(f"same form ({rv.get('form') or 'static'})")
         if rv["role"] == visual["role"]:
             why.append(f"same role ({rv['role']})")
         if visual["evidence"] in rb.get("evidence", []):
@@ -172,6 +213,7 @@ def references_for(visual, beat, arch, lib, art_vec, k=3):
                 "url": r["source"]["url"],
                 "visual": rv["id"],
                 "type": rv["type"],
+                "form": rv.get("form"),
                 "role": rv["role"],
                 "shows": rv["shows"],
                 "screenshot": rv.get("screenshot"),

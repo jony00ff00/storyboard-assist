@@ -550,7 +550,7 @@ async function storyboard(id, opts = {}) {
             ? `<video src="${esc(r.media.url)}" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`
             : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`
           : `<span class="nomedia">No capture yet</span>`;
-        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
+        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><span class="exk">${esc(r.type.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}${r.form ? ` · ${esc(r.form)}` : ""}${(r.why || []).some((w) => w.startsWith("a related kind")) ? " · related kind" : ""}</span><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
       })
       .join("")}</div>`;
   }
