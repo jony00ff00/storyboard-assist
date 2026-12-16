@@ -12,17 +12,23 @@ from .analyse import check_order, classify, tag_and_group
 from .ingest import ingest
 from .library import Library, tokenize
 from .plan import (
+    MAX_VISUALS,
     _frames,
+    cap_visuals,
     check,
     numeric_claims,
     place_visuals,
     references_for,
     repair,
     step_roles,
+    text_guidance,
     variation_a,
     variation_b,
     variation_c,
 )
+from .sketchdata import beat_data
+from .sketchdata import objects as sketch_objects
+from .sketchdata import setting as sketch_setting
 from .visuals import what_it_shows
 
 
@@ -96,6 +102,29 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
 
     steps.append({"step": 7, "name": "write-and-check", "problems_after_repair": {k: len(v["check"]["problems"]) for k, v in out_vars.items()}})
 
+    full = " ".join(p.text for p in paras)
+    art_setting = sketch_setting(full)
+    art_places = [p for b in beats for p in b.places][:3]
+    art_objects = sketch_objects(full)
+    out_beats = []
+    for b in beats:
+        d = beat_data(" ".join(paras_by_i[i].text for i in b.paras), b.people)
+        if not d["setting"]:
+            d["article_setting"] = art_setting
+        if not b.places:
+            d["article_places"] = art_places
+        d["article_objects"] = art_objects
+        out_beats.append(d)
+    data_by_n = {b.n: d for b, d in zip(beats, out_beats)}
+    for var in out_vars.values():
+        for f in var["frames"]:
+            for v in f["visuals"]:
+                for o in [v] + (v.get("options") or [])[1:]:
+                    better = _shows_from_data(o["type"], data_by_n[f["beat"]])
+                    if better:
+                        o["shows"] = better
+                if v.get("options"):
+                    v["options"][0]["shows"] = v["shows"]
     return {
         "engine": {"name": "storyboard-assist", "version": __version__, "run": date.today().isoformat(), "mode": "rules + library statistics (no model call)"},
         "article": {
@@ -122,8 +151,9 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
                 "numbers": b.numbers[:6],
                 "years": b.years,
                 "quotes": b.quotes[:3],
+                "data": d,
             }
-            for b in beats
+            for b, d in zip(beats, out_beats)
         ],
         "order_flags": flags,
         "audit": _audit(out_vars["A"], numeric, flags),
@@ -142,6 +172,11 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
     if problems:
         repairs = repair(problems, frames, numeric, beats_by_n, lib, title, name)
         problems = check(name, order, frames, beats, paras, locked, numeric)
+    capped = cap_visuals(frames, beats_by_n, numeric)
+    if capped["dropped"]:
+        for f in frames:
+            f["text_guidance"] = text_guidance(f["visuals"][0] if f["visuals"] else None, beats_by_n[f["beat"]], name, central=f["beat"] in central_beats)
+        problems = check(name, order, frames, beats, paras, locked, numeric)
     roles = {}
     for f in frames:
         for v in f["visuals"]:
@@ -154,7 +189,25 @@ def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, 
         "frames": frames,
         "role_counts": roles,
         "check": {"problems": problems, "repairs": repairs, "numeric_claims": numeric},
+        "limit": {"max": MAX_VISUALS, "kept": capped["kept"], "dropped": capped["dropped"], "impact": capped["scores"]},
     }
+
+
+def _shows_from_data(vtype, d):
+    """Say what a chart shows in the article's own numbers, when the text has them."""
+    ser = d.get("series")
+    if vtype in ("line-chart", "bar-chart", "strip-plot", "embedded-tracker") and ser:
+        (l0, _, t0), (l1, _, t1) = ser["points"][0], ser["points"][-1]
+        what = ser["unit"] or "the figure"
+        when = lambda l: "now" if l == "now" else f"in {l}"
+        return f"{what.capitalize()}: {t0} {when(l0)} to {t1} {when(l1)}" + (f", {len(ser['points'])} points from the text" if len(ser["points"]) > 2 else "")
+    if vtype in ("bar-chart", "strip-plot") and d.get("bars"):
+        return "Compares " + ", ".join(f"{lab} ({t})" for lab, _, t in d["bars"][:4])
+    if vtype == "icon-grid" and d.get("share"):
+        return f"{d['share']['text']} as a grid of icons the reader can count"
+    if vtype == "timeline" and len(d.get("events") or []) >= 2:
+        return "What happened when: " + "; ".join(f"{y} {w}" for y, w in d["events"][:4])
+    return None
 
 
 def _c_plan(plan, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets):

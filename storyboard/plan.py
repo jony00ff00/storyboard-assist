@@ -10,6 +10,7 @@ import re
 from collections import Counter
 
 from .analyse import key_number_beat, sentences
+from . import sketchdata as sd
 from .library import TfIdf, tokenize
 from .visuals import audit_numbers, choose_visual, needs_visual, what_it_shows
 
@@ -222,6 +223,7 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "steps": len(vv["beats"]),
         "continues": vv["beats"][0] != n,
         "central": vv.get("central", False),
+        "filler": vv.get("filler", False),
         "claim": b.key_sentence,
         "needs": needs_for(vv, b),
         "references": references_for(vv, b, arch, lib, art_vec),
@@ -518,6 +520,8 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
                 v = choose_visual(b, lib, force_role="prove")
                 if v["role"] != "prove" or v["type"] not in ("bar-chart", "line-chart", "icon-grid", "strip-plot", "dot-map"):
                     v["type"] = "line-chart" if len(b.years) >= 2 else "bar-chart"
+                if v["type"] == "bar-chart" and not sd.bars(b.key_sentence or "") and sd.share(b.key_sentence or ""):
+                    v["type"] = "icon-grid"  # one share ("7 in 10") reads better as counted icons
                 v.update(id=f"r{fr['frame']}", beats=[b.n])
                 v["shows"] = what_it_shows(v, b, title)
                 fr["visuals"].append({
@@ -531,6 +535,67 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
                 c["reason"] = "A single supporting figure; the sentence carries it without a chart."
                 fixed.append({"paragraph": c["paragraph"], "fix": "kept in text with a reason"})
     return fixed
+
+
+# ------------------------------------------------------------------ limit
+MAX_VISUALS = 5
+MIN_IMPACT = 1.0
+
+
+def impact(fv, b):
+    """How much a visual adds to the story: what job it does for this beat,
+    how strong the beat's evidence is, and how long it stays on screen."""
+    f = b.feats
+    role = fv["role"]
+    if fv.get("central"):
+        return 100.0
+    if role == "participate":
+        s = 3.0
+    elif role == "prove":
+        s = 1.4 + 0.6 * min(f["sig_number"], 2) + 0.2 * min(len(b.years), 3)
+    elif role == "humanise":
+        s = 1.3 + 0.7 * min(len(b.quotes), 1) + 0.3 * min(f["human"], 2)
+    elif role == "explain":
+        s = 1.8
+    else:  # scene
+        s = 1.4
+    if b.n == 1:
+        s += 0.6  # the opening image sets up the whole piece
+    if b.function in ("method",):
+        s -= 1.0
+    s += 0.4 * min(fv.get("steps", 1) - 1, 3)
+    if fv.get("filler"):
+        s -= 1.0
+    if role in ("scene", "humanise") and not (b.people or b.places or sd.objects(getattr(b, "text", "") or b.key_sentence)):
+        s -= 1.2  # nothing concrete to picture
+    if fv.get("type") in ("audio-clip", "video-clip"):
+        s += 0.3
+    return round(s, 2)
+
+
+def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS):
+    """Keep at most `limit` visuals (a visual that runs over several beats
+    counts once), the most impactful ones, and none that adds too little. A
+    piece may end with no visuals at all. Numbers left without a chart get a
+    stated reason."""
+    best = {}
+    for f in frames:
+        b = beats_by_n[f["beat"]]
+        for v in f["visuals"]:
+            sc = impact(v, b)
+            best[v["id"]] = max(best.get(v["id"], -1e9), sc)
+    ranked = sorted(best, key=lambda k: -best[k])
+    keep = {k for k in ranked[:limit] if best[k] >= MIN_IMPACT}
+    dropped = [k for k in ranked if k not in keep]
+    if not dropped:
+        return {"kept": len(keep), "dropped": [], "scores": best}
+    for f in frames:
+        f["visuals"] = [v for v in f["visuals"] if v["id"] in keep]
+    covered = {p for f in frames if f["visuals"] for p in f["paragraphs"]}
+    for c in numeric:
+        if c["paragraph"] not in covered and not c.get("reason"):
+            c["reason"] = f"Left in the text: the storyboard keeps to the {limit} most useful visuals."
+    return {"kept": len(keep), "dropped": dropped, "scores": best}
 
 
 def numeric_claims(beats, paras):

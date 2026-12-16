@@ -127,6 +127,7 @@ class Beat:
     numbers: list = field(default_factory=list)
     years: list = field(default_factory=list)
     quotes: list = field(default_factory=list)
+    text: str = ""
 
     @property
     def span(self):
@@ -271,6 +272,7 @@ def tag_and_group(paras):
                 numbers=sorted((x for p in ps for x in p.numbers), key=lambda x: not is_significant(x)),
                 years=sorted(set(x for p in ps for x in p.years)),
                 quotes=[x for p in ps for x in p.quotes],
+                text=" ".join(p.text for p in ps),
             )
         )
     return out, tags

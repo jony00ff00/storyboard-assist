@@ -68,7 +68,7 @@ def _type_candidates(role, ev, b):
         c = []
         if yrs >= 2:
             c.append("line-chart")
-        if re.search(r"one in|out of|\d+%|per ?cent", " ".join(b.numbers) + " " + b.key_sentence, re.I) and role == "prove":
+        if re.search(r"one in|out of|\d+%|per ?cent|\b(?:\d{1,2}|two|three|four|five|six|seven|eight|nine) in (?:\d{1,3}|ten|a hundred)\b", " ".join(b.numbers) + " " + (getattr(b, "text", "") or b.key_sentence), re.I) and role == "prove":
             c.append("icon-grid")
         if role == "explain" and re.search(r"times|nanomet|micro|scale|size|smaller|larger|bigger", b.key_sentence, re.I):
             c.append("scale-ladder")
@@ -162,8 +162,8 @@ MAX_OPTIONS = 3
 
 
 def needs_visual(b, lib):
-    if b.n == 1:
-        return True
+    if b.n == 1 and (b.people or b.places or b.quotes or any(e in STRONG for e in b.evidence)):
+        return True  # an opening with something to show gets a visual
     ps = [lib.p_has_visual(b.function, e) for e in b.evidence]
     p = max(ps) if ps else 0.0
     strong = any(e in STRONG for e in b.evidence)

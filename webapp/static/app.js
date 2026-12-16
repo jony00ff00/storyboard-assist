@@ -494,12 +494,20 @@ async function storyboard(id, opts = {}) {
     </details>`;
   }
 
+  function visLine(k) {
+    const ids = new Set(R.variations[k].frames.flatMap((f) => f.visuals.map((v) => v.id)));
+    const lim = R.variations[k].limit;
+    if (!ids.size) return `<span class="vcount">No visuals: nothing in this text needs one, so it reads best as written.</span>`;
+    const cut = lim?.dropped?.length ? ` The ${lim.dropped.length} weaker one${lim.dropped.length === 1 ? " was" : "s were"} left out (the limit is ${lim.max}).` : "";
+    return `<span class="vcount">${ids.size} visual${ids.size === 1 ? "" : "s"}.${cut}</span>`;
+  }
+
   function versionHTML(k) {
     const keys = suggestionKeys(k);
     const accN = keys.filter((x) => state(x) === "accepted").length, rejN = keys.filter((x) => state(x) === "rejected").length;
     return `<section class="version" data-var="${k}">
       <h2 class="printonly">${esc(VAR_NAMES[k])}</h2>
-      <div class="vline noprint"><p class="reason">${esc(R.variations[k].reason)}</p>
+      <div class="vline noprint"><p class="reason">${esc(R.variations[k].reason)} ${visLine(k)}</p>
         <div class="counts"><b>Your text:</b> ${esc(textLine(k))} · ${keys.length} suggestion${keys.length === 1 ? "" : "s"}: ${accN} accepted, ${rejN} rejected, ${keys.length - accN - rejN} to decide
         ${mode === "changes" && k !== "A" ? `<span class="legend"><span class="ins">added text</span> <span class="del">cut text</span></span>` : ""}</div></div>
       <article class="paper">${opts.print || a.title ? `<h1 class="atitle">${esc(a.title || "Untitled article")}</h1>` : ""}${a.standfirst ? `<p class="stand">${esc(a.standfirst)}</p>` : ""}${k === "C" ? articleC() : articleAB(k)}</article>
