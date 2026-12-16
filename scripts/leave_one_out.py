@@ -53,8 +53,9 @@ def main():
     ap.add_argument("--json", help="write full results here")
     ap.add_argument("--outputs", help="also write each article's storyboard JSON here")
     ap.add_argument("--show-holdout", action="store_true")
+    ap.add_argument("--hints", help="folder of Claude hints per record (scripts/model_eval.py); runs the engine with them")
     a = ap.parse_args()
-    res = [r for r in evaluate(a.captures, a.manifest, only=a.only, out_dir=a.outputs)]
+    res = [r for r in evaluate(a.captures, a.manifest, only=a.only, out_dir=a.outputs, hints_dir=a.hints)]
     errs = [r for r in res if "error" in r]
     res = [r for r in res if "error" not in r]
     print(f"{'record':36} {'set':8} {'story type (got)':30} {'var':3} {'top':>5} {'prec':>5} {'kind':>5} {'bare':>10} {'sugg':>4} {'real':>4}  pass")

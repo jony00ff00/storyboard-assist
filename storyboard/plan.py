@@ -12,6 +12,7 @@ from collections import Counter
 from .analyse import key_number_beat, sentences
 from . import sketchdata as sd
 from .library import TfIdf, tokenize
+from .hints import MODEL_BONUS
 from .visuals import audit_numbers, choose_visual, needs_visual, what_it_shows
 
 # Central-visual families for variation C: evidence type -> visual type.
@@ -224,6 +225,10 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "continues": vv["beats"][0] != n,
         "central": vv.get("central", False),
         "filler": vv.get("filler", False),
+        "cue": vv.get("cue"),
+        "model": vv.get("model", False),
+        "model_why": vv.get("model_why"),
+        "model_rank": vv.get("model_rank"),
         "claim": b.key_sentence,
         "needs": needs_for(vv, b),
         "references": references_for(vv, b, arch, lib, art_vec),
@@ -540,6 +545,7 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
 # ------------------------------------------------------------------ limit
 MAX_VISUALS = 5
 MIN_IMPACT = 1.0
+MAP_BONUS = 0.0  # tried 0.8 and 1.5 on the tuning set: both lowered recall, so maps get no bonus
 BUDGET_WEIGHT = 1.5  # pull toward the story type's usual mix of roles
 SPREAD_WEIGHT = 3.0  # pull toward shortening the longest stretch with no visual
 BUDGET_MIN_P = 0.15  # how well a beat must suit a role to get an extra candidate
@@ -569,10 +575,14 @@ def impact(fv, b):
     s += 0.4 * min(fv.get("steps", 1) - 1, 3)
     if fv.get("filler"):
         s -= 1.0
+    if fv.get("model"):
+        s += MODEL_BONUS - 0.1 * (fv.get("model_rank") or 1)  # stage 6: the model asked for it
     if role in ("scene", "humanise") and not (b.people or b.places or sd.objects(getattr(b, "text", "") or b.key_sentence)):
         s -= 1.2  # nothing concrete to picture
     if fv.get("type") in ("audio-clip", "video-clip"):
         s += 0.3
+    if fv.get("type") in MAP_TYPES and (len(set(b.places)) >= 2 or "location-movement" in b.evidence):
+        s += MAP_BONUS  # publishers map places far more often than the rules alone propose
     return round(s, 2)
 
 
@@ -633,6 +643,52 @@ def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS, lib=None, archet
         if c["paragraph"] not in covered and not c.get("reason"):
             c["reason"] = f"Left in the text: the storyboard keeps to the {limit} most useful visuals."
     return {"kept": len(keep), "dropped": dropped, "scores": best}
+
+
+CHOICE_RE = re.compile(r"\b(?:which (?:would|do|will) you|what would you|if you were|you decide|your (?:budget|choice|vote|pick)|trade-?offs?|rank (?:them|these)|how (?:much|many) would you|try (?:it|this)|test yourself)\b", re.I)
+MAP_TYPES = {"map", "animated-map", "dot-map", "satellite-image", "globe"}
+
+
+def cue_candidates(beats, visuals, lib, archetype, title):
+    """Extra candidates from cues the beat rules under-use (stage 4): maps
+    where a section names places or movement, a tool where the text offers the
+    reader a choice, and an opening image for stories about people and places.
+    Like the budget candidates, they only survive if the 5-visual selection
+    picks them."""
+    out = []
+    vid = max([int(v["id"][1:]) for v in visuals if v["id"][1:].isdigit()] + [0])
+    on_beat = {}
+    for v in visuals:
+        for n in v["beats"]:
+            on_beat.setdefault(n, []).append(v)
+
+    def add(b, ev, role=None, why=""):
+        nonlocal vid
+        v = choose_visual(Beat2(b, [ev] + [e for e in b.evidence if e != ev]), lib, force_role=role)
+        vid += 1
+        v = dict(v, id=f"v{vid}", beats=[b.n], cue=why)
+        v["shows"] = what_it_shows(v, b, title)
+        v["options"] = [dict(o, shows=what_it_shows(dict(v, **o), b, title)) for o in (v.get("options") or [])] or [{"type": v["type"], "form": v["form"], "shows": v["shows"]}]
+        out.append(v)
+        on_beat.setdefault(b.n, []).append(v)
+
+    # Maps: the visuals publishers used most that the rules missed.
+    places = sorted((b for b in beats if ("location-movement" in b.evidence or len(set(b.places)) >= 2) and b.function != "method"),
+                    key=lambda b: -(len(set(b.places)) + 2 * ("location-movement" in b.evidence)))
+    for b in places[:2]:
+        if not any(v["type"] in MAP_TYPES for v in on_beat.get(b.n, [])):
+            add(b, "location-movement", why="places")
+    # Participation: the text offers the reader a choice.
+    for b in beats:
+        if CHOICE_RE.search(getattr(b, "text", "") or b.key_sentence) and not any(v["role"] == "participate" for v in on_beat.get(b.n, [])):
+            add(b, "scenario", role="participate", why="choice")
+            break
+    # Opening image for people and place stories.
+    if beats and archetype in ("character-place-feature", "human-impact-investigation", "visual-forensic-investigation"):
+        b = beats[0]
+        if not any(v["role"] in ("scene", "humanise") for v in on_beat.get(b.n, [])) and (b.people or b.places):
+            add(b, b.evidence[0], role="scene", why="opening")
+    return out
 
 
 def budget_candidates(beats, visuals, lib, archetype, title):

@@ -248,7 +248,7 @@ def score_v2(record, variation, beats, paragraphs):
     }
 
 
-def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
+def evaluate(captures_dir, manifest_path, only=None, out_dir=None, hints_dir=None):
     manifest = json.loads(Path(manifest_path).read_text())
     full = Library()
     results = []
@@ -262,7 +262,11 @@ def evaluate(captures_dir, manifest_path, only=None, out_dir=None):
         record = full.by_id[rid]
         text = strip_capture(p.read_text(encoding="utf-8"))
         lib = Library(exclude=[rid])
-        out = run(text, title=record["source"]["title"], lib=lib, exclude=[rid])
+        hints = None
+        if hints_dir:  # stage 6: Claude's hints for this article, saved by scripts/model_eval.py
+            hp = Path(hints_dir) / f"{rid}.json"
+            hints = json.loads(hp.read_text()) if hp.exists() else None
+        out = run(text, title=record["source"]["title"], lib=lib, exclude=[rid], hints=hints)
         if out_dir:
             Path(out_dir).mkdir(parents=True, exist_ok=True)
             (Path(out_dir) / f"{rid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))

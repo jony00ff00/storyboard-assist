@@ -112,7 +112,7 @@ The input is plain text: paragraphs separated by blank lines. A short line with 
 | 6 Retrieve | `storyboard/plan.py` | Two closest library visuals per frame, by type, role, evidence, archetype and subject |
 | 7 Write and check | `storyboard/plan.py`, `pipeline.py` | A, B and C; a plain-code rule checker (A moved nothing, locked text stayed, every paragraph appears once, every numeric claim has a visual or a reason) with one repair pass |
 
-The prototype uses rules plus statistics learned from the library on each run; it makes no model call. The plan's model passes slot in at steps 2, 3 and 7. The test results point to step 2 as the first one to add.
+The engine uses rules plus statistics learned from the library on each run. An optional Claude pass (stage 6) runs before it in the app: with the writer's own Anthropic API key, the browser asks Claude (`claude-opus-5-5`, adaptive thinking, medium effort, JSON schema output, server-side refusal fallbacks) for the story type and up to five visual hints, and `run(..., hints=...)` takes Claude's story type and boosts, re-types or adds those visuals before the 5-visual selection. Prompt and schema: `storyboard/hints.py` (served at `POST /api/model-request`). The key is kept in the browser only if the writer ticks "remember", and goes only to api.anthropic.com. The SDK is bundled for plain browser JS in `webapp/static/vendor/` (rebuild with `scripts/build_sdk_bundle.sh`). Test harness: `scripts/model_eval.py` (needs a key); browser test with the API faked: `node webapp/tests/e2e_model.js`.
 
 ### Testing
 

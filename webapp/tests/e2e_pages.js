@@ -51,9 +51,20 @@ async function shot(page, name) {
     await page.fill("#text", fs.readFileSync(path.join(ROOT, "examples/sample-article.txt"), "utf8"));
     await page.click("#parse");
     await page.waitForSelector("#paras .para");
+    // The Claude pass works on Pages too: the browser loads the bundled SDK
+    // and calls Anthropic itself (faked here, so no key or cost).
+    const hints = { story_type: "character-place-feature", visuals: [{ paragraph: 8, role: "explain", type: "map", why: "The crossing." }] };
+    const ev = (t, d) => `event: ${t}\ndata: ${JSON.stringify(Object.assign({ type: t }, d))}\n\n`;
+    const sse = ev("message_start", { message: { id: "m", type: "message", role: "assistant", model: "claude-opus-5-5", content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } } }) +
+      ev("content_block_start", { index: 0, content_block: { type: "text", text: "" } }) + ev("content_block_delta", { index: 0, delta: { type: "text_delta", text: JSON.stringify(hints) } }) +
+      ev("content_block_stop", { index: 0 }) + ev("message_delta", { delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 5 } }) + ev("message_stop", {});
+    let calls = 0;
+    await page.route("https://api.anthropic.com/**", (r) => { calls++; return r.fulfill({ status: 200, headers: { "content-type": "text/event-stream", "access-control-allow-origin": "*" }, body: sse }); });
+    await page.fill("#apikey", "sk-ant-test");
     await page.click("#make");
     await page.waitForURL(/#\/sb\/\w+/, { timeout: 60000 });
     await page.waitForSelector(".fig svg");
+    ok(calls === 1 && (await page.locator(".fig .pill.claude").count()) >= 1 && (await page.textContent("body")).includes("chosen by Claude"), "Claude pass runs on Pages with the writer's key (API faked)");
     ok((await page.locator(".controls [data-v]").count()) === 3, "three storyboards with sketches inline");
     ok((await page.locator("#share").count()) === 0, "no share link (data stays in this browser)");
     await page.locator("[data-det]").first().click();

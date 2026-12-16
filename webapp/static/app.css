@@ -180,3 +180,4 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
   .paper{border:0;padding:0}
   .fig,.step{break-inside:avoid}
 }
+.pill.claude { background: #6b4fbb; margin-right: 4px; }

@@ -9,12 +9,15 @@ from datetime import date
 
 from . import __version__
 from .analyse import check_order, classify, tag_and_group
+from .hints import apply_story_type, hint_candidates
+from .hints import clean as clean_hints
 from .ingest import ingest
 from .library import Library, tokenize
 from .plan import (
     MAX_VISUALS,
     _frames,
     budget_candidates,
+    cue_candidates,
     cap_visuals,
     check,
     numeric_claims,
@@ -33,7 +36,7 @@ from .sketchdata import setting as sketch_setting
 from .visuals import what_it_shows
 
 
-def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, exclude=(), lib=None):
+def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, exclude=(), lib=None, hints=None):
     lib = lib or Library(exclude=exclude)
     steps = []
 
@@ -49,6 +52,8 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     # 2. Classify
     arch = classify(paras, beats, lib, title)
     arch.pop("_components", None)
+    hints = clean_hints(hints)
+    arch = apply_story_type(arch, hints)
     steps.append({"step": 2, "name": "classify", "main": arch["main"], "confidence": arch["confidence"]})
     steps.append({"step": 3, "name": "tag", "beats": len(beats)})
 
@@ -59,6 +64,8 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     # 5. Visual coverage
     visuals = place_visuals(beats, lib, title)
     visuals += budget_candidates(beats, visuals, lib, arch["main"], title)
+    visuals += cue_candidates(beats, visuals, lib, arch["main"], title)
+    visuals += hint_candidates(beats, visuals, lib, title, hints)
     numeric = numeric_claims(beats, paras)
     steps.append({"step": 5, "name": "visual-audit", "visuals": len(visuals), "numeric_claims": len(numeric)})
 
@@ -129,7 +136,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
                 if v.get("options"):
                     v["options"][0]["shows"] = v["shows"]
     return {
-        "engine": {"name": "storyboard-assist", "version": __version__, "run": date.today().isoformat(), "mode": "rules + library statistics (no model call)"},
+        "engine": {"name": "storyboard-assist", "version": __version__, "run": date.today().isoformat(), "mode": "rules + library statistics" + (" + Claude hints" if hints else " (no model call)")},
         "article": {
             "title": title,
             "standfirst": standfirst,
@@ -139,6 +146,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
             "locked_paragraphs": locked,
         },
         "archetype": arch,
+        "model_hints": hints,
         "beats": [
             {
                 "n": b.n,
