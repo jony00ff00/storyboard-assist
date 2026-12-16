@@ -34,6 +34,15 @@ FEATURE_SIGNALS = {
 }
 
 
+CLASSIFY_WEIGHTS = {"rule": 0.45, "ev": 0.3, "fn": 0.2, "knn": 0.3}
+# Some keyword lists match common words more often than others ("you" for
+# participatory pieces), so each story type's hand-signal score is divided by
+# its mean over the 20 tuning articles (2026-12-16) before they are compared.
+RULE_BASE_RATE = {"human-impact-investigation": 0.354, "economic-technical-explainer": 0.434, "concept-science-explainer": 0.467,
+                  "participatory-model": 0.437, "chronology-reference": 0.284, "character-place-feature": 0.382,
+                  "visual-forensic-investigation": 0.363}
+
+
 def _cos(a, b):
     keys = set(a) | set(b)
     num = sum(a.get(k, 0) * b.get(k, 0) for k in keys)
@@ -302,6 +311,10 @@ def classify(paras, beats, lib, title=""):
         raw[a] = (kw + fs) * 1000 / words
     top = max(raw.values()) or 1
     rule = {a: v / top for a, v in raw.items()}
+    rule = {a: v / RULE_BASE_RATE.get(a, 0.4) for a, v in rule.items()}
+    top = max(rule.values()) or 1
+    comps_raw = dict(rule)
+    rule = {a: v / top for a, v in rule.items()}
 
     # Library signals: evidence and function mix, and nearest records by subject.
     ev_sim = {a: _cos(ev_hist, lib.evidence_profile(a)) for a in ARCHETYPES}
@@ -321,7 +334,9 @@ def classify(paras, beats, lib, title=""):
     # Hand signals lead; the library's evidence and function mix and the
     # nearest records adjust. With two or three records per archetype the
     # library terms are noisy, so they weigh less until the library grows.
-    score = {a: 0.55 * rule[a] + 0.15 * ev_sim[a] + 0.05 * fn_sim[a] + 0.25 * knn[a] for a in ARCHETYPES}
+    comps = {"rule_calibrated": comps_raw, "rule": rule, "ev": ev_sim, "fn": fn_sim, "knn": knn}
+    w = CLASSIFY_WEIGHTS
+    score = {a: w["rule"] * rule[a] + w["ev"] * ev_sim[a] + w["fn"] * fn_sim[a] + w["knn"] * knn[a] for a in ARCHETYPES}
     ranked = sorted(score.items(), key=lambda kv: -kv[1])
     main, ms = ranked[0]
     second, ss = ranked[1]
@@ -334,6 +349,7 @@ def classify(paras, beats, lib, title=""):
         "scores": {a: round(v, 3) for a, v in ranked},
         "signals": signals,
         "nearest_records": [rid for _, rid in sims[:3]],
+        "_components": comps,
     }
 
 
