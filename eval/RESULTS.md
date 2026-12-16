@@ -49,3 +49,7 @@ The "ceiling" rows above feed each record's true story type in as a hint, with n
 
 - Runs of proof: a section that makes its claim with 3 or more figures gets one stepped chart (a panel per figure, up to 4). Merging back-to-back proving sections into one visual was also tried; it lowered unseen recall with Claude hints (0.52 -> 0.48), so it is off (`MERGE_PROOF` in plan.py).
 - Overview for long pieces: the library is too thin to confirm "long pieces lead with a summary". Overviews appear in 4 of 22 short, 2 of 10 medium and 1 of 3 long measured pieces, at a median 62% of the way through. The engine proposes one overview candidate only where a length band has at least 3 measured pieces and overviews in a quarter or more of them (today: pieces over 3,000 words). No test article is in that band once its own record is left out, so the scores above can't move yet.
+
+### 2026-12-16: relabelled library + scatter plot and treemap
+
+The capture branch relabelled visuals (step-diagram and framework-chart misuse, scroll vs static forms) and added two kinds, scatter-plot and treemap. Measured against those records (rules only): dev 4/22, holdout 1/13, all 5/35; top recall 0.39, precision 0.49. The drop from 6/22 dev is the corrected answer key, not the engine: the same numbers come out without the new kinds. Offering the new kinds as options moves dev "kind in options" 0.27 to 0.24 and changes nothing else.

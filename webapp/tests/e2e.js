@@ -52,11 +52,11 @@ async function shot(page, name) {
     await page.click("#parse");
     await page.waitForSelector("#setline button");
     const nParas = await page.locator("#paras .para").count();
-    ok((await page.textContent("#setline")).includes("37 of 37 kinds of visual on, paragraph lock off") && (await page.locator("#paras").isHidden()), "new storyboard shows the settings: all kinds on, lock off, paragraphs hidden");
+    ok((await page.textContent("#setline")).includes("39 of 39 kinds of visual on, paragraph lock off") && (await page.locator("#paras").isHidden()), "new storyboard shows the settings: all kinds on, lock off, paragraphs hidden");
     await page.click("#gear");
     await page.waitForSelector("#vtypes input[data-t]");
     const nTypes = await page.locator("#vtypes input[data-t]").count();
-    ok(nTypes === 37 && (await page.locator("#vtypes input[data-t]:checked").count()) === nTypes, "the gear opens settings listing all 37 kinds, all on");
+    ok(nTypes === 39 && (await page.locator("#vtypes input[data-t]:checked").count()) === nTypes, "the gear opens settings listing all 39 kinds, all on");
     ok((await page.locator("#vtypes input[data-g]").count()) === 6, "each category has its own select-all tick");
     await page.click("#uselock");
     await page.click("#closesettings");
@@ -175,13 +175,13 @@ async function shot(page, name) {
     await page.waitForSelector("#setline button");
     await page.click("#opensettings");
     await page.click('#vtypes input[data-g="Charts"]');
-    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 37"));
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 39"));
     ok((await page.locator('#vtypes input[data-t="bar-chart"]:checked').count()) === 0, "the Charts tick clears every chart kind at once");
     await page.click('#vtypes input[data-t="bar-chart"]');
     await page.waitForFunction(() => document.querySelector('#vtypes input[data-g="Charts"]').indeterminate);
     ok(true, "a part-selected category shows a part-ticked box");
     await page.click('#vtypes input[data-t="bar-chart"]');
-    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 37"));
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("30 of 39"));
     await page.keyboard.press("Escape");
     ok(await page.locator("#settingsPanel").isHidden(), "Escape closes the settings");
     await page.click("#make");
@@ -194,13 +194,13 @@ async function shot(page, name) {
     await page.fill("#text", "One paragraph about a ferry.");
     await page.click("#parse");
     await page.waitForSelector("#setline button");
-    ok((await page.textContent("#setline")).includes("30 of 37 kinds of visual on, paragraph lock on"), "settings are remembered in this browser");
+    ok((await page.textContent("#setline")).includes("30 of 39 kinds of visual on, paragraph lock on"), "settings are remembered in this browser");
     await page.goto(`${BASE}/#/feedback`);
     await page.click("#gear");
     await page.waitForSelector("#tall");
     ok(true, "the gear works on other pages too");
     await page.click("#tall");
-    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("37 of 37"));
+    await page.waitForFunction(() => document.querySelector("#tcount").textContent.startsWith("39 of 39"));
     await page.click("#uselock");
     await page.click("#closesettings");
     // Delete from the list: two clicks, no pop-up.

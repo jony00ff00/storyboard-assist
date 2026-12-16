@@ -72,7 +72,12 @@ def _type_candidates(role, ev, b):
             c.append("icon-grid")
         if role == "explain" and re.search(r"times|nanomet|micro|scale|size|smaller|larger|bigger", b.key_sentence, re.I):
             c.append("scale-ladder")
+        txt = " ".join([b.key_sentence, b.summary, getattr(b, "text", "") or ""])
+        if re.search(r"share of|split between|breakdown|made up of|of the total|portion of|accounts? for", txt, re.I) and len(b.numbers) >= 3:
+            c.append("treemap")
         c += ["bar-chart", "line-chart" if yrs else "strip-plot"]
+        if re.search(r"\bthe (?:more|higher|bigger|larger)\b.*\bthe (?:more|less|higher|lower)\b|correlat|relationship between|against|versus|vs\.?", txt, re.I) and len(b.numbers) >= 2:
+            c.append("scatter-plot")
         return c
     if ev == "date-sequence":
         return (["line-chart"] if (yrs >= 2 and f["sig_number"] >= 2) else []) + ["timeline"]
@@ -95,7 +100,7 @@ def _type_candidates(role, ev, b):
     if ev == "object-with-parts":
         return ["exploded-diagram", "3d-model", "annotated-still"]
     if ev == "relationships":
-        return ["radial-chart", "framework-chart"]
+        return ["radial-chart", "framework-chart"] + (["scatter-plot"] if f["sig_number"] >= 2 else [])
     if ev == "process":
         return ["step-diagram", "analogy-illustration", "framework-chart"]
     if ev == "person-speaking":
@@ -198,6 +203,10 @@ def what_it_shows(v, b, title):
         return f"How the figure changes {('from ' + yrs) if yrs else 'over time'}, with {num or 'the quoted value'} marked where the text cites it"
     if t in ("bar-chart", "strip-plot"):
         return f"The figures this beat compares ({', '.join(b.numbers[:3]) or 'see text'}), with the one the text stresses highlighted"
+    if t == "scatter-plot":
+        return f"Each item as a dot placed by two measures ({', '.join(b.numbers[:2]) or 'see text'}), with the one the text discusses labelled"
+    if t == "treemap":
+        return f"The whole split into blocks sized by share ({', '.join(b.numbers[:3]) or 'see text'}), the biggest part labelled"
     if t == "icon-grid":
         return f"The share in the text ({num}) as a grid of icons the reader can count"
     if t == "scale-ladder":

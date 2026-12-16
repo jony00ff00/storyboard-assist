@@ -297,8 +297,8 @@ async function newStoryboard() {
     const S = settings();
     $("#lockwrap").hidden = !S.useLock;
     const n = allTypes().length;
-    const on = n ? n - S.offTypes.length : 37;
-    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 37} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
+    const on = n ? n - S.offTypes.length : 39;
+    $("#setline").innerHTML = `<span class="muted"><span id="parasfound"></span> Settings: ${on} of ${n || 39} kinds of visual on, paragraph lock ${S.useLock ? "on" : "off"}.</span> <button class="sm" type="button" id="opensettings">Change settings</button>`;
     if (st.parsed) $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
     $("#opensettings").addEventListener("click", openSettings);
   };

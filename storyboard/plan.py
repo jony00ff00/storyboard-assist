@@ -243,7 +243,7 @@ def text_guidance(frame_visual, beat, variation, central=False):
     if central:
         ks = (beat.key_sentence or beat.summary).strip("“”\"")
         return f"Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “{ks[:160]}”. Move the rest into the step's labels or cut it."
-    if role == "prove" and t in ("line-chart", "bar-chart", "strip-plot", "icon-grid", "dot-map"):
+    if role == "prove" and t in ("line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "icon-grid", "dot-map"):
         extra = " Keep the one figure the reader must remember in the text and move the others into the chart's labels." if len(beat.numbers) >= 3 else ""
         return f"Keep the paragraph and add one sentence telling the reader what to notice{(': the ' + num + ' the chart marks') if num else ''}.{extra}"
     if role == "prove" and t in ("annotated-still", "photo-pair", "photo-grid", "satellite-image", "annotated-document"):
@@ -267,7 +267,7 @@ def text_guidance(frame_visual, beat, variation, central=False):
 
 def needs_for(visual, beat):
     t = visual["type"]
-    if t in ("line-chart", "bar-chart", "strip-plot", "icon-grid", "scale-ladder", "dot-map"):
+    if t in ("line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "icon-grid", "scale-ladder", "dot-map"):
         yrs = f", {beat.years[0]}–{beat.years[-1]}" if len(beat.years) >= 2 else ""
         return {"kind": "data", "detail": f"The series behind {', '.join(beat.numbers[:3]) or 'the figures in this beat'}{yrs}, with its source"}
     if t in ("map", "animated-map", "satellite-image", "globe"):
