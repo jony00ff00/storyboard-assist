@@ -50,7 +50,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "And who opens the door for whom in Asia?"
+      "key_sentence": "And who opens the door for whom in Asia?",
+      "word_count": 103
     },
     {
       "n": 2,
@@ -62,7 +63,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 0
     },
     {
       "n": 3,
@@ -75,7 +77,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 0
     },
     {
       "n": 4,
@@ -87,7 +90,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 291
     },
     {
       "n": 5,
@@ -98,7 +102,8 @@
       "summary": "Free exploration with hover and sort",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 25
     }
   ],
   "visuals": [
@@ -112,7 +117,19 @@
       "anchor_timing": "before",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/sihang-passport-mobility/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -126,7 +143,19 @@
       "data_source": "Henley Passport Index, June 2025",
       "built_with": "Svelte, SVG",
       "clip": "project-files/reference-media/sihang-passport-mobility/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 1300,
+        "word_offset": 103,
+        "pct": 24.6
+      },
+      "size": {
+        "height_px": 10100,
+        "screens": 12.6,
+        "steps": 23
+      },
+      "words_before": 60,
+      "complexity": "involved"
     },
     {
       "id": "v3",
@@ -138,12 +167,29 @@
       "anchor_timing": "after",
       "build_size": "interactive",
       "clip": "project-files/reference-media/sihang-passport-mobility/v3.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
+      "position": {
+        "y_px": 10680,
+        "word_offset": 394,
+        "pct": 94.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved"
     }
   ],
   "patterns": [
     "teach-chart-then-hand-over"
   ],
   "weaknesses": [],
-  "lesson": "For many-to-many relationship data, teach one chart step by step, recolour it for each explanation, use extreme cases as guided examples, then hand it to the reader."
+  "lesson": "For many-to-many relationship data, teach one chart step by step, recolour it for each explanation, use extreme cases as guided examples, then hand it to the reader.",
+  "length": {
+    "words": 419,
+    "page_screens": 14.4,
+    "visual_count": 3
+  }
 }

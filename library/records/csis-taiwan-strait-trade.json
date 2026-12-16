@@ -59,7 +59,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "While lower in intensity, such contingencies could still threaten the trillions of dollars' worth of trade that moves through the Taiwan Strait each year."
+      "key_sentence": "While lower in intensity, such contingencies could still threaten the trillions of dollars' worth of trade that moves through the Taiwan Strait each year.",
+      "word_count": 113
     },
     {
       "n": 2,
@@ -70,7 +71,8 @@
       "summary": "Taiwan makes over 90% of cutting-edge chips and its ports handled about $517 billion of trade in 2024; world map of each country's reliance on the strait",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 139
     },
     {
       "n": 3,
@@ -85,7 +87,8 @@
         "v3",
         "v4"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 290
     },
     {
       "n": 4,
@@ -97,7 +100,8 @@
       "visual_ids": [
         "v5"
       ],
-      "device": "chapter-break"
+      "device": "chapter-break",
+      "word_count": 265
     },
     {
       "n": 5,
@@ -111,7 +115,8 @@
         "v6",
         "v7"
       ],
-      "device": "chapter-break"
+      "device": "chapter-break",
+      "word_count": 327
     },
     {
       "n": 6,
@@ -125,7 +130,8 @@
         "v8",
         "v9"
       ],
-      "device": "chapter-break"
+      "device": "chapter-break",
+      "word_count": 363
     },
     {
       "n": 7,
@@ -172,7 +178,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v1.jpg",
-      "media_note": "Screenshot at 1280x800."
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -184,7 +202,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v2.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 1540,
+        "word_offset": 113,
+        "pct": 5.4
+      },
+      "size": {
+        "height_px": 511,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 113,
+      "complexity": "moderate"
     },
     {
       "id": "v3",
@@ -196,7 +226,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/csis-taiwan-strait-trade/v3.mp4",
-      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound."
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 3300,
+        "word_offset": 252,
+        "pct": 11.9
+      },
+      "size": {
+        "height_px": 7500,
+        "screens": 9.4,
+        "steps": 7
+      },
+      "words_before": 139,
+      "complexity": "involved"
     },
     {
       "id": "v4",
@@ -208,7 +250,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/csis-taiwan-strait-trade/v4.mp4",
-      "media_note": "Real-time recording at 1280x800; the text card covers part of the map."
+      "media_note": "Real-time recording at 1280x800; the text card covers part of the map.",
+      "position": {
+        "y_px": 10300,
+        "word_offset": 408,
+        "pct": 19.3
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v5",
@@ -220,7 +274,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v5.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 11750,
+        "word_offset": 542,
+        "pct": 25.7
+      },
+      "size": {
+        "height_px": 453,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 73,
+      "complexity": "moderate"
     },
     {
       "id": "v6",
@@ -232,7 +298,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v6.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 14150,
+        "word_offset": 807,
+        "pct": 38.2
+      },
+      "size": {
+        "height_px": 417,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 265,
+      "complexity": "moderate"
     },
     {
       "id": "v7",
@@ -244,7 +322,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/csis-taiwan-strait-trade/v7.mp4",
-      "media_note": "Real-time recording at 1280x800. No sound."
+      "media_note": "Real-time recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 15000,
+        "word_offset": 901,
+        "pct": 42.7
+      },
+      "size": {
+        "height_px": 460,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 94,
+      "complexity": "moderate"
     },
     {
       "id": "v8",
@@ -256,7 +346,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v8.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 16800,
+        "word_offset": 1134,
+        "pct": 53.7
+      },
+      "size": {
+        "height_px": 453,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 233,
+      "complexity": "moderate"
     },
     {
       "id": "v9",
@@ -268,7 +370,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v9.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 17830,
+        "word_offset": 1277,
+        "pct": 60.5
+      },
+      "size": {
+        "height_px": 485,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 143,
+      "complexity": "simple"
     },
     {
       "id": "v10",
@@ -280,7 +394,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v10.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 19570,
+        "word_offset": 1497,
+        "pct": 70.9
+      },
+      "size": {
+        "height_px": 553,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 220,
+      "complexity": "moderate"
     },
     {
       "id": "v11",
@@ -292,7 +418,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v11.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 20450,
+        "word_offset": 1553,
+        "pct": 73.6
+      },
+      "size": {
+        "height_px": 693,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 56,
+      "complexity": "moderate"
     },
     {
       "id": "v12",
@@ -304,7 +442,19 @@
       "anchor_timing": "before",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/csis-taiwan-strait-trade/v12.jpg",
-      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured."
+      "media_note": "Screenshot at 1280x800. Flourish embed; tooltips not captured.",
+      "position": {
+        "y_px": 22020,
+        "word_offset": 1741,
+        "pct": 82.5
+      },
+      "size": {
+        "height_px": 536,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 188,
+      "complexity": "moderate"
     }
   ],
   "patterns": [
@@ -329,5 +479,10 @@
       "note": "Japan's 94% Gulf-oil dependence and the chip imports have no chart of their own"
     }
   ],
-  "lesson": "One route drawn three ways teaches the cost of disruption before any country numbers arrive; then a single reused chart kit per country section keeps the cases comparable, though highlights on one stepped chart would beat repeating it."
+  "lesson": "One route drawn three ways teaches the cost of disruption before any country numbers arrive; then a single reused chart kit per country section keeps the cases comparable, though highlights on one stepped chart would beat repeating it.",
+  "length": {
+    "words": 2110,
+    "page_screens": 31.8,
+    "visual_count": 12
+  }
 }

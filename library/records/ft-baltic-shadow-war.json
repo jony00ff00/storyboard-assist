@@ -57,7 +57,8 @@
         "v1"
       ],
       "key_sentence": "Three vessels have been accused of dragging their anchors, with at least 11 incidents of cable damage since October 2023.",
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 556
     },
     {
       "n": 2,
@@ -69,7 +70,8 @@
       "summary": "Boxing Day: Finnish border guards abseil from a helicopter onto the Eagle S",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 354
     },
     {
       "n": 3,
@@ -82,7 +84,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "Most communication cables in Northern European seas are at vulnerable depths"
+      "key_sentence": "Most communication cables in Northern European seas are at vulnerable depths",
+      "word_count": 520
     },
     {
       "n": 4,
@@ -96,7 +99,8 @@
         "v4"
       ],
       "key_sentence": "It is impossible to drag an anchor for 150km without knowing you’re doing it",
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 252
     },
     {
       "n": 5,
@@ -108,7 +112,8 @@
       "summary": "The two earlier incidents, both Chinese-registered ships, as small playable track maps in the same style",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 250
     },
     {
       "n": 6,
@@ -121,7 +126,8 @@
       "visual_ids": [
         "v6",
         "v7"
-      ]
+      ],
+      "word_count": 276
     },
     {
       "n": 7,
@@ -135,7 +141,8 @@
         "v8",
         "v9",
         "v10"
-      ]
+      ],
+      "word_count": 420
     },
     {
       "n": 8,
@@ -148,7 +155,8 @@
       "visual_ids": [
         "v11",
         "v12"
-      ]
+      ],
+      "word_count": 572
     }
   ],
   "visuals": [
@@ -162,7 +170,19 @@
       "anchor_timing": "before",
       "build_size": "interactive",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 8500,
+        "screens": 10.6,
+        "steps": 14
+      },
+      "words_before": 0,
+      "complexity": "involved"
     },
     {
       "id": "v2",
@@ -174,7 +194,19 @@
       "anchor_timing": "after",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 8700,
+        "word_offset": 556,
+        "pct": 17.4
+      },
+      "size": {
+        "height_px": 602,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 48,
+      "complexity": "simple"
     },
     {
       "id": "v3",
@@ -187,7 +219,19 @@
       "build_size": "custom-graphic",
       "anchor_sentence": "Most communication cables in Northern European seas are at vulnerable depths",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 10550,
+        "word_offset": 910,
+        "pct": 28.4
+      },
+      "size": {
+        "height_px": 680,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 354,
+      "complexity": "moderate"
     },
     {
       "id": "v4",
@@ -200,7 +244,19 @@
       "build_size": "interactive",
       "annotation_style": "Pink track and highlighted cable names in the step text, clock top right",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v4.mp4",
-      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 32 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 13300,
+        "word_offset": 1430,
+        "pct": 44.7
+      },
+      "size": {
+        "height_px": 8400,
+        "screens": 10.5,
+        "steps": 12
+      },
+      "words_before": 507,
+      "complexity": "involved"
     },
     {
       "id": "v5",
@@ -212,7 +268,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v5.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 21050,
+        "word_offset": 1682,
+        "pct": 52.6
+      },
+      "size": {
+        "height_px": 425,
+        "screens": 0.5,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v6",
@@ -224,7 +292,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 22350,
+        "word_offset": 1932,
+        "pct": 60.4
+      },
+      "size": {
+        "height_px": 636,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 172,
+      "complexity": "simple"
     },
     {
       "id": "v7",
@@ -237,7 +317,19 @@
       "build_size": "simple-chart",
       "data_source": "Helcom",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 23250,
+        "word_offset": 1999,
+        "pct": 62.5
+      },
+      "size": {
+        "height_px": 678,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 44,
+      "complexity": "simple"
     },
     {
       "id": "v8",
@@ -249,7 +341,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v8.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 24996,
+        "word_offset": 2208,
+        "pct": 69.0
+      },
+      "size": {
+        "height_px": 425,
+        "screens": 0.5,
+        "steps": 3
+      },
+      "words_before": 157,
+      "complexity": "moderate"
     },
     {
       "id": "v9",
@@ -261,7 +365,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 26300,
+        "word_offset": 2413,
+        "pct": 75.4
+      },
+      "size": {
+        "height_px": 728,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 205,
+      "complexity": "simple"
     },
     {
       "id": "v10",
@@ -273,7 +389,19 @@
       "anchor_timing": "after",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v10.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 27150,
+        "word_offset": 2508,
+        "pct": 78.4
+      },
+      "size": {
+        "height_px": 615,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 55,
+      "complexity": "simple"
     },
     {
       "id": "v11",
@@ -285,7 +413,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/ft-baltic-shadow-war/v11.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 28400,
+        "word_offset": 2628,
+        "pct": 82.1
+      },
+      "size": {
+        "height_px": 2400,
+        "screens": 3.0,
+        "steps": 21
+      },
+      "words_before": 88,
+      "complexity": "moderate"
     },
     {
       "id": "v12",
@@ -297,7 +437,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/ft-baltic-shadow-war/v12.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 30300,
+        "word_offset": 2831,
+        "pct": 88.5
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     }
   ],
   "patterns": [
@@ -313,5 +465,10 @@
       "note": "Each incident gets its own map; no single map puts all the suspect tracks and broken cables together for comparison"
     }
   ],
-  "lesson": "Put the map before the headline so the reader has the geography before the story. Then reconstruct the main incident with a clocked track and use the same small-map kit for each further case, so the pattern of incidents reads like evidence rather than assertion."
+  "lesson": "Put the map before the headline so the reader has the geography before the story. Then reconstruct the main incident with a clocked track and use the same small-map kit for each further case, so the pattern of incidents reads like evidence rather than assertion.",
+  "length": {
+    "words": 3200,
+    "page_screens": 48.0,
+    "visual_count": 12
+  }
 }

@@ -91,7 +91,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 189
     },
     {
       "n": 5,
@@ -104,7 +105,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "However, when selecting sizes, some chose dolls bigger than their actual size, while others picked smaller ones."
+      "key_sentence": "However, when selecting sizes, some chose dolls bigger than their actual size, while others picked smaller ones.",
+      "word_count": 122
     },
     {
       "n": 6,
@@ -115,7 +117,8 @@
       "summary": "Enter your bust, waist and hip to see where you land on each brand's size chart",
       "visual_ids": [
         "v4"
-      ]
+      ],
+      "word_count": 135
     },
     {
       "n": 7,
@@ -128,7 +131,8 @@
       "summary": "Why: brands grade from fit models of their target customer; more than half of surveyed women wear three or more sizes",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 625
     },
     {
       "n": 8,
@@ -141,7 +145,8 @@
       "visual_ids": [
         "v6",
         "v7"
-      ]
+      ],
+      "word_count": 53
     },
     {
       "n": 9,
@@ -177,7 +182,19 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 5500,
+        "screens": 6.9,
+        "steps": 7
+      },
+      "words_before": 0,
+      "complexity": "involved"
     },
     {
       "id": "v2",
@@ -189,7 +206,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 7200,
+        "word_offset": 514,
+        "pct": 22.3
+      },
+      "size": {
+        "height_px": 7900,
+        "screens": 9.9,
+        "steps": 8
+      },
+      "words_before": 365,
+      "complexity": "involved"
     },
     {
       "id": "v3",
@@ -201,7 +230,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v3.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled video clips of colleagues picking a mannequin; the clip holds 5 seconds on each step and has no sound.",
+      "position": {
+        "y_px": 14500,
+        "word_offset": 703,
+        "pct": 30.6
+      },
+      "size": {
+        "height_px": 500,
+        "screens": 0.6,
+        "steps": 5
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v4",
@@ -213,7 +254,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Uses the calculator's default measurements (95, 80, 100 cm) and presses Confirm.",
+      "position": {
+        "y_px": 19050,
+        "word_offset": 825,
+        "pct": 35.9
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 2
+      },
+      "words_before": 122,
+      "complexity": "moderate"
     },
     {
       "id": "v5",
@@ -225,7 +278,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 20300,
+        "word_offset": 960,
+        "pct": 41.7
+      },
+      "size": {
+        "height_px": 2900,
+        "screens": 3.6,
+        "steps": 7
+      },
+      "words_before": 131,
+      "complexity": "involved"
     },
     {
       "id": "v6",
@@ -237,7 +302,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 24750,
+        "word_offset": 1585,
+        "pct": 68.9
+      },
+      "size": {
+        "height_px": 1573,
+        "screens": 2.0,
+        "steps": 1
+      },
+      "words_before": 291,
+      "complexity": "moderate"
     },
     {
       "id": "v7",
@@ -249,7 +326,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "clip": "project-files/reference-media/straitstimes-womens-clothing-sizes/v7.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled try-on videos for the dress and the jeans; no sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound. Subtitled try-on videos for the dress and the jeans; no sound.",
+      "position": {
+        "y_px": 27300,
+        "word_offset": 1585,
+        "pct": 68.9
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v8",
@@ -261,7 +350,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v8.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 30620,
+        "word_offset": 1638,
+        "pct": 71.2
+      },
+      "size": {
+        "height_px": 741,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 53,
+      "complexity": "simple"
     },
     {
       "id": "v9",
@@ -273,7 +374,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-womens-clothing-sizes/v9.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 31520,
+        "word_offset": 1673,
+        "pct": 72.7
+      },
+      "size": {
+        "height_px": 877,
+        "screens": 1.1,
+        "steps": 1
+      },
+      "words_before": 35,
+      "complexity": "simple"
     }
   ],
   "patterns": [
@@ -283,5 +396,10 @@
     "feedback-does-the-reporting"
   ],
   "weaknesses": [],
-  "lesson": "Turn abstract chart numbers into objects people can hold (3D-printed mannequins) and film real colleagues using them, then hand readers the same comparison for their own body."
+  "lesson": "Turn abstract chart numbers into objects people can hold (3D-printed mannequins) and film real colleagues using them, then hand readers the same comparison for their own body.",
+  "length": {
+    "words": 2301,
+    "page_screens": 46.9,
+    "visual_count": 9
+  }
 }

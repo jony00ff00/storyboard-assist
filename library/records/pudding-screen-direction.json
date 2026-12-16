@@ -51,7 +51,8 @@
       "summary": "Title over looping film clips",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 134
     },
     {
       "n": 2,
@@ -64,7 +65,8 @@
       "visual_ids": [
         "v2"
       ],
-      "key_sentence": "The curious data here is less what Rose says (“I’m flying”) and more what the screen direction prescribes"
+      "key_sentence": "The curious data here is less what Rose says (“I’m flying”) and more what the screen direction prescribes",
+      "word_count": 51
     },
     {
       "n": 3,
@@ -76,7 +78,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "There is a high likelihood that women will snuggle, giggle, squeal, and sob, relative to men."
+      "key_sentence": "There is a high likelihood that women will snuggle, giggle, squeal, and sob, relative to men.",
+      "word_count": 126
     },
     {
       "n": 4,
@@ -89,7 +92,8 @@
       "visual_ids": [
         "v4"
       ],
-      "device": "tooltip"
+      "device": "tooltip",
+      "word_count": 78
     },
     {
       "n": 5,
@@ -133,7 +137,19 @@
       "anchor_timing": "before",
       "build_size": "photo",
       "clip": "project-files/reference-media/pudding-screen-direction/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 939,
+        "screens": 1.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v2",
@@ -145,7 +161,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/pudding-screen-direction/v2.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 1050,
+        "word_offset": 134,
+        "pct": 15.8
+      },
+      "size": {
+        "height_px": 162,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 33,
+      "complexity": "moderate"
     },
     {
       "id": "v3",
@@ -158,7 +186,19 @@
       "build_size": "simple-chart",
       "anchor_sentence": "Likelihood that certain words appear after “she” vs. “he” in screen direction.",
       "clip": "project-files/reference-media/pudding-screen-direction/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 10 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 1300,
+        "word_offset": 185,
+        "pct": 21.9
+      },
+      "size": {
+        "height_px": 1300,
+        "screens": 1.6,
+        "steps": 5
+      },
+      "words_before": 23,
+      "complexity": "moderate"
     },
     {
       "id": "v4",
@@ -170,7 +210,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/pudding-screen-direction/v4.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The mouse sweep highlights words; the example script lines did not open in the capture."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The mouse sweep highlights words; the example script lines did not open in the capture.",
+      "position": {
+        "y_px": 2700,
+        "word_offset": 311,
+        "pct": 36.8
+      },
+      "size": {
+        "height_px": 713,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v5",
@@ -182,7 +234,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/pudding-screen-direction/v5.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
+      "position": {
+        "y_px": 3830,
+        "word_offset": 389,
+        "pct": 46.0
+      },
+      "size": {
+        "height_px": 665,
+        "screens": 0.8,
+        "steps": 4
+      },
+      "words_before": 78,
+      "complexity": "involved"
     }
   ],
   "patterns": [
@@ -196,5 +260,10 @@
       "note": "The 15% female-writer share and the parity scenario are only in text"
     }
   ],
-  "lesson": "Teach the unit of analysis with one famous scene before any chart, show the extremes in a simple chart, then hand the full data to the reader as an explorable wall with real examples on demand."
+  "lesson": "Teach the unit of analysis with one famous scene before any chart, show the extremes in a simple chart, then hand the full data to the reader as an explorable wall with real examples on demand.",
+  "length": {
+    "words": 846,
+    "page_screens": 7.8,
+    "visual_count": 5
+  }
 }

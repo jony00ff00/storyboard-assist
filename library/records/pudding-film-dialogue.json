@@ -129,7 +129,8 @@
       "summary": "Explorer of every film: filter by gender split, genre and decade, open a film to see its characters' word counts",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 104
     }
   ],
   "visuals": [
@@ -143,7 +144,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/pudding-film-dialogue/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 900,
+        "word_offset": 18,
+        "pct": 1.9
+      },
+      "size": {
+        "height_px": 2800,
+        "screens": 3.5,
+        "steps": 27
+      },
+      "words_before": 18,
+      "complexity": "involved"
     },
     {
       "id": "v2",
@@ -155,7 +168,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/pudding-film-dialogue/v2.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The chart opens in its compact state with one film selected; the mouse sweep picks other films and shows their top characters and lines by minute."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. The chart opens in its compact state with one film selected; the mouse sweep picks other films and shows their top characters and lines by minute.",
+      "position": {
+        "y_px": 2400,
+        "word_offset": 251,
+        "pct": 26.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved"
     },
     {
       "id": "v3",
@@ -167,7 +192,19 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/pudding-film-dialogue/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 3480,
+        "word_offset": 590,
+        "pct": 61.0
+      },
+      "size": {
+        "height_px": 201,
+        "screens": 0.3,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v4",
@@ -179,7 +216,19 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/pudding-film-dialogue/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 3900,
+        "word_offset": 614,
+        "pct": 63.5
+      },
+      "size": {
+        "height_px": 201,
+        "screens": 0.3,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v5",
@@ -191,7 +240,19 @@
       "anchor_timing": "after",
       "build_size": "interactive",
       "clip": "project-files/reference-media/pudding-film-dialogue/v5.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Only the 1990s decade filter registered in the capture; the genre clicks did not."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Only the 1990s decade filter registered in the capture; the genre clicks did not.",
+      "position": {
+        "y_px": 4800,
+        "word_offset": 863,
+        "pct": 89.2
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 4
+      },
+      "words_before": 191,
+      "complexity": "involved"
     }
   ],
   "patterns": [
@@ -206,5 +267,10 @@
       "note": "The lead-role shares (22%, 34%, 18% against 82% for men) are only in text"
     }
   ],
-  "lesson": "Start with a small familiar set (Disney) in a chart the reader can read at a glance, then keep the same pinned frame and widen the dataset so the pattern holds at every scale, and end by handing over the full data."
+  "lesson": "Start with a small familiar set (Disney) in a chart the reader can read at a glance, then keep the same pinned frame and widen the dataset so the pattern holds at every scale, and end by handing over the full data.",
+  "length": {
+    "words": 967,
+    "page_screens": 7.4,
+    "visual_count": 5
+  }
 }

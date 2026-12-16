@@ -49,7 +49,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "These constellations shine above us in Singapore's night sky."
+      "key_sentence": "These constellations shine above us in Singapore's night sky.",
+      "word_count": 668
     },
     {
       "n": 2,
@@ -74,7 +75,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "This is what the Earth looked like at night in 2012."
+      "key_sentence": "This is what the Earth looked like at night in 2012.",
+      "word_count": 83
     },
     {
       "n": 4,
@@ -89,7 +91,8 @@
         "v5",
         "v6"
       ],
-      "key_sentence": "Why is Singapore so bright? Let's take a closer look."
+      "key_sentence": "Why is Singapore so bright? Let's take a closer look.",
+      "word_count": 80
     },
     {
       "n": 5,
@@ -102,7 +105,8 @@
       "visual_ids": [
         "v7"
       ],
-      "key_sentence": "From our observation, Singapore's nights are flooded with light."
+      "key_sentence": "From our observation, Singapore's nights are flooded with light.",
+      "word_count": 606
     },
     {
       "n": 6,
@@ -125,7 +129,8 @@
       "summary": "Closes on the same star dome",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 1036
     }
   ],
   "visuals": [
@@ -139,7 +144,19 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-light-pollution/v1.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 3300,
+        "screens": 4.1,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "involved"
     },
     {
       "id": "v2",
@@ -151,7 +168,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-light-pollution/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 20450,
+        "word_offset": 668,
+        "pct": 64.5
+      },
+      "size": {
+        "height_px": 438,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 185,
+      "complexity": "simple"
     },
     {
       "id": "v3",
@@ -164,7 +193,19 @@
       "build_size": "interactive",
       "data_source": "VIIRS",
       "clip": "project-files/reference-media/straitstimes-light-pollution/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 3900,
+        "word_offset": 110,
+        "pct": 10.6
+      },
+      "size": {
+        "height_px": 6200,
+        "screens": 7.8,
+        "steps": 7
+      },
+      "words_before": 69,
+      "complexity": "involved"
     },
     {
       "id": "v4",
@@ -176,7 +217,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-light-pollution/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 9800,
+        "word_offset": 193,
+        "pct": 18.6
+      },
+      "size": {
+        "height_px": 190,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v5",
@@ -189,7 +242,19 @@
       "build_size": "custom-graphic",
       "data_source": "NUS Urban Analytics Lab",
       "screenshot": "project-files/reference-media/straitstimes-light-pollution/v5.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 11300,
+        "word_offset": 224,
+        "pct": 21.6
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 14,
+      "complexity": "simple"
     },
     {
       "id": "v6",
@@ -201,7 +266,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-light-pollution/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 18000,
+        "word_offset": 483,
+        "pct": 46.6
+      },
+      "size": {
+        "height_px": 309,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 193,
+      "complexity": "simple"
     },
     {
       "id": "v7",
@@ -213,7 +290,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-light-pollution/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 14300,
+        "word_offset": 273,
+        "pct": 26.4
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 34,
+      "complexity": "simple"
     },
     {
       "id": "v8",
@@ -225,7 +314,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-light-pollution/v8.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 22800,
+        "word_offset": 879,
+        "pct": 84.8
+      },
+      "size": {
+        "height_px": 6500,
+        "screens": 8.1,
+        "steps": 10
+      },
+      "words_before": 196,
+      "complexity": "involved"
     }
   ],
   "patterns": [
@@ -234,5 +335,10 @@
     "one-part-per-paragraph"
   ],
   "weaknesses": [],
-  "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof."
+  "lesson": "For an invisible or slow problem, show what is lost first and return to it at the end. Zoom from global to local in steps, each with its own data source; reporters' own measurements make strong proof.",
+  "length": {
+    "words": 1036,
+    "page_screens": 36.9,
+    "visual_count": 8
+  }
 }

@@ -48,7 +48,8 @@
       "summary": "About 45 dated entries from 1953 onward",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 604
     },
     {
       "n": 3,
@@ -59,7 +60,8 @@
       "summary": "Operation Midnight Hammer explained",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 31
     },
     {
       "n": 4,
@@ -70,7 +72,8 @@
       "summary": "Latest event",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 71
     }
   ],
   "visuals": [
@@ -84,7 +87,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/cfr-us-iran-relations/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 1380,
+        "word_offset": 27,
+        "pct": 3.7
+      },
+      "size": {
+        "height_px": 731,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 27,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -96,7 +111,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/cfr-us-iran-relations/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 36300,
+        "word_offset": 631,
+        "pct": 86.1
+      },
+      "size": {
+        "height_px": 436,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 604,
+      "complexity": "simple"
     },
     {
       "id": "v3",
@@ -108,7 +135,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/cfr-us-iran-relations/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 38420,
+        "word_offset": 662,
+        "pct": 90.3
+      },
+      "size": {
+        "height_px": 435,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 31,
+      "complexity": "simple"
     }
   ],
   "patterns": [
@@ -121,5 +160,10 @@
       "beat": 2
     }
   ],
-  "lesson": "For chronology, a consistent card per event works; add a summary of the whole arc to orient the reader."
+  "lesson": "For chronology, a consistent card per event works; add a summary of the whole arc to orient the reader.",
+  "length": {
+    "words": 733,
+    "page_screens": 50.9,
+    "visual_count": 3
+  }
 }

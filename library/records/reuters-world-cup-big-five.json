@@ -53,7 +53,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "But a Reuters analysis shows that squads are drawn from a narrow set of employers — the same European leagues that dominate the club game."
+      "key_sentence": "But a Reuters analysis shows that squads are drawn from a narrow set of employers — the same European leagues that dominate the club game.",
+      "word_count": 853
     },
     {
       "n": 2,
@@ -66,7 +67,8 @@
       "visual_ids": [
         "v2"
       ],
-      "key_sentence": "the players became more European-based as the tournament progressed."
+      "key_sentence": "the players became more European-based as the tournament progressed.",
+      "word_count": 128
     },
     {
       "n": 3,
@@ -78,7 +80,8 @@
       "visual_ids": [
         "v3",
         "v4"
-      ]
+      ],
+      "word_count": 229
     },
     {
       "n": 4,
@@ -114,7 +117,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 5780,
+        "word_offset": 697,
+        "pct": 5.5
+      },
+      "size": {
+        "height_px": 542,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 697,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -126,7 +141,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v2.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 6620,
+        "word_offset": 853,
+        "pct": 6.7
+      },
+      "size": {
+        "height_px": 647,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 156,
+      "complexity": "simple"
     },
     {
       "id": "v3",
@@ -138,7 +165,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 7800,
+        "word_offset": 981,
+        "pct": 7.7
+      },
+      "size": {
+        "height_px": 761,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 128,
+      "complexity": "simple"
     },
     {
       "id": "v4",
@@ -150,7 +189,19 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "screenshot": "project-files/reference-media/reuters-world-cup-big-five/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 8650,
+        "word_offset": 1094,
+        "pct": 8.6
+      },
+      "size": {
+        "height_px": 158,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 113,
+      "complexity": "simple"
     },
     {
       "id": "v5",
@@ -162,7 +213,19 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/reuters-world-cup-big-five/v5.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Mouse sweep across the matrix to show its hover labels."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Mouse sweep across the matrix to show its hover labels.",
+      "position": {
+        "y_px": 9180,
+        "word_offset": 1210,
+        "pct": 9.6
+      },
+      "size": {
+        "height_px": 704,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 116,
+      "complexity": "moderate"
     }
   ],
   "patterns": [
@@ -176,5 +239,10 @@
       "note": "Players by host country of their league (England 206, Germany 109, France and Spain 86, Italy 71) are only in text"
     }
   ],
-  "lesson": "Answer one question with a chart per paragraph, and let the tournament's own shape (the knockout bracket) carry the trend so the reader sees the share climb round by round."
+  "lesson": "Answer one question with a chart per paragraph, and let the tournament's own shape (the knockout bracket) carry the trend so the reader sees the share climb round by round.",
+  "length": {
+    "words": 12665,
+    "page_screens": 104.4,
+    "visual_count": 5
+  }
 }

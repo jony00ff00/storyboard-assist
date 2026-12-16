@@ -47,7 +47,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "Which of these items do you remember?"
+      "key_sentence": "Which of these items do you remember?",
+      "word_count": 104
     },
     {
       "n": 2,
@@ -61,7 +62,8 @@
         "v2",
         "v3"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 172
     },
     {
       "n": 3,
@@ -73,7 +75,8 @@
       "visual_ids": [
         "v4"
       ],
-      "key_sentence": "More than grocery stores, they were community hubs"
+      "key_sentence": "More than grocery stores, they were community hubs",
+      "word_count": 198
     },
     {
       "n": 4,
@@ -86,7 +89,8 @@
       "visual_ids": [
         "v5"
       ],
-      "key_sentence": "Why are traditional provision shops disappearing?"
+      "key_sentence": "Why are traditional provision shops disappearing?",
+      "word_count": 495
     },
     {
       "n": 5,
@@ -108,7 +112,8 @@
       "summary": "Three owner profiles: Shunfu, Pulau Ubin and a shop that closed",
       "visual_ids": [
         "v7"
-      ]
+      ],
+      "word_count": 192
     },
     {
       "n": 7,
@@ -119,7 +124,8 @@
       "summary": "Archive photos from 1980 and 1984",
       "visual_ids": [
         "v8"
-      ]
+      ],
+      "word_count": 631
     }
   ],
   "visuals": [
@@ -133,7 +139,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -146,7 +164,19 @@
       "build_size": "interactive",
       "static_fallback": false,
       "clip": "project-files/reference-media/straitstimes-mamak-shops/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 4700,
+        "word_offset": 104,
+        "pct": 6.6
+      },
+      "size": {
+        "height_px": 10300,
+        "screens": 12.9,
+        "steps": 12
+      },
+      "words_before": 65,
+      "complexity": "involved"
     },
     {
       "id": "v3",
@@ -158,7 +188,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v3.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 6500,
+        "word_offset": 134,
+        "pct": 8.5
+      },
+      "size": {
+        "height_px": 149,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v4",
@@ -170,7 +212,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v4.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 14400,
+        "word_offset": 276,
+        "pct": 17.5
+      },
+      "size": {
+        "height_px": 903,
+        "screens": 1.1,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v5",
@@ -183,7 +237,19 @@
       "build_size": "custom-graphic",
       "data_source": "Geocoded ACRA records",
       "clip": "project-files/reference-media/straitstimes-mamak-shops/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 17100,
+        "word_offset": 474,
+        "pct": 30.1
+      },
+      "size": {
+        "height_px": 4900,
+        "screens": 6.1,
+        "steps": 11
+      },
+      "words_before": 180,
+      "complexity": "involved"
     },
     {
       "id": "v6",
@@ -195,7 +261,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v6.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 26700,
+        "word_offset": 969,
+        "pct": 61.5
+      },
+      "size": {
+        "height_px": 1031,
+        "screens": 1.3,
+        "steps": 1
+      },
+      "words_before": 25,
+      "complexity": "moderate"
     },
     {
       "id": "v7",
@@ -207,7 +285,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v7.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 23850,
+        "word_offset": 752,
+        "pct": 47.7
+      },
+      "size": {
+        "height_px": 464,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 104,
+      "complexity": "simple"
     },
     {
       "id": "v8",
@@ -219,7 +309,19 @@
       "anchor_timing": "at",
       "build_size": "photo",
       "screenshot": "project-files/reference-media/straitstimes-mamak-shops/v8.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view.",
+      "position": {
+        "y_px": 25900,
+        "word_offset": 944,
+        "pct": 59.9
+      },
+      "size": {
+        "height_px": 480,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 178,
+      "complexity": "simple"
     }
   ],
   "patterns": [
@@ -227,5 +329,10 @@
     "then-and-now"
   ],
   "weaknesses": [],
-  "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure."
+  "lesson": "For a disappearing-place story, open on the reader's memory, walk through the place one object per beat, and use one before-and-after map for the decline figure.",
+  "length": {
+    "words": 1575,
+    "page_screens": 43.0,
+    "visual_count": 8
+  }
 }

@@ -55,7 +55,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "The current U.S. posture signals deterrence and readiness for offensive military operations, while reflecting a strong preference to avoid a protracted conflict."
+      "key_sentence": "The current U.S. posture signals deterrence and readiness for offensive military operations, while reflecting a strong preference to avoid a protracted conflict.",
+      "word_count": 43
     },
     {
       "n": 2,
@@ -90,7 +91,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/inss-us-forces-middle-east/v1.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "media_note": "Real-time screen recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 1000,
+        "screens": 1.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v2",
@@ -102,7 +115,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/inss-us-forces-middle-east/v2.mp4",
-      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
+      "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound.",
+      "position": {
+        "y_px": 250,
+        "word_offset": 43,
+        "pct": 27.2
+      },
+      "size": {
+        "height_px": 1000,
+        "screens": 1.2,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     }
   ],
   "patterns": [
@@ -119,5 +144,10 @@
       "note": "The ArcGIS embed keeps its own header, search bar and toolbar inside the article"
     }
   ],
-  "lesson": "A living deployment map works as a reference when the icons carry identity (named carriers, ship silhouettes), but it needs a short running summary beside it so readers know what changed since the last update."
+  "lesson": "A living deployment map works as a reference when the icons carry identity (named carriers, ship silhouettes), but it needs a short running summary beside it so readers know what changed since the last update.",
+  "length": {
+    "words": 158,
+    "page_screens": 4.1,
+    "visual_count": 2
+  }
 }

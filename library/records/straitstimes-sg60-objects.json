@@ -52,7 +52,8 @@
       "summary": "Cut-out objects (a Big Mac box, a playground dragon, Shanti Pereira's spikes) float around the title",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 34
     },
     {
       "n": 2,
@@ -65,7 +66,8 @@
         "v2"
       ],
       "device": "scroll-step",
-      "key_sentence": "From the dragon playground to a Big Mac styrofoam box, tap on each object to discover its little-known story."
+      "key_sentence": "From the dragon playground to a Big Mac styrofoam box, tap on each object to discover its little-known story.",
+      "word_count": 51
     },
     {
       "n": 3,
@@ -78,7 +80,8 @@
       "visual_ids": [
         "v3"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 0
     },
     {
       "n": 4,
@@ -91,7 +94,8 @@
       "visual_ids": [
         "v4"
       ],
-      "device": "click-to-reveal"
+      "device": "click-to-reveal",
+      "word_count": 0
     },
     {
       "n": 5,
@@ -103,7 +107,8 @@
       "visual_ids": [
         "v5"
       ],
-      "key_sentence": "Look around you, storyteller. You live among history’s objects."
+      "key_sentence": "Look around you, storyteller. You live among history’s objects.",
+      "word_count": 52
     }
   ],
   "visuals": [
@@ -117,7 +122,19 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "screenshot": "project-files/reference-media/straitstimes-sg60-objects/v1.jpg",
-      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead."
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from the survey pass: after the capture pass loads the page, a jump back to the top lands in the 1965 section instead.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple"
     },
     {
       "id": "v2",
@@ -129,7 +146,19 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-sg60-objects/v2.mp4",
-      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 1200,
+        "word_offset": 34,
+        "pct": 24.8
+      },
+      "size": {
+        "height_px": 4200,
+        "screens": 5.2,
+        "steps": 3
+      },
+      "words_before": 34,
+      "complexity": "involved"
     },
     {
       "id": "v3",
@@ -141,7 +170,19 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-sg60-objects/v3.mp4",
-      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 25 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 5000,
+        "word_offset": 85,
+        "pct": 62.0
+      },
+      "size": {
+        "height_px": 5800,
+        "screens": 7.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "involved"
     },
     {
       "id": "v4",
@@ -153,7 +194,19 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "clip": "project-files/reference-media/straitstimes-sg60-objects/v4.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound. Taps the piano to open its object page; the like and collage features were not used."
+      "media_note": "Real-time screen recording at 1280x800. No sound. Taps the piano to open its object page; the like and collage features were not used.",
+      "position": {
+        "y_px": 5600,
+        "word_offset": 85,
+        "pct": 62.0
+      },
+      "size": {
+        "height_px": 400,
+        "screens": 0.5,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate"
     },
     {
       "id": "v5",
@@ -165,7 +218,20 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "clip": "project-files/reference-media/straitstimes-sg60-objects/v5.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time.",
+      "position": {
+        "y_px": 61800,
+        "word_offset": 85,
+        "pct": 62.0
+      },
+      "size": {
+        "height_px": 2900,
+        "screens": 3.6,
+        "steps": 7
+      },
+      "words_before": 0,
+      "complexity": "involved",
+      "summary": true
     }
   ],
   "patterns": [
@@ -180,5 +246,10 @@
       "note": "There is no view of all 60 objects at once until the reader opens the list menu"
     }
   ],
-  "lesson": "For an anniversary list, give every year the same small kit (year, object cut-out, one line) so the scroll feels like a reel, and hide the long stories behind a tap so the timeline stays fast."
+  "lesson": "For an anniversary list, give every year the same small kit (year, object cut-out, one line) so the scroll feels like a reel, and hide the long stories behind a tap so the timeline stays fast.",
+  "length": {
+    "words": 137,
+    "page_screens": 80.8,
+    "visual_count": 5
+  }
 }
