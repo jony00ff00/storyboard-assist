@@ -1,0 +1,17 @@
+{
+ "url": "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
+ "visuals": [
+  {"id": "v1", "mode": "still", "y": 0},
+  {"id": "v2", "mode": "still", "y": 1540},
+  {"id": "v3", "mode": "scroll", "y0": 3300, "y1": 10000, "step": 40, "wait": 120},
+  {"id": "v4", "mode": "live", "y": 10300, "secs": 6},
+  {"id": "v5", "mode": "still", "y": 11750},
+  {"id": "v6", "mode": "still", "y": 14150},
+  {"id": "v7", "mode": "live", "y": 15000, "secs": 6},
+  {"id": "v8", "mode": "still", "y": 16800},
+  {"id": "v9", "mode": "still", "y": 17830},
+  {"id": "v10", "mode": "still", "y": 19570},
+  {"id": "v11", "mode": "still", "y": 20450},
+  {"id": "v12", "mode": "still", "y": 22020}
+ ]
+}

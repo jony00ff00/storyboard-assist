@@ -54,7 +54,8 @@
       "summary": "Looping drone video of flattened blocks behind the headline",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 99
     },
     {
       "n": 2,
@@ -68,7 +69,8 @@
         "v2"
       ],
       "key_sentence": "As of 17 January, analysis of satellite data by Corey Scher of the City University of New York and Jamon Van Den Hoek of Oregon State University reveals that between 50% and 62% of all buildings in Gaza have likely been damaged or destroyed.",
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 87
     },
     {
       "n": 3,
@@ -84,7 +86,8 @@
         "v5"
       ],
       "key_sentence": "By zooming into Beit Hanoun further, the scale of the damage becomes clear.",
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 167
     },
     {
       "n": 4,
@@ -99,7 +102,8 @@
         "v7",
         "v8"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 171
     },
     {
       "n": 5,
@@ -114,7 +118,8 @@
         "v10"
       ],
       "key_sentence": "Panning through the satellite imagery below, taken on 5 January 2024, reveals how swathes of northern Khan Younis have been destroyed.",
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 64
     },
     {
       "n": 6,
@@ -127,7 +132,8 @@
       "visual_ids": [
         "v11"
       ],
-      "key_sentence": "The Guardian has documented the destruction of hundreds of examples of civilian infrastructure vital to the lives of future returnees in the three areas of Gaza it analysed."
+      "key_sentence": "The Guardian has documented the destruction of hundreds of examples of civilian infrastructure vital to the lives of future returnees in the three areas of Gaza it analysed.",
+      "word_count": 70
     },
     {
       "n": 7,
@@ -160,6 +166,18 @@
       "shows": "Full-width looping drone footage of destroyed tower blocks in al-Zahra",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v1.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -174,6 +192,19 @@
       "anchor_timing": "at",
       "data_source": "Scher and Van Den Hoek damage analysis; Planet Labs imagery",
       "build_size": "interactive",
+      "position": {
+        "y_px": 2187,
+        "word_offset": 99,
+        "pct": 12.7
+      },
+      "size": {
+        "height_px": 3473,
+        "screens": 4.3,
+        "steps": 6
+      },
+      "words_before": 99,
+      "complexity": "involved",
+      "summary": true,
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v2.mp4",
       "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -186,6 +217,18 @@
       "shows": "Wire photo of the destroyed Burj al-Nada and Burj al-Awda buildings in Beit Hanoun",
       "anchor_timing": "after",
       "build_size": "photo",
+      "position": {
+        "y_px": 5300,
+        "word_offset": 186,
+        "pct": 23.9
+      },
+      "size": {
+        "height_px": 432,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v3.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -199,6 +242,18 @@
       "anchor_timing": "at",
       "annotation_style": "Thin yellow outlines with short white labels; a 'Hover over highlighted areas to see before' pill at the top",
       "build_size": "interactive",
+      "position": {
+        "y_px": 7650,
+        "word_offset": 233,
+        "pct": 29.9
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 47,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v4.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -211,6 +266,18 @@
       "shows": "Ground video verified against the satellite view (a strike on a building, a drive past flattened blocks), played inside the map frame with a caption box",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 9300,
+        "word_offset": 248,
+        "pct": 31.8
+      },
+      "size": {
+        "height_px": 1034,
+        "screens": 1.3,
+        "steps": 1
+      },
+      "words_before": 15,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v5.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -223,6 +290,18 @@
       "shows": "Screengrab of the al-Zahra tower blocks collapsing",
       "anchor_timing": "after",
       "build_size": "photo",
+      "position": {
+        "y_px": 18050,
+        "word_offset": 353,
+        "pct": 45.3
+      },
+      "size": {
+        "height_px": 413,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 105,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -235,6 +314,18 @@
       "shows": "Damage overlay over central Gaza, then outlined sites in al-Zahra and al-Mughraqa (universities, hospital, treatment plant, 25 apartment blocks)",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 19000,
+        "word_offset": 413,
+        "pct": 53.0
+      },
+      "size": {
+        "height_px": 5500,
+        "screens": 6.9,
+        "steps": 2
+      },
+      "words_before": 60,
+      "complexity": "involved",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v7.mp4",
       "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -247,6 +338,18 @@
       "shows": "Videos of fire at the Turkish-Palestinian Friendship hospital and the apartment blocks being demolished, inside the map frame",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 23800,
+        "word_offset": 443,
+        "pct": 56.9
+      },
+      "size": {
+        "height_px": 891,
+        "screens": 1.1,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v8.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -259,6 +362,18 @@
       "shows": "Palestinians cooking among destroyed houses in Khan Younis",
       "anchor_timing": "after",
       "build_size": "photo",
+      "position": {
+        "y_px": 30050,
+        "word_offset": 524,
+        "pct": 67.3
+      },
+      "size": {
+        "height_px": 413,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 81,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v9.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -271,6 +386,18 @@
       "shows": "Panning satellite image of northern Khan Younis with dozens of outlined mosques, schools and homes, broken by ground videos",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 31400,
+        "word_offset": 556,
+        "pct": 71.4
+      },
+      "size": {
+        "height_px": 8100,
+        "screens": 10.1,
+        "steps": 2
+      },
+      "words_before": 32,
+      "complexity": "involved",
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v10.mp4",
       "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -283,6 +410,19 @@
       "shows": "Pull-back to the whole strip in red, closing the scrolly on the documented-infrastructure summary",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 39600,
+        "word_offset": 588,
+        "pct": 75.5
+      },
+      "size": {
+        "height_px": 2900,
+        "screens": 3.6,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved",
+      "summary": true,
       "clip": "project-files/reference-media/guardian-gaza-neighbourhoods/v11.mp4",
       "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -295,6 +435,18 @@
       "shows": "Tent camp of displaced Palestinians",
       "anchor_timing": "after",
       "build_size": "photo",
+      "position": {
+        "y_px": 42600,
+        "word_offset": 658,
+        "pct": 84.5
+      },
+      "size": {
+        "height_px": 416,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 12,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/guardian-gaza-neighbourhoods/v12.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -312,5 +464,10 @@
       "note": "Before/after only works on hover, so on touch screens and in a static capture the reader sees only the after image"
     }
   ],
-  "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic."
+  "lesson": "For damage at scale, start strip-wide with one overlay, then repeat an identical kit per neighbourhood (text, photo, outlined satellite close-up with before on hover, verified ground video). The repetition lets the reader compare places without relearning the graphic.",
+  "length": {
+    "words": 779,
+    "page_screens": 58.1,
+    "visual_count": 12
+  }
 }

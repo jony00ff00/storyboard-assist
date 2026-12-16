@@ -56,9 +56,12 @@ async function settle(page, ms) {
   const t0 = Date.now();
   await page.goto(plan.url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => console.log('GOTO', e.message));
   await prepare(page);
-  // one pass down the page so lazy content loads
-  const H = await page.evaluate(() => window.__H());
-  for (let y = 0; y < H; y += 700) { await page.evaluate(v => window.__setY(v), y); await page.waitForTimeout(250); }
+  // one pass down the page so lazy content loads (plan.noPrepass skips it, for pages whose
+  // scroll story changes state when the reader reaches the end, e.g. ABC's tax-cuts piece)
+  if (!plan.noPrepass) {
+    const H = await page.evaluate(() => window.__H());
+    for (let y = 0; y < H; y += 700) { await page.evaluate(v => window.__setY(v), y); await page.waitForTimeout(250); }
+  }
   await hideOverlays(page, plan.hideText);
   const cuts = [];
   const results = [];

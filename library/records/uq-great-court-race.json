@@ -42,7 +42,8 @@
       "summary": "A champion introduces the race",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 180
     },
     {
       "n": 2,
@@ -53,7 +54,8 @@
       "summary": "The race's history",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 343
     },
     {
       "n": 3,
@@ -64,7 +66,8 @@
       "summary": "Interview with the race caller",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 61
     },
     {
       "n": 4,
@@ -86,7 +89,8 @@
       "summary": "Film of the race",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 311
     }
   ],
   "visuals": [
@@ -99,6 +103,18 @@
       "shows": "Champion photo",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 250,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 533,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/uq-great-court-race/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -111,6 +127,18 @@
       "shows": "1988 archive trophy photo",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 1850,
+        "word_offset": 180,
+        "pct": 26.2
+      },
+      "size": {
+        "height_px": 598,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 170,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/uq-great-court-race/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -123,6 +151,18 @@
       "shows": "Caller interview photo",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 4480,
+        "word_offset": 523,
+        "pct": 76.1
+      },
+      "size": {
+        "height_px": 572,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 126,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/uq-great-court-race/v3.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -135,6 +175,18 @@
       "shows": "2018 photo finish",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 5400,
+        "word_offset": 584,
+        "pct": 85.0
+      },
+      "size": {
+        "height_px": 598,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 45,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/uq-great-court-race/v4.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -147,6 +199,18 @@
       "shows": "Embedded film clip",
       "anchor_timing": "standalone",
       "build_size": "photo",
+      "position": {
+        "y_px": 3250,
+        "word_offset": 376,
+        "pct": 54.7
+      },
+      "size": {
+        "height_px": 450,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 165,
+      "complexity": "moderate",
       "screenshot": "project-files/reference-media/uq-great-court-race/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view. YouTube embed of a film scene; captured as a screenshot of the player, not played."
     }
@@ -160,5 +224,10 @@
       "note": "Record times have no chart and the route has no map"
     }
   ],
-  "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves."
+  "lesson": "Even a plain news article gains from then-and-now pairing, with each image beside the paragraph it proves.",
+  "length": {
+    "words": 687,
+    "page_screens": 9.8,
+    "visual_count": 5
+  }
 }

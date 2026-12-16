@@ -101,7 +101,8 @@
       "summary": "Gerald Tan gave up the bus for driving after off-peak waits of 25 to 40 minutes",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 185
     },
     {
       "n": 6,
@@ -115,7 +116,8 @@
         "v4"
       ],
       "device": "scroll-step",
-      "key_sentence": "This variation in frequencies can make buses feel late, even when they’re running exactly according to schedule."
+      "key_sentence": "This variation in frequencies can make buses feel late, even when they’re running exactly according to schedule.",
+      "word_count": 344
     },
     {
       "n": 7,
@@ -129,7 +131,8 @@
         "v5"
       ],
       "device": "scroll-step",
-      "key_sentence": "Being open to any number of buses and routes can shorten his wait to three minutes."
+      "key_sentence": "Being open to any number of buses and routes can shorten his wait to three minutes.",
+      "word_count": 244
     },
     {
       "n": 8,
@@ -141,7 +144,8 @@
       "summary": "Arrival apps guide decisions; when the system failed, Esther Tang waited 40 minutes for bus 3",
       "visual_ids": [
         "v6"
-      ]
+      ],
+      "word_count": 199
     },
     {
       "n": 9,
@@ -176,7 +180,8 @@
         "v8"
       ],
       "device": "scroll-step",
-      "key_sentence": "Buses are here to stay, trains are here to stay."
+      "key_sentence": "Buses are here to stay, trains are here to stay.",
+      "word_count": 457
     }
   ],
   "visuals": [
@@ -189,6 +194,18 @@
       "shows": "Illustrated bus at a stop, then one bus route's month of waits as a red circle that grows spikes for each delay, then a wall of circles for 300+ routes behind the headline",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 5800,
+        "screens": 7.2,
+        "steps": 8
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v1.mp4",
       "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -201,6 +218,18 @@
       "shows": "Dropdown to choose a bus service; its spiky circle with average frequency and the share of delays over 1, 3, 5 and 10 minutes",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 5980,
+        "word_offset": 287,
+        "pct": 10.7
+      },
+      "size": {
+        "height_px": 620,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 36,
+      "complexity": "moderate",
       "screenshot": "project-files/reference-media/straitstimes-bus-waits/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -213,6 +242,18 @@
       "shows": "Animated drawing of a bus pulling away down an empty road",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 8500,
+        "word_offset": 785,
+        "pct": 29.4
+      },
+      "size": {
+        "height_px": 350,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 478,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v3.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -225,6 +266,18 @@
       "shows": "Three lanes (peak, morning off-peak, evening off-peak) where small buses pass in real time and a counter shows how many have arrived since the reader got there",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 10000,
+        "word_offset": 970,
+        "pct": 36.3
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 4
+      },
+      "words_before": 185,
+      "complexity": "involved",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v4.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound. Real-time simulation: buses pass at the speed set for each period, so the clip holds on each slide for 6 seconds."
     },
@@ -237,6 +290,18 @@
       "shows": "Circles for buses 145, 143 and 5 that merge into one small 'combined shorter waiting time' circle",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 15900,
+        "word_offset": 1314,
+        "pct": 49.2
+      },
+      "size": {
+        "height_px": 4200,
+        "screens": 5.2,
+        "steps": 3
+      },
+      "words_before": 327,
+      "complexity": "involved",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v5.mp4",
       "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -249,6 +314,18 @@
       "shows": "Bus 3's circle, labelled with its 10-minute frequency and 3.7% chance of delays over five minutes",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 20800,
+        "word_offset": 1558,
+        "pct": 58.4
+      },
+      "size": {
+        "height_px": 350,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 183,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/straitstimes-bus-waits/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -261,6 +338,18 @@
       "shows": "Animated figures walking, carrying bags and waiting in a crowd, each with how much longer the time feels",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 22250,
+        "word_offset": 1757,
+        "pct": 65.8
+      },
+      "size": {
+        "height_px": 204,
+        "screens": 0.3,
+        "steps": 1
+      },
+      "words_before": 158,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v7.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -273,6 +362,18 @@
       "shows": "Singapore's MRT lines and bus network; one long route is highlighted, then the new and extended routes in new towns",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 25400,
+        "word_offset": 2213,
+        "pct": 82.9
+      },
+      "size": {
+        "height_px": 5300,
+        "screens": 6.6,
+        "steps": 9
+      },
+      "words_before": 440,
+      "complexity": "involved",
       "clip": "project-files/reference-media/straitstimes-bus-waits/v8.mp4",
       "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
@@ -290,5 +391,10 @@
       "note": "The satisfaction gap (87% for MRT) and train against bus frequencies are only in text"
     }
   ],
-  "lesson": "Invent one glyph for the reader's feeling (a circle sized by the wait, spiked by delays), teach it before the headline, then reuse it for the lookup, each commuter's case and the combined-routes answer."
+  "lesson": "Invent one glyph for the reader's feeling (a circle sized by the wait, spiked by delays), teach it before the headline, then reuse it for the lookup, each commuter's case and the combined-routes answer.",
+  "length": {
+    "words": 2670,
+    "page_screens": 40.0,
+    "visual_count": 8
+  }
 }

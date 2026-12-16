@@ -56,7 +56,8 @@
       "summary": "Intro panel over the map: two news photos of destroyed buildings and what the map plots (incidents with visible civilian harm since Feb 24, 2022)",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 0
     },
     {
       "n": 2,
@@ -92,6 +93,18 @@
       "shows": "Dark intro panel with two photos of bombed buildings and the project description, over the dimmed incident map",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 0,
+        "word_offset": 362,
+        "pct": 29.4
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/bellingcat-ukraine-timemap/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -104,6 +117,18 @@
       "shows": "Map of Ukraine with purple incident dots sized by count, an event counter and date range, a timeline strip with zoom buttons, and a filter panel for area type and weapon system",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 0,
+        "word_offset": 362,
+        "pct": 29.4
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 5
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/bellingcat-ukraine-timemap/v2.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound. Closes the intro, zooms the timeline to one year, opens and closes the filter panel, then sweeps the mouse over the map; no single incident was opened."
     }
@@ -118,5 +143,10 @@
       "note": "No summary of totals by area type, weapon or region; the reader must build every comparison with filters"
     }
   ],
-  "lesson": "For a living evidence database, lead with a short framing panel, then give place and time equal weight (map plus timeline) and keep the verification method one click away."
+  "lesson": "For a living evidence database, lead with a short framing panel, then give place and time equal weight (map plus timeline) and keep the verification method one click away.",
+  "length": {
+    "words": 1232,
+    "page_screens": 4.4,
+    "visual_count": 2
+  }
 }

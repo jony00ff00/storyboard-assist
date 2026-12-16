@@ -56,7 +56,8 @@
         "v1",
         "v2"
       ],
-      "key_sentence": "I look like Valeria Pavlenko, but in reality, I am an artificially generated video from a photo."
+      "key_sentence": "I look like Valeria Pavlenko, but in reality, I am an artificially generated video from a photo.",
+      "word_count": 500
     },
     {
       "n": 2,
@@ -69,7 +70,8 @@
         "v3"
       ],
       "key_sentence": "We identified 328 TikTok videos that featured audio manipulation and another 267 videos where artificial intelligence was used to create or modify both the image and the voice.",
-      "device": "click-to-reveal"
+      "device": "click-to-reveal",
+      "word_count": 416
     },
     {
       "n": 3,
@@ -81,7 +83,8 @@
       "summary": "Why journalists, why women: trust, reach, perceived empathy; which presenters are used most",
       "visual_ids": [
         "v4"
-      ]
+      ],
+      "word_count": 123
     },
     {
       "n": 4,
@@ -93,7 +96,8 @@
       "visual_ids": [
         "v5"
       ],
-      "device": "click-to-reveal"
+      "device": "click-to-reveal",
+      "word_count": 78
     },
     {
       "n": 5,
@@ -107,7 +111,8 @@
         "v6",
         "v7"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 569
     },
     {
       "n": 6,
@@ -122,7 +127,8 @@
         "v9",
         "v10",
         "v11"
-      ]
+      ],
+      "word_count": 1460
     },
     {
       "n": 7,
@@ -159,6 +165,18 @@
       "shows": "Glitched collage of AI-generated copies of Ukrainian women presenters, with an unmute control",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 533,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v1.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -172,6 +190,18 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "anchor_sentence": "Here you see a fake host of the YouTube channel Texty.org.ua, Valeriia Pavlenko.",
+      "position": {
+        "y_px": 1350,
+        "word_offset": 40,
+        "pct": 0.9
+      },
+      "size": {
+        "height_px": 580,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 40,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v2.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -185,6 +215,19 @@
       "anchor_timing": "after",
       "build_size": "interactive",
       "data_source": "Texty TikTok dataset, Aug to Sept 2025",
+      "position": {
+        "y_px": 3650,
+        "word_offset": 500,
+        "pct": 11.1
+      },
+      "size": {
+        "height_px": 216,
+        "screens": 0.3,
+        "steps": 4
+      },
+      "words_before": 394,
+      "complexity": "involved",
+      "summary": true,
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v3.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -198,6 +241,18 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "anchor_sentence": "Among the female journalists whose images are used most actively are Solomiia Vitvitska from 1+1",
+      "position": {
+        "y_px": 5600,
+        "word_offset": 916,
+        "pct": 20.4
+      },
+      "size": {
+        "height_px": 467,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 388,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v4.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -210,6 +265,18 @@
       "shows": "Collapsed box that opens into four points defining technology-facilitated gender-based violence",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 6250,
+        "word_offset": 1039,
+        "pct": 23.2
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v5.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -223,6 +290,18 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "annotation_style": "Active video enlarged with a coloured border; caption gives channel, date and views",
+      "position": {
+        "y_px": 6600,
+        "word_offset": 1117,
+        "pct": 24.9
+      },
+      "size": {
+        "height_px": 5100,
+        "screens": 6.4,
+        "steps": 14
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v6.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -235,6 +314,18 @@
       "shows": "Collage of real TikTok comments abusing the presenter for what her fake said",
       "anchor_timing": "after",
       "build_size": "photo",
+      "position": {
+        "y_px": 11850,
+        "word_offset": 1548,
+        "pct": 34.5
+      },
+      "size": {
+        "height_px": 533,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 18,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v7.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -247,6 +338,18 @@
       "shows": "One coloured dash per video, grouped by topic (petitions, payments, destructive narratives...)",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 13250,
+        "word_offset": 1686,
+        "pct": 37.6
+      },
+      "size": {
+        "height_px": 530,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 133,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/texty-female-journalists-fakes/v8.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -259,6 +362,18 @@
       "shows": "Five looping fake videos calling for petitions, each labelled with date, channel, topic and views",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 15780,
+        "word_offset": 2145,
+        "pct": 47.8
+      },
+      "size": {
+        "height_px": 600,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 452,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v9.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -271,6 +386,18 @@
       "shows": "Same five-video kit for fake social-payment offers",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 17200,
+        "word_offset": 2372,
+        "pct": 52.9
+      },
+      "size": {
+        "height_px": 600,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 216,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v10.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -283,6 +410,18 @@
       "shows": "Same five-video kit for destructive narratives",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 18600,
+        "word_offset": 2583,
+        "pct": 57.6
+      },
+      "size": {
+        "height_px": 600,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 206,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v11.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -296,6 +435,18 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "annotation_style": "Yellow text highlights in the paragraph matched to red arrows on the frame",
+      "position": {
+        "y_px": 21900,
+        "word_offset": 3146,
+        "pct": 70.1
+      },
+      "size": {
+        "height_px": 6200,
+        "screens": 7.8,
+        "steps": 11
+      },
+      "words_before": 558,
+      "complexity": "involved",
       "clip": "project-files/reference-media/texty-female-journalists-fakes/v12.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
@@ -313,5 +464,10 @@
       "note": "The survey figures and the advice section run as plain text after a highly visual piece"
     }
   ],
-  "lesson": "Open by faking your own presenter: the reader feels the problem before reading the numbers. Then show the whole dataset as a wall, give each claim a row of real examples in the same kit, and end with a stepped, annotated teardown so the reader leaves able to spot one."
+  "lesson": "Open by faking your own presenter: the reader feels the problem before reading the numbers. Then show the whole dataset as a wall, give each claim a row of real examples in the same kit, and end with a stepped, annotated teardown so the reader leaves able to spot one.",
+  "length": {
+    "words": 4485,
+    "page_screens": 38.8,
+    "visual_count": 12
+  }
 }

@@ -46,7 +46,8 @@
       "summary": "Mosaic of state-TV stills with face-recognition boxes",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 106
     },
     {
       "n": 2,
@@ -59,7 +60,8 @@
       "visual_ids": [
         "v2"
       ],
-      "key_sentence": "The rising number of days Kim Ju Ae has appeared on KCTV"
+      "key_sentence": "The rising number of days Kim Ju Ae has appeared on KCTV",
+      "word_count": 30
     },
     {
       "n": 3,
@@ -70,7 +72,8 @@
       "summary": "Annotated clips: who stands behind whom, who kneels",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 49
     },
     {
       "n": 4,
@@ -83,7 +86,8 @@
       "visual_ids": [
         "v4"
       ],
-      "key_sentence": "The daughter began appearing in the video of the same song"
+      "key_sentence": "The daughter began appearing in the video of the same song",
+      "word_count": 35
     },
     {
       "n": 5,
@@ -95,7 +99,8 @@
       "summary": "Her 41 public events by year and type (25 military)",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 38
     },
     {
       "n": 6,
@@ -107,7 +112,8 @@
       "visual_ids": [
         "v6",
         "v7"
-      ]
+      ],
+      "word_count": 203
     },
     {
       "n": 7,
@@ -118,7 +124,8 @@
       "summary": "Party-newspaper front pages and the words used for her",
       "visual_ids": [
         "v8"
-      ]
+      ],
+      "word_count": 115
     },
     {
       "n": 8,
@@ -147,11 +154,23 @@
       "beat": 1,
       "role": "scene",
       "type": "thumbnail-grid",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "State-TV stills with blue face-recognition boxes labelled 'Daughter'",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "data_source": "Korean Central Television via KCNAWatch.org",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 6650,
+        "screens": 8.3,
+        "steps": 8
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/nikkei-north-korea-daughter/v1.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -165,6 +184,18 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "data_source": "AI facial recognition over 14,115 hours of KCTV footage",
+      "position": {
+        "y_px": 6330,
+        "word_offset": 106,
+        "pct": 14.4
+      },
+      "size": {
+        "height_px": 406,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -177,6 +208,18 @@
       "shows": "Annotated clips",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 7050,
+        "word_offset": 136,
+        "pct": 18.5
+      },
+      "size": {
+        "height_px": 302,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 30,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/nikkei-north-korea-daughter/v3.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -189,6 +232,18 @@
       "shows": "Frames aired 31 Oct 2022 and 7 Mar 2025",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 8580,
+        "word_offset": 185,
+        "pct": 25.2
+      },
+      "size": {
+        "height_px": 328,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 49,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v4.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -201,6 +256,18 @@
       "shows": "Grid of 41 events by year, colour-coded by type",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 9450,
+        "word_offset": 220,
+        "pct": 30.0
+      },
+      "size": {
+        "height_px": 122,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 27,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -213,6 +280,18 @@
       "shows": "Profile cards of four women seen with her",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 12230,
+        "word_offset": 258,
+        "pct": 35.1
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 38,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -225,6 +304,18 @@
       "shows": "Line-up of her outfits, 2022 to 2025",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 15420,
+        "word_offset": 448,
+        "pct": 61.0
+      },
+      "size": {
+        "height_px": 569,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 95,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v7.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -233,10 +324,22 @@
       "beat": 7,
       "role": "prove",
       "type": "annotated-document",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Front pages with magnified circles on 'loved child', 'respected child' and 'guide'",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 16400,
+        "word_offset": 461,
+        "pct": 62.8
+      },
+      "size": {
+        "height_px": 7050,
+        "screens": 8.8,
+        "steps": 7
+      },
+      "words_before": 13,
+      "complexity": "involved",
       "clip": "project-files/reference-media/nikkei-north-korea-daughter/v8.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -249,6 +352,18 @@
       "shows": "Interview portraits",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 24250,
+        "word_offset": 576,
+        "pct": 78.5
+      },
+      "size": {
+        "height_px": 600,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 17,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/nikkei-north-korea-daughter/v9.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -257,5 +372,10 @@
     "mark-up-the-evidence"
   ],
   "weaknesses": [],
-  "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box."
+  "lesson": "When the source is images, video or documents, measure them and chart the counts, then show the originals annotated as proof. Always add a methodology box.",
+  "length": {
+    "words": 734,
+    "page_screens": 37.5,
+    "visual_count": 9
+  }
 }

@@ -1,0 +1,32 @@
+{
+ "url": "https://www.theguardian.com/society/ng-interactive/2015/sep/02/unaffordable-country-where-can-you-afford-to-buy-a-house",
+ "note": "One-screen interactive: salary box, two preset buttons, year slider and a choropleth of England and Wales. Old Mapbox base tiles no longer load (grey squares); the choropleth does.",
+ "visuals": [
+  {
+   "id": "v1",
+   "mode": "still",
+   "y": 0
+  },
+  {
+   "id": "v2",
+   "mode": "live",
+   "y": 0,
+   "secs": 3,
+   "taps": [
+    [
+     1113,
+     479
+    ]
+   ],
+   "drags": [
+    [
+     1186,
+     640,
+     930,
+     640
+    ]
+   ],
+   "gap": 3500
+  }
+ ]
+}

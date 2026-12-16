@@ -53,7 +53,8 @@
         "v1",
         "v2"
       ],
-      "device": "choose-your-path"
+      "device": "choose-your-path",
+      "word_count": 36
     },
     {
       "n": 2,
@@ -63,7 +64,8 @@
       ],
       "summary": "The deal: $11.7-billion pledged by wealthy nations so coal regions and workers are not stranded",
       "visual_ids": [],
-      "key_sentence": "The country’s just energy transition is being partly funded by a group of wealthy nations, who have pledged at least $11.7-billion"
+      "key_sentence": "The country’s just energy transition is being partly funded by a group of wealthy nations, who have pledged at least $11.7-billion",
+      "word_count": 263
     },
     {
       "n": 3,
@@ -76,7 +78,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "Because coal accounts for more than 80% of the nation’s electricity mix"
+      "key_sentence": "Because coal accounts for more than 80% of the nation’s electricity mix",
+      "word_count": 198
     },
     {
       "n": 4,
@@ -135,6 +138,18 @@
       "anchor_timing": "before",
       "build_size": "custom-graphic",
       "annotation_style": "Handwritten white labels with drawn arrows",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/outlier-just-energy-transition/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -147,6 +162,18 @@
       "shows": "Strip of polaroid-style province photos labelled 'Click to view photos'",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 750,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 151,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "screenshot": "project-files/reference-media/outlier-just-energy-transition/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -160,6 +187,18 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "data_source": "Ember",
+      "position": {
+        "y_px": 2450,
+        "word_offset": 299,
+        "pct": 30.1
+      },
+      "size": {
+        "height_px": 156,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 299,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/outlier-just-energy-transition/v3.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -173,6 +212,18 @@
       "anchor_timing": "after",
       "build_size": "simple-chart",
       "anchor_sentence": "Almost half of the pledges are in the form of concessional loans.",
+      "position": {
+        "y_px": 4000,
+        "word_offset": 497,
+        "pct": 50.1
+      },
+      "size": {
+        "height_px": 571,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 198,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/outlier-just-energy-transition/v4.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -186,6 +237,18 @@
       "anchor_timing": "after",
       "build_size": "custom-graphic",
       "data_source": "Presidency grant register",
+      "position": {
+        "y_px": 4750,
+        "word_offset": 509,
+        "pct": 51.3
+      },
+      "size": {
+        "height_px": 541,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/outlier-just-energy-transition/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -198,8 +261,20 @@
       "shows": "Grouped columns of installed capacity by source for the current mix, 2030 and five 2050 scenarios",
       "anchor_timing": "after",
       "build_size": "simple-chart",
-      "clip": "project-files/reference-media/outlier-just-energy-transition/v6.mp4",
-      "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+      "position": {
+        "y_px": 6000,
+        "word_offset": 739,
+        "pct": 74.4
+      },
+      "size": {
+        "height_px": 2100,
+        "screens": 2.6,
+        "steps": 8
+      },
+      "words_before": 196,
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/outlier-just-energy-transition/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from a frame of the earlier clip; the graphic itself does not move."
     }
   ],
   "patterns": [
@@ -218,5 +293,10 @@
       "note": "The background map depends on a third-party tile key; when it lapsed the hub showed 'API key required' watermarks behind every section"
     }
   ],
-  "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question."
+  "lesson": "A hub page can carry the national numbers (deal size, funding mix, future scenarios) while the place stories live in chapters. Give the reader a map-shaped way in (the province tile map) and keep one chart per question.",
+  "length": {
+    "words": 993,
+    "page_screens": 10.8,
+    "visual_count": 6
+  }
 }

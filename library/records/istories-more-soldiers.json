@@ -53,7 +53,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "The Russian army could recruit one and a half times fewer new contract soldiers than the Defense Ministry claims."
+      "key_sentence": "The Russian army could recruit one and a half times fewer new contract soldiers than the Defense Ministry claims.",
+      "word_count": 61
     },
     {
       "n": 2,
@@ -66,7 +67,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "click-to-reveal"
+      "device": "click-to-reveal",
+      "word_count": 220
     },
     {
       "n": 3,
@@ -79,7 +81,8 @@
       "visual_ids": [
         "v3",
         "v4"
-      ]
+      ],
+      "word_count": 116
     },
     {
       "n": 4,
@@ -92,7 +95,8 @@
       "visual_ids": [
         "v5",
         "v6"
-      ]
+      ],
+      "word_count": 62
     },
     {
       "n": 5,
@@ -126,6 +130,18 @@
       "shows": "Wide photo of a street recruitment billboard",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 700,
+        "word_offset": 17,
+        "pct": 2.8
+      },
+      "size": {
+        "height_px": 592,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 17,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -139,6 +155,18 @@
       "anchor_timing": "at",
       "build_size": "simple-chart",
       "anchor_sentence": "The Defense Ministry’s data on the number of contract recruits may be overstated by one and a half times",
+      "position": {
+        "y_px": 1990,
+        "word_offset": 61,
+        "pct": 10.2
+      },
+      "size": {
+        "height_px": 568,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 44,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -151,6 +179,18 @@
       "shows": "Horizontal bars for the regions that mobilised more men than they recruited as contractors",
       "anchor_timing": "after",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 4300,
+        "word_offset": 281,
+        "pct": 47.0
+      },
+      "size": {
+        "height_px": 568,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 220,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v3.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -163,6 +203,18 @@
       "shows": "Tile-grid map of Russia's regions shaded by share of men sent to war, with buttons for all, contractors and mobilised",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 5440,
+        "word_offset": 306,
+        "pct": 51.2
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 3
+      },
+      "words_before": 25,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/istories-more-soldiers/v4.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -175,6 +227,18 @@
       "shows": "Stacked bars: conscripts and mobilised as a share of new contractors in selected regions",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 6650,
+        "word_offset": 397,
+        "pct": 66.4
+      },
+      "size": {
+        "height_px": 379,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 91,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -187,6 +251,18 @@
       "shows": "Big-number callout: 426 000 people could have received contract payments; the ministry claims 1.5 times more",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 7150,
+        "word_offset": 397,
+        "pct": 66.4
+      },
+      "size": {
+        "height_px": 379,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -199,6 +275,18 @@
       "shows": "Large red pull quote from a regional official about competing for volunteers",
       "anchor_timing": "standalone",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 8050,
+        "word_offset": 459,
+        "pct": 76.8
+      },
+      "size": {
+        "height_px": 482,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 32,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/istories-more-soldiers/v7.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -214,5 +302,10 @@
       "note": "The 1.1 trillion rubles of spending and its split between federal and regional budgets have no chart"
     }
   ],
-  "lesson": "For a data check on an official claim, lead with the gap, prove it with one simple comparison chart, keep the method one click away, then move from national totals to regions to people."
+  "lesson": "For a data check on an official claim, lead with the gap, prove it with one simple comparison chart, keep the method one click away, then move from national totals to regions to people.",
+  "length": {
+    "words": 598,
+    "page_screens": 14.1,
+    "visual_count": 7
+  }
 }

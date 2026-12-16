@@ -1,0 +1,536 @@
+{
+  "id": "verge-cloud-under-the-sea",
+  "status": "draft",
+  "source": {
+    "url": "https://www.theverge.com/c/24070570/internet-cables-undersea-deep-repair-ships",
+    "publisher": "The Verge",
+    "title": "The cloud under the sea",
+    "published": "2024-04-16",
+    "language": "en",
+    "credits": "Josh Dzieza (words); art by Kristen Radtke; photography by Go Takayama"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/verge-cloud-under-the-sea/text.txt",
+      "project-files/article-reads/verge-cloud-under-the-sea/contact0.jpg",
+      "project-files/article-reads/verge-cloud-under-the-sea/contact1.jpg",
+      "project-files/article-reads/verge-cloud-under-the-sea/contact2.jpg"
+    ],
+    "notes": "Long-form feature of about 10,000 words in five chapters. It follows the crew of the KDDI cable ship Ocean Link, with the history and economics of cable repair woven in. Visual system: blue blueprint line drawings that dissolve into photos, sideways-scrolling photo strips, an animated world cable map (1993 to 2019), a scroll-down ocean depth diagram, a clickable ship cutaway, inline videos and big pull quotes. 14 of the most distinct visuals captured; there are about 47 photos in total. Spacing fields count only these 14 visuals, so words_before overstates the real gaps: in the policy chapter, before v13, uncaptured photos sit between the text blocks.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/verge-cloud-under-the-sea/"
+    }
+  },
+  "archetype": {
+    "main": "character-place-feature",
+    "secondary": "economic-technical-explainer"
+  },
+  "subject_tags": [
+    "internet infrastructure",
+    "submarine cables",
+    "cable repair ships",
+    "Japan",
+    "maritime work",
+    "labour",
+    "history of telegraph"
+  ],
+  "reader_question": "Who fixes the internet's undersea cables when they break, and how?",
+  "format": "longform",
+  "build_stack": [
+    "custom (Vox Media)"
+  ],
+  "variation_model": "B",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative",
+        "location-movement"
+      ],
+      "summary": "Blueprint world map of cables under scrolling lines: the internet rides on cables at the bottom of the sea, and a secretive fleet repairs them",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "word_count": 0
+    },
+    {
+      "n": 2,
+      "function": "human",
+      "evidence": [
+        "narrative",
+        "person-speaking"
+      ],
+      "summary": "March 2011: chief engineer Mitsuyoshi Hirai on the Ocean Link as the Tohoku earthquake strikes; the blueprint ship dissolves into a photo",
+      "visual_ids": [
+        "v2",
+        "v3"
+      ],
+      "device": "chapter-break",
+      "word_count": 451
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "number",
+        "location-movement"
+      ],
+      "summary": "Why it matters: cables carry most international data; an animated map grows from 1993 to 2019; few repair ships exist",
+      "visual_ids": [
+        "v4",
+        "v5"
+      ],
+      "word_count": 947
+    },
+    {
+      "n": 4,
+      "function": "human",
+      "evidence": [
+        "narrative",
+        "person-speaking"
+      ],
+      "summary": "The crew and the ship: captain, cable engineers, life on board; a cutaway diagram of the Ocean Link's equipment",
+      "visual_ids": [
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "word_count": 1711
+    },
+    {
+      "n": 5,
+      "function": "context",
+      "evidence": [
+        "date-sequence",
+        "image-as-evidence"
+      ],
+      "summary": "'It hasn't changed in 150 years': Victorian telegraph cables, Cyrus Field and the methods still in use",
+      "visual_ids": [
+        "v9",
+        "v10"
+      ],
+      "device": "pull-quote",
+      "word_count": 978
+    },
+    {
+      "n": 6,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "object-with-parts"
+      ],
+      "summary": "How a repair works: humans are the biggest threat to cables; a depth diagram follows the cable down through ocean zones; grapnels, buoys and splicing",
+      "visual_ids": [
+        "v11",
+        "v12"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 7,
+      "function": "policy",
+      "evidence": [
+        "policy-at-moment",
+        "number"
+      ],
+      "summary": "The ships and people are ageing and nobody wants to pay; geopolitics, Chinese cable builders and new US-backed ships",
+      "visual_ids": [],
+      "device": "pull-quote"
+    },
+    {
+      "n": 8,
+      "function": "mechanism",
+      "evidence": [
+        "process",
+        "image-as-evidence"
+      ],
+      "summary": "The final splice, photographed step by step in a long sideways strip",
+      "visual_ids": [
+        "v13"
+      ],
+      "word_count": 402
+    },
+    {
+      "n": 9,
+      "function": "return",
+      "evidence": [
+        "narrative"
+      ],
+      "summary": "The 2011 repairs finished; crew portrait on the dock; the job goes on",
+      "visual_ids": [
+        "v14"
+      ],
+      "word_count": 307
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 1,
+      "role": "scene",
+      "type": "title-graphic",
+      "form": "scroll-driven",
+      "shows": "Royal-blue blueprint world map of cable routes, with serif lede lines scrolling over it, ending on the title 'The Cloud Under the Sea'",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v1.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "summary": true,
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 3600,
+        "screens": 4.5,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v2",
+      "beat": 2,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Small inline autoplay video beside the first paragraphs: footage shot on board during the 2011 earthquake",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v2.mp4",
+      "media_note": "Real-time recording at 1280x800; the clip lands partly in the next section. No sound.",
+      "position": {
+        "y_px": 3200,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 300,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v3",
+      "beat": 2,
+      "role": "scene",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "Blueprint line drawing of the Ocean Link that dissolves into the matching photo of the ship at its pier",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v3.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 3900,
+        "word_offset": 118,
+        "pct": 1.4
+      },
+      "size": {
+        "height_px": 2700,
+        "screens": 3.4,
+        "steps": 2
+      },
+      "words_before": 67,
+      "complexity": "involved"
+    },
+    {
+      "id": "v4",
+      "beat": 3,
+      "role": "humanise",
+      "type": "photo-grid",
+      "form": "scroll-driven",
+      "shows": "Sideways-scrolling strip of photos from the bridge and deck, joined by dotted lines, on a mint background",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v4.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 8300,
+        "word_offset": 451,
+        "pct": 5.4
+      },
+      "size": {
+        "height_px": 2700,
+        "screens": 3.4,
+        "steps": 5
+      },
+      "words_before": 186,
+      "complexity": "involved"
+    },
+    {
+      "id": "v5",
+      "beat": 3,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "animation",
+      "shows": "World map of active and planned fiber optic cable systems that animates from 1993 to 2019, then hands over to a photo strip",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v5.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps; the map's year animation runs on its own timer. No sound.",
+      "position": {
+        "y_px": 12000,
+        "word_offset": 1007,
+        "pct": 12.0
+      },
+      "size": {
+        "height_px": 4800,
+        "screens": 6.0,
+        "steps": 2
+      },
+      "words_before": 179,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v6",
+      "beat": 4,
+      "role": "humanise",
+      "type": "portrait",
+      "form": "static",
+      "shows": "The captain on the bridge among his screens",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/verge-cloud-under-the-sea/v6.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 17600,
+        "word_offset": 1398,
+        "pct": 16.6
+      },
+      "size": {
+        "height_px": 693,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 204,
+      "complexity": "simple"
+    },
+    {
+      "id": "v7",
+      "beat": 4,
+      "role": "explain",
+      "type": "exploded-diagram",
+      "form": "interactive",
+      "shows": "Blueprint cutaway of the Ocean Link with arrows to step through labelled parts: cable control room, cable tanks, drum engine",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v7.mp4",
+      "media_note": "Real-time recording at 1280x800, pressing the next arrow three times. No sound.",
+      "position": {
+        "y_px": 23200,
+        "word_offset": 2101,
+        "pct": 25.0
+      },
+      "size": {
+        "height_px": 366,
+        "screens": 0.5,
+        "steps": 4
+      },
+      "words_before": 703,
+      "complexity": "involved"
+    },
+    {
+      "id": "v8",
+      "beat": 4,
+      "role": "scene",
+      "type": "video-clip",
+      "form": "video",
+      "shows": "Wide video of the ship's bow in heavy North Pacific seas",
+      "anchor_timing": "standalone",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v8.mp4",
+      "media_note": "Real-time recording at 1280x800. No sound.",
+      "position": {
+        "y_px": 26700,
+        "word_offset": 2696,
+        "pct": 32.1
+      },
+      "size": {
+        "height_px": 675,
+        "screens": 0.8,
+        "steps": 1
+      },
+      "words_before": 595,
+      "complexity": "moderate"
+    },
+    {
+      "id": "v9",
+      "beat": 5,
+      "role": "explain",
+      "type": "quote-card",
+      "form": "static",
+      "shows": "Large blue pull quote with a ruler motif: 'It hasn't changed in 150 years... The Victorians did it that way and we're doing it the same way.'",
+      "anchor_timing": "at",
+      "build_size": "simple-chart",
+      "screenshot": "project-files/reference-media/verge-cloud-under-the-sea/v9.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 28700,
+        "word_offset": 3109,
+        "pct": 37.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 349,
+      "complexity": "simple"
+    },
+    {
+      "id": "v10",
+      "beat": 5,
+      "role": "prove",
+      "type": "photo-grid",
+      "form": "scroll-driven",
+      "shows": "Sideways strip of Victorian engravings and cable cross-sections, ending on a portrait of Cyrus Field",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v10.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 31900,
+        "word_offset": 3681,
+        "pct": 43.8
+      },
+      "size": {
+        "height_px": 3500,
+        "screens": 4.4,
+        "steps": 3
+      },
+      "words_before": 388,
+      "complexity": "involved"
+    },
+    {
+      "id": "v11",
+      "beat": 6,
+      "role": "explain",
+      "type": "scale-ladder",
+      "form": "scroll-driven",
+      "shows": "Dark-blue ocean depth diagram: the cable line drops past sea creatures and depth labels (656 ft, 3,280 ft, 13,123 ft, 19,685 ft) to the 2011 break",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v11.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 36000,
+        "word_offset": 4087,
+        "pct": 48.6
+      },
+      "size": {
+        "height_px": 5800,
+        "screens": 7.2,
+        "steps": 2
+      },
+      "words_before": 175,
+      "complexity": "involved"
+    },
+    {
+      "id": "v12",
+      "beat": 6,
+      "role": "scene",
+      "type": "annotated-still",
+      "form": "scroll-driven",
+      "shows": "Blueprint drawing of the ship's bow that fades into the photo from the same angle",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v12.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 40800,
+        "word_offset": 4235,
+        "pct": 50.4
+      },
+      "size": {
+        "height_px": 2800,
+        "screens": 3.5,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v13",
+      "beat": 8,
+      "role": "explain",
+      "type": "photo-grid",
+      "form": "scroll-driven",
+      "shows": "Long sideways strip of close-up photos of hands splicing fiber, step by step, into the splicing machine",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "clip": "project-files/reference-media/verge-cloud-under-the-sea/v13.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. No sound.",
+      "position": {
+        "y_px": 62300,
+        "word_offset": 7693,
+        "pct": 91.6
+      },
+      "size": {
+        "height_px": 9900,
+        "screens": 12.4,
+        "steps": 1
+      },
+      "words_before": 3446,
+      "complexity": "involved"
+    },
+    {
+      "id": "v14",
+      "beat": 9,
+      "role": "humanise",
+      "type": "photo",
+      "form": "static",
+      "shows": "Crew group portrait in uniform on the dock in front of the Ocean Link",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "screenshot": "project-files/reference-media/verge-cloud-under-the-sea/v14.jpg",
+      "media_note": "Screenshot at 1280x800.",
+      "position": {
+        "y_px": 73450,
+        "word_offset": 8095,
+        "pct": 96.3
+      },
+      "size": {
+        "height_px": 780,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 402,
+      "complexity": "simple"
+    }
+  ],
+  "patterns": [
+    "bookend",
+    "photo-per-beat",
+    "same-kit-per-case",
+    "then-and-now"
+  ],
+  "weaknesses": [
+    {
+      "tag": "section-without-visual",
+      "beat": 7,
+      "note": "The economics and geopolitics chapter (ageing fleet, funding, China) has only pull quotes; a fleet-age or ship-count chart would carry it"
+    },
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 3,
+      "note": "Repair-fleet numbers and fault counts per year are given in text only"
+    }
+  ],
+  "lesson": "A visual system of blueprint drawings that dissolve into matching photos gives a long text feature its rhythm, and reusing one sideways photo strip for every process (deck, history, splice) keeps 47 photos readable.",
+  "length": {
+    "words": 8402,
+    "page_screens": 94.7,
+    "visual_count": 14
+  }
+}

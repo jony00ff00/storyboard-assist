@@ -42,7 +42,8 @@
       "summary": "Sydney Opera House as the opening example",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 127
     },
     {
       "n": 2,
@@ -53,7 +54,8 @@
       "summary": "Eye-tracking shows what people look at",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 30
     },
     {
       "n": 3,
@@ -64,7 +66,8 @@
       "summary": "The Berlyne curve: arousal vs pleasure",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 124
     },
     {
       "n": 4,
@@ -77,7 +80,8 @@
         "v4",
         "v5"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 328
     },
     {
       "n": 5,
@@ -88,7 +92,8 @@
       "summary": "What it means for streets",
       "visual_ids": [
         "v6"
-      ]
+      ],
+      "word_count": 120
     }
   ],
   "visuals": [
@@ -101,6 +106,18 @@
       "shows": "Hero photo of the Sydney Opera House",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 1450,
+        "word_offset": 16,
+        "pct": 2.2
+      },
+      "size": {
+        "height_px": 250,
+        "screens": 0.3,
+        "steps": 1
+      },
+      "words_before": 16,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -113,18 +130,42 @@
       "shows": "Eye-tracking image",
       "anchor_timing": "at",
       "build_size": "photo",
-      "clip": "project-files/reference-media/conversation-beautiful-buildings/v2.mp4",
-      "media_note": "Real-time screen recording at 1280x800. No sound."
+      "position": {
+        "y_px": 2950,
+        "word_offset": 127,
+        "pct": 17.4
+      },
+      "size": {
+        "height_px": 357,
+        "screens": 0.4,
+        "steps": 1
+      },
+      "words_before": 96,
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view. Taken from a frame of the earlier clip; the graphic itself does not move."
     },
     {
       "id": "v3",
       "beat": 3,
       "role": "explain",
       "type": "framework-chart",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Berlyne curve, arousal vs pleasure",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 3600,
+        "word_offset": 157,
+        "pct": 21.5
+      },
+      "size": {
+        "height_px": 5700,
+        "screens": 7.1,
+        "steps": 8
+      },
+      "words_before": 16,
+      "complexity": "involved",
       "clip": "project-files/reference-media/conversation-beautiful-buildings/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 28 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -137,6 +178,18 @@
       "shows": "Scroll graphic placing each building on the curve",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 8600,
+        "word_offset": 281,
+        "pct": 38.5
+      },
+      "size": {
+        "height_px": 12600,
+        "screens": 15.8,
+        "steps": 15
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/conversation-beautiful-buildings/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -149,6 +202,18 @@
       "shows": "Photos of each building",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 10500,
+        "word_offset": 293,
+        "pct": 40.2
+      },
+      "size": {
+        "height_px": 391,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -161,6 +226,18 @@
       "shows": "Street photos",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 23300,
+        "word_offset": 609,
+        "pct": 83.5
+      },
+      "size": {
+        "height_px": 863,
+        "screens": 1.1,
+        "steps": 1
+      },
+      "words_before": 116,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/conversation-beautiful-buildings/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -169,5 +246,10 @@
     "framework-spine"
   ],
   "weaknesses": [],
-  "lesson": "Introduce the framework visual once, then reuse it as the spine for every example."
+  "lesson": "Introduce the framework visual once, then reuse it as the spine for every example.",
+  "length": {
+    "words": 729,
+    "page_screens": 32.3,
+    "visual_count": 6
+  }
 }

@@ -39,7 +39,8 @@
       "summary": "Sets up the green wave scenario across six state polls",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 81
     },
     {
       "n": 2,
@@ -52,7 +53,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "chapter-break"
+      "device": "chapter-break",
+      "word_count": 113
     },
     {
       "n": 3,
@@ -99,6 +101,18 @@
       "shows": "Wave illustration",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/malaysiakini-green-wave/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -111,6 +125,18 @@
       "shows": "Cut-out portraits of the leaders used as section markers",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 1750,
+        "word_offset": 81,
+        "pct": 24.3
+      },
+      "size": {
+        "height_px": 167,
+        "screens": 0.2,
+        "steps": 1
+      },
+      "words_before": 73,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/malaysiakini-green-wave/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -123,6 +149,18 @@
       "shows": "Turnout and swing inputs produce a projected seat outcome",
       "anchor_timing": "after",
       "build_size": "interactive",
+      "position": {
+        "y_px": 9550,
+        "word_offset": 194,
+        "pct": 58.1
+      },
+      "size": {
+        "height_px": 167,
+        "screens": 0.2,
+        "steps": 4
+      },
+      "words_before": 20,
+      "complexity": "involved",
       "clip": "project-files/reference-media/malaysiakini-green-wave/v3.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -136,6 +174,18 @@
       "anchor_timing": "at",
       "build_size": "interactive",
       "built_with": "Mapbox",
+      "position": {
+        "y_px": 2400,
+        "word_offset": 111,
+        "pct": 33.2
+      },
+      "size": {
+        "height_px": 6900,
+        "screens": 8.6,
+        "steps": 4
+      },
+      "words_before": 15,
+      "complexity": "involved",
       "clip": "project-files/reference-media/malaysiakini-green-wave/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
@@ -151,5 +201,10 @@
       "beat": 2
     }
   ],
-  "lesson": "When the core claim depends on an assumption (turnout), give the reader the assumption as a control. Portraits need a caption or a tie to the text."
+  "lesson": "When the core claim depends on an assumption (turnout), give the reader the assumption as a control. Portraits need a caption or a tie to the text.",
+  "length": {
+    "words": 334,
+    "page_screens": 15.6,
+    "visual_count": 4
+  }
 }

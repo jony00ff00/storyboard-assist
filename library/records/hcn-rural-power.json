@@ -66,7 +66,8 @@
       "visual_ids": [
         "v3"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 130
     },
     {
       "n": 4,
@@ -78,7 +79,8 @@
       "summary": "Weekly outage counts over time, annotated with the story's events",
       "visual_ids": [
         "v4"
-      ]
+      ],
+      "word_count": 742
     },
     {
       "n": 5,
@@ -123,6 +125,18 @@
       "shows": "Hero photo",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 808,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/hcn-rural-power/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -135,6 +149,18 @@
       "shows": "Pull quote from the camp owner, repeated through the piece",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 1900,
+        "word_offset": 91,
+        "pct": 4.9
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 91,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/hcn-rural-power/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -148,6 +174,18 @@
       "anchor_timing": "at",
       "build_size": "custom-graphic",
       "built_with": "MapTiler / OpenStreetMap",
+      "position": {
+        "y_px": 8400,
+        "word_offset": 451,
+        "pct": 24.2
+      },
+      "size": {
+        "height_px": 15700,
+        "screens": 19.6,
+        "steps": 18
+      },
+      "words_before": 318,
+      "complexity": "involved",
       "clip": "project-files/reference-media/hcn-rural-power/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 36 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -162,6 +200,18 @@
       "build_size": "simple-chart",
       "data_source": "PG&E outage records",
       "annotation_style": "Story events labelled on the line",
+      "position": {
+        "y_px": 15850,
+        "word_offset": 581,
+        "pct": 31.2
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/hcn-rural-power/v4.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -174,6 +224,18 @@
       "shows": "Documentary photos of residents",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 34150,
+        "word_offset": 1323,
+        "pct": 71.1
+      },
+      "size": {
+        "height_px": 738,
+        "screens": 0.9,
+        "steps": 1
+      },
+      "words_before": 519,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/hcn-rural-power/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -186,6 +248,18 @@
       "shows": "Rural vs urban circuits: restoration time and medically dependent customers",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 25050,
+        "word_offset": 789,
+        "pct": 42.4
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 70,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/hcn-rural-power/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -200,5 +274,10 @@
       "beat": 6
     }
   ],
-  "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events."
+  "lesson": "The model for a human, mechanism, proof, human sandwich. Annotate charts with the story's own events.",
+  "length": {
+    "words": 1862,
+    "page_screens": 51.9,
+    "visual_count": 6
+  }
 }

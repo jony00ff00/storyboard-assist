@@ -56,7 +56,8 @@
       "visual_ids": [
         "v1",
         "v2"
-      ]
+      ],
+      "word_count": 32
     },
     {
       "n": 2,
@@ -72,7 +73,8 @@
         "v5",
         "v7",
         "v8"
-      ]
+      ],
+      "word_count": 399
     },
     {
       "n": 3,
@@ -84,7 +86,8 @@
       "visual_ids": [
         "v9"
       ],
-      "device": "click-to-reveal"
+      "device": "click-to-reveal",
+      "word_count": 61
     },
     {
       "n": 4,
@@ -138,6 +141,18 @@
       "shows": "Flat illustration of a crowd in which a few fans are drawn in colour, pulling back on scroll to a whole stadium",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 3800,
+        "screens": 4.8,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v1.mp4",
       "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -150,6 +165,18 @@
       "shows": "Sticky 'Play Audio' bar with the narrator's track and transcript button, one track per chapter",
       "anchor_timing": "standalone",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 2500,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 920,
+        "screens": 1.1,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v2.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -162,6 +189,18 @@
       "shows": "Chapter title over a dark frame that fades into a full-screen looping portrait video",
       "anchor_timing": "before",
       "build_size": "photo",
+      "position": {
+        "y_px": 3000,
+        "word_offset": 32,
+        "pct": 1.5
+      },
+      "size": {
+        "height_px": 2700,
+        "screens": 3.4,
+        "steps": 3
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -170,10 +209,22 @@
       "beat": 2,
       "role": "humanise",
       "type": "photo-grid",
-      "form": "static",
+      "form": "scroll-driven",
       "shows": "Scrapbook of offset photos and small soundless video loops (jersey, Steelers logo, game action) with short captions",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 4800,
+        "word_offset": 51,
+        "pct": 2.4
+      },
+      "size": {
+        "height_px": 3000,
+        "screens": 3.8,
+        "steps": 4
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 24 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -186,6 +237,18 @@
       "shows": "Seated interview clip with captions",
       "anchor_timing": "at",
       "build_size": "photo",
+      "position": {
+        "y_px": 6950,
+        "word_offset": 125,
+        "pct": 5.9
+      },
+      "size": {
+        "height_px": 565,
+        "screens": 0.7,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v5.mp4",
       "media_note": "Real-time screen recording at 1280x800. No sound."
     },
@@ -198,6 +261,18 @@
       "shows": "Big-number callout ('36': one in 36 US children has autism) beside a family photo",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 18700,
+        "word_offset": 492,
+        "pct": 23.0
+      },
+      "size": {
+        "height_px": 462,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 41,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/espn-invisible-disabilities/v6.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -210,6 +285,18 @@
       "shows": "Large pull quote in her words, set between photos",
       "anchor_timing": "at",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 12650,
+        "word_offset": 298,
+        "pct": 14.0
+      },
+      "size": {
+        "height_px": 421,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 105,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/espn-invisible-disabilities/v7.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -222,6 +309,18 @@
       "shows": "'Expand' button on a photo opens a side panel with the medical background and a big number (90% of people with lupus are women)",
       "anchor_timing": "after",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 8400,
+        "word_offset": 156,
+        "pct": 7.3
+      },
+      "size": {
+        "height_px": 462,
+        "screens": 0.6,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v8.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -234,6 +333,18 @@
       "shows": "Dialog with an illustrated walk through her game day; each step names a barrier and a fix",
       "anchor_timing": "standalone",
       "build_size": "interactive",
+      "position": {
+        "y_px": 15000,
+        "word_offset": 431,
+        "pct": 20.2
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 2
+      },
+      "words_before": 90,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/espn-invisible-disabilities/v9.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
@@ -250,5 +361,10 @@
       "note": "Each chapter's fixes live in its own dialog; nothing gathers all the fixes stadiums could make in one place"
     }
   ],
-  "lesson": "For a feature about people, give every person the same kit (title portrait, scrapbook, interview, number, quote, a walk-through of their day) and push the medical and statistical detail into optional panels, so the person stays in front and the facts are there for whoever wants them."
+  "lesson": "For a feature about people, give every person the same kit (title portrait, scrapbook, interview, number, quote, a walk-through of their day) and push the medical and statistical detail into optional panels, so the person stays in front and the facts are there for whoever wants them.",
+  "length": {
+    "words": 2136,
+    "page_screens": 66.7,
+    "visual_count": 9
+  }
 }

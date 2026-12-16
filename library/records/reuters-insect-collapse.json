@@ -54,7 +54,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "The most diverse group of organisms on the planet are in trouble"
+      "key_sentence": "The most diverse group of organisms on the planet are in trouble",
+      "word_count": 209
     },
     {
       "n": 2,
@@ -66,7 +67,8 @@
       "visual_ids": [
         "v2"
       ],
-      "key_sentence": "Insects are the food that make all the birds and make all the fish"
+      "key_sentence": "Insects are the food that make all the birds and make all the fish",
+      "word_count": 97
     },
     {
       "n": 3,
@@ -132,7 +134,8 @@
       "summary": "Winners and losers by order: bees, butterflies (the western monarch count collapses despite more surveys), beetles, freshwater insects",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 349
     },
     {
       "n": 9,
@@ -168,6 +171,18 @@
       "shows": "Headline on cream background surrounded by detailed colour illustrations of beetles, butterflies and dragonflies",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 777,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/reuters-insect-collapse/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -180,6 +195,18 @@
       "shows": "Pencil-style food web: insects at the bottom feeding shrews, birds, fish and frogs up to a hawk",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 1960,
+        "word_offset": 209,
+        "pct": 8.5
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 185,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/reuters-insect-collapse/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -187,11 +214,23 @@
       "id": "v3",
       "beat": 3,
       "role": "explain",
-      "type": "step-diagram",
+      "type": "framework-chart",
       "form": "scroll-driven",
       "shows": "Tall branching tree from the animal kingdom through phyla and classes, with the insect branch drawn thickest down to the orders",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 3300,
+        "word_offset": 306,
+        "pct": 12.4
+      },
+      "size": {
+        "height_px": 3000,
+        "screens": 3.8,
+        "steps": 25
+      },
+      "words_before": 74,
+      "complexity": "involved",
       "clip": "project-files/reference-media/reuters-insect-collapse/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -204,6 +243,18 @@
       "shows": "Voronoi circle of all animal species that zooms from invertebrates to insects to beetles to beetle families, highlighting a comparison group (birds, mammals, fish) each step",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 6600,
+        "word_offset": 743,
+        "pct": 30.2
+      },
+      "size": {
+        "height_px": 8700,
+        "screens": 10.9,
+        "steps": 10
+      },
+      "words_before": 56,
+      "complexity": "involved",
       "clip": "project-files/reference-media/reuters-insect-collapse/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -216,6 +267,18 @@
       "shows": "Pair of charts: the western monarch count plummeting beside the number of survey sites rising",
       "anchor_timing": "after",
       "build_size": "simple-chart",
+      "position": {
+        "y_px": 20250,
+        "word_offset": 1761,
+        "pct": 71.5
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 900,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/reuters-insect-collapse/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -228,6 +291,18 @@
       "shows": "Nested diamonds sized by species count: assessed vertebrates beside the vast insect diamond and the tiny 1% of insects assessed",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 22600,
+        "word_offset": 2110,
+        "pct": 85.7
+      },
+      "size": {
+        "height_px": 3200,
+        "screens": 4.0,
+        "steps": 15
+      },
+      "words_before": 270,
+      "complexity": "involved",
       "clip": "project-files/reference-media/reuters-insect-collapse/v6.mp4",
       "media_note": "Scroll clip: the page is stepped 30 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -240,6 +315,18 @@
       "shows": "Clouds of dots per insect order, unassessed species in pale grey around a dark core of assessed and threatened species",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 25350,
+        "word_offset": 2216,
+        "pct": 90.0
+      },
+      "size": {
+        "height_px": 2050,
+        "screens": 2.6,
+        "steps": 30
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/reuters-insect-collapse/v7.mp4",
       "media_note": "Scroll clip: the page is stepped 20 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     }
@@ -261,5 +348,10 @@
       "note": "Margin insect drawings decorate the causes section without explaining any cause"
     }
   ],
-  "lesson": "Make an unimaginable count feel real by comparison: zoom the same species circle step by step and set each insect group against a familiar animal group (birds, mammals) of the same size."
+  "lesson": "Make an unimaginable count feel real by comparison: zoom the same species circle step by step and set each insect group against a familiar animal group (birds, mammals) of the same size.",
+  "length": {
+    "words": 2462,
+    "page_screens": 35.7,
+    "visual_count": 7
+  }
 }

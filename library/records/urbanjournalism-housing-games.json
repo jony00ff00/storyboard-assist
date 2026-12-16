@@ -41,7 +41,8 @@
       "summary": "Header graphic and an invitation to a survey",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 70
     },
     {
       "n": 2,
@@ -75,6 +76,18 @@
       "shows": "Header graphic",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 512,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/urbanjournalism-housing-games/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -87,6 +100,18 @@
       "shows": "Housing-affordability calculator embedded per city",
       "anchor_timing": "after",
       "build_size": "interactive",
+      "position": {
+        "y_px": 2400,
+        "word_offset": 70,
+        "pct": 29.8
+      },
+      "size": {
+        "height_px": 952,
+        "screens": 1.2,
+        "steps": 4
+      },
+      "words_before": 70,
+      "complexity": "involved",
       "clip": "project-files/reference-media/urbanjournalism-housing-games/v2.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
@@ -101,5 +126,10 @@
       "beat": 3
     }
   ],
-  "lesson": "Repeat one tool per section for comparability; flag sections with a claim and no visual."
+  "lesson": "Repeat one tool per section for comparability; flag sections with a claim and no visual.",
+  "length": {
+    "words": 235,
+    "page_screens": 14.1,
+    "visual_count": 2
+  }
 }

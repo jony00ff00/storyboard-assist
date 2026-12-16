@@ -1,0 +1,327 @@
+{
+  "id": "bellingcat-grain-smuggling-libya",
+  "status": "draft",
+  "source": {
+    "url": "https://www.bellingcat.com/news/2026/06/12/shadow-fleet-russian-grain-stolen-ukraine-libya-ais-technique-grumant/",
+    "publisher": "Bellingcat",
+    "title": "Heading Off: New Technique Helps Track Grain Smuggling Expansion to Libya",
+    "published": "2026-06-12",
+    "language": "en",
+    "credits": "Bellingcat Investigation Team; contributions by Youri van der Weide, Galen Reich, Yörük Işık, Bridget Diakun"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "high",
+    "files": [
+      "project-files/article-reads/bellingcat-grain-smuggling-libya/text.txt",
+      "project-files/article-reads/bellingcat-grain-smuggling-libya/contact0.jpg"
+    ],
+    "notes": "Open-source investigation of about 2,300 words. It opens with a sticky MapLibre route map whose 13 scroll cards follow the bulk carrier Grumant from the Bosphorus to occupied Feodosia, then to Turkey and Benghazi, with a photo or satellite image on most cards. Method visuals follow: an AIS position scatter, an animated heading video, a tick/cross timeline, Sentinel-1 and PlanetScope timelapse GIFs and annotated comparison images.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/bellingcat-grain-smuggling-libya/"
+    }
+  },
+  "archetype": {
+    "main": "visual-forensic-investigation",
+    "secondary": "chronology-reference"
+  },
+  "subject_tags": [
+    "Russia",
+    "Ukraine",
+    "Libya",
+    "grain smuggling",
+    "shadow fleet",
+    "AIS",
+    "GNSS interference",
+    "satellite imagery",
+    "OSINT"
+  ],
+  "reader_question": "How did a Russian ship carry grain from occupied Crimea to Libya, and how can we prove it when its GPS position was spoofed?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "MapLibre",
+    "Protomaps"
+  ],
+  "variation_model": "A",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "narrative",
+        "policy-at-moment"
+      ],
+      "summary": "On 15 February 2026 the bulk carrier Grumant was pictured at occupied Feodosia; only the second Russian ship seen delivering 'stolen' Ukrainian grain to Libya",
+      "visual_ids": [],
+      "key_sentence": "On February 15, 2026, the bulk carrier, Grumant (IMO: 9385879) was pictured at the occupied Ukrainian Port of Feodosia on the Crimean peninsula.",
+      "word_count": 225
+    },
+    {
+      "n": 2,
+      "function": "proof",
+      "evidence": [
+        "location-movement",
+        "date-sequence",
+        "image-as-evidence"
+      ],
+      "summary": "The voyage, card by card on a dark map: Bosphorus, GNSS interference zone, Feodosia, back through Turkey's anchorages, Benghazi, and back",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step"
+    },
+    {
+      "n": 3,
+      "function": "context",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Earlier reporting on Russia's grain smuggling and Grumant's 2024 Syria trip",
+      "visual_ids": []
+    },
+    {
+      "n": 4,
+      "function": "method",
+      "evidence": [
+        "own-measurement",
+        "number",
+        "process"
+      ],
+      "summary": "The new technique: spoofed AIS positions are unreliable, but compass heading isn't; 29 messages all at 267-268 degrees match the berth at Feodosia",
+      "visual_ids": [
+        "v2",
+        "v3"
+      ],
+      "word_count": 196
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence",
+        "date-sequence"
+      ],
+      "summary": "Cross-checks: a day-by-day presence timeline, Sentinel-1 and PlanetScope timelapses, an expert's view, dark port calls",
+      "visual_ids": [
+        "v4",
+        "v5"
+      ],
+      "word_count": 465
+    },
+    {
+      "n": 6,
+      "function": "proof",
+      "evidence": [
+        "image-as-evidence",
+        "object-with-parts"
+      ],
+      "summary": "Visual identification: grey deck, hatches and masts matched across a Bosphorus photo and satellite images at Feodosia and Benghazi",
+      "visual_ids": [
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "n": 7,
+      "function": "policy",
+      "evidence": [
+        "policy-at-moment",
+        "person-speaking"
+      ],
+      "summary": "Libya's split government and ties to Russia; Ukraine's response and legal pursuit of the 'shadow grain fleet'",
+      "visual_ids": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "prove",
+      "type": "animated-map",
+      "form": "scroll-driven",
+      "shows": "Dark basemap of the Black Sea and Eastern Mediterranean: a dotted yellow route draws from stop to stop while cards with date stamps, photos and satellite crops scroll over it",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "summary": true,
+      "position": {
+        "y_px": 800,
+        "word_offset": 225,
+        "pct": 10.3
+      },
+      "size": {
+        "height_px": 10300,
+        "screens": 12.9,
+        "steps": 23
+      },
+      "words_before": 225,
+      "complexity": "involved",
+      "clip": "project-files/reference-media/bellingcat-grain-smuggling-libya/v1.mp4",
+      "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
+    },
+    {
+      "id": "v2",
+      "beat": 4,
+      "role": "prove",
+      "type": "map",
+      "form": "static",
+      "shows": "Unreliable AIS positions: a web of dashed lines between scattered reported points around Crimea",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "position": {
+        "y_px": 11250,
+        "word_offset": 761,
+        "pct": 34.7
+      },
+      "size": {
+        "height_px": 480,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 49,
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/bellingcat-grain-smuggling-libya/v2.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v3",
+      "beat": 4,
+      "role": "explain",
+      "type": "animated-map",
+      "form": "animation",
+      "shows": "Short video: a ship icon at the Feodosia berth rotating with each reported heading value (267, 277, 321...)",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "position": {
+        "y_px": 11950,
+        "word_offset": 855,
+        "pct": 39.0
+      },
+      "size": {
+        "height_px": 408,
+        "screens": 0.5,
+        "steps": 1
+      },
+      "words_before": 94,
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/bellingcat-grain-smuggling-libya/v3.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v4",
+      "beat": 5,
+      "role": "prove",
+      "type": "timeline",
+      "form": "static",
+      "shows": "February 2026 calendar strip with yellow ticks and red crosses for AIS heading and imagery evidence per day",
+      "anchor_timing": "after",
+      "build_size": "simple-chart",
+      "position": {
+        "y_px": 12560,
+        "word_offset": 957,
+        "pct": 43.7
+      },
+      "size": {
+        "height_px": 513,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 102,
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/bellingcat-grain-smuggling-libya/v4.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v5",
+      "beat": 5,
+      "role": "prove",
+      "type": "satellite-image",
+      "form": "animation",
+      "shows": "Sentinel-1 radar timelapse of Feodosia port with a yellow box on the berth, and a PlanetScope timelapse below",
+      "anchor_timing": "after",
+      "build_size": "photo",
+      "position": {
+        "y_px": 12780,
+        "word_offset": 957,
+        "pct": 43.7
+      },
+      "size": {
+        "height_px": 513,
+        "screens": 0.6,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
+      "clip": "project-files/reference-media/bellingcat-grain-smuggling-libya/v5.mp4",
+      "media_note": "Real-time screen recording at 1280x800. No sound."
+    },
+    {
+      "id": "v6",
+      "beat": 6,
+      "role": "prove",
+      "type": "photo-pair",
+      "form": "static",
+      "shows": "Photo of the Grumant in the Bosphorus above a satellite image of it docked, features colour-coded",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "position": {
+        "y_px": 15250,
+        "word_offset": 1422,
+        "pct": 64.9
+      },
+      "size": {
+        "height_px": 1579,
+        "screens": 2.0,
+        "steps": 1
+      },
+      "words_before": 465,
+      "complexity": "moderate",
+      "screenshot": "project-files/reference-media/bellingcat-grain-smuggling-libya/v6.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    },
+    {
+      "id": "v7",
+      "beat": 6,
+      "role": "prove",
+      "type": "annotated-still",
+      "form": "static",
+      "shows": "Satellite image of the ship docked at Benghazi port, annotated to match",
+      "anchor_timing": "at",
+      "build_size": "photo",
+      "position": {
+        "y_px": 16130,
+        "word_offset": 1422,
+        "pct": 64.9
+      },
+      "size": {
+        "height_px": 564,
+        "screens": 0.7,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
+      "screenshot": "project-files/reference-media/bellingcat-grain-smuggling-libya/v7.jpg",
+      "media_note": "Screenshot of the page at 1280x800 with the visual in view."
+    }
+  ],
+  "patterns": [
+    "mark-up-the-evidence",
+    "card-per-event",
+    "bookend"
+  ],
+  "weaknesses": [
+    {
+      "tag": "section-without-visual",
+      "beat": 7,
+      "note": "The Libyan politics section (two governments, Misrata versus Benghazi) has no map of who controls which port"
+    }
+  ],
+  "lesson": "Open with the whole voyage as a scroll-driven map where each card holds its own evidence, then slow down for the method, showing each check (heading, timeline, timelapse, feature match) as its own small visual.",
+  "length": {
+    "words": 2190,
+    "page_screens": 25.3,
+    "visual_count": 7
+  }
+}

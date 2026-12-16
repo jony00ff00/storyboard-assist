@@ -1,0 +1,18 @@
+{
+ "url": "https://features.csis.org/chinapower/china-blockade-taiwan/",
+ "visuals": [
+  {"id": "v1", "mode": "still", "y": 0},
+  {"id": "v2", "mode": "scroll", "y0": 1100, "y1": 2500, "step": 20, "wait": 120},
+  {"id": "v3", "mode": "still", "y": 3500},
+  {"id": "v4", "mode": "still", "y": 4870},
+  {"id": "v5", "mode": "still", "y": 5650},
+  {"id": "v6", "mode": "still", "y": 7860},
+  {"id": "v7", "mode": "still", "y": 9150},
+  {"id": "v8", "mode": "live", "y": 10600, "secs": 8, "taps": [[480, 280]]},
+  {"id": "v9", "mode": "scroll", "y0": 12400, "y1": 14300, "step": 20, "wait": 120},
+  {"id": "v10", "mode": "still", "y": 15600},
+  {"id": "v11", "mode": "still", "y": 16820},
+  {"id": "v12", "mode": "still", "y": 19630},
+  {"id": "v13", "mode": "still", "y": 21150}
+ ]
+}

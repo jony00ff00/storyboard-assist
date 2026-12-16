@@ -54,7 +54,8 @@
       "visual_ids": [
         "v1"
       ],
-      "key_sentence": "Politics is personnel, especially in China’s Communist party system."
+      "key_sentence": "Politics is personnel, especially in China’s Communist party system.",
+      "word_count": 178
     },
     {
       "n": 2,
@@ -67,7 +68,8 @@
       "visual_ids": [
         "v2"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 152
     },
     {
       "n": 3,
@@ -80,7 +82,8 @@
       "visual_ids": [
         "v3"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 0
     },
     {
       "n": 4,
@@ -93,7 +96,8 @@
       "visual_ids": [
         "v3"
       ],
-      "key_sentence": "Within just a few years of Xi taking power, 25 of the 205-member CCP central committee ... were removed"
+      "key_sentence": "Within just a few years of Xi taking power, 25 of the 205-member CCP central committee ... were removed",
+      "word_count": 392
     },
     {
       "n": 5,
@@ -106,7 +110,8 @@
       "visual_ids": [
         "v4"
       ],
-      "device": "scroll-step"
+      "device": "scroll-step",
+      "word_count": 637
     },
     {
       "n": 6,
@@ -118,7 +123,8 @@
       "summary": "Threats facing the new leadership, then profile cards of Xi's rising stars by group",
       "visual_ids": [
         "v5"
-      ]
+      ],
+      "word_count": 589
     }
   ],
   "visuals": [
@@ -131,6 +137,18 @@
       "shows": "Title with Xi's cut-out portrait in a large red circle and smaller portraits of other leaders in coloured circles",
       "anchor_timing": "before",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/ft-emperors-men/v1.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -143,6 +161,18 @@
       "shows": "Parliament-style hemicycle of dots that lights up from Xi outward: standing committee, politburo, then central committee",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 1500,
+        "word_offset": 178,
+        "pct": 9.1
+      },
+      "size": {
+        "height_px": 5900,
+        "screens": 7.4,
+        "steps": 8
+      },
+      "words_before": 178,
+      "complexity": "involved",
       "clip": "project-files/reference-media/ft-emperors-men/v2.mp4",
       "media_note": "Scroll clip: the page is stepped 40 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -155,6 +185,18 @@
       "shows": "Grid of leader portraits in faction colours (Shanghai, technocrats, Xi allies) that fade and swap as people rise, retire or are purged",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 6600,
+        "word_offset": 330,
+        "pct": 16.9
+      },
+      "size": {
+        "height_px": 9000,
+        "screens": 11.2,
+        "steps": 11
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/ft-emperors-men/v3.mp4",
       "media_note": "Scroll clip: the page is stepped 50 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -167,6 +209,18 @@
       "shows": "The 2017 and 2022 line-ups: portraits and hemicycle dots recoloured as Xi loyalists fill each tier",
       "anchor_timing": "at",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 14800,
+        "word_offset": 722,
+        "pct": 37.1
+      },
+      "size": {
+        "height_px": 10400,
+        "screens": 13.0,
+        "steps": 19
+      },
+      "words_before": 0,
+      "complexity": "involved",
       "clip": "project-files/reference-media/ft-emperors-men/v4.mp4",
       "media_note": "Scroll clip: the page is stepped 50 px per frame and played at 20 fps, so scroll-driven changes show in order. Not real time."
     },
@@ -179,6 +233,18 @@
       "shows": "Profile cards with headshot and short bio, grouped as standing committee candidates, political and economic rising stars",
       "anchor_timing": "after",
       "build_size": "custom-graphic",
+      "position": {
+        "y_px": 25230,
+        "word_offset": 1359,
+        "pct": 69.8
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "simple",
       "screenshot": "project-files/reference-media/ft-emperors-men/v5.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     }
@@ -195,5 +261,10 @@
       "note": "The canvas shows each moment but no persistent count of how many seats Xi loyalists hold at each tier"
     }
   ],
-  "lesson": "Build the institution first as an abstract dot diagram, then swap the dots for faces so the reader watches one man's allies fill it over time."
+  "lesson": "Build the institution first as an abstract dot diagram, then swap the dots for faces so the reader watches one man's allies fill it over time.",
+  "length": {
+    "words": 1948,
+    "page_screens": 40.2,
+    "visual_count": 5
+  }
 }

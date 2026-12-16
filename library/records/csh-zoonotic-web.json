@@ -1,0 +1,271 @@
+{
+  "id": "csh-zoonotic-web",
+  "status": "draft",
+  "source": {
+    "url": "https://vis.csh.ac.at/zoonotic-web/",
+    "publisher": "Complexity Science Hub Vienna with the University of Veterinary Medicine Vienna",
+    "title": "Zoonotic Web",
+    "published": "2024",
+    "language": "en",
+    "credits": "Liuhuaying Yang and colleagues (Complexity Science Hub; University of Veterinary Medicine Vienna)"
+  },
+  "capture": {
+    "method": "headless-chrome",
+    "captured": "2026-12-16",
+    "confidence": "medium",
+    "files": [
+      "project-files/article-reads/csh-zoonotic-web/text.txt",
+      "project-files/article-reads/csh-zoonotic-web/contact0.jpg"
+    ],
+    "notes": "A research data story of about 1,300 words: one sticky force-directed network sits behind 28 scrolly text cards and re-forms at each step (agents by kingdom, sources by type, the full web, interfaces, communities, a final Sankey-like agent view), ending in a free-explore dashboard. Hover labels and the dashboard's own controls were not captured; the 'explore' button jumped back to the top, so it was not used. Publication year estimated from the 1975-2022 dataset; no date on the page.",
+    "media": {
+      "status": "captured",
+      "captured": "2026-12-16",
+      "folder": "project-files/reference-media/csh-zoonotic-web/"
+    }
+  },
+  "archetype": {
+    "main": "concept-science-explainer",
+    "secondary": "participatory-model"
+  },
+  "subject_tags": [
+    "zoonoses",
+    "One Health",
+    "network",
+    "Austria",
+    "pathogens",
+    "wildlife",
+    "food safety"
+  ],
+  "reader_question": "Which animals, foods and places pass diseases to humans in Austria, and how are they connected?",
+  "format": "scrollytelling",
+  "build_stack": [
+    "D3"
+  ],
+  "variation_model": "C",
+  "beats": [
+    {
+      "n": 1,
+      "function": "hook",
+      "evidence": [
+        "background"
+      ],
+      "summary": "Title card over the full web: what zoonoses are and the idea of a 'zoonotic web' built from 1975-2022 Austrian data",
+      "visual_ids": [
+        "v1"
+      ],
+      "word_count": 0
+    },
+    {
+      "n": 2,
+      "function": "mechanism",
+      "evidence": [
+        "number",
+        "object-with-parts"
+      ],
+      "summary": "The 197 agents sorted into bacteria, viruses and eukaryotes, sized by how many sources they infect, with one example each (E. coli, West Nile virus, Toxoplasma)",
+      "visual_ids": [
+        "v1"
+      ],
+      "device": "scroll-step",
+      "word_count": 405
+    },
+    {
+      "n": 3,
+      "function": "mechanism",
+      "evidence": [
+        "number"
+      ],
+      "summary": "The sources: 155 host species, 8 vector taxa, 6 environmental media, 31 food categories, each gathered into its own cluster",
+      "visual_ids": [
+        "v2"
+      ],
+      "device": "scroll-step",
+      "word_count": 170
+    },
+    {
+      "n": 4,
+      "function": "proof",
+      "evidence": [
+        "relationships",
+        "number"
+      ],
+      "summary": "The web assembled: links between agents and sources, then the human-animal, environment and food interfaces and an example transmission chain",
+      "visual_ids": [
+        "v3"
+      ],
+      "device": "scroll-step",
+      "word_count": 280
+    },
+    {
+      "n": 5,
+      "function": "proof",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Six agent-sharing communities highlighted one by one, the bridge species (wild boar, dog, cat, tick) and how agents spread across communities",
+      "visual_ids": [
+        "v4"
+      ],
+      "device": "scroll-step",
+      "word_count": 330
+    },
+    {
+      "n": 6,
+      "function": "participation",
+      "evidence": [
+        "relationships"
+      ],
+      "summary": "Navigate the web yourself: a dashboard for tracing transmission chains",
+      "visual_ids": [
+        "v5"
+      ],
+      "word_count": 21
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v1",
+      "beat": 2,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Black agent glyphs scattered on white gather into three branching trees (bacteria, viruses, eukaryota) as cards scroll past",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csh-zoonotic-web/v1.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. Node hover labels not captured. No sound.",
+      "position": {
+        "y_px": 0,
+        "word_offset": 0,
+        "pct": 0.0
+      },
+      "size": {
+        "height_px": 6600,
+        "screens": 8.2,
+        "steps": 12
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v2",
+      "beat": 3,
+      "role": "explain",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Red, yellow, green and blue source dots regroup into labelled clusters: human, livestock, companion animal, wildlife, vector, environment, food",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csh-zoonotic-web/v2.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. Node hover labels not captured. No sound.",
+      "position": {
+        "y_px": 5800,
+        "word_offset": 405,
+        "pct": 33.6
+      },
+      "size": {
+        "height_px": 5800,
+        "screens": 7.2,
+        "steps": 8
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v3",
+      "beat": 4,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "The full network appears with pink links, a big human node at its centre; interface steps fade all but the relevant part, then dashed lines trace a transmission chain",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csh-zoonotic-web/v3.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. Node hover labels not captured. No sound.",
+      "summary": true,
+      "position": {
+        "y_px": 10800,
+        "word_offset": 575,
+        "pct": 47.7
+      },
+      "size": {
+        "height_px": 7500,
+        "screens": 9.4,
+        "steps": 8
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v4",
+      "beat": 5,
+      "role": "prove",
+      "type": "framework-chart",
+      "form": "scroll-driven",
+      "shows": "Communities light up one at a time, then the graph turns into six community boxes with weighted links to shared agents",
+      "anchor_timing": "at",
+      "build_size": "custom-graphic",
+      "clip": "project-files/reference-media/csh-zoonotic-web/v4.mp4",
+      "media_note": "Stepped scroll capture at 1280x800, 20 fps. Node hover labels not captured. No sound.",
+      "position": {
+        "y_px": 17500,
+        "word_offset": 855,
+        "pct": 70.9
+      },
+      "size": {
+        "height_px": 11500,
+        "screens": 14.4,
+        "steps": 12
+      },
+      "words_before": 0,
+      "complexity": "involved"
+    },
+    {
+      "id": "v5",
+      "beat": 6,
+      "role": "participate",
+      "type": "framework-chart",
+      "form": "interactive",
+      "shows": "The whole web behind a 'Navigate the Zoonotic Web' card, while the mouse sweeps across it",
+      "anchor_timing": "at",
+      "build_size": "interactive",
+      "clip": "project-files/reference-media/csh-zoonotic-web/v5.mp4",
+      "media_note": "Real-time recording at 1280x800 with a mouse sweep; the dashboard was not opened. No sound.",
+      "position": {
+        "y_px": 28300,
+        "word_offset": 1185,
+        "pct": 98.3
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate"
+    }
+  ],
+  "patterns": [
+    "teach-chart-then-hand-over",
+    "system-then-individuals",
+    "optional-depth"
+  ],
+  "weaknesses": [
+    {
+      "tag": "numeric-claim-no-visual",
+      "beat": 4,
+      "note": "Interface shares like '(%) zoonotic agents' and the food results (55.8% meat) are given in text; the graph does not show the proportions"
+    },
+    {
+      "tag": "no-fallback",
+      "note": "Names appear only on hover, so on touch screens or in a screenshot the nodes are anonymous"
+    }
+  ],
+  "lesson": "One network that re-forms at each scroll step can teach its own grammar (nodes, then clusters, then links, then communities) before handing the reader a free-explore dashboard.",
+  "length": {
+    "words": 1206,
+    "page_screens": 36.3,
+    "visual_count": 5
+  }
+}

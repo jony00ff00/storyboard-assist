@@ -1,0 +1,11 @@
+{
+ "url": "https://www.nbcnews.com/specials/aapi-gen-z-to-greatest-generation-on-racism-standing-up/",
+ "note": "The survey pass loaded the page, but the capture pass got an Akamai 'Access Denied' page. Media were therefore built from the survey's screenshots (every 800 px) and capture.js was not run. Not retried (no evasion).",
+ "media_notes": "Built from survey screenshots after the site denied the capture pass.",
+ "visuals": [
+  {"id": "v1", "mode": "still", "y": 0},
+  {"id": "v2", "mode": "scroll", "y0": 800, "y1": 53000, "step": 800, "note": "Slideshow of survey screenshots taken every 800 px, at 3 frames a second; not a smooth scroll capture, so the portrait panel's transitions are skipped."},
+  {"id": "v3", "mode": "still", "y": 27200},
+  {"id": "v4", "mode": "still", "y": 16000}
+ ]
+}

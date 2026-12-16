@@ -57,7 +57,8 @@
       "summary": "Reader drags party leaders into the coalition box",
       "visual_ids": [
         "v1"
-      ]
+      ],
+      "word_count": 0
     },
     {
       "n": 3,
@@ -68,7 +69,8 @@
       "summary": "Running total against the majority line",
       "visual_ids": [
         "v2"
-      ]
+      ],
+      "word_count": 0
     },
     {
       "n": 4,
@@ -79,7 +81,8 @@
       "summary": "Faces react and a one-line note explains each pairing",
       "visual_ids": [
         "v3"
-      ]
+      ],
+      "word_count": 34
     }
   ],
   "visuals": [
@@ -93,6 +96,18 @@
       "anchor_timing": "after",
       "build_size": "interactive",
       "built_with": "D3",
+      "position": {
+        "y_px": 800,
+        "word_offset": 16,
+        "pct": 32.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 4
+      },
+      "words_before": 16,
+      "complexity": "involved",
       "clip": "project-files/reference-media/guardian-coalition-builder/v1.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     },
@@ -105,6 +120,18 @@
       "shows": "Running total of seats against the majority",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 800,
+        "word_offset": 16,
+        "pct": 32.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 1
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "screenshot": "project-files/reference-media/guardian-coalition-builder/v2.jpg",
       "media_note": "Screenshot of the page at 1280x800 with the visual in view."
     },
@@ -117,6 +144,18 @@
       "shows": "Neutral, happy and angry faces plus pairing notes",
       "anchor_timing": "at",
       "build_size": "interactive",
+      "position": {
+        "y_px": 800,
+        "word_offset": 16,
+        "pct": 32.0
+      },
+      "size": {
+        "height_px": 800,
+        "screens": 1.0,
+        "steps": 2
+      },
+      "words_before": 0,
+      "complexity": "moderate",
       "clip": "project-files/reference-media/guardian-coalition-builder/v3.mp4",
       "media_note": "Real-time screen recording of scripted mouse moves, clicks or drags. No sound."
     }
@@ -125,5 +164,10 @@
     "feedback-does-the-reporting"
   ],
   "weaknesses": [],
-  "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting."
+  "lesson": "For a threshold story, let the reader try to meet it, and make the feedback carry the reporting.",
+  "length": {
+    "words": 50,
+    "page_screens": 3.2,
+    "visual_count": 3
+  }
 }

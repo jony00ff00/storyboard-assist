@@ -216,81 +216,101 @@
       "title": "Crossroads of commerce",
       "publisher": "CSIS",
       "url": "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/csis-taiwan-strait-trade.json"
     },
     {
       "id": "csis-china-blockade-taiwan",
       "title": "How China could blockade Taiwan",
       "publisher": "CSIS",
       "url": "https://features.csis.org/chinapower/china-blockade-taiwan/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/csis-china-blockade-taiwan.json"
     },
     {
       "id": "abc-stage-three-tax-cuts",
       "title": "These tax cuts are set to reshape Australia's budget",
       "publisher": "ABC",
       "url": "https://www.abc.net.au/news/2023-04-28/stage-three-tax-cuts-to-scale/102268304",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/abc-stage-three-tax-cuts.json"
     },
     {
       "id": "guardian-unaffordable-country",
       "title": "Unaffordable country: where can you afford to buy a house?",
       "publisher": "The Guardian",
       "url": "https://www.theguardian.com/society/ng-interactive/2015/sep/02/unaffordable-country-where-can-you-afford-to-buy-a-house",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/guardian-unaffordable-country.json"
     },
     {
       "id": "verge-cloud-under-the-sea",
       "title": "The cloud under the sea",
       "publisher": "The Verge",
       "url": "https://www.theverge.com/c/24070570/internet-cables-undersea-deep-repair-ships",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/verge-cloud-under-the-sea.json"
     },
     {
       "id": "csh-zoonotic-web",
       "title": "Zoonotic web",
       "publisher": "Liuhuaying Yang, University of Veterinary Medicine Vienna and Complexity Science Hub",
       "url": "https://vis.csh.ac.at/zoonotic-web/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/csh-zoonotic-web.json"
     },
     {
       "id": "bloomberg-who-marries-whom",
       "title": "Who marries whom",
       "publisher": "Bloomberg",
       "url": "https://www.bloomberg.com/graphics/2016-who-marries-whom/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Bloomberg bot check (unusual activity / click the box) blocks headless Chrome on 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "wapo-how-ebola-spreads",
       "title": "How Ebola spreads",
       "publisher": "The Washington Post",
       "url": "https://www.washingtonpost.com/health/2026/08/19/congo-ebola-what-to-know/66deb014-9bdf-11f1-9cc4-2dc9b46e2d5c_story.html",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "blocked",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "note": "Washington Post resets the connection (ERR_HTTP2_PROTOCOL_ERROR) for headless Chrome on 2026-12-15 and 2026-12-16; needs uploaded screenshots or PDF"
     },
     {
       "id": "bellingcat-grain-smuggling-libya",
       "title": "Heading off: new technique helps track grain smuggling expansion to Libya",
       "publisher": "Bellingcat",
       "url": "https://www.bellingcat.com/news/2026/06/12/shadow-fleet-russian-grain-stolen-ukraine-libya-ais-technique-grumant/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/bellingcat-grain-smuggling-libya.json"
     },
     {
       "id": "nbc-generasians-speaking-out",
       "title": "GenerAsians of speaking out",
       "publisher": "NBC News",
       "url": "https://www.nbcnews.com/specials/aapi-gen-z-to-greatest-generation-on-racism-standing-up/",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/nbc-generasians-speaking-out.json"
     }
   ],
-  "last_site": "inss.org.il"
+  "last_site": "nbcnews.com"
 }
