@@ -16,10 +16,10 @@
       "title": "How Russia hacked a former MI6 spy chief's emails",
       "publisher": "Computer Weekly",
       "url": "https://www.computerweekly.com/ezine/Computer-Weekly/How-Russia-hacked-a-former-MI6-spy-chief",
-      "status": "not-started",
+      "status": "blocked",
       "added": "2026-12-15",
       "processed": "2026-12-15",
-      "note": "Retry queued 2026-12-16 (Jon). Earlier: Cloudflare 'you have been blocked' page for headless Chrome on 2026-12-15. Needs an upload (PDF of the ezine or screenshots)."
+      "note": "Retried 2026-12-16 22:02 SGT: still the Cloudflare 'Sorry, you have been blocked' page for headless Chrome. Needs an upload (PDF of the ezine or screenshots)."
     },
     {
       "id": "texty-female-journalists-fakes",
