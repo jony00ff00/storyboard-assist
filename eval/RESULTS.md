@@ -17,6 +17,10 @@ Pass = story type right, top-5 recall >= 0.6, precision >= 0.5. Holdout rows are
 | holdout (13) | stage 5: 38-record library | 1 | 6 | 0.33 | 0.35 | 0.26 | 11/13 | 1 |
 | tuning (22) | stage 6: + Claude hints | 10 | 18 | 0.56 | 0.70 | 0.42 | 16/22 | 8 |
 | holdout (13) | stage 6: + Claude hints | 5 | 12 | 0.52 | 0.47 | 0.42 | 12/13 | 5 |
+| tuning (22) | app plan done: stepped proof charts, overview for long pieces (rules only) | 6 | 15 | 0.44 | 0.58 | 0.26 | 17/22 | 5 |
+| holdout (13) | app plan done (rules only) | 1 | 6 | 0.35 | 0.37 | 0.28 | 12/13 | 1 |
+| tuning (22) | app plan done + Claude hints | 10 | 18 | 0.56 | 0.71 | 0.43 | 16/22 | 9 |
+| holdout (13) | app plan done + Claude hints | 5 | 12 | 0.51 | 0.47 | 0.47 | 12/13 | 4 |
 | tuning (20) | ceiling: story type always right (no visual hints) | 7 | 20 | 0.45 | 0.60 | 0.25 | 16/20 | 7 |
 | holdout (13) | ceiling: story type always right (no visual hints) | 2 | 13 | 0.37 | 0.40 | 0.25 | 12/13 | 2 |
 
@@ -40,3 +44,8 @@ The app can now ask Claude (the writer's own API key, in the browser) for the st
     python3 scripts/leave_one_out.py --captures /mnt/project-files/article-reads --hints /tmp/hints
 
 The "ceiling" rows above feed each record's true story type in as a hint, with no visual hints: a perfect story type alone lifts the pass count by one on each set (7/20, 2/13). The rest of any gain has to come from the visual hints (which section, role and kind).
+
+## Completing the app plan (2026-12-16)
+
+- Runs of proof: a section that makes its claim with 3 or more figures gets one stepped chart (a panel per figure, up to 4). Merging back-to-back proving sections into one visual was also tried; it lowered unseen recall with Claude hints (0.52 -> 0.48), so it is off (`MERGE_PROOF` in plan.py).
+- Overview for long pieces: the library is too thin to confirm "long pieces lead with a summary". Overviews appear in 4 of 22 short, 2 of 10 medium and 1 of 3 long measured pieces, at a median 62% of the way through. The engine proposes one overview candidate only where a length band has at least 3 measured pieces and overviews in a quarter or more of them (today: pieces over 3,000 words). No test article is in that band once its own record is left out, so the scores above can't move yet.

@@ -71,6 +71,9 @@ class Store:
         self.q("insert into storyboards values(?,?,?,?,?,?)", (sid, time.time(), title, source, json.dumps(inp), json.dumps(result)))
         return sid
 
+    def update_result(self, sid, result):
+        self.q("update storyboards set result=? where id=?", (json.dumps(result), sid))
+
     def storyboard(self, sid):
         r = self.q("select * from storyboards where id=?", (sid,))
         if not r:

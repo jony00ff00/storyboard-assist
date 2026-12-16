@@ -68,7 +68,9 @@ function sse(json, stopReason = "end_turn") {
     const req = route.request();
     sent.push({ url: req.url(), headers: req.headers(), body: JSON.parse(req.postData() || "{}") });
     if (mode === "badkey") return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }) });
-    return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream", "access-control-allow-origin": "*" }, body: sse(HINTS, mode === "refusal" ? "refusal" : "end_turn") });
+    const wording = (sent[sent.length - 1].body.system || "").startsWith("You edit drafts");
+    const answer = wording ? { captions: [{ step: 1, text: "CLAUDE CAPTION ONE" }], bridges: [] } : HINTS;
+    return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream", "access-control-allow-origin": "*" }, body: sse(answer, mode === "refusal" ? "refusal" : "end_turn") });
   });
 
   async function make(key, opts = {}) {
@@ -97,7 +99,8 @@ function sse(json, stopReason = "end_turn") {
 
     console.log("with a key");
     await make("sk-ant-test-key", { keep: true, shot: true });
-    ok(sent.length === 1, "one request to the Messages API");
+    ok(sent.length === 2, "two requests: hints before the engine, wording after");
+    ok(sent[1].body.messages[0].content.includes("STEP CAPTIONS"), "the wording call sends C's drafted captions");
     const r = sent[0];
     ok(r.url.startsWith("https://api.anthropic.com/v1/messages"), "goes straight to api.anthropic.com");
     ok(r.headers["x-api-key"] === "sk-ant-test-key" || r.headers.authorization === "Bearer sk-ant-test-key", "uses the writer's key");
@@ -119,6 +122,9 @@ function sse(json, stopReason = "end_turn") {
       await page.locator("text=chosen by Claude").first().scrollIntoViewIfNeeded();
     }
     ok(await page.evaluate(() => localStorage.getItem("sb.anthropicKey")) === "sk-ant-test-key", "key remembered in this browser when asked");
+    await page.click('.controls [data-v="C"]');
+    await page.waitForSelector(".stepcap");
+    ok((await page.textContent(".paper")).includes("CLAUDE CAPTION ONE"), "C shows Claude's rewritten caption, marked as Claude's wording");
 
     console.log("remembered key, refusal");
     mode = "refusal";

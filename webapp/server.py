@@ -240,6 +240,22 @@ class App:
         spec["user"] = model_hints.user_message(body.get("title"), paras)
         return spec
 
+    def wording_request(self, sid):
+        p = self.store.storyboard(sid)
+        if not p:
+            raise KeyError(sid)
+        return {"spec": model_hints.wording_spec(p["result"])}
+
+    def save_wording(self, sid, body):
+        p = self.store.storyboard(sid)
+        if not p:
+            raise KeyError(sid)
+        res = p["result"]
+        n = model_hints.apply_wording(res, body.get("wording"))
+        if n:
+            self.store.update_result(sid, res)
+        return {"changed": n}
+
     def parse(self, body):
         """Step one of the upload: show the numbered paragraphs so the writer
         can lock any before the storyboards are made."""
@@ -649,7 +665,7 @@ def _export(app, sid, fmt):
     if fmt == "json":
         out = dict(p["result"], decisions=p["decisions"])
         return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
-    html = render_html(p["result"], app.store.tokens())
+    html = render_html(p["result"], app.store.tokens(), p["decisions"])
     return Reply(200, html, "text/html", {"Content-Disposition": f"attachment; filename={title}.html"})
 
 
@@ -696,6 +712,12 @@ def api_post(app, path, body):
         return Reply(200, app.make(body))
     if path == "/api/model-request":
         return Reply(200, app.model_request(body))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/wording-request", path)
+    if m:
+        return Reply(200, app.wording_request(m.group(1)))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/wording", path)
+    if m:
+        return Reply(200, app.save_wording(m.group(1), body))
     m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
     if m:
         return Reply(200, app.decide(m.group(1), body))

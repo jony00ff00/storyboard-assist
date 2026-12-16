@@ -14,6 +14,7 @@ from .hints import clean as clean_hints
 from .ingest import ingest
 from .library import Library, tokenize
 from .plan import (
+    summary_candidates,
     MAX_VISUALS,
     _frames,
     budget_candidates,
@@ -65,6 +66,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     visuals = place_visuals(beats, lib, title)
     visuals += budget_candidates(beats, visuals, lib, arch["main"], title)
     visuals += cue_candidates(beats, visuals, lib, arch["main"], title)
+    visuals += summary_candidates(beats, visuals, lib, title)
     visuals += hint_candidates(beats, visuals, lib, title, hints)
     numeric = numeric_claims(beats, paras)
     steps.append({"step": 5, "name": "visual-audit", "visuals": len(visuals), "numeric_claims": len(numeric)})

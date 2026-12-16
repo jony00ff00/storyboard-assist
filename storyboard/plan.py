@@ -77,6 +77,15 @@ def place_visuals(beats, lib, title):
         for v in plan.get(b.n, []):
             key = (v["role"], v["type"])
             prev = open_runs.get(key)
+            # Runs of proof: back-to-back sections that each prove the point
+            # with a different chart or still become one stepped visual.
+            if MERGE_PROOF and prev is None and v["role"] == "prove" and not v.get("filler"):
+                prev = next((r for (role, t), r in open_runs.items() if role == "prove" and not r.get("filler")), None)
+                if prev is not None and v["type"] not in [o["type"] for o in prev.get("options") or []]:
+                    prev.setdefault("options", []).append({"type": v["type"], "form": v["form"]})
+                    prev["options"] = prev["options"][:MAX_OPTIONS_RUN]
+                if prev is not None:
+                    prev["proof_run"] = True
             if prev and len(prev["beats"]) < 4:
                 prev["beats"].append(b.n)
                 if prev["form"] == "static":
@@ -87,10 +96,31 @@ def place_visuals(beats, lib, title):
             v = dict(v, id=f"v{vid}", beats=[b.n])
             v["shows"] = what_it_shows(v, b, title)
             v["options"] = [dict(o, shows=what_it_shows(dict(v, **o), b, title)) for o in (v.get("options") or [])] or [{"type": v["type"], "form": v["form"], "shows": v["shows"]}]
+            panels = proof_panels(b) if v["role"] == "prove" else 1
+            if panels > 1:
+                v["panels"], v["proof_run"] = panels, True
+                if v["form"] == "static":
+                    v["form"] = "scroll-driven"
             visuals.append(v)
             nxt[key] = v
         open_runs = nxt
     return visuals
+
+
+MAX_OPTIONS_RUN = 3
+SUMMARY_BONUS = 2.0
+# Merging back-to-back proving sections into one stepped visual was tried
+# (2026-12-16): it cost unseen recall with Claude hints (0.52 -> 0.48), so it
+# stays off; the per-section stepped chart (proof_panels) is kept.
+MERGE_PROOF = False
+
+
+def proof_panels(b):
+    """A section that makes its claim with three or more figures gets one
+    stepped chart (a panel per figure, up to 4) instead of one static chart."""
+    sig = b.feats["sig_number"]
+    n = sig + (1 if len(b.years) >= 3 else 0)
+    return min(n, 4) if n >= 3 else 1
 
 
 class Beat2:
@@ -221,7 +251,9 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "form": vv["form"],
         "shows": vv["shows"],
         "step": vv["beats"].index(n) + 1 if n in vv["beats"] else 1,
-        "steps": len(vv["beats"]),
+        "steps": len(vv["beats"]) if len(vv["beats"]) > 1 else vv.get("panels", 1),
+        "proof_run": vv.get("proof_run", False),
+        "summary": vv.get("summary", False),
         "continues": vv["beats"][0] != n,
         "central": vv.get("central", False),
         "filler": vv.get("filler", False),
@@ -575,6 +607,8 @@ def impact(fv, b):
     s += 0.4 * min(fv.get("steps", 1) - 1, 3)
     if fv.get("filler"):
         s -= 1.0
+    if fv.get("summary"):
+        s += SUMMARY_BONUS  # long pieces carry more with one overview than with another small visual
     if fv.get("model"):
         s += MODEL_BONUS - 0.1 * (fv.get("model_rank") or 1)  # stage 6: the model asked for it
     if role in ("scene", "humanise") and not (b.people or b.places or sd.objects(getattr(b, "text", "") or b.key_sentence)):
@@ -689,6 +723,32 @@ def cue_candidates(beats, visuals, lib, archetype, title):
         if not any(v["role"] in ("scene", "humanise") for v in on_beat.get(b.n, [])) and (b.people or b.places):
             add(b, b.evidence[0], role="scene", why="opening")
     return out
+
+
+def summary_candidates(beats, visuals, lib, title):
+    """An overview visual for pieces whose length band usually has one in the
+    library (fix 7). Placed where the library's overviews usually sit, as a
+    kind the library has used for overviews and that fits the role there.
+    Like the other extra candidates it must win a place among the 5."""
+    words = sum(b.words for b in beats)
+    sp = lib.summary_plan(words)
+    if not sp or len(beats) < 3 or any(v.get("summary") for v in visuals):
+        return []
+    target, run, pick = words * sp["pct"] / 100, 0, beats[-1]
+    for b in beats:
+        run += b.words
+        if run >= target and b.function != "method":
+            pick = b
+            break
+    v = choose_visual(pick, lib, force_role=sp["role"])
+    fits = [t for t in sp["types"] if t in [o["type"] for o in v["options"]]]
+    if fits:
+        v["type"], v["form"] = fits[0], lib.form_for(fits[0])
+    vid = max([int(x["id"][1:]) for x in visuals if x["id"][1:].isdigit()] + [0]) + 1
+    v = dict(v, id=f"v{vid}", beats=[pick.n], summary=True, cue="summary")
+    v["shows"] = f"An overview of the whole piece in one {v['type'].replace('-', ' ')}, so the reader can see all of it at once"
+    v["options"] = [{"type": v["type"], "form": v["form"], "shows": v["shows"]}] + [dict(o, shows=v["shows"]) for o in v["options"] if o["type"] != v["type"]][:2]
+    return [v]
 
 
 def budget_candidates(beats, visuals, lib, archetype, title):

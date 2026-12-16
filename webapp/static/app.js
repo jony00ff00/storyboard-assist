@@ -262,6 +262,14 @@ async function newStoryboard() {
         hints,
       };
       const r = await api("/api/storyboards", body);
+      if (hints) {
+        $("#makemsg").innerHTML = `<span class="spinner"></span> Claude is rewriting the drafted captions and bridges…`;
+        try {
+          await modelWording(key, r.id);
+        } catch (e) {
+          modelNote = `Claude could not rewrite the drafts (${e.message}); the rule drafts are shown.`;
+        }
+      }
       if (modelNote) toast(modelNote);
       location.hash = `#/sb/${r.id}`;
     } catch (e) {
@@ -289,8 +297,7 @@ function loadSdk() {
   return sdkLoading;
 }
 
-async function modelHints(apiKey, title, paragraphs) {
-  const spec = await api("/api/model-request", { title, paragraphs });
+async function claudeJSON(apiKey, spec) {
   await loadSdk();
   const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   // Streaming avoids request timeouts on long articles; server-side fallbacks
@@ -317,9 +324,21 @@ async function modelHints(apiKey, title, paragraphs) {
   if (msg.stop_reason === "refusal") throw new Error("Claude declined this article");
   if (msg.stop_reason === "max_tokens") throw new Error("the answer was cut off");
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  const out = JSON.parse(text);
-  out.model = msg.model;
-  return out;
+  return JSON.parse(text);
+}
+
+async function modelHints(apiKey, title, paragraphs) {
+  const spec = await api("/api/model-request", { title, paragraphs });
+  return claudeJSON(apiKey, spec);
+}
+
+// Second call, after the engine: Claude rewrites the drafted captions (C)
+// and bridge sentences (B) from the writer's own paragraphs.
+async function modelWording(apiKey, sid) {
+  const { spec } = await api(`/api/storyboards/${sid}/wording-request`, {});
+  if (!spec) return 0;
+  const wording = await claudeJSON(apiKey, spec);
+  return (await api(`/api/storyboards/${sid}/wording`, { wording })).changed;
 }
 
 // ---------------------------------------------------------------- storyboard
@@ -431,7 +450,7 @@ async function storyboard(id, opts = {}) {
           .join("")}</div>`
       : "";
     return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
-      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
+      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}${v.summary ? `<span class="pill overview" title="Long pieces in the library often carry one overview visual">Overview</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
       ${chips}
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}</figcaption>
@@ -537,7 +556,7 @@ async function storyboard(id, opts = {}) {
       out.push(`<div class="step">
         <div class="stepsk">${sk}</div>
         <div class="stepbody">
-          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}</div>
+          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}${s.caption_status === "claude" ? ` · <span class="pill claude">Claude</span> wording` : ""}</div>
           <p class="stepcap">${seg(s.caption, "ins")}</p>
           ${mode === "changes" && s.replaces.length ? `<div class="small muted">Replaces your ${s.replaces.length === 1 ? "paragraph" : s.replaces.length + " paragraphs"}:</div><div class="stepsrc">${s.replaces.map((n) => seg(paras[n].text, "del")).join(" ")}</div>` : ""}
         </div></div>`);
@@ -568,7 +587,7 @@ async function storyboard(id, opts = {}) {
     const tn = R.tokens_needed?.missing || [];
     const probs = (k) => [...R.variations[k].check.repairs.map((r) => `${r.fix} (¶${r.paragraph})`), ...R.variations[k].check.problems.map((x) => x.note)];
     return `<details class="about noprint"><summary>About this analysis</summary>
-      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, ${arch.source === "model" ? `, chosen by Claude (the rules said ${esc(arch.rules_main.replace(/-/g, " "))})` : arch.source ? ", Claude and the rules agree" : `, confidence ${arch.confidence}`}</p>
+      <p class="small">${a.words} words · ${a.paragraphs.length} paragraphs · ${R.beats.length} sections · story type <b>${esc(arch.main.replace(/-/g, " "))}</b>${arch.secondary ? ` (also ${esc(arch.secondary.replace(/-/g, " "))})` : ""}, ${arch.source === "model" ? `chosen by Claude (the rules said ${esc(arch.rules_main.replace(/-/g, " "))})` : arch.source ? "Claude and the rules agree" : `confidence ${arch.confidence}`}</p>
       <p class="small muted">Signals: ${esc(arch.signals.join("; "))}${a.locked_paragraphs?.length ? ` · locked: ¶${a.locked_paragraphs.join(", ¶")}` : ""}</p>
       <p class="small muted">Rule check for ${cur}: ${probs(cur).length ? esc(probs(cur).join("; ")) : "passed"}.</p>
       ${tn.length && !ro && !STATIC ? `<p class="small"><a href="#/queue">${tn.length} style tokens</a> still need a decision; sketches use neutral defaults.</p>` : ""}

@@ -23,6 +23,9 @@ TITLES = {
 }
 
 
+LEADS_BACK = re.compile(r"(?:He|She|His|Her|They|Their|Them|It|Its|This|These|Those|That|Such)\b")
+
+
 def _score(s):
     groups = re.findall(r"\d+(?:[.,]\d+)*%?", s)
     years = [g for g in groups if re.fullmatch(r"(19|20)\d\d", g)]
@@ -45,6 +48,14 @@ def caption(texts, limit=CAPTION_WORDS):
     keep, total = [], 0
     for i in ranked:
         w = _words(sents[i])
+        # A sentence that opens with "His", "They", "This"... needs the one
+        # before it, or the caption points at someone the reader never met.
+        if i > 0 and LEADS_BACK.match(sents[i]) and i - 1 not in keep:
+            w2 = _words(sents[i - 1])
+            if total + w + w2 > limit:
+                continue
+            keep.append(i - 1)
+            total += w2
         if not keep and w > limit and ": " in sents[i]:
             # A long sentence that lists things: keep the claim before the colon.
             head = sents[i].split(": ", 1)[0].rstrip(",;") + "."
