@@ -256,8 +256,10 @@
       "title": "The cloud under the sea",
       "publisher": "The Verge",
       "url": "https://www.theverge.com/c/24070570/internet-cables-undersea-deep-repair-ships",
-      "status": "not-started",
-      "added": "2026-12-15"
+      "status": "done",
+      "added": "2026-12-15",
+      "processed": "2026-12-15",
+      "record": "library/records/verge-cloud-under-the-sea.json"
     },
     {
       "id": "csh-zoonotic-web",
@@ -300,5 +302,5 @@
       "added": "2026-12-15"
     }
   ],
-  "last_site": "theguardian.com"
+  "last_site": "theverge.com"
 }

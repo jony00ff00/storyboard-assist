@@ -1,0 +1,19 @@
+{
+ "url": "https://www.theverge.com/c/24070570/internet-cables-undersea-deep-repair-ships",
+ "visuals": [
+  {"id": "v1", "mode": "scroll", "y0": 0, "y1": 2800, "step": 30, "wait": 120},
+  {"id": "v2", "mode": "live", "y": 3200, "secs": 6},
+  {"id": "v3", "mode": "scroll", "y0": 3900, "y1": 5800, "step": 20, "wait": 120},
+  {"id": "v4", "mode": "scroll", "y0": 8300, "y1": 10200, "step": 25, "wait": 100},
+  {"id": "v5", "mode": "scroll", "y0": 12000, "y1": 16000, "step": 30, "wait": 120},
+  {"id": "v6", "mode": "still", "y": 17600},
+  {"id": "v7", "mode": "live", "y": 23200, "secs": 2, "taps": [[1228, 740], [1228, 740], [1228, 740]], "gap": 2500},
+  {"id": "v8", "mode": "live", "y": 26700, "secs": 6},
+  {"id": "v9", "mode": "still", "y": 28700},
+  {"id": "v10", "mode": "scroll", "y0": 31900, "y1": 34600, "step": 25, "wait": 100},
+  {"id": "v11", "mode": "scroll", "y0": 36000, "y1": 41000, "step": 40, "wait": 120},
+  {"id": "v12", "mode": "scroll", "y0": 40800, "y1": 42800, "step": 20, "wait": 120},
+  {"id": "v13", "mode": "scroll", "y0": 62300, "y1": 71400, "step": 60, "wait": 100},
+  {"id": "v14", "mode": "still", "y": 73450}
+ ]
+}
