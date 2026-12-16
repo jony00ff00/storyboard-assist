@@ -228,6 +228,7 @@ class App:
             platform=body.get("platform") or None,
             lib=self.lib,
             hints=body.get("hints") or None,
+            allowed_types=body.get("allowed_types"),
         )
         sid = self.store.add_storyboard(res["article"]["title"] or "Untitled", kind, {k: v for k, v in body.items() if k != "data"}, res)
         return {"id": sid}
@@ -670,6 +671,8 @@ def _export(app, sid, fmt):
 
 
 def api_get(app, path, qs):
+    if path == "/api/visual-types":
+        return Reply(200, visual_types())
     if path == "/api/storyboards":
         return Reply(200, app.store.storyboards())
     m = re.fullmatch(r"/api/storyboards/(\w+)", path)
@@ -703,6 +706,10 @@ def api_get(app, path, qs):
     if path == "/api/feedback/export.jsonl":
         return Reply(200, app.feedback_jsonl(), "application/x-ndjson", {"Content-Disposition": "attachment; filename=storyboard-feedback.jsonl"})
     return Reply(404, {"error": "not found"})
+
+
+def visual_types():
+    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS]}
 
 
 def api_post(app, path, body):

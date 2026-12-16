@@ -182,3 +182,10 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 }
 .pill.claude { background: #6b4fbb; margin-right: 4px; }
 .pill.overview { background: #0b7285; margin-right: 4px; }
+.vtypes{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.vtypes fieldset{border:1px solid #ddd;border-radius:6px;padding:6px 10px;margin:0;min-width:200px}
+.vtypes legend{font-size:13px;font-weight:600;padding:0 4px}
+.vtypes label{display:block;font-size:13px;line-height:1.7}
+.itemrow{display:flex;align-items:center;gap:10px;max-width:900px}
+.itemrow a.item{flex:1}
+.delsb.confirm{background:#c92a2a;color:#fff;border-color:#c92a2a}

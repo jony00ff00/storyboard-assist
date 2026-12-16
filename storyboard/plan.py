@@ -457,13 +457,18 @@ def _central_shows(kind, vtype, beats):
     return f"One {vtype.replace('-', ' ')} that the whole piece is told through, one step per section"
 
 
-def variation_c(beats, visuals, lib, title, text=""):
+def variation_c(beats, visuals, lib, title, text="", allowed=None):
     """Rebuild the piece around one central visual. The opening (and a short
     closing scene) stay as written; every other section becomes a step of the
     central visual with a short caption; section headings go; other visuals go
     unless they do a job the central one cannot (a voice, a control)."""
     order = [b.n for b in beats]
     spines = _spines(beats, text)
+    if allowed is not None:
+        n_all = len(spines)
+        spines = [c for c in spines if c[3] in allowed]
+        if n_all and not spines:
+            return [b.n for b in beats], visuals, None, [], "C is not offered: none of the visual types switched on in the settings could carry this story.", None
     first, last = beats[0], beats[-1]
     ending_beat = last if len(beats) > 2 and last.function in ("return", "human", "outlook") and last.words <= 120 else None
     opening_only = first.function != "hook" or len(first.paras) == 1
@@ -545,7 +550,10 @@ def check(variation, order, frames, beats, paras, locked_paras, numeric):
     return problems
 
 
-def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
+REPAIR_CHARTS = ("bar-chart", "line-chart", "icon-grid", "strip-plot", "dot-map")
+
+
+def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None, allowed=None):
     """One repair pass: give uncovered numbers a chart or a stated reason."""
     fixed = []
     bad = {p["paragraph"] for p in problems if p["rule"] == "numeric-claim-has-visual"}
@@ -553,11 +561,17 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None):
         if c["paragraph"] in bad:
             fr = next(f for f in frames if c["paragraph"] in f["paragraphs"])
             b = beats_by_n[fr["beat"]]
+            charts = [t for t in REPAIR_CHARTS if allowed is None or t in allowed]
+            if not charts:
+                c["reason"] = "Kept in text: no chart type is switched on in the settings."
+                fixed.append({"paragraph": c["paragraph"], "fix": "kept in text (charts switched off)"})
+                continue
             if len(c["numbers"]) >= 2 or any(re.search(r"%|million|billion|\$|,\d{3}", x) for x in c["numbers"]):
                 v = choose_visual(b, lib, force_role="prove")
-                if v["role"] != "prove" or v["type"] not in ("bar-chart", "line-chart", "icon-grid", "strip-plot", "dot-map"):
-                    v["type"] = "line-chart" if len(b.years) >= 2 else "bar-chart"
-                if v["type"] == "bar-chart" and not sd.bars(b.key_sentence or "") and sd.share(b.key_sentence or ""):
+                if v["role"] != "prove" or v["type"] not in charts:
+                    pref = "line-chart" if len(b.years) >= 2 else "bar-chart"
+                    v["type"] = pref if pref in charts else charts[0]
+                if v["type"] == "bar-chart" and "icon-grid" in charts and not sd.bars(b.key_sentence or "") and sd.share(b.key_sentence or ""):
                     v["type"] = "icon-grid"  # one share ("7 in 10") reads better as counted icons
                 v.update(id=f"r{fr['frame']}", beats=[b.n])
                 v["shows"] = what_it_shows(v, b, title)
@@ -722,6 +736,33 @@ def cue_candidates(beats, visuals, lib, archetype, title):
         b = beats[0]
         if not any(v["role"] in ("scene", "humanise") for v in on_beat.get(b.n, [])) and (b.people or b.places):
             add(b, b.evidence[0], role="scene", why="opening")
+    return out
+
+
+def restrict_types(visuals, allowed, lib, beats_by_n, title):
+    """Keep only the kinds of visual the writer switched on in the settings.
+    A visual whose kind is off switches to its best allowed option, or to
+    another kind that fits the same job; with none left it is dropped."""
+    if allowed is None:
+        return visuals
+    from .visuals import _type_candidates
+    out = []
+    for v in visuals:
+        b = beats_by_n[v["beats"][0]]
+        opts = [o for o in v.get("options") or [] if o["type"] in allowed]
+        if v["type"] not in allowed:
+            if not opts:
+                alt = next((t for t in _type_candidates(v["role"], v.get("evidence", ""), b) if t in allowed), None)
+                if alt is None:
+                    continue
+                opts = [{"type": alt, "form": lib.form_for(alt)}]
+            o = opts[0]
+            v = dict(v, type=o["type"], form=o.get("form") if len(v["beats"]) == 1 else v["form"])
+            v["shows"] = what_it_shows(v, b, title)
+        v["options"] = [dict(o, shows=o.get("shows") or what_it_shows(dict(v, **o), b, title)) for o in opts] or [{"type": v["type"], "form": v["form"], "shows": v["shows"]}]
+        if v["options"][0]["type"] != v["type"]:
+            v["options"] = [{"type": v["type"], "form": v["form"], "shows": v["shows"]}] + [o for o in v["options"] if o["type"] != v["type"]]
+        out.append(v)
     return out
 
 

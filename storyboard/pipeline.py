@@ -14,6 +14,7 @@ from .hints import clean as clean_hints
 from .ingest import ingest
 from .library import Library, tokenize
 from .plan import (
+    restrict_types,
     summary_candidates,
     MAX_VISUALS,
     _frames,
@@ -37,7 +38,7 @@ from .sketchdata import setting as sketch_setting
 from .visuals import what_it_shows
 
 
-def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, exclude=(), lib=None, hints=None):
+def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, exclude=(), lib=None, hints=None, allowed_types=None):
     lib = lib or Library(exclude=exclude)
     steps = []
 
@@ -68,6 +69,8 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     visuals += cue_candidates(beats, visuals, lib, arch["main"], title)
     visuals += summary_candidates(beats, visuals, lib, title)
     visuals += hint_candidates(beats, visuals, lib, title, hints)
+    allowed = set(allowed_types) if allowed_types is not None else None
+    visuals = restrict_types(visuals, allowed, lib, beats_by_n, title)
     numeric = numeric_claims(beats, paras)
     steps.append({"step": 5, "name": "visual-audit", "visuals": len(visuals), "numeric_claims": len(numeric)})
 
@@ -82,15 +85,15 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     out_vars = {}
     # A
     order, vis, reason = variation_a(beats, visuals)
-    out_vars["A"] = _build("A", order, vis, reason, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets)
+    out_vars["A"] = _build("A", order, vis, reason, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, allowed=allowed)
     # B
     order_b, moves, reason_b = variation_b(beats, flags, arch["main"], lib, locked_beats)
-    vb = _build("B", order_b, copy.deepcopy(visuals), reason_b, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets)
+    vb = _build("B", order_b, copy.deepcopy(visuals), reason_b, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, allowed=allowed)
     vb["diff"] = _diff(order_b, moves, beats_by_n)
     out_vars["B"] = vb
     # C
-    order_c, vis_c, central, central_beats, reason_c, plan_c = variation_c(beats, copy.deepcopy(visuals), lib, title, text)
-    vc = _build("C", order_c, vis_c, reason_c, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=central_beats)
+    order_c, vis_c, central, central_beats, reason_c, plan_c = variation_c(beats, copy.deepcopy(visuals), lib, title, text, allowed=allowed)
+    vc = _build("C", order_c, vis_c, reason_c, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=central_beats, allowed=allowed)
     if central:
         roles = step_roles(central, beats_by_n, lib)
         for f in vc["frames"]:
@@ -146,6 +149,7 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
             "words": sum(p.words for p in paras),
             "platform": platform,
             "locked_paragraphs": locked,
+            "allowed_types": sorted(allowed) if allowed is not None else None,
         },
         "archetype": arch,
         "model_hints": hints,
@@ -177,13 +181,13 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     }
 
 
-def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=()):
+def _build(name, order, visuals, reason, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=(), allowed=None):
     numeric = copy.deepcopy(numeric)
     frames = _frames(order, beats_by_n, visuals, arch["main"], lib, art_vec, paras_by_i, name, central_beats, assets)
     problems = check(name, order, frames, beats, paras, locked, numeric)
     repairs = []
     if problems:
-        repairs = repair(problems, frames, numeric, beats_by_n, lib, title, name)
+        repairs = repair(problems, frames, numeric, beats_by_n, lib, title, name, allowed=allowed)
         problems = check(name, order, frames, beats, paras, locked, numeric)
     capped = cap_visuals(frames, beats_by_n, numeric, lib=lib, archetype=arch["main"])
     if capped["dropped"]:

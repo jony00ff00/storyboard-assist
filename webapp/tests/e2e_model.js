@@ -77,7 +77,7 @@ function sse(json, stopReason = "end_turn") {
     await page.goto(`${BASE}/#/new`);
     await page.fill("#text", ARTICLE);
     await page.click("#parse");
-    await page.waitForSelector("#paras .para");
+    await page.waitForSelector("#vtypes input");
     if (key !== undefined) await page.fill("#apikey", key);
     if (opts.keep !== undefined) await page.setChecked("#keepkey", opts.keep);
     if (opts.use !== undefined) await page.setChecked("#usemodel", opts.use);
@@ -131,7 +131,7 @@ function sse(json, stopReason = "end_turn") {
     await page.goto(`${BASE}/#/new`);
     await page.fill("#text", ARTICLE);
     await page.click("#parse");
-    await page.waitForSelector("#paras .para");
+    await page.waitForSelector("#vtypes input");
     ok((await page.inputValue("#apikey")) === "sk-ant-test-key" && (await page.isChecked("#usemodel")), "remembered key fills in and turns the pass on");
     await page.click("#make");
     await page.waitForURL(/#\/sb\/\w+/);

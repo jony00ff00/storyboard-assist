@@ -115,9 +115,27 @@ async function home() {
     <p><a class="btn primary" href="#/new">New storyboard</a></p>
     <div class="list">${
       list.length
-        ? list.map((s) => `<a class="item" href="#/sb/${s.id}"><b>${esc(s.title)}</b><br><span class="small muted">${new Date(s.created * 1000).toLocaleString()} · from ${esc(s.source)}</span></a>`).join("")
+        ? list.map((s) => `<div class="itemrow"><a class="item" href="#/sb/${s.id}"><b>${esc(s.title)}</b><br><span class="small muted">${new Date(s.created * 1000).toLocaleString()} · from ${esc(s.source)}</span></a><button class="sm delsb" data-sb="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">Delete</button></div>`).join("")
         : `<p class="muted">No storyboards yet.</p>`
     }</div>`;
+  // Two clicks to delete: the first asks, the second deletes (no pop-up).
+  $$(".delsb").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (!b.classList.contains("confirm")) {
+        b.classList.add("confirm");
+        b.textContent = "Click again to delete";
+        setTimeout(() => {
+          b.classList.remove("confirm");
+          b.textContent = "Delete";
+        }, 4000);
+        return;
+      }
+      b.disabled = true;
+      await api(`/api/storyboards/${b.dataset.sb}/delete`, {});
+      toast("Storyboard deleted");
+      home();
+    })
+  );
 }
 
 // ---------------------------------------------------------------- new storyboard
@@ -142,9 +160,17 @@ async function newStoryboard() {
       <button class="primary" id="parse">Next: check the paragraphs</button> <span id="parsemsg"></span>
     </div>
     <div class="panel" id="step2" hidden>
-      <h3>2. Check the paragraphs and lock any that must stay put</h3>
-      <p class="small muted">Click a paragraph to lock it. Variations B and C never move locked text. Every frame points back to these numbers.</p>
-      <div class="paras" id="paras"></div>
+      <h3>2. Settings</h3>
+      <div id="settings">
+        <p class="small muted"><span id="parasfound"></span> Choose which kinds of visual the storyboards may suggest. Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
+        <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount"></span></div>
+        <div id="vtypes" class="vtypes"></div>
+        <div class="row"><label><input type="checkbox" id="uselock"> Lock paragraphs before making storyboards</label> <span class="small muted">Locked paragraphs never move in versions B and C.</span></div>
+        <div id="lockwrap" hidden>
+          <p class="small muted">Click a paragraph to lock it. Every frame points back to these numbers.</p>
+          <div class="paras" id="paras"></div>
+        </div>
+      </div>
       <h3>3. What you already have (optional)</h3>
       <p class="small muted">Photos, video, audio, data or maps on hand. Frames that can use them say so; the rest are marked as needing new material. Nothing here limits the storyboards.</p>
       <div id="assets"></div>
@@ -181,6 +207,47 @@ async function newStoryboard() {
     }
     return body;
   };
+  // Settings, remembered in this browser: the kinds of visual allowed (all
+  // by default) and whether to lock paragraphs (off by default).
+  const SET_STORE = "sb.settings";
+  const saved0 = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
+  st.offTypes = new Set(saved0.offTypes || []);
+  st.useLock = !!saved0.useLock;
+  const saveSettings = () => localStorage.setItem(SET_STORE, JSON.stringify({ offTypes: [...st.offTypes], useLock: st.useLock }));
+  const drawTypes = async () => {
+    st.groups ||= (await api("/api/visual-types")).groups;
+    const all = st.groups.flatMap((g) => g.types);
+    $("#vtypes").innerHTML = st.groups
+      .map((g) => `<fieldset><legend>${esc(g.name)}</legend>${g.types.map((t) => `<label><input type="checkbox" data-t="${esc(t)}" ${st.offTypes.has(t) ? "" : "checked"}> ${esc(t.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}</label>`).join("")}</fieldset>`)
+      .join("");
+    $("#tcount").textContent = `${all.length - all.filter((t) => st.offTypes.has(t)).length} of ${all.length} kinds on`;
+    $$("#vtypes input").forEach((el) =>
+      el.addEventListener("change", () => {
+        if (el.checked) st.offTypes.delete(el.dataset.t);
+        else st.offTypes.add(el.dataset.t);
+        saveSettings();
+        drawTypes();
+      })
+    );
+  };
+  const allowedTypes = () => (st.offTypes.size ? st.groups.flatMap((g) => g.types).filter((t) => !st.offTypes.has(t)) : undefined);
+  $("#tall").addEventListener("click", () => {
+    st.offTypes = new Set();
+    saveSettings();
+    drawTypes();
+  });
+  $("#tnone").addEventListener("click", () => {
+    st.offTypes = new Set(st.groups.flatMap((g) => g.types));
+    saveSettings();
+    drawTypes();
+  });
+  $("#uselock").checked = st.useLock;
+  $("#lockwrap").hidden = !st.useLock;
+  $("#uselock").addEventListener("change", () => {
+    st.useLock = $("#uselock").checked;
+    $("#lockwrap").hidden = !st.useLock;
+    saveSettings();
+  });
   const drawParas = () => {
     $("#paras").innerHTML = st.parsed.paragraphs
       .map((p) => `<div class="para ${p.heading ? "h" : ""} ${st.locks.has(p.n) ? "locked" : ""}" data-n="${p.n}"><span class="n">¶${p.n}${st.locks.has(p.n) ? " 🔒" : ""}</span><span>${esc(p.text)}</span></div>`)
@@ -212,8 +279,10 @@ async function newStoryboard() {
       if (!st.parsed.paragraphs.length) throw new Error("No paragraphs found in that source.");
       if (!$("#title").value && st.parsed.title) $("#title").value = st.parsed.title;
       $("#parsemsg").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
+      $("#parasfound").textContent = `${st.parsed.paragraphs.length} paragraphs found.`;
       $("#step2").hidden = false;
       drawParas();
+      await drawTypes();
       $("#step2").scrollIntoView({ behavior: "smooth" });
     } catch (e) {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
@@ -253,7 +322,8 @@ async function newStoryboard() {
         text: st.parsed.text,
         title: $("#title").value.trim() || st.parsed.title || undefined,
         standfirst: $("#standfirst").value.trim() || undefined,
-        locks: [...st.locks],
+        locks: st.useLock ? [...st.locks] : [],
+        allowed_types: allowedTypes(),
         assets: st.assets,
         platform: $("#platform").value || undefined,
         source_kind: st.body.kind,
