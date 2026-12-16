@@ -132,6 +132,14 @@
     "straitstimes-bus-waits": {
       "path": "straitstimes-bus-waits/text.txt",
       "set": "dev"
+    },
+    "abc-stage-three-tax-cuts": {
+      "path": "abc-stage-three-tax-cuts/text.txt",
+      "set": "dev"
+    },
+    "csis-china-blockade-taiwan": {
+      "path": "csis-china-blockade-taiwan/text.txt",
+      "set": "dev"
     }
   },
   "no_capture": {
