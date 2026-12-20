@@ -1,6 +1,6 @@
 # Storyboard assist + Node CMS: integration plan
 
-Branch: `claude/project-thread-8j2qld` (storyboard-assist). Status: plan only, no code changed yet.
+Branch: `claude/project-thread-8j2qld` (storyboard-assist). Status: revised 20 Dec 2026 after PR 5 (new version C, version B fix) merged; phases run one an hour apart.
 
 "Node CMS" here is [`jony00ff00/CMS-test`](https://github.com/jony00ff00/CMS-test) (package name `node-cms`, last
 pushed 9 Dec 2026, live at https://jony00ff00.github.io/CMS-test/). `CMS-test-23Nov26` is an older copy of the same
@@ -21,7 +21,7 @@ becomes a working page that keeps up with the writer's later edits.
 | Kinds of visual on/off, paragraph lock | Settings panel, browser `localStorage` (`sb.settings`, `webapp/static/app.js:113`) | Per browser. A desk can't set a default for its writers. |
 | House style | `tokens/design-tokens.json`, edited on the Style page, exported and committed by hand | Only the storyboard's sketches use it. Pages built later don't. |
 | Vocabulary (roles, visual types, patterns) | Enums in `schema/reference-record.schema.json` + `library/vocabulary-log.json` | Fine as is. |
-| Engine tuning | Constants in code: `MAX_VISUALS`, `BUDGET_WEIGHT`, `SPREAD_WEIGHT`, `SPINE_PRIOR`, `MAP_TYPES`, `MOTION_FORMS` in `storyboard/plan.py`; `OPTION_MARGIN`, `MAX_OPTIONS` in `storyboard/visuals.py` | Changing "at most 5 visuals" needs a code change and a redeploy. |
+| Engine tuning | Constants in code: `MAX_VISUALS`, `MIN_IMPACT`, `BUDGET_WEIGHT`, `SPREAD_WEIGHT`, `SUMMARY_BONUS`, `CALLBACK_BONUS` (C's details), `SPINE_PRIOR`, `MAP_TYPES`, `MOTION_FORMS` in `storyboard/plan.py`; `OPTION_MARGIN`, `MAX_OPTIONS` in `storyboard/visuals.py` | Changing "at most 5 visuals" needs a code change and a redeploy. |
 | How each visual looks | Hard-coded SVG drawers in `storyboard/sketch.py` and `pictograms.py` | A sketch only. Nothing a designer can build from. |
 | Output | JSON, standalone HTML strip, print-to-PDF | Ends the workflow. No link to the page that gets built. |
 
@@ -50,7 +50,7 @@ A `kit/` folder in storyboard-assist, published with the Pages site at
 | --- | --- | --- |
 | `kit/engine.json` | The tuning constants above, with today's values as defaults, plus a schema | `storyboard/plan.py`, `visuals.py` |
 | `kit/visual-kinds.json` | Each kind of visual: label, group, on by default or not, its sketch, and the CMS snippet (`id@version`) that builds it | Settings panel (desk defaults; a writer's own changes still sit on top in the browser), engine, exporter |
-| `kit/snippets.json` | A Node CMS snippet library: a figure placeholder per role, caption and source line, chart frame, map frame, photo/video frame, scrolly step card and scrolly shell. Same format as `library` in a project file | Exporter; Node CMS ("Load kit") |
+| `kit/snippets.json` | A Node CMS snippet library: a figure placeholder per role, caption and source line, chart frame, map frame, photo/video frame, and for version C a summary figure with numbered markers, a detail figure tied to a marker, and a signpost line. Same format as `library` in a project file | Exporter; Node CMS ("Load kit") |
 | `tokens/design-tokens.json` (stays) | House style. The build also writes `kit/tokens.css` (CSS custom properties, `--sb-…`) | Storyboard sketches; kit snippets' CSS |
 
 Changing a default is a pull request to `main`; both apps pick it up on the next Pages build. That is the "better
@@ -68,10 +68,14 @@ writes a project file for the version the writer chose:
   later rewrites shows as a problem instead of silently moving); its content is the kit snippet for that kind of
   visual, filled with what the storyboard knows: role, type, what it shows, the claim, the data or material needed,
   the sketch as a placeholder image and the "done well in" references as notes for the designer.
-- **Version C** (rebuilt around one central visual): a **Fill template** node over the kit's scrolly shell, one step
-  card per C step, as in CMS-test's `ge16-scrolly-from-text` example.
-- **Version B** (text moved): Insert "content from another node" at the new place, then Insert with nothing
-  connected to remove the old one. B goes last because moves are the fiddliest part.
+- **Version C** (leads with one summary visual; since PR 4/5 it keeps the writer's words and order): the same
+  **Insert** node shape as A. One item puts the summary figure (numbered markers, drafted one-line summary) after the
+  opening; for each marked section, one item puts the drafted signpost at the start of the section and one puts the
+  detail figure for its marker. Faces, voices and reader controls stay their own figures, as in A. No moves, so C
+  ships with A.
+- **Version B** (text moved, drafted bridges): Insert "content from another node" at the new place, then Insert with
+  nothing connected to remove the old one, plus text items for the bridge sentences. B goes last because moves are
+  the fiddliest part.
 - **Output**: one page per version offered, as Output variants, so a desk can compare A and C side by side. Download
   is not blocked by default; "needs material" placeholders are listed as problems.
 - **Library**: the kit snippets, so the project opens the same anywhere.
@@ -95,8 +99,8 @@ Each phase ends in something to try. Python stays standard-library only, so the 
 | 0 | Branch and this plan | This file is on the branch |
 | 1. Kit extraction | `kit/engine.json` + schema + loader; `kit/visual-kinds.json`; settings panel takes its defaults from the kit; build publishes `kit/` | `scripts/selftest.py` passes and `examples/sample-output/` and leave-one-out scores are unchanged (same defaults, same output) |
 | 2. Kit snippets | Write `kit/snippets.json` in Node CMS library format; a Python check of its shape (fields, unique `id@version`, params) in `scripts/validate.py` | Opening a project that holds only the library in Node CMS shows every snippet, no errors |
-| 3. Export version A | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder after the right paragraph with no problems |
-| 4. Versions C and B | Fill template for C, move/remove for B | Same test for C and B on the sample and on two library articles |
+| 3. Export versions A and C | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder (and C's signposts) at the right paragraph with no problems |
+| 4. Version B | Move, remove and bridge items for B | Same test for B on the sample and on two library articles |
 | 5. Round trip | "Load kit from URL" in CMS-test; kit snippets in the storyboard preview; built-vs-suggested feedback | A kit change on `main` shows in both apps after their Pages builds |
 
 Phases 1 to 4 change only storyboard-assist. Phase 5 needs changes to CMS-test.
