@@ -370,6 +370,32 @@ def _hook_strength(b):
     return people * 1.0 + quotes * 1.2 + f["sig_number"] * 0.8 + f["surprise"] * 0.3 + f["scenario"] + f["memory"] * 1.5 + f["image"] * 0.3
 
 
+# Words that mark a name as an organisation, programme or place rather than a
+# person. The ingest step's name finder lets some of these through; B only
+# names people, so it filters them here.
+NOT_PERSON_WORDS = {
+    "Advisory", "Agency", "Alliance", "Association", "Authority", "Bank", "Board", "Camp", "Centre", "Center",
+    "Commission", "Committee", "Company", "Corporation", "Council", "Cross", "Department", "Electric", "Energy",
+    "Foundation", "Fund", "Group", "Inclusion", "Institute", "Kingdom", "Kong", "League", "Ministry", "Museum",
+    "Oceanographic", "Office", "Organization", "Organisation", "Party", "Programme", "Program", "Project",
+    "Services", "Society", "Trails", "Transition", "Trust", "University", "Hole",
+}
+# Job words a caption-style name can start with ("Researcher Henry Tan").
+NAME_PREFIX_WORDS = {"Researcher", "Homemaker", "Professor", "Prof", "Doctor", "Student", "Teacher", "Engineer", "Analyst", "Resident", "Retiree", "Farmer", "Driver", "Owner"}
+
+
+def person_of(b):
+    """The first name in the beat that reads as a person, or None."""
+    for name in b.people:
+        words = name.split()
+        if any(w in NOT_PERSON_WORDS for w in words) or name in b.places:
+            continue
+        if len(words) >= 3 and words[0] in NAME_PREFIX_WORDS:
+            name = " ".join(words[1:])
+        return name
+    return None
+
+
 def variation_b(beats, flags, arch, lib, locked_beats):
     """Re-order beats to fix the flagged order problems; locked beats stay put."""
     order = [b.n for b in beats]
@@ -397,8 +423,9 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     cand = max(beats[1:upper], key=_hook_strength, default=None)
     if cand and _hook_strength(cand) > _hook_strength(beats[0]) * 1.3 + 0.5:
         if move(cand.n, 0, "strongest person or surprise moved to the opening"):
-            who = cand.people[0] if cand.people and cand.feats["human"] > cand.feats["expert"] else None
-            reasons.append(f"B opens on beat {cand.n} because {'it has ' + who if who else 'it carries the strongest number'}, a stronger hook than the current opening.")
+            who = person_of(cand) if cand.feats["human"] > cand.feats["expert"] else None
+            what = f"it has {who}" if who else ("it carries the strongest number" if cand.feats["sig_number"] else "it is a stronger hook")
+            reasons.append(f"B opens on beat {cand.n} because {what}, a stronger hook than the current opening.")
     # 2. Cause before consequence.
     if "consequence-before-cause" in rules:
         mech = next((b for b in beats if b.function == "mechanism"), None)
@@ -415,8 +442,11 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     # 4. Template order for anything far from where this archetype puts it.
     tpl = lib.templates.get(arch, {})
     if tpl and len(moves) < 2:
+        moved = {m["beat"] for m in moves}
         for b in beats:
-            if b.n in locked_beats or b.function in ("hook", "return", "context", "method"):
+            # A beat an earlier rule already placed keeps that place: moving it
+            # again would undo the earlier fix.
+            if b.n in locked_beats or b.n in moved or b.function in ("hook", "return", "context", "method"):
                 continue
             want = tpl.get(b.function)
             if want is None:
@@ -429,11 +459,11 @@ def variation_b(beats, flags, arch, lib, locked_beats):
                     break
     # 5. Human sandwich: when nothing else moved, end on the opening's person.
     if not moves:
-        human = [b for b in beats[1:] if b.function == "human" and b.people]
+        human = [b for b in beats[1:] if b.function == "human" and person_of(b)]
         if human and beats[-1].function != "human":
             h = human[0]
             if move(h.n, len(order) - 1, "close on a person, the second slice of the human sandwich"):
-                reasons.append(f"B closes on {h.people[0]} so the piece returns to a person.")
+                reasons.append(f"B closes on {person_of(h)} so the piece returns to a person.")
     if not moves:
         reasons.append("B found no order problem worth fixing; it matches A.")
     return order, moves, " ".join(reasons[:2])

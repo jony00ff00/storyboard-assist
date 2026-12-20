@@ -23,6 +23,7 @@ from .plan import (
     cap_visuals,
     check,
     numeric_claims,
+    person_of,
     place_visuals,
     references_for,
     repair,
@@ -310,16 +311,23 @@ def _diff(order, moves, beats_by_n, captions=()):
 
 
 def _bridge(a, b):
-    """A drafted bridge sentence for a moved beat: plain wording the writer
-    can keep or rewrite. Empty when the move reads on without one."""
-    if b.people and b.people[0] not in (a.people or []):
-        return f"{b.people[0]} has watched it happen."
+    """A drafted bridge sentence for the join between beat a and the beat b
+    that now follows it: plain wording the writer can keep or rewrite. Empty
+    when no general sentence fits the join; the writer is better served by a
+    gap than by a sentence that says something the article does not."""
+    who = person_of(b)
+    if b.n == 1:
+        return ""  # the writer's own opening, now further down: only they can link it
     if b.function == "mechanism":
         return "To see why, start with how it works."
-    if b.function == "proof":
+    if b.function == "proof" and b.feats["sig_number"]:
         return "The numbers bear this out."
     if b.function in ("return", "outlook"):
         return "Back to where this story began."
+    if who and who not in a.people and b.function == "human":
+        return f"Take {who}."
+    if who and who not in a.people and b.quotes:
+        return f"{who} explains."
     return ""
 
 

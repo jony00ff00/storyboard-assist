@@ -36,6 +36,26 @@ def main():
         for i in (1, 2):
             ok(seen.index(i) == original.index(i), f"{k}: locked paragraph {i} moved")
     ok(out["variations"]["A"]["order"] == sorted(out["variations"]["A"]["order"]), "A moved text")
+    # B: each beat moves at most once (a later rule must not undo an earlier
+    # one), and B never rewrites text.
+    from storyboard.analyse import tag_and_group  # noqa: E402
+    from storyboard.ingest import ingest  # noqa: E402
+    from storyboard.plan import variation_b  # noqa: E402
+
+    from collections import Counter  # noqa: E402
+
+    _, paras = ingest(text)
+    beats, _ = tag_and_group(paras)
+    # A flat opening and a big number in beat 2: B should open on beat 2 and
+    # keep it there, not let the template rule carry it back to the middle.
+    beats[0].feats = Counter()
+    beats[1].feats["sig_number"] = 6
+    order, moves, reason = variation_b(beats, [], "human-impact-investigation", lib, set())
+    ok(order[0] == 2, f"B did not open on the strongest beat: {order} ({reason})")
+    ok(len({m["beat"] for m in moves}) == len(moves), "B moved the same beat twice")
+    if any(m["to"] == 1 for m in moves):
+        ok(order[0] == next(m["beat"] for m in moves if m["to"] == 1), "B says it opens on a beat but does not")
+    ok(all(f["text_guidance"] == "No change to your text." for f in out["variations"]["B"]["frames"]), "B changed text")
     html = render_html(out, lib.tokens)
     ok(html.count("<svg") >= 3, "HTML strip has too few sketches")
     # Leave-one-out really removes a record.
