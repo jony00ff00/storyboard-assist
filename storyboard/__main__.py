@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import cms_export
 from .html import render_html
 from .library import Library
 from .pipeline import run
@@ -29,6 +30,7 @@ def main(argv=None):
     ap.add_argument("--platform", choices=["mobile", "desktop", "print"])
     ap.add_argument("--exclude", nargs="*", default=[], help="library record ids to leave out (for testing)")
     ap.add_argument("--from-capture", action="store_true", help="input is a raw page capture; strip it to prose first")
+    ap.add_argument("--cms", action="store_true", help="also write storyboards.node-cms.json: versions A and C as a Node CMS project")
     a = ap.parse_args(argv)
 
     text = sys.stdin.read() if a.article == "-" else Path(a.article).read_text(encoding="utf-8")
@@ -41,12 +43,14 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     (out / "storyboards.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "storyboards.html").write_text(render_html(result, lib.tokens), encoding="utf-8")
+    if a.cms:
+        (out / "storyboards.node-cms.json").write_text(json.dumps(cms_export.export(result, tokens=lib.tokens), ensure_ascii=False), encoding="utf-8")
     arch = result["archetype"]
     print(f"{result['article']['words']} words, {len(result['beats'])} beats, archetype {arch['main']} ({arch['confidence']})")
     for k, v in result["variations"].items():
         nv = len({x['id'] for f in v['frames'] for x in f['visuals']})
         print(f"  {k}: {nv} visuals, {len(v['check']['problems'])} rule problems. {v['reason']}")
-    print(f"wrote {out / 'storyboards.json'} and {out / 'storyboards.html'}")
+    print(f"wrote {out / 'storyboards.json'} and {out / 'storyboards.html'}" + (f" and {out / 'storyboards.node-cms.json'}" if a.cms else ""))
 
 
 if __name__ == "__main__":

@@ -95,6 +95,9 @@ async function shot(page, name) {
     await shot(page, "pages-feedback");
     const [exp] = await Promise.all([page.waitForEvent("download"), page.goto(BASE + "#/").then(() => page.click(".list a.item")).then(() => page.waitForSelector("a.btn:has-text('JSON')")).then(() => page.click("a.btn:has-text('JSON')"))]);
     ok(JSON.parse(fs.readFileSync(await exp.path(), "utf8")).variations, "JSON export works without a server");
+    const [cmsDl] = await Promise.all([page.waitForEvent("download"), page.click("a.btn:has-text('Node CMS')")]);
+    const proj = JSON.parse(fs.readFileSync(await cmsDl.path(), "utf8"));
+    ok(cmsDl.suggestedFilename().endsWith(".node-cms.json") && proj.format === "node-cms-project" && proj.graph.nodes.some((n) => n.type === "snippet"), "Node CMS export works without a server");
     ok(errors.length === 0, `no console errors${errors.length ? ": " + errors.join(" | ") : ""}`);
     console.log(`all ${step} checks passed`);
   } catch (e) {

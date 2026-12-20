@@ -99,7 +99,7 @@ Each phase ends in something to try. Python stays standard-library only, so the 
 | 0 | Branch and this plan | This file is on the branch |
 | 1. Kit extraction (done) | `kit/engine.json` + schema + loader; `kit/visual-kinds.json`; settings panel takes its defaults from the kit; build publishes `kit/` | `scripts/selftest.py` passes and `examples/sample-output/` and leave-one-out scores are unchanged (same defaults, same output) |
 | 2. Kit snippets (done) | Write `kit/snippets.json` in Node CMS library format; a Python check of its shape (fields, unique `id@version`, params) in `scripts/validate.py` | Opening a project that holds only the library in Node CMS shows every snippet, no errors |
-| 3. Export versions A and C | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder (and C's signposts) at the right paragraph with no problems |
+| 3. Export versions A and C (done) | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder (and C's signposts) at the right paragraph with no problems |
 | 4. Version B | Move, remove and bridge items for B | Same test for B on the sample and on two library articles |
 | 5. Round trip | "Load kit from URL" in CMS-test; kit snippets in the storyboard preview; built-vs-suggested feedback | A kit change on `main` shows in both apps after their Pages builds |
 

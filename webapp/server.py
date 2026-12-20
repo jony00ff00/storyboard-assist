@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from storyboard import hints as model_hints  # noqa: E402
-from storyboard import kit  # noqa: E402
+from storyboard import cms_export, kit  # noqa: E402
 from storyboard.html import render_html, role_colours  # noqa: E402
 from storyboard.ingest import ingest  # noqa: E402
 from storyboard.library import Library  # noqa: E402
@@ -664,6 +664,9 @@ def _export(app, sid, fmt):
     if not p:
         return Reply(404, {"error": "not found"})
     title = re.sub(r"[^\w-]+", "-", p["result"]["article"]["title"] or "storyboard").strip("-").lower()[:60] or "storyboard"
+    if fmt == "node-cms.json":
+        proj = cms_export.export(p["result"], p["decisions"], app.store.tokens())
+        return Reply(200, json.dumps(proj, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.node-cms.json"})
     if fmt == "json":
         out = dict(p["result"], decisions=p["decisions"])
         return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
@@ -685,7 +688,7 @@ def api_get(app, path, qs):
         sid = app.store.shared(m.group(1))
         p = app.payload(sid, shared=True) if sid else None
         return Reply(200, p) if p else Reply(404, {"error": "This share link is not valid."})
-    m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html)", path)
+    m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html|node-cms\.json)", path)
     if m:
         return _export(app, m.group(1), m.group(2))
     if path == "/api/style":

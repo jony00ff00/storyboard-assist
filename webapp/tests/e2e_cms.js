@@ -1,10 +1,11 @@
 // Open storyboard-made Node CMS projects in the real Node CMS app (a production build of CMS-test) in headless
 // Chromium, and check they load with every node, no problems and the expected figures in the preview.
 //
-//   node webapp/tests/e2e_cms.js <cms dist folder> <project.node-cms.json>:<expected figure count> [...] [--shots dir]
+//   node webapp/tests/e2e_cms.js <cms dist folder> <project.node-cms.json> [...] [--shots dir]
 //
-// Build the CMS first: (cd CMS-test && npm ci && npx vite build). The figures counted are the kit's
-// (`[data-sb-suggestion]`) in the first Output's preview.
+// Build the CMS first: (cd CMS-test && npm ci && npx vite build). For each Output, it clicks the node and counts
+// the kit's figures and lines (`[data-sb-suggestion]`) in the preview: one per Snippet node in that Output's row
+// (node ids share the row's prefix, e.g. a-add-3 and a-output).
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -15,7 +16,7 @@ const shotsAt = args.indexOf("--shots");
 const shots = shotsAt >= 0 ? args.splice(shotsAt, 2)[1] : null;
 const [dist, ...projects] = args;
 if (!dist || !projects.length) {
-  console.error("usage: node e2e_cms.js <cms dist> <project.json>:<figures> [...] [--shots dir]");
+  console.error("usage: node e2e_cms.js <cms dist> <project.json> [...] [--shots dir]");
   process.exit(2);
 }
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".wasm": "application/wasm" };
@@ -46,8 +47,7 @@ const ok = (cond, msg) => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   try {
-    for (const spec of projects) {
-      const [file, wantFigures] = spec.split(/:(?=\d+$)/);
+    for (const file of projects) {
       const proj = JSON.parse(fs.readFileSync(file, "utf8"));
       const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
       const errors = [];
@@ -61,14 +61,23 @@ const ok = (cond, msg) => {
       const nodes = page.locator(".react-flow__node:not([data-id^='note:'])");
       await page.waitForTimeout(500);
       ok((await nodes.count()) === proj.graph.nodes.length, `${name}: all ${proj.graph.nodes.length} nodes are on the canvas`);
-      const frame = page.frameLocator('iframe[title="Output preview"]');
-      const figs = frame.locator("[data-sb-suggestion]");
-      await figs.first().waitFor({ timeout: 15000 }).catch(() => {});
-      ok((await figs.count()) === Number(wantFigures), `${name}: preview shows ${wantFigures} storyboard figures and lines (got ${await figs.count()})`);
       ok((await page.locator(".react-flow__node.has-problems").count()) === 0, `${name}: no node has problems`);
-      if (shots) {
-        fs.mkdirSync(shots, { recursive: true });
-        await page.screenshot({ path: path.join(shots, name.replace(/\.json$/, ".png")) });
+      for (const out of proj.graph.nodes.filter((x) => x.type === "output")) {
+        const prefix = out.id.slice(0, out.id.length - "output".length);
+        const want = proj.graph.nodes.filter((x) => x.type === "snippet" && x.id.startsWith(prefix)).length;
+        await page.locator(`.react-flow__node[data-id="${out.id}"]`).click();
+        const frame = page.frameLocator('iframe[title="Output preview"]');
+        const figs = frame.locator("[data-sb-suggestion]");
+        let got = -1;
+        for (let t = 0; t < 30 && got !== want; t++) {
+          await page.waitForTimeout(250);
+          got = await figs.count();
+        }
+        ok(got === want, `${name}, ${out.name}: preview shows its ${want} storyboard figures and lines (got ${got})`);
+        if (shots) {
+          fs.mkdirSync(shots, { recursive: true });
+          await page.screenshot({ path: path.join(shots, `${name.replace(/\.node-cms\.json$/, "")}-${out.id}.png`) });
+        }
       }
       ok(errors.length === 0, `${name}: no browser errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
       await page.close();

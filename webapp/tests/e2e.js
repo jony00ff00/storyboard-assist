@@ -156,6 +156,13 @@ async function shot(page, name) {
     ok(Object.values(j.decisions).some((d) => d.state === "rejected"), "JSON export carries rejections");
     const h = await (await page.request.get(`${BASE}/api/storyboards/${sid}/export.html`)).text();
     ok(h.includes("<svg") && h.includes("C: lead with one summary visual"), "HTML export is a standalone strip");
+    const cr = await page.request.get(`${BASE}/api/storyboards/${sid}/export.node-cms.json`);
+    const cms = await cr.json();
+    const rejected = Object.entries(j.decisions).filter(([k, d]) => d.state === "rejected" && /^[AC]:v:/.test(k)).map(([k]) => k);
+    const placed = cms.graph.nodes.filter((n) => n.type === "snippet").map((n) => n.config.params.suggestion);
+    ok(cms.format === "node-cms-project" && cms.files.length === 1 && cms.library["sb-summary"] && cms.graph.nodes.filter((n) => n.type === "output").length === 2 && /node-cms\.json/.test(cr.headers()["content-disposition"]),
+      "Node CMS export is a project with the article, the kit library and a page for A and C");
+    ok(placed.length > 0 && rejected.every((k) => !placed.includes(k)), "Node CMS export leaves out rejected suggestions");
     const pp = await ctx.newPage();
     await pp.addInitScript(() => (window.print = () => (window.__printed = true)));
     await pp.goto(`${BASE}/#/sb/${sid}/print`);

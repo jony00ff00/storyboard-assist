@@ -35,14 +35,16 @@ def snippet_ref(ref, lib):
 
 
 def paragraph_pattern(text, words=12):
-    """A regular expression for a paragraph: its first words, with any run of
-    whitespace or punctuation between them allowed to differ a little. Node
-    CMS matches it against the document's visible text, block by block."""
+    """A regular expression for a paragraph: its first words, at the start of
+    a block (Node CMS's text index puts each block on its own line; the
+    selector runs with the m flag), with any run of whitespace or punctuation
+    before and between them allowed to differ. Anchoring at the start keeps a
+    caption that quotes the paragraph from matching too."""
     import re
     toks = re.findall(r"\w+", text)[:words]
     if not toks:
-        return re.escape(text.strip()[:60])
-    return r"\W+".join(re.escape(t) for t in toks)
+        return "^" + re.escape(text.strip()[:60])
+    return r"^\W*" + r"\W+".join(re.escape(t) for t in toks)
 
 
 def file_entry(file_id, name, data):
@@ -52,29 +54,43 @@ def file_entry(file_id, name, data):
 
 
 def chain_project(source, placements, lib, output_name="Page", saved_at=None, variant=None):
-    """source: {"id", "name", "data"} (text or bytes). placements: in order,
-    each {"name", "pattern", "snippet": "id@version", "params": {...}}.
-    The pattern selects one paragraph (scope block) and expects exactly one
-    match, so a paragraph that is later rewritten shows as a problem."""
-    nodes = [{"id": "source", "type": "documentSource", "name": source["name"], "position": {"x": 40, "y": 200}, "config": {"fileId": source["id"]}}]
+    """One chain from one source to one Output. See `project`."""
+    return project(source, [{"name": output_name, "placements": placements, "variant": variant}], lib, saved_at)
+
+
+def project(source, chains, lib, saved_at=None):
+    """source: {"id", "name", "data"} (text or bytes). chains: each
+    {"name", "placements", "variant"?, "prefix"?} becomes its own row of nodes
+    from the shared Document Source to its own Output. placements: in order,
+    each {"name", "pattern", "snippet": "id@version", "params": {...}}. The
+    pattern (a regular expression, or {"css": selector}) selects one paragraph
+    and expects exactly one match, so a paragraph that is later rewritten
+    shows as a problem."""
+    rows = max(1, len(chains))
+    nodes = [{"id": "source", "type": "documentSource", "name": source["name"], "position": {"x": 40, "y": 40 + 180 * (rows - 1)}, "config": {"fileId": source["id"]}}]
     edges = []
-    prev = ("source", "document")
-    for i, p in enumerate(placements, 1):
-        s = snippet_ref(p["snippet"], lib)
-        sel, snip = f"find-{i}", f"add-{i}"
-        x = 40 + 250 * i
-        nodes.append({"id": sel, "type": "selector", "name": f"Where: {p['name']}", "position": {"x": x, "y": 40},
-                      "config": {"mode": "regex", "pattern": p["pattern"], "flags": "i", "scope": "block", "expect": {"min": 1, "max": 1}}})
-        nodes.append({"id": snip, "type": "snippet", "name": p["name"], "position": {"x": x, "y": 200},
-                      "config": {"snippet": s, "ref": {"id": s["id"], "version": s["version"]}, "params": p.get("params", {})}})
-        edges.append(edge(prev[0], prev[1], sel, "document"))
-        edges.append(edge(sel, "selection", snip, "selection"))
-        prev = (snip, "document")
-    out_cfg = {"format": "html", "fullDocument": True, "inlineAssets": True}
-    if variant:
-        out_cfg["variant"] = variant
-    nodes.append({"id": "output", "type": "output", "name": output_name, "position": {"x": 40 + 250 * (len(placements) + 1), "y": 200}, "config": out_cfg})
-    edges.append(edge(prev[0], prev[1], "output", "document"))
+    for r, ch in enumerate(chains):
+        pre = ch.get("prefix") or (f"{chr(ord('a') + r)}-" if len(chains) > 1 else "")
+        y = 40 + 360 * r
+        prev = ("source", "document")
+        for i, p in enumerate(ch["placements"], 1):
+            s = snippet_ref(p["snippet"], lib)
+            sel, snip = f"{pre}find-{i}", f"{pre}add-{i}"
+            x = 40 + 230 * i
+            how = {"mode": "css", "selector": p["pattern"]["css"]} if isinstance(p["pattern"], dict) else {"mode": "regex", "pattern": p["pattern"], "flags": "im", "scope": "block"}
+            nodes.append({"id": sel, "type": "selector", "name": f"Where: {p['name']}", "position": {"x": x, "y": y},
+                          "config": dict(how, expect={"min": 1, "max": 1})})
+            nodes.append({"id": snip, "type": "snippet", "name": p["name"], "position": {"x": x, "y": y + 160},
+                          "config": {"snippet": s, "ref": {"id": s["id"], "version": s["version"]}, "params": p.get("params", {})}})
+            edges.append(edge(prev[0], prev[1], sel, "document"))
+            edges.append(edge(sel, "selection", snip, "selection"))
+            prev = (snip, "document")
+        out_cfg = {"format": "html", "fullDocument": True, "inlineAssets": True}
+        if ch.get("variant"):
+            out_cfg["variant"] = ch["variant"]
+        oid = f"{pre}output"
+        nodes.append({"id": oid, "type": "output", "name": ch["name"], "position": {"x": 40 + 230 * (len(ch["placements"]) + 1), "y": y + 80}, "config": out_cfg})
+        edges.append(edge(prev[0], prev[1], oid, "document"))
     return {
         "format": PROJECT_FORMAT,
         "version": PROJECT_VERSION,

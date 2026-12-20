@@ -45,4 +45,4 @@ for (const path of projects) {
   }
   console.log(JSON.stringify(report));
 }
-process.exit(failed ? 1 : 0);
+process.exitCode = failed ? 1 : 0; // not process.exit(): it can cut off a long report still being written to a pipe
