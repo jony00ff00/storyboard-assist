@@ -19,7 +19,7 @@ from .strip import strip_capture
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="storyboard", description="Three storyboards for an article: A keep, B re-order, C rebuild around one visual.")
+    ap = argparse.ArgumentParser(prog="storyboard", description="Three storyboards for an article: A keep, B re-order, C lead with one summary visual.")
     ap.add_argument("article", help="plain-text article file, or - for stdin")
     ap.add_argument("--out", default="storyboard-out", help="output folder (default: storyboard-out)")
     ap.add_argument("--title", help="headline; by default the first line if it looks like one")

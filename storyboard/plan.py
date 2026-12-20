@@ -2,8 +2,8 @@
 variations and check them with plain rules.
 
 A keeps the text order. B re-orders beats to fix the order problems found in
-step 4. C rebuilds the piece around one central visual that most beats can be
-told through.
+step 4. C leads with one summary visual straight after the opening; the rest of
+the piece keeps its words and order and flows from it.
 """
 import copy
 import re
@@ -231,7 +231,14 @@ def references_for(visual, beat, arch, lib, art_vec, k=3):
 # ------------------------------------------------------------------ guidance
 def text_guidance(frame_visual, beat, variation, central=False):
     # A never changes the writer's words; B only moves them (its bridges are
-    # separate suggestions). Only C rewrites text.
+    # separate suggestions). C keeps the words too and adds only a summary
+    # line under its lead visual and a signpost at each marked section.
+    if variation == "C":
+        if frame_visual is not None and frame_visual.get("lead"):
+            return "Keep your opening as written. Under the summary visual, add the one-line summary drafted for it; every marked section below points back to it."
+        if central:
+            return "Keep your text. Open the section with the drafted signpost back to its marker on the summary, and call places, people and figures by the same names as the summary's labels."
+        return "No change to your text."
     if variation in ("A", "B") and not central:
         return "No change to your text."
     if frame_visual is None:
@@ -240,9 +247,6 @@ def text_guidance(frame_visual, beat, variation, central=False):
         return "Keep the paragraph as it is; no visual needed here."
     t, role = frame_visual["type"], frame_visual["role"]
     num = beat.numbers[0] if beat.numbers else None
-    if central:
-        ks = (beat.key_sentence or beat.summary).strip("“”\"")
-        return f"Cut this beat to a step caption of under 40 words that the central visual can carry, built on: “{ks[:160]}”. Move the rest into the step's labels or cut it."
     if role == "prove" and t in ("line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "icon-grid", "dot-map"):
         extra = " Keep the one figure the reader must remember in the text and move the others into the chart's labels." if len(beat.numbers) >= 3 else ""
         return f"Keep the paragraph and add one sentence telling the reader what to notice{(': the ' + num + ' the chart marks') if num else ''}.{extra}"
@@ -298,6 +302,10 @@ def _frame_visual(vv, n, b, arch, lib, art_vec, assets):
         "summary": vv.get("summary", False),
         "continues": vv["beats"][0] != n,
         "central": vv.get("central", False),
+        "lead": vv.get("lead", False),
+        "callback": vv.get("callback", False),
+        "marker": vv.get("marker"),
+        "markers": vv.get("markers"),
         "filler": vv.get("filler", False),
         "cue": vv.get("cue"),
         "model": vv.get("model", False),
@@ -370,6 +378,32 @@ def _hook_strength(b):
     return people * 1.0 + quotes * 1.2 + f["sig_number"] * 0.8 + f["surprise"] * 0.3 + f["scenario"] + f["memory"] * 1.5 + f["image"] * 0.3
 
 
+# Words that mark a name as an organisation, programme or place rather than a
+# person. The ingest step's name finder lets some of these through; B only
+# names people, so it filters them here.
+NOT_PERSON_WORDS = {
+    "Advisory", "Agency", "Alliance", "Association", "Authority", "Bank", "Board", "Camp", "Centre", "Center",
+    "Commission", "Committee", "Company", "Corporation", "Council", "Cross", "Department", "Electric", "Energy",
+    "Foundation", "Fund", "Group", "Inclusion", "Institute", "Kingdom", "Kong", "League", "Ministry", "Museum",
+    "Oceanographic", "Office", "Organization", "Organisation", "Party", "Programme", "Program", "Project",
+    "Services", "Society", "Trails", "Transition", "Trust", "University", "Hole",
+}
+# Job words a caption-style name can start with ("Researcher Henry Tan").
+NAME_PREFIX_WORDS = {"Researcher", "Homemaker", "Professor", "Prof", "Doctor", "Student", "Teacher", "Engineer", "Analyst", "Resident", "Retiree", "Farmer", "Driver", "Owner"}
+
+
+def person_of(b):
+    """The first name in the beat that reads as a person, or None."""
+    for name in b.people:
+        words = name.split()
+        if any(w in NOT_PERSON_WORDS for w in words) or name in b.places:
+            continue
+        if len(words) >= 3 and words[0] in NAME_PREFIX_WORDS:
+            name = " ".join(words[1:])
+        return name
+    return None
+
+
 def variation_b(beats, flags, arch, lib, locked_beats):
     """Re-order beats to fix the flagged order problems; locked beats stay put."""
     order = [b.n for b in beats]
@@ -397,8 +431,9 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     cand = max(beats[1:upper], key=_hook_strength, default=None)
     if cand and _hook_strength(cand) > _hook_strength(beats[0]) * 1.3 + 0.5:
         if move(cand.n, 0, "strongest person or surprise moved to the opening"):
-            who = cand.people[0] if cand.people and cand.feats["human"] > cand.feats["expert"] else None
-            reasons.append(f"B opens on beat {cand.n} because {'it has ' + who if who else 'it carries the strongest number'}, a stronger hook than the current opening.")
+            who = person_of(cand) if cand.feats["human"] > cand.feats["expert"] else None
+            what = f"it has {who}" if who else ("it carries the strongest number" if cand.feats["sig_number"] else "it is a stronger hook")
+            reasons.append(f"B opens on beat {cand.n} because {what}, a stronger hook than the current opening.")
     # 2. Cause before consequence.
     if "consequence-before-cause" in rules:
         mech = next((b for b in beats if b.function == "mechanism"), None)
@@ -415,8 +450,11 @@ def variation_b(beats, flags, arch, lib, locked_beats):
     # 4. Template order for anything far from where this archetype puts it.
     tpl = lib.templates.get(arch, {})
     if tpl and len(moves) < 2:
+        moved = {m["beat"] for m in moves}
         for b in beats:
-            if b.n in locked_beats or b.function in ("hook", "return", "context", "method"):
+            # A beat an earlier rule already placed keeps that place: moving it
+            # again would undo the earlier fix.
+            if b.n in locked_beats or b.n in moved or b.function in ("hook", "return", "context", "method"):
                 continue
             want = tpl.get(b.function)
             if want is None:
@@ -429,11 +467,11 @@ def variation_b(beats, flags, arch, lib, locked_beats):
                     break
     # 5. Human sandwich: when nothing else moved, end on the opening's person.
     if not moves:
-        human = [b for b in beats[1:] if b.function == "human" and b.people]
+        human = [b for b in beats[1:] if b.function == "human" and person_of(b)]
         if human and beats[-1].function != "human":
             h = human[0]
             if move(h.n, len(order) - 1, "close on a person, the second slice of the human sandwich"):
-                reasons.append(f"B closes on {h.people[0]} so the piece returns to a person.")
+                reasons.append(f"B closes on {person_of(h)} so the piece returns to a person.")
     if not moves:
         reasons.append("B found no order problem worth fixing; it matches A.")
     return order, moves, " ".join(reasons[:2])
@@ -495,80 +533,134 @@ def _spines(beats, text):
 def _central_shows(kind, vtype, beats):
     if kind == "journey":
         place = next((p for b in beats for p in b.places), "")
-        return f"The journey{(' to ' + place) if place else ''}: the reader travels the route as they scroll, and each stop carries one part of the story"
-    return f"One {vtype.replace('-', ' ')} that the whole piece is told through, one step per section"
+        return f"The whole journey{(' to ' + place) if place else ''} on one map, with a numbered marker for each stop the story makes"
+    return f"The whole story in one {vtype.replace('-', ' ')}, with a numbered marker for each section that follows from it"
+
+
+# A summary at the top is read at a glance, so a scroll-driven spine becomes
+# its still overview; the sections below zoom into it.
+LEAD_TYPE = {"animated-map": "map"}
+INTERACTIVE = ("simulator", "radial-chart", "cut-out")
+CALLBACK_BONUS = 0.6  # a detail of the summary keeps the story flowing from it
+
+
+def _lead_form(vtype):
+    return "interactive" if vtype in INTERACTIVE else "static"
 
 
 def variation_c(beats, visuals, lib, title, text="", allowed=None):
-    """Rebuild the piece around one central visual. The opening (and a short
-    closing scene) stay as written; every other section becomes a step of the
-    central visual with a short caption; section headings go; other visuals go
-    unless they do a job the central one cannot (a voice, a control)."""
+    """Lead with one summary visual. The opening stays as written and is
+    followed at once by one visual that shows the whole story, with a
+    numbered marker for each section it covers. The rest of the article
+    keeps its words and its order and flows from that visual: each covered
+    section opens with a drafted signpost back to its marker and takes a
+    detail of the summary (its part, zoomed in) as its visual, with the
+    section's own kinds of visual as options. Sections the summary does not
+    cover keep their own visuals.
+
+    Returns order, visuals, the lead visual, the covered beats, the reason
+    and C's plan."""
     order = [b.n for b in beats]
     spines = _spines(beats, text)
     if allowed is not None:
         n_all = len(spines)
-        spines = [c for c in spines if c[3] in allowed]
+        spines = [c for c in spines if LEAD_TYPE.get(c[3], c[3]) in allowed or c[3] in allowed]
         if n_all and not spines:
-            return [b.n for b in beats], visuals, None, [], "C is not offered: none of the visual types switched on in the settings could carry this story.", None
+            return order, visuals, None, [], "C is not offered: none of the visual types switched on in the settings could summarise this story.", None
+    if not spines:
+        return order, visuals, None, [], "C is not offered: no single visual could summarise this story.", None
     first, last = beats[0], beats[-1]
     ending_beat = last if len(beats) > 2 and last.function in ("return", "human", "outlook") and last.words <= 120 else None
-    opening_only = first.function != "hook" or len(first.paras) == 1
-    step_beats = [b.n for b in beats if b is not ending_beat and not (b is first and opening_only)]
-    if not spines:
-        return order, visuals, None, [], "C is not offered: no single visual could carry this story.", None
+    opening = list(first.paras if first.function != "hook" or len(first.paras) == 1 else first.paras[:1])
+    later = [b for b in beats[1:] if b is not ending_beat]
     score, kind, ev, vtype, role, covered = spines[0]
-    covered_steps = [n for n in step_beats if n in covered]
     if kind == "journey":
-        covered_steps = step_beats
-    if len(covered_steps) < 3:
-        return order, visuals, None, [], f"C is not offered: the best central visual, a {vtype.replace('-', ' ')}, could carry only {len(covered_steps)} section{'s' if len(covered_steps) != 1 else ''}.", None
-    covered_steps = step_beats  # the central visual stays on screen for every step
-    central = {
+        # A stop on the route is a section with a place in it.
+        stops = [b.n for b in later if b.places or "location-movement" in b.evidence]
+        covered = stops if len(stops) >= 2 else [b.n for b in later]
+    else:
+        covered = [b.n for b in later if b.n in covered]
+    if len(covered) < 2:
+        return order, visuals, None, [], f"C is not offered: the best summary visual, a {vtype.replace('-', ' ')}, would lead into only {len(covered)} later section{'s' if len(covered) != 1 else ''}.", None
+    beats_by_n = {b.n: b for b in beats}
+
+    def lead_type(t):
+        t2 = LEAD_TYPE.get(t, t)
+        return t2 if allowed is None or t2 in allowed else t
+
+    vtype = lead_type(vtype)
+    role = "explain" if kind == "journey" else role
+    lead = {
         "id": "c1",
         "role": role,
         "type": vtype,
-        "form": "interactive" if vtype in ("simulator", "radial-chart", "cut-out") else "scroll-driven",
+        "form": _lead_form(vtype),
         "evidence": ev,
         "central": True,
-        "beats": covered_steps,
+        "lead": True,
+        "summary": True,
+        "beats": [first.n],
         "shows": _central_shows(kind, vtype, beats),
         "kind": kind,
+        "markers": covered,
         "options": [
-            {"type": c[3], "form": "interactive" if c[3] in ("simulator", "radial-chart", "cut-out") else "scroll-driven", "role": c[4], "evidence": c[2], "shows": _central_shows(c[1], c[3], beats)}
+            {"type": lead_type(c[3]), "form": _lead_form(lead_type(c[3])), "role": c[4], "evidence": c[2], "shows": _central_shows(c[1], lead_type(c[3]), beats)}
             for c in spines[:MAX_CENTRAL_OPTIONS]
         ],
     }
-    # Other visuals stay only for a job the central one cannot do: a face or a
-    # voice, or a control the reader works. Charts and maps fold into it.
-    keep = [v for v in visuals if v["role"] in ("humanise", "participate") and v["role"] != role or v["type"] in ("audio-clip", "video-clip")]
-    out = [central] + keep
-    plan = {
-        "offered": True,
-        "opening": list(first.paras if opening_only else first.paras[:1]),
-        "ending": list(ending_beat.paras) if ending_beat else [],
-        "step_beats": step_beats,
-        "kind": kind,
-    }
-    if kind == "journey":
-        why = f"C rebuilds the story as the journey itself: the reader travels the route, and each of {len(step_beats)} stops carries one part of the story."
-    else:
-        why = f"C rebuilds the story around one {vtype.replace('-', ' ')}: {len(covered_steps)} of {len(beats)} sections carry {ev.replace('-', ' ')} evidence, and each becomes one step of it."
-    return order, out, central, covered_steps, why, plan
+    # Overview candidates go: the lead is the overview.
+    other_job = lambda v: v["role"] in ("humanise", "participate") or v["type"] in ("audio-clip", "video-clip")
+    out = [lead]
+    # Each marked section zooms into its part of the summary; the kinds of
+    # visual it would have had on its own become options on that detail. A
+    # face, a voice or a control stays as its own figure. A tool the reader
+    # works is used once, at the top: its sections only point back to it.
+    own_of = {n: [v for v in visuals if v["beats"][0] == n and not v.get("summary") and not v.get("central") and not other_job(v)] for n in covered}
+    zoom = [] if vtype in INTERACTIVE else covered
+    for v in visuals:
+        if v.get("summary") or v.get("central"):
+            continue
+        if v["beats"][0] == first.n and not other_job(v):
+            continue  # the lead visual is the opening's visual
+        if v["beats"][0] in zoom and not other_job(v):
+            continue  # folded into the section's detail, as an option
+        out.append(v)
+    markers = {n: k for k, n in enumerate(covered, 1)}
+    for n in zoom:
+        k = markers[n]
+        b = beats_by_n[n]
+        own = own_of[n]
+        cb = {
+            "id": f"c{k + 1}",
+            "role": choose_visual(b, lib)["role"] if ev in b.evidence else role,
+            "type": vtype,
+            "form": "static" if vtype not in INTERACTIVE else "interactive",
+            "evidence": ev,
+            "callback": True,
+            "marker": k,
+            "beats": [n],
+            "cue": "lead",
+        }
+        if cb["role"] in ("humanise", "participate"):
+            cb["role"] = role
+        part = what_it_shows(cb, b, title)
+        part = "" if not part or "this beat" in part else part[0].lower() + part[1:]
+        cb["shows"] = f"Marker {k} of the summary, zoomed in" + (f": {part}" if part else " on this section's part of it")
+        opts = [{"type": cb["type"], "form": cb["form"], "shows": cb["shows"]}]
+        for v in own:
+            for o in [v] + list(v.get("options") or []):
+                if o["type"] not in [x["type"] for x in opts] and len(opts) < 3:
+                    opts.append({"type": o["type"], "form": o.get("form", v["form"]), "shows": o.get("shows") or v.get("shows") or what_it_shows(dict(v, **o), b, title)})
+        cb["options"] = opts
+        out.append(cb)
+    plan = {"offered": True, "kind": kind, "evidence": ev, "opening": opening, "covered": covered}
+    noun = "map" if kind == "journey" else vtype.replace("-", " ")
+    why = (f"C opens with the whole story in one {noun}, straight after your opening. "
+           f"The {len(covered)} sections it marks follow from it in your order and words: each opens with a short signpost back to its marker" + (" and zooms into its part." if zoom else "."))
+    return order, out, lead, covered, why, plan
 
 
 MAX_CENTRAL_OPTIONS = 3
-
-
-def step_roles(central, beats_by_n, lib):
-    roles = {}
-    for n in central["beats"]:
-        b = beats_by_n[n]
-        if n == central["beats"][0] and b.function == "hook":
-            roles[n] = "scene"
-        else:
-            roles[n] = choose_visual(b, lib)["role"] if central["evidence"] in b.evidence else central["role"]
-    return roles
 
 
 # ------------------------------------------------------------------ checker
@@ -663,6 +755,8 @@ def impact(fv, b):
     s += 0.4 * min(fv.get("steps", 1) - 1, 3)
     if fv.get("filler"):
         s -= 1.0
+    if fv.get("callback"):
+        s += CALLBACK_BONUS
     if fv.get("summary"):
         s += SUMMARY_BONUS  # long pieces carry more with one overview than with another small visual
     if fv.get("model"):

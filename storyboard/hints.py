@@ -192,14 +192,15 @@ def _prefer(v, vtype, lib, b, title):
 
 # ---------------------------------------------------------------- wording
 # A second, optional call after the engine has run: Claude rewrites the
-# drafted wording (C's step captions and B's bridge sentences) from the
-# writer's own text. Rule drafts stay when there is no key.
+# drafted wording (C's summary line and signposts, B's bridge sentences) from
+# the writer's own text. Rule drafts stay when there is no key.
 
-WORDING_SYSTEM = """You edit drafts for a newsroom writer. The writer's article is being restructured, and a rules engine has drafted some short connecting text. Rewrite each draft so it reads naturally in the writer's own voice.
+WORDING_SYSTEM = """You edit drafts for a newsroom writer. A rules engine has storyboarded the writer's article and drafted some short connecting text. Rewrite each draft so it reads naturally in the writer's own voice.
 
 Rules:
 - Use only facts, names and numbers that appear in the writer's paragraphs you are given. Never add a fact.
-- Step captions sit beside one step of a scroll-driven visual. Each replaces the paragraphs listed for it: keep the key fact or number from them, name any person or place on first mention, and stay under 40 words.
+- The summary line sits under one visual placed straight after the opening that shows the whole story at once. One or two sentences, under 40 words, that tell the reader what the whole piece shows; name any person or place on first mention.
+- Signposts open a section that the summary visual marks with a number. One sentence, under 20 words, that points the reader back to that numbered marker on the visual and carries them into the section's first paragraph, which follows it. Keep the marker number.
 - Bridge sentences sit before a section that was moved. One sentence, under 20 words, that carries the reader from the paragraph before into the moved section. Return an empty string if the text reads on fine without one.
 - Plain words, no headline style, no exclamation marks."""
 
@@ -208,10 +209,11 @@ def wording_schema():
     return {
         "type": "object",
         "properties": {
-            "captions": {"type": "array", "items": {"type": "object", "properties": {"step": {"type": "integer"}, "text": {"type": "string"}}, "required": ["step", "text"], "additionalProperties": False}},
+            "summary": {"type": "string"},
+            "signposts": {"type": "array", "items": {"type": "object", "properties": {"marker": {"type": "integer"}, "text": {"type": "string"}}, "required": ["marker", "text"], "additionalProperties": False}},
             "bridges": {"type": "array", "items": {"type": "object", "properties": {"before_paragraph": {"type": "integer"}, "text": {"type": "string"}}, "required": ["before_paragraph", "text"], "additionalProperties": False}},
         },
-        "required": ["captions", "bridges"],
+        "required": ["summary", "signposts", "bridges"],
         "additionalProperties": False,
     }
 
@@ -220,16 +222,23 @@ def wording_spec(result):
     """The request for the wording call, or None when nothing is drafted."""
     paras = {p["n"]: p["text"] for p in result["article"]["paragraphs"]}
     C, B = result["variations"]["C"], result["variations"]["B"]
-    steps = C.get("plan", {}).get("steps", []) if C.get("offered") is not False else []
+    P = C.get("plan") or {} if C.get("offered") is not False else {}
+    sections = P.get("sections", [])
     bridges = [b for b in (B.get("diff") or {}).get("bridges", [])]
-    if not steps and not bridges:
+    if not sections and not bridges:
         return None
+    beats = {b["n"]: b for b in result["beats"]}
     lines = [f"Title: {result['article']['title'] or '(none)'}", ""]
-    if steps:
-        lines.append("STEP CAPTIONS")
-        for s in steps:
-            lines.append(f"Step {s['step']} ({s['title']}). Draft: {s['caption']}")
-            lines += [f"  replaces [{n}] {paras[n]}" for n in s["replaces"]]
+    if sections:
+        S = P["summary"]
+        lines.append("SUMMARY LINE")
+        lines.append(f"Visual: {S['type'].replace('-', ' ')}. {S['shows']}. Draft: {S['caption']}")
+        lines += [f"  opening [{n}] {paras[n]}" for n in P["opening"]]
+        lines.append("")
+        lines.append("SIGNPOSTS")
+        for x in sections:
+            lines.append(f"Marker {x['marker']} ({x['title']}). Draft: {x['signpost']}")
+            lines += [f"  section [{n}] {paras[n]}" for n in beats[x["beat"]]["paragraphs"]]
         lines.append("")
     if bridges:
         lines.append("BRIDGE SENTENCES")
@@ -249,11 +258,21 @@ def apply_wording(result, wording):
     if not isinstance(wording, dict):
         return 0
     n = 0
-    caps = {int(c["step"]): str(c["text"]).strip() for c in wording.get("captions") or [] if isinstance(c, dict) and str(c.get("text", "")).strip()}
-    for s in (result["variations"]["C"].get("plan") or {}).get("steps", []):
-        if s["step"] in caps:
-            s["rule_caption"], s["caption"], s["caption_status"] = s["caption"], caps[s["step"]][:400], "claude"
+    C = result["variations"]["C"]
+    P = C.get("plan") or {}
+    summ = str(wording.get("summary") or "").strip()
+    if summ and P.get("summary"):
+        S = P["summary"]
+        S["rule_caption"], S["caption"], S["caption_status"] = S["caption"], summ[:400], "claude"
+        n += 1
+    sps = {int(x["marker"]): str(x["text"]).strip() for x in wording.get("signposts") or [] if isinstance(x, dict) and str(x.get("text", "")).strip()}
+    for x in P.get("sections", []):
+        if x["marker"] in sps:
+            x["rule_signpost"], x["signpost"], x["signpost_status"] = x["signpost"], sps[x["marker"]][:300], "claude"
             n += 1
+    for x in (C.get("diff") or {}).get("signposts", []):
+        if x["marker"] in sps:
+            x["draft"], x["status"] = sps[x["marker"]][:300], "claude"
     brs = {int(b["before_paragraph"]): str(b["text"]).strip() for b in wording.get("bridges") or [] if isinstance(b, dict)}
     for b in (result["variations"]["B"].get("diff") or {}).get("bridges", []):
         if b["before_paragraph"] in brs:

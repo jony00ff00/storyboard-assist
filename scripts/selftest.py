@@ -36,6 +36,35 @@ def main():
         for i in (1, 2):
             ok(seen.index(i) == original.index(i), f"{k}: locked paragraph {i} moved")
     ok(out["variations"]["A"]["order"] == sorted(out["variations"]["A"]["order"]), "A moved text")
+    # B: each beat moves at most once (a later rule must not undo an earlier
+    # one), and B never rewrites text.
+    from storyboard.analyse import tag_and_group  # noqa: E402
+    from storyboard.ingest import ingest  # noqa: E402
+    from storyboard.plan import variation_b  # noqa: E402
+
+    from collections import Counter  # noqa: E402
+
+    _, paras = ingest(text)
+    beats, _ = tag_and_group(paras)
+    # A flat opening and a big number in beat 2: B should open on beat 2 and
+    # keep it there, not let the template rule carry it back to the middle.
+    beats[0].feats = Counter()
+    beats[1].feats["sig_number"] = 6
+    order, moves, reason = variation_b(beats, [], "human-impact-investigation", lib, set())
+    ok(order[0] == 2, f"B did not open on the strongest beat: {order} ({reason})")
+    ok(len({m["beat"] for m in moves}) == len(moves), "B moved the same beat twice")
+    if any(m["to"] == 1 for m in moves):
+        ok(order[0] == next(m["beat"] for m in moves if m["to"] == 1), "B says it opens on a beat but does not")
+    ok(all(f["text_guidance"] == "No change to your text." for f in out["variations"]["B"]["frames"]), "B changed text")
+    C = out["variations"]["C"]
+    if C["offered"]:
+        P = C["plan"]
+        ok(C["order"] == sorted(C["order"]), "C moved text: it keeps the writer's order")
+        leads = [v for f in C["frames"] for v in f["visuals"] if v.get("lead")]
+        ok(len(leads) == 1 and leads[0]["central"] and C["frames"][0]["visuals"][0] is leads[0], "C must open with exactly one lead summary visual")
+        ok(len(P["sections"]) >= 2 and [x["marker"] for x in P["sections"]] == list(range(1, len(P["sections"]) + 1)), "C's marked sections are not numbered 1..n")
+        ok(all(x["signpost"] for x in P["sections"]) and P["summary"]["caption"], "C is missing a summary line or a signpost")
+        ok(all(v.get("marker") in {x["marker"] for x in P["sections"]} for f in C["frames"] for v in f["visuals"] if v.get("callback")), "a detail visual points at a marker C does not have")
     html = render_html(out, lib.tokens)
     ok(html.count("<svg") >= 3, "HTML strip has too few sketches")
     # Leave-one-out really removes a record.
