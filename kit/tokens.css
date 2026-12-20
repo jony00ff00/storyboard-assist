@@ -1,0 +1,18 @@
+/* The house style as CSS custom properties. Made by scripts/make_kit.py from tokens/design-tokens.json. */
+:root{
+  --sb-text: #1F1F1F;
+  --sb-muted: #6B6B6B;
+  --sb-background: #FFFFFF;
+  --sb-gridline: #E3E3E3;
+  --sb-highlight: #D9480F;
+  --sb-font-headline: system-ui, sans-serif;
+  --sb-font-body: Georgia, serif;
+  --sb-font-chart: system-ui, sans-serif;
+  --sb-size-caption: 13px;
+  --sb-weight-emphasis: 600;
+  --sb-role-scene: #9C755F;
+  --sb-role-humanise: #F28E2B;
+  --sb-role-explain: #4E79A7;
+  --sb-role-prove: #59A14F;
+  --sb-role-participate: #B07AA1;
+}

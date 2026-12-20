@@ -84,6 +84,9 @@ def main():
         probe = "import json,sys;from storyboard.pipeline import run;o=run(open(sys.argv[1]).read());print(json.dumps(len([v for f in o['variations']['A']['frames'] for v in f['visuals']])))"
         r = subprocess.run([sys.executable, "-c", probe, str(ROOT / "examples" / "sample-article.txt")], cwd=ROOT, env={**os.environ, "SB_KIT": tmp}, capture_output=True, text=True)
         ok(r.returncode == 0 and int(r.stdout.strip() or 99) <= 2, f"kit max_visuals not applied: {r.stdout.strip()} {r.stderr[-300:]}")
+    # The kit's generated files (snippets, tokens.css, snippet names) are up to date and the snippets are valid.
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "make_kit.py"), "--check"], capture_output=True, text=True)
+    ok(r.returncode == 0, f"kit: {r.stdout.strip()}")
     if fails:
         print("FAIL\n  " + "\n  ".join(fails))
         sys.exit(1)

@@ -1,0 +1,90 @@
+"""Build Node CMS project files (format "node-cms-project", version 1) from
+storyboard placements. See docs/node-cms-integration-plan.md.
+
+A project is a chain: Document Source -> (Selector -> Snippet) per placement
+-> Output. Each Selector finds the paragraph a placement belongs to, and the
+kit snippet after it adds the figure or text there (append: after it,
+prepend: before it). Snippets are copied into the project's library and into
+each node, as Node CMS does, so the file opens the same anywhere.
+"""
+import base64
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import kit
+
+PROJECT_FORMAT = "node-cms-project"
+PROJECT_VERSION = 1
+ENGINE_VERSION = "0.13.0"  # the CMS-test engine this exporter is tested against
+
+
+def library():
+    """The kit's Node CMS snippet library (kit/snippets.json)."""
+    with open(Path(kit.KIT_DIR) / "snippets.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def snippet_ref(ref, lib):
+    """"sb-chart@1" -> the snippet dict, from the library."""
+    sid, _, version = ref.partition("@")
+    for s in lib.get(sid, []):
+        if s["version"] == int(version or 1):
+            return s
+    raise KeyError(f"the kit has no snippet {ref}")
+
+
+def paragraph_pattern(text, words=12):
+    """A regular expression for a paragraph: its first words, with any run of
+    whitespace or punctuation between them allowed to differ a little. Node
+    CMS matches it against the document's visible text, block by block."""
+    import re
+    toks = re.findall(r"\w+", text)[:words]
+    if not toks:
+        return re.escape(text.strip()[:60])
+    return r"\W+".join(re.escape(t) for t in toks)
+
+
+def file_entry(file_id, name, data):
+    if isinstance(data, (bytes, bytearray)):
+        return {"id": file_id, "name": name, "encoding": "base64", "data": base64.b64encode(data).decode()}
+    return {"id": file_id, "name": name, "encoding": "text", "data": data}
+
+
+def chain_project(source, placements, lib, output_name="Page", saved_at=None, variant=None):
+    """source: {"id", "name", "data"} (text or bytes). placements: in order,
+    each {"name", "pattern", "snippet": "id@version", "params": {...}}.
+    The pattern selects one paragraph (scope block) and expects exactly one
+    match, so a paragraph that is later rewritten shows as a problem."""
+    nodes = [{"id": "source", "type": "documentSource", "name": source["name"], "position": {"x": 40, "y": 200}, "config": {"fileId": source["id"]}}]
+    edges = []
+    prev = ("source", "document")
+    for i, p in enumerate(placements, 1):
+        s = snippet_ref(p["snippet"], lib)
+        sel, snip = f"find-{i}", f"add-{i}"
+        x = 40 + 250 * i
+        nodes.append({"id": sel, "type": "selector", "name": f"Where: {p['name']}", "position": {"x": x, "y": 40},
+                      "config": {"mode": "regex", "pattern": p["pattern"], "flags": "i", "scope": "block", "expect": {"min": 1, "max": 1}}})
+        nodes.append({"id": snip, "type": "snippet", "name": p["name"], "position": {"x": x, "y": 200},
+                      "config": {"snippet": s, "ref": {"id": s["id"], "version": s["version"]}, "params": p.get("params", {})}})
+        edges.append(edge(prev[0], prev[1], sel, "document"))
+        edges.append(edge(sel, "selection", snip, "selection"))
+        prev = (snip, "document")
+    out_cfg = {"format": "html", "fullDocument": True, "inlineAssets": True}
+    if variant:
+        out_cfg["variant"] = variant
+    nodes.append({"id": "output", "type": "output", "name": output_name, "position": {"x": 40 + 250 * (len(placements) + 1), "y": 200}, "config": out_cfg})
+    edges.append(edge(prev[0], prev[1], "output", "document"))
+    return {
+        "format": PROJECT_FORMAT,
+        "version": PROJECT_VERSION,
+        "savedAt": (saved_at or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "engineVersion": ENGINE_VERSION,
+        "graph": {"nodes": nodes, "edges": edges},
+        "files": [file_entry(source["id"], source["name"], source["data"])],
+        "library": lib,
+    }
+
+
+def edge(source, source_port, target, target_port):
+    return {"id": f"{source}.{source_port}->{target}.{target_port}", "source": source, "sourcePort": source_port, "target": target, "targetPort": target_port}
