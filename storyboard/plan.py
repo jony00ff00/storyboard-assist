@@ -13,6 +13,7 @@ from .analyse import key_number_beat, sentences
 from . import sketchdata as sd
 from .library import TfIdf, tokenize
 from .hints import MODEL_BONUS
+from . import kit
 from .visuals import audit_numbers, choose_visual, needs_visual, what_it_shows
 
 # Central-visual families for variation C: evidence type -> visual type.
@@ -107,8 +108,8 @@ def place_visuals(beats, lib, title):
     return visuals
 
 
-MAX_OPTIONS_RUN = 3
-SUMMARY_BONUS = 2.0
+MAX_OPTIONS_RUN = kit.value("max_options_run")
+SUMMARY_BONUS = kit.value("summary_bonus")
 # Merging back-to-back proving sections into one stepped visual was tried
 # (2026-12-16): it cost unseen recall with Claude hints (0.52 -> 0.48), so it
 # stays off; the per-section stepped chart (proof_panels) is kept.
@@ -137,7 +138,7 @@ class Beat2:
 # the library has too few, a kind from the same family), shown the same way.
 # A scroll-driven suggestion gets scroll-driven or animated examples, an
 # interactive one gets interactive examples, never a still graphic.
-MOTION_FORMS = ("scroll-driven", "animation", "video")
+MOTION_FORMS = tuple(kit.value("motion_forms"))
 
 
 def _family(t):
@@ -478,7 +479,7 @@ def variation_b(beats, flags, arch, lib, locked_beats):
 
 
 # How well each kind of evidence can carry a whole piece as one visual.
-SPINE_PRIOR = {"location-movement": 1.3, "image-as-evidence": 1.2, "own-measurement": 1.1, "scenario": 1.4, "relationships": 1.2, "object-with-parts": 1.1, "reader-memory": 1.1, "date-sequence": 1.0, "process": 0.9, "number": 0.8}
+SPINE_PRIOR = dict(kit.value("spine_prior"))
 
 
 def choose_spine(beats):
@@ -541,7 +542,7 @@ def _central_shows(kind, vtype, beats):
 # its still overview; the sections below zoom into it.
 LEAD_TYPE = {"animated-map": "map"}
 INTERACTIVE = ("simulator", "radial-chart", "cut-out")
-CALLBACK_BONUS = 0.6  # a detail of the summary keeps the story flowing from it
+CALLBACK_BONUS = kit.value("callback_bonus")  # a detail of the summary keeps the story flowing from it
 
 
 def _lead_form(vtype):
@@ -660,7 +661,7 @@ def variation_c(beats, visuals, lib, title, text="", allowed=None):
     return order, out, lead, covered, why, plan
 
 
-MAX_CENTRAL_OPTIONS = 3
+MAX_CENTRAL_OPTIONS = kit.value("max_central_options")
 
 
 # ------------------------------------------------------------------ checker
@@ -723,12 +724,12 @@ def repair(problems, frames, numeric, beats_by_n, lib, title, variation=None, al
 
 
 # ------------------------------------------------------------------ limit
-MAX_VISUALS = 5
-MIN_IMPACT = 1.0
-MAP_BONUS = 0.0  # tried 0.8 and 1.5 on the tuning set: both lowered recall, so maps get no bonus
-BUDGET_WEIGHT = 1.5  # pull toward the story type's usual mix of roles
-SPREAD_WEIGHT = 3.0  # pull toward shortening the longest stretch with no visual
-BUDGET_MIN_P = 0.15  # how well a beat must suit a role to get an extra candidate
+MAX_VISUALS = kit.value("max_visuals")
+MIN_IMPACT = kit.value("min_impact")
+MAP_BONUS = kit.value("map_bonus")  # tried 0.8 and 1.5 on the tuning set: both lowered recall, so maps get no bonus
+BUDGET_WEIGHT = kit.value("budget_weight")  # pull toward the story type's usual mix of roles
+SPREAD_WEIGHT = kit.value("spread_weight")  # pull toward shortening the longest stretch with no visual
+BUDGET_MIN_P = kit.value("budget_min_p")  # how well a beat must suit a role to get an extra candidate
 
 
 def impact(fv, b):
@@ -830,7 +831,7 @@ def cap_visuals(frames, beats_by_n, numeric, limit=MAX_VISUALS, lib=None, archet
 
 
 CHOICE_RE = re.compile(r"\b(?:which (?:would|do|will) you|what would you|if you were|you decide|your (?:budget|choice|vote|pick)|trade-?offs?|rank (?:them|these)|how (?:much|many) would you|try (?:it|this)|test yourself)\b", re.I)
-MAP_TYPES = {"map", "animated-map", "dot-map", "satellite-image", "globe"}
+MAP_TYPES = set(kit.value("map_types"))
 
 
 def cue_candidates(beats, visuals, lib, archetype, title):

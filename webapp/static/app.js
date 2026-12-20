@@ -108,20 +108,27 @@ async function refreshQueueCount() {
 
 // ---------------------------------------------------------------- settings
 // App settings, behind the gear at the top right on every page, remembered in
-// this browser: which kinds of visual may be suggested (all by default) and
-// whether new storyboards start with the paragraph lock (off by default).
+// this browser: which kinds of visual may be suggested and whether new
+// storyboards start with the paragraph lock (off by default). Until a writer
+// changes the kinds, the desk's defaults from the kit (kit/visual-kinds.json)
+// apply.
 const SET_STORE = "sb.settings";
 let TYPE_GROUPS = null;
+let DEFAULT_OFF = [];
 function settings() {
   const s = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
-  return { offTypes: s.offTypes || [], useLock: !!s.useLock };
+  return { offTypes: s.offTypes || DEFAULT_OFF.slice(), useLock: !!s.useLock };
 }
 function saveSettings(s) {
   localStorage.setItem(SET_STORE, JSON.stringify(s));
   window.dispatchEvent(new Event("sb-settings"));
 }
 async function loadTypes() {
-  TYPE_GROUPS ||= (await api("/api/visual-types")).groups;
+  if (!TYPE_GROUPS) {
+    const r = await api("/api/visual-types");
+    TYPE_GROUPS = r.groups;
+    DEFAULT_OFF = r.defaultOff || [];
+  }
   return TYPE_GROUPS;
 }
 const allTypes = () => (TYPE_GROUPS || []).flatMap((g) => g.types);
@@ -136,7 +143,7 @@ async function drawSettings() {
   const all = allTypes();
   const panel = $("#settingsPanel");
   panel.innerHTML = `<div class="sphead"><h2>Settings</h2><button class="sm" id="closesettings" aria-label="Close settings">Close</button></div>
-    <p class="small muted">These apply to every new storyboard made in this browser.</p>
+    <p class="small muted">These apply to every new storyboard made in this browser. Until you change them, your desk's defaults apply.</p>
     <h3>Kinds of visual to suggest</h3>
     <p class="small muted">Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
     <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount">${all.length - all.filter((t) => off.has(t)).length} of ${all.length} kinds on</span></div>

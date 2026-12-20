@@ -25,6 +25,7 @@ Writers use https://jony00ff00.github.io/storyboard-assist/ and install nothing.
 | `library/awaiting-upload.json` | The 3 articles left out because their sites block automated browsers (NYT, two Economist pieces). Each joins once screenshots, a PDF or the text are uploaded. |
 | `library/pending.json` | 31 articles added to the reference list on 15 Dec 2026 but not started: no capture or record yet. |
 | `schema/design-tokens.schema.json` | The format for the house style: every token is `undecided`, `proposed` or `decided`, with a neutral `fallback` and optional `evidence`. |
+| `kit/engine.json`, `kit/visual-kinds.json` | The kit: the engine's tuning values (most visuals, weights, option margins, which kinds count as maps) and the kinds of visual with the desk's on/off defaults, shared with Node CMS. Change them here by pull request, not in the code. `SB_KIT` points the engine at another kit folder. The Pages site publishes them at `kit/`. Plan: `docs/node-cms-integration-plan.md`. |
 | `tokens/design-tokens.json` | The house style, started with neutral fallbacks. Every token is `undecided` until the style is added. |
 | `scripts/validate.py` | Checks every record and the token file against the schemas, plus cross-references (beat numbering, visual ids). |
 | `scripts/summary.py` | Prints coverage: records per archetype, each record's beat order, and visual-role counts. |

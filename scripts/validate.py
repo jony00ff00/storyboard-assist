@@ -66,7 +66,21 @@ def main():
         print("FAIL tokens/design-tokens.json")
         for e in tok_errors:
             print(f"  - {e}")
-    print(f"{len(records)} records, 1 token file checked; {failed} failed")
+    for name in ("engine", "visual-kinds"):
+        kv = Draft202012Validator(load(ROOT / f"schema/kit-{name}.schema.json"))
+        kit_file = load(ROOT / f"kit/{name}.json")
+        errs = [f"{e.json_path}: {e.message}" for e in kv.iter_errors(kit_file)]
+        if name == "visual-kinds" and not errs:
+            vocab = set(load(ROOT / "schema/reference-record.schema.json")["$defs"]["visual_type"]["enum"])
+            ids = [k["id"] for g in kit_file["groups"] for k in g["kinds"]]
+            errs += [f"kind {i!r} is listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+            errs += [f"kind {i!r} is not a visual_type in the record schema" for i in ids if i not in vocab]
+        if errs:
+            failed += 1
+            print(f"FAIL kit/{name}.json")
+            for e in errs:
+                print(f"  - {e}")
+    print(f"{len(records)} records, 1 token file, 2 kit files checked; {failed} failed")
     return 1 if failed else 0
 
 

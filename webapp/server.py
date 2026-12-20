@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from storyboard import hints as model_hints  # noqa: E402
+from storyboard import kit  # noqa: E402
 from storyboard.html import render_html, role_colours  # noqa: E402
 from storyboard.ingest import ingest  # noqa: E402
 from storyboard.library import Library  # noqa: E402
@@ -709,7 +710,7 @@ def api_get(app, path, qs):
 
 
 def visual_types():
-    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS]}
+    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS], "defaultOff": kit.default_off()}
 
 
 def api_post(app, path, body):

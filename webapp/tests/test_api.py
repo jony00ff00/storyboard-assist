@@ -43,6 +43,9 @@ class ApiTest(unittest.TestCase):
         sid = self.call("/api/storyboards", {"kind": "text", "text": parsed["text"], "locks": [1, 2], "platform": "mobile", "assets": [{"kind": "asset", "description": "portrait of Aminah Rahman"}]})["id"]
         p = self.call(f"/api/storyboards/{sid}")
         self.assertEqual(set(p["result"]["variations"]), {"A", "B", "C"})
+        kinds = self.call("/api/visual-types")
+        self.assertEqual(len([t for g in kinds["groups"] for t in g["types"]]), 39)
+        self.assertEqual(kinds["defaultOff"], [])  # the kit has every kind on by default
         self.assertTrue(p["sketches"] and all(s.startswith("<svg") for s in p["sketches"].values()))
         for v in p["result"]["variations"].values():
             self.assertEqual(v["check"]["problems"], [])

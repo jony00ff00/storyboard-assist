@@ -4,7 +4,12 @@ the plan says must never break. No network, no captures needed.
 
 Usage: python3 scripts/selftest.py
 """
+import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +75,15 @@ def main():
     # Leave-one-out really removes a record.
     lib2 = Library(exclude=["hcn-rural-power"])
     ok("hcn-rural-power" not in lib2.by_id and len(lib2.records) == len(lib.records) - 1, "exclude did not remove the record")
+    # The kit drives the engine: a kit with max_visuals 2 gives at most 2 visuals.
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(ROOT / "kit" / "visual-kinds.json", tmp)
+        eng = json.loads((ROOT / "kit" / "engine.json").read_text(encoding="utf-8"))
+        eng["values"]["max_visuals"]["value"] = 2
+        Path(tmp, "engine.json").write_text(json.dumps(eng), encoding="utf-8")
+        probe = "import json,sys;from storyboard.pipeline import run;o=run(open(sys.argv[1]).read());print(json.dumps(len([v for f in o['variations']['A']['frames'] for v in f['visuals']])))"
+        r = subprocess.run([sys.executable, "-c", probe, str(ROOT / "examples" / "sample-article.txt")], cwd=ROOT, env={**os.environ, "SB_KIT": tmp}, capture_output=True, text=True)
+        ok(r.returncode == 0 and int(r.stdout.strip() or 99) <= 2, f"kit max_visuals not applied: {r.stdout.strip()} {r.stderr[-300:]}")
     if fails:
         print("FAIL\n  " + "\n  ".join(fails))
         sys.exit(1)

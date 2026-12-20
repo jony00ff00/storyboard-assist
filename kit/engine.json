@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema/kit-engine.schema.json",
+  "version": 1,
+  "about": "Engine settings shared by storyboard assist and Node CMS. Change a value here (by pull request) instead of in the code. Defaults are the values the engine was tuned with.",
+  "values": {
+    "max_visuals": {
+      "value": 5,
+      "about": "Most visuals a storyboard suggests (the 5-visual selection)."
+    },
+    "min_impact": {
+      "value": 1.0,
+      "about": "Least impact score a visual needs to be considered for the selection."
+    },
+    "budget_weight": {
+      "value": 1.5,
+      "about": "Pull toward the story type's usual mix of roles when choosing visuals."
+    },
+    "spread_weight": {
+      "value": 3.0,
+      "about": "Pull toward shortening the longest stretch of text with no visual."
+    },
+    "budget_min_p": {
+      "value": 0.15,
+      "about": "How well a beat must suit a role to get an extra candidate."
+    },
+    "map_bonus": {
+      "value": 0.0,
+      "about": "Impact added to maps. Tried 0.8 and 1.5 on the tuning set: both lowered recall."
+    },
+    "summary_bonus": {
+      "value": 2.0,
+      "about": "Impact added to an overview visual on long pieces."
+    },
+    "callback_bonus": {
+      "value": 0.6,
+      "about": "Impact added to a version C detail that zooms into the summary visual."
+    },
+    "model_bonus": {
+      "value": 2.0,
+      "about": "Impact added to a visual Claude hinted (optional Claude pass)."
+    },
+    "max_hints": {
+      "value": 5,
+      "about": "Most visual hints asked of Claude (optional Claude pass)."
+    },
+    "max_central_options": {
+      "value": 3,
+      "about": "Most candidate lead visuals considered for version C."
+    },
+    "max_options_run": {
+      "value": 3,
+      "about": "Most options shown on a visual that covers a run of sections."
+    },
+    "option_margin": {
+      "value": 0.75,
+      "about": "How close in score another kind of visual must be to be offered as an option."
+    },
+    "max_options": {
+      "value": 3,
+      "about": "Most options (other kinds of visual) a suggestion shows."
+    },
+    "spine_prior": {
+      "value": {
+        "location-movement": 1.3,
+        "image-as-evidence": 1.2,
+        "own-measurement": 1.1,
+        "scenario": 1.4,
+        "relationships": 1.2,
+        "object-with-parts": 1.1,
+        "reader-memory": 1.1,
+        "date-sequence": 1.0,
+        "process": 0.9,
+        "number": 0.8
+      },
+      "about": "How well each kind of evidence can carry a whole piece as one visual (version C's lead)."
+    },
+    "motion_forms": {
+      "value": [
+        "scroll-driven",
+        "animation",
+        "video"
+      ],
+      "about": "Forms that count as moving: their examples must move too."
+    },
+    "map_types": {
+      "value": [
+        "map",
+        "animated-map",
+        "dot-map",
+        "satellite-image",
+        "globe"
+      ],
+      "about": "Kinds of visual that count as maps."
+    }
+  }
+}
