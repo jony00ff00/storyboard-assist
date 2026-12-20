@@ -287,10 +287,10 @@ class App:
                 for v in f["visuals"]:
                     key = f"{v['id']}@{f['beat']}"
                     if key not in sketches:
-                        sketches[key] = render_sketch(v, beats[f["beat"]], tokens, res["article"]["title"])
+                        sketches[key] = render_sketch(v, v.get("sketch_beat") or beats[f["beat"]], tokens, res["article"]["title"])
                     for i, o in enumerate(v.get("options") or []):
                         if i and f"{key}#{i}" not in sketches:
-                            sketches[f"{key}#{i}"] = render_sketch(dict(v, type=o["type"], form=o["form"], shows=o.get("shows", v["shows"])), beats[f["beat"]], tokens, res["article"]["title"])
+                            sketches[f"{key}#{i}"] = render_sketch(dict(v, type=o["type"], form=o["form"], shows=o.get("shows", v["shows"])), v.get("sketch_beat") or beats[f["beat"]], tokens, res["article"]["title"])
                         for r in o.get("references", []):
                             r["media"] = self._ref_media(r)
                     for r in v.get("references", []):
@@ -418,7 +418,7 @@ class App:
                     if v["type"] in seen or len(out) >= 8:
                         continue
                     seen.add(v["type"])
-                    out.append({"type": v["type"], "role": v["role"], "svg": render_sketch(v, beats[f["beat"]], tokens, res["article"]["title"])})
+                    out.append({"type": v["type"], "role": v["role"], "svg": render_sketch(v, v.get("sketch_beat") or beats[f["beat"]], tokens, res["article"]["title"])})
         return {"sketches": out, "role_colours": role_colours(tokens)}
 
     def sample(self):

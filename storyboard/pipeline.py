@@ -27,7 +27,6 @@ from .plan import (
     place_visuals,
     references_for,
     repair,
-    step_roles,
     text_guidance,
     variation_a,
     variation_b,
@@ -93,21 +92,17 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
     vb["diff"] = _diff(order_b, moves, beats_by_n)
     out_vars["B"] = vb
     # C
-    order_c, vis_c, central, central_beats, reason_c, plan_c = variation_c(beats, copy.deepcopy(visuals), lib, title, text, allowed=allowed)
-    vc = _build("C", order_c, vis_c, reason_c, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=central_beats, allowed=allowed)
-    if central:
-        roles = step_roles(central, beats_by_n, lib)
-        for f in vc["frames"]:
-            for v in f["visuals"]:
-                if v["central"]:
-                    v["role"] = roles.get(f["beat"], central["role"])
-                    v["references"] = references_for(dict(central, role=v["role"]), beats_by_n[f["beat"]], arch["main"], lib, art_vec)
-        vc["central_visual"] = {k: central[k] for k in ("type", "form", "evidence", "beats", "shows")}
-        vc["plan"] = _c_plan(plan_c, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets)
+    order_c, vis_c, lead, covered, reason_c, plan_c = variation_c(beats, copy.deepcopy(visuals), lib, title, text, allowed=allowed)
+    vc = _build("C", order_c, vis_c, reason_c, beats, beats_by_n, arch, lib, art_vec, paras, paras_by_i, locked, numeric, title, assets, central_beats=covered, allowed=allowed)
+    if lead:
+        vc["central_visual"] = {k: lead[k] for k in ("type", "form", "evidence", "beats", "shows", "markers")}
+        vc["plan"] = _c_plan(plan_c, lead, beats_by_n, paras_by_i, arch, lib, art_vec, assets)
     else:
         vc["plan"] = {"offered": False}
-    vc["offered"] = bool(central)
-    vc["diff"] = _diff(order_c, [], beats_by_n, captions=[f for f in vc["frames"] if any(v["central"] for v in f["visuals"])])
+    vc["offered"] = bool(lead)
+    vc["diff"] = _diff(order_c, [], beats_by_n)
+    if lead:
+        vc["diff"]["signposts"] = [{"before_paragraph": x["before_paragraph"], "marker": x["marker"], "draft": x["signpost"], "status": "draft"} for x in vc["plan"]["sections"]]
     out_vars["C"] = vc
 
     if platform:
@@ -132,6 +127,14 @@ def run(text, title=None, standfirst=None, locked=(), assets=(), platform=None, 
         d["article_objects"] = art_objects
         out_beats.append(d)
     data_by_n = {b.n: d for b, d in zip(beats, out_beats)}
+    if out_vars["C"].get("offered"):
+        P = out_vars["C"]["plan"]
+        P["summary"]["sketch_beat"] = _summary_beat([beats_by_n[out_vars["C"]["central_visual"]["beats"][0]]] + [beats_by_n[n] for n in P["covered"]], data_by_n)
+        for f in out_vars["C"]["frames"]:
+            for v in f["visuals"]:
+                if v.get("lead"):
+                    v["sketch_beat"] = P["summary"]["sketch_beat"]
+                    v["needs"], v["options"] = P["summary"]["options"][0]["needs"], P["summary"]["options"]
     for var in out_vars.values():
         for f in var["frames"]:
             for v in f["visuals"]:
@@ -228,42 +231,88 @@ def _shows_from_data(vtype, d):
     return None
 
 
-def _c_plan(plan, central, beats_by_n, paras_by_i, arch, lib, art_vec, assets):
-    """C as the writer reads it: the opening kept as written, the central
-    visual with its options, one step per section (a drafted caption and the
-    paragraphs it replaces), and the ending kept as written."""
-    from .draft import caption, step_title
+def _c_plan(plan, lead, beats_by_n, paras_by_i, arch, lib, art_vec, assets):
+    """C as the writer reads it: the opening kept as written, then the lead
+    visual with its options, a drafted one-line summary and a numbered marker
+    per covered section; then the rest of the article in its own order, each
+    marked section opening with a drafted signpost back to its marker."""
+    from .draft import signpost, step_title, summary_line
     from .plan import _on_hand, needs_for
 
-    opening, ending = set(plan["opening"]), set(plan["ending"])
-    steps = []
-    for k, n in enumerate(plan["step_beats"], 1):
+    sections = []
+    for k, n in enumerate(plan["covered"], 1):
         b = beats_by_n[n]
-        replaces = [i for i in b.paras if i not in opening and i not in ending]
-        steps.append({
-            "step": k,
+        sections.append({
+            "marker": k,
             "beat": n,
             "title": step_title(b),
-            "caption": caption([paras_by_i[i].text for i in replaces]),
-            "caption_status": "draft",
-            "replaces": replaces,
+            "signpost": signpost(k, b, lead["type"], step_title(b)),
+            "signpost_status": "draft",
+            "before_paragraph": b.paras[0],
         })
-    headings = [p.i for p in paras_by_i.values() if p.heading]
-    b0 = beats_by_n[plan["step_beats"][0]]
+    b0 = beats_by_n[lead["beats"][0]]
     options = []
-    for o in central["options"]:
-        alt = dict(central, **o)
+    for o in lead["options"]:
+        alt = dict(lead, **o)
         needs = needs_for(alt, b0)
+        needs["detail"] = "One overview of every marked section: " + needs["detail"][0].lower() + needs["detail"][1:].replace("in this beat", "in the whole piece").replace("this beat", "the whole piece")
         needs["on_hand"] = _on_hand(needs, assets)
         options.append(dict(o, needs=needs, references=references_for(alt, b0, arch["main"], lib, art_vec)))
+    # The summary line comes from the key sentences of the marked sections, so
+    # it spans the piece; the opening was just read and the rest of its
+    # section comes straight after the visual, so neither is repeated.
+    texts = [beats_by_n[n].key_sentence for n in plan["covered"] if beats_by_n[n].key_sentence]
     return {
         "offered": True,
         "kind": plan["kind"],
         "opening": plan["opening"],
-        "ending": plan["ending"],
-        "headings_cut": headings,
-        "central": {"id": "c1", "type": central["type"], "form": central["form"], "role": central["role"], "shows": central["shows"], "options": options},
-        "steps": steps,
+        "covered": plan["covered"],
+        "summary": {
+            "id": lead["id"],
+            "type": lead["type"],
+            "form": lead["form"],
+            "role": lead["role"],
+            "shows": lead["shows"],
+            "caption": summary_line(texts),
+            "caption_status": "draft",
+            "options": options,
+        },
+        "sections": sections,
+    }
+
+
+def _summary_beat(bs, data_by_n):
+    """One beat that stands for the whole piece, so the lead visual's sketch
+    draws every marked section: all places, years, figures and events in
+    reading order."""
+    def uniq(xs):
+        seen, out = set(), []
+        for x in xs:
+            if x not in seen:
+                seen.add(x)
+                out.append(x)
+        return out
+
+    ds = [data_by_n[b.n] for b in bs]
+    series = max((d.get("series") for d in ds if d.get("series")), key=lambda x: len(x["points"]), default=None)
+    data = dict(ds[0])
+    data.update(
+        series=series,
+        bars=[x for d in ds for x in (d.get("bars") or [])][:6] or None,
+        events=[x for d in ds for x in (d.get("events") or [])][:8],
+        steps=[x for d in ds for x in (d.get("steps") or [])][:6],
+        share=next((d["share"] for d in ds if d.get("share")), None),
+    )
+    return {
+        "n": "summary",
+        "function": "summary",
+        "places": uniq(p for b in bs for p in b.places)[:6],
+        "people": uniq(p for b in bs for p in b.people)[:4],
+        "years": sorted(uniq(y for b in bs for y in b.years))[:8],
+        "numbers": uniq(x for b in bs for x in b.numbers)[:6],
+        "quotes": [],
+        "key_sentence": bs[0].key_sentence,
+        "data": data,
     }
 
 
@@ -288,8 +337,8 @@ def _layout_note(v, platform):
     return "Desktop: can sit beside the text at two-thirds width; scroll steps can pin the graphic."
 
 
-def _diff(order, moves, beats_by_n, captions=()):
-    out = {"moved": [], "cut_to_caption": [], "bridges": []}
+def _diff(order, moves, beats_by_n):
+    out = {"moved": [], "bridges": []}
     for m in moves:
         b = beats_by_n[m["beat"]]
         out["moved"].append({"paragraphs": b.paras, "from_frame": m["from"], "to_frame": m["to"], "why": m["why"]})
@@ -305,8 +354,6 @@ def _diff(order, moves, beats_by_n, captions=()):
                     "status": "draft",
                 }
             )
-    for f in captions:
-        out["cut_to_caption"].append({"paragraphs": f["paragraphs"], "caption_from": f["key_sentence"][:200]})
     return out
 
 

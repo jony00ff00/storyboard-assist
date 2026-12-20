@@ -128,10 +128,24 @@ def render(visual, beat, tokens, title=""):
     fn(pen, visual, dict(beat, data=data), years, nums, places, people)
     if visual.get("steps", 1) > 1:
         pen.text(W - 6, 12, f"step {visual.get('step', 1)}/{visual['steps']}", 9, pen.muted, "end")
+    if visual.get("marker"):
+        # C: a section's detail carries the number of its marker on the summary.
+        pen.parts.append(f'<rect x="3" y="3" width="128" height="22" rx="11" fill="{pen.bg}" opacity="0.92"/>')
+        _badge(pen, 14, 14, visual["marker"])
+        pen.text(27, 18, "detail of the summary", 9, pen.muted)
+    elif visual.get("lead") and visual.get("markers"):
+        n = len(visual["markers"])
+        for k in range(n):
+            _badge(pen, W - 12 - 18 * (n - 1 - k), H - 12, k + 1)
     return pen.svg(f"{t} sketch: {visual.get('shows', '')}")
 
 
 # ------------------------------------------------------------------ helpers
+def _badge(pen, x, y, k):
+    pen.parts.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{pen.hi}"/>')
+    pen.text(x, y + 3.5, k, 10, "#FFFFFF", "middle", "bold")
+
+
 def _short(v):
     """12500000 -> 12.5m, 41000 -> 41k: labels that fit a small sketch."""
     a = abs(v)
