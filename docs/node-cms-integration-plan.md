@@ -1,0 +1,116 @@
+# Storyboard assist + Node CMS: integration plan
+
+Branch: `claude/project-thread-8j2qld` (storyboard-assist). Status: plan only, no code changed yet.
+
+"Node CMS" here is [`jony00ff00/CMS-test`](https://github.com/jony00ff00/CMS-test) (package name `node-cms`, last
+pushed 9 Dec 2026, live at https://jony00ff00.github.io/CMS-test/). `CMS-test-23Nov26` is an older copy of the same
+app and is left alone.
+
+## The idea in one paragraph
+
+Storyboard assist decides **what** visuals an article needs and **where** they go. Node CMS decides **how** a page is
+built: its templates, styles and code. Today each app keeps its own settings in its own way, and the storyboard ends
+as a JSON/HTML/PDF export that nobody builds from. The integrated version keeps the newsroom's configuration as files
+in git that both apps read (a **kit**), and turns a storyboard into a **Node CMS project**, so the accepted plan
+becomes a working page that keeps up with the writer's later edits.
+
+## Where configuration lives today
+
+| What | Where now | Problem |
+| --- | --- | --- |
+| Kinds of visual on/off, paragraph lock | Settings panel, browser `localStorage` (`sb.settings`, `webapp/static/app.js:113`) | Per browser. A desk can't set a default for its writers. |
+| House style | `tokens/design-tokens.json`, edited on the Style page, exported and committed by hand | Only the storyboard's sketches use it. Pages built later don't. |
+| Vocabulary (roles, visual types, patterns) | Enums in `schema/reference-record.schema.json` + `library/vocabulary-log.json` | Fine as is. |
+| Engine tuning | Constants in code: `MAX_VISUALS`, `BUDGET_WEIGHT`, `SPREAD_WEIGHT`, `SPINE_PRIOR`, `MAP_TYPES`, `MOTION_FORMS` in `storyboard/plan.py`; `OPTION_MARGIN`, `MAX_OPTIONS` in `storyboard/visuals.py` | Changing "at most 5 visuals" needs a code change and a redeploy. |
+| How each visual looks | Hard-coded SVG drawers in `storyboard/sketch.py` and `pictograms.py` | A sketch only. Nothing a designer can build from. |
+| Output | JSON, standalone HTML strip, print-to-PDF | Ends the workflow. No link to the page that gets built. |
+
+## What Node CMS already gives us
+
+- A **project file** in git-friendly JSON (`format: node-cms-project`, `version: 1`): the node graph, the files it
+  uses (embedded, text or base64) and a **snippet library** (`src/store/project.ts`).
+- **Versioned snippets**: Handlebars template + parameters + CSS + JS, with `id@version` refs and outdated/missing
+  checks (`src/engine/library.ts`). This is the natural home for "how a bar chart frame / map frame / scrolly step
+  looks in our house style".
+- **Document Source** reads .docx, .html, .pptx, .json, the same inputs writers already give storyboard assist.
+- **Selector** (heading, text pattern, CSS, hand-picked text) and **anchors that follow the text** when the
+  document changes; **Insert** with `items` (one placement per selector); **Fill template** (repeat rows, used by the
+  scrolly example); **Output variants**; **problems** that block download until fixed.
+- **Update from new version** and a **Simple view** (Documents / Additions / Pages) for non-technical editors.
+- Runs in the browser and deploys to GitHub Pages, like storyboard assist.
+
+## The plan: three pieces
+
+### 1. A shared kit (configuration as files in git)
+
+A `kit/` folder in storyboard-assist, published with the Pages site at
+`https://jony00ff00.github.io/storyboard-assist/kit/`, so Node CMS can load it by URL:
+
+| File | Holds | Read by |
+| --- | --- | --- |
+| `kit/engine.json` | The tuning constants above, with today's values as defaults, plus a schema | `storyboard/plan.py`, `visuals.py` |
+| `kit/visual-kinds.json` | Each kind of visual: label, group, on by default or not, its sketch, and the CMS snippet (`id@version`) that builds it | Settings panel (desk defaults; a writer's own changes still sit on top in the browser), engine, exporter |
+| `kit/snippets.json` | A Node CMS snippet library: a figure placeholder per role, caption and source line, chart frame, map frame, photo/video frame, scrolly step card and scrolly shell. Same format as `library` in a project file | Exporter; Node CMS ("Load kit") |
+| `tokens/design-tokens.json` (stays) | House style. The build also writes `kit/tokens.css` (CSS custom properties, `--sb-…`) | Storyboard sketches; kit snippets' CSS |
+
+Changing a default is a pull request to `main`; both apps pick it up on the next Pages build. That is the "better
+configuration": one reviewed place, history in git, no code change for a tuning value.
+
+### 2. Storyboard → Node CMS project (the main feature)
+
+A new export, **"Open in Node CMS"** (plus `python3 -m storyboard … --cms out.node-cms.json` on the command line),
+writes a project file for the version the writer chose:
+
+- **Files**: the writer's original document (the .docx itself when uploaded, else the text as .html).
+- **Document Source** node for it.
+- **Version A** (text as written, visuals added): one **Insert** node with one item per accepted visual. The item's
+  selector is a text pattern for the paragraph it follows (with `expect: {min: 1, max: 1}`, so a paragraph the writer
+  later rewrites shows as a problem instead of silently moving); its content is the kit snippet for that kind of
+  visual, filled with what the storyboard knows: role, type, what it shows, the claim, the data or material needed,
+  the sketch as a placeholder image and the "done well in" references as notes for the designer.
+- **Version C** (rebuilt around one central visual): a **Fill template** node over the kit's scrolly shell, one step
+  card per C step, as in CMS-test's `ge16-scrolly-from-text` example.
+- **Version B** (text moved): Insert "content from another node" at the new place, then Insert with nothing
+  connected to remove the old one. B goes last because moves are the fiddliest part.
+- **Output**: one page per version offered, as Output variants, so a desk can compare A and C side by side. Download
+  is not blocked by default; "needs material" placeholders are listed as problems.
+- **Library**: the kit snippets, so the project opens the same anywhere.
+
+Then the usual Node CMS flow takes over: the designer swaps placeholders for real graphics, the writer keeps editing
+in Word, and **Update from new version** or a re-chosen file keeps the page current.
+
+### 3. Back from Node CMS (later)
+
+- Node CMS gets **"Load kit from URL"**, so a plain CMS project can use the same house snippets.
+- Storyboard preview can render a figure with its kit snippet instead of the rough sketch, where one exists.
+- A built project can be read back to see which suggestions were actually built, as a stronger feedback signal than
+  accept/reject.
+
+## Phases
+
+Each phase ends in something to try. Python stays standard-library only, so the Pyodide site keeps working.
+
+| Phase | Work | Done when |
+| --- | --- | --- |
+| 0 | Branch and this plan | This file is on the branch |
+| 1. Kit extraction | `kit/engine.json` + schema + loader; `kit/visual-kinds.json`; settings panel takes its defaults from the kit; build publishes `kit/` | `scripts/selftest.py` passes and `examples/sample-output/` and leave-one-out scores are unchanged (same defaults, same output) |
+| 2. Kit snippets | Write `kit/snippets.json` in Node CMS library format; a Python check of its shape (fields, unique `id@version`, params) in `scripts/validate.py` | Opening a project that holds only the library in Node CMS shows every snippet, no errors |
+| 3. Export version A | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder after the right paragraph with no problems |
+| 4. Versions C and B | Fill template for C, move/remove for B | Same test for C and B on the sample and on two library articles |
+| 5. Round trip | "Load kit from URL" in CMS-test; kit snippets in the storyboard preview; built-vs-suggested feedback | A kit change on `main` shows in both apps after their Pages builds |
+
+Phases 1 to 4 change only storyboard-assist. Phase 5 needs changes to CMS-test.
+
+## Risks and open questions
+
+- **Which CMS repo.** Assumed `CMS-test` (newest). Say if it's another one.
+- **Format coupling.** The export targets project `version: 1`, engine `0.13.0`. CMS-test upgrades some older node types
+  when it loads a project (`parseProject`), and the format will keep moving, so the export test should run against the CMS's current build, and the
+  exporter should write the oldest node shapes that work.
+- **Paragraph matching.** Storyboard assist and Node CMS (mammoth) can split a .docx into paragraphs a little
+  differently. Phase 3's test covers it with the existing .docx fixture; hand-picked anchors in Node CMS's own format
+  are the fallback.
+- **Where the kit lives.** In storyboard-assist is simplest (one PR, one Pages build). A separate `newsroom-kit` repo
+  is cleaner if more apps will use it. Recommended: start in storyboard-assist and move it later if needed.
+- **Access.** This session can push to storyboard-assist only. Phase 5 needs CMS-test added to the project with push
+  access.
