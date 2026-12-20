@@ -84,11 +84,11 @@ def main():
         probe = "import json,sys;from storyboard.pipeline import run;o=run(open(sys.argv[1]).read());print(json.dumps(len([v for f in o['variations']['A']['frames'] for v in f['visuals']])))"
         r = subprocess.run([sys.executable, "-c", probe, str(ROOT / "examples" / "sample-article.txt")], cwd=ROOT, env={**os.environ, "SB_KIT": tmp}, capture_output=True, text=True)
         ok(r.returncode == 0 and int(r.stdout.strip() or 99) <= 2, f"kit max_visuals not applied: {r.stdout.strip()} {r.stderr[-300:]}")
-    # Node CMS export: a page for A and C, every kept visual placed once, C's lead and signposts in C only.
+    # Node CMS export: a page for A, B and C, every kept visual placed once, C's lead and signposts in C only.
     from storyboard import cms_export  # noqa: E402
     proj = cms_export.export(out, tokens=lib.tokens)
-    rows = {k: [n for n in proj["graph"]["nodes"] if n["type"] == "snippet" and n["id"].startswith(k.lower() + "-")] for k in "AC"}
-    for k in "AC":
+    rows = {k: [n for n in proj["graph"]["nodes"] if n["type"] == "snippet" and n["id"].startswith(k.lower() + "-")] for k in "ABC"}
+    for k in "ABC":
         want = {f"{k}:v:{v['id']}@{f['beat']}" for f in out["variations"][k]["frames"] for v in f["visuals"] if not v["continues"]}
         got = [n["config"]["params"]["suggestion"] for n in rows[k] if n["config"]["params"]["suggestion"].startswith(f"{k}:v:")]
         ok(sorted(got) == sorted(want), f"Node CMS export of {k} places {sorted(got)}, expected {sorted(want)}")

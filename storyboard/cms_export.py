@@ -1,13 +1,17 @@
 """Export a storyboard as a Node CMS project (docs/node-cms-integration-plan.md,
-phase 3): the writer's article as the Document Source, and for each version
-exported (A and C) a row of Selector + Snippet nodes that put the kit's
+phases 3 and 4): the writer's article as the Document Source, and for each version
+exported (A, B and C) a row of Selector + Snippet nodes that put the kit's
 placeholder figures, and C's signposts, at the paragraphs the storyboard
 chose, ending in an Output per version.
 
 Placement follows the storyboard's HTML export (storyboard/html.py): a frame's
 visuals go after its last paragraph; C's summary visual goes after the
 opening, and each marked section's signpost before its first paragraph.
-Rejected suggestions are left out, and a chosen option replaces the
+Version B first moves text (phase 4): each kept move takes its paragraphs
+out and puts them before the first paragraph of the frame that follows in B's
+order, then the drafted bridge goes before the moved text. Section headings
+stay where they were, as in the HTML export.
+Rejected suggestions and moves are left out, and a chosen option replaces the
 suggestion's kind. A rejected C summary means no summary and no signposts.
 """
 import base64
@@ -17,7 +21,7 @@ from html import escape
 from . import cms_project, kit
 from .sketch import render
 
-VERSIONS = ("A", "C")
+VERSIONS = ("A", "B", "C")
 
 
 def article_html(article):
@@ -135,7 +139,7 @@ def placements(result, k, dec=None, tokens=None, sketches=True):
                 ref = snip.get(kind, "sb-diagram@1")
                 name = f"{v['role'].capitalize()}: {kind.replace('-', ' ')}"
             after.setdefault(last, []).append({"name": name, "snippet": ref, "params": prm})
-    out = []
+    out = _moves(result, dec, pat, before) if k == "B" else []
     for p in a["paragraphs"]:
         n = p["n"]
         # Each node adds right next to the paragraph, so several after one paragraph go in reverse to keep their order.
@@ -146,6 +150,50 @@ def placements(result, k, dec=None, tokens=None, sketches=True):
     return out
 
 
+def _moves(result, dec, pat, before):
+    """Version B's moves, as move steps, and its drafted bridges (added to
+    `before`). Moves run from the last in B's order to the first, so each new
+    place is found next to text that is already where B puts it."""
+    B = result["variations"]["B"]
+    original = [b["n"] for b in result["beats"]]
+    by_beat = {f["beat"]: f for f in B["frames"]}
+    order = [f["beat"] for f in B["frames"]]
+    for i, m in enumerate((B.get("diff") or {}).get("moved", [])):
+        if _state(dec, f"B:m:{i}") != "rejected":
+            continue
+        b = next((f["beat"] for f in B["frames"] if f["paragraphs"][0] == m["paragraphs"][0]), None)
+        if b is None or b not in original:
+            continue
+        order.remove(b)  # a rejected move goes back to where it was, as in the HTML export
+        k = original.index(b)
+        order.insert(0 if k == 0 else order.index(original[k - 1]) + 1, b)
+    frames = [by_beat[b] for b in order]
+    bridges = (B.get("diff") or {}).get("bridges", [])
+    steps = []
+    for i, m in enumerate((B.get("diff") or {}).get("moved", [])):
+        if _state(dec, f"B:m:{i}") == "rejected":
+            continue
+        ps = m["paragraphs"]
+        at = next((j for j, f in enumerate(frames) if f["paragraphs"][0] == ps[0]), None)
+        if at is None:
+            continue
+        if at + 1 < len(frames):
+            to, place = frames[at + 1]["paragraphs"][0], "before"
+        elif at > 0:
+            to, place = frames[at - 1]["paragraphs"][-1], "after"
+        else:
+            continue
+        pats = [pat[n] for n in ps]
+        mixed = any(isinstance(x, dict) for x in pats)
+        steps.append((at, {"name": f"¶{ps[0]}{'–' + str(ps[-1]) if len(ps) > 1 else ''} ({m.get('why', 'moved')})",
+                           "move": [{"css": f"#sb-p{n}"} for n in ps] if mixed else pats, "to": pat[to], "to_name": f"¶{to}", "place": place,
+                           "paragraphs": ps, "anchor": to, "key": f"B:m:{i}"}))
+        br = next((x for x in bridges if x.get("before_paragraph") == ps[0] and x.get("draft")), None)
+        if br:
+            before.setdefault(ps[0], []).append({"name": "Bridge", "snippet": "sb-bridge@1", "params": {"text": br["draft"], "suggestion": f"B:b:{i}"}})
+    return [st for _, st in sorted(steps, key=lambda t: -t[0])]
+
+
 def export(result, decisions=None, tokens=None, versions=VERSIONS, sketches=True):
     """The project file (a dict) for the given versions; a version C that
     isn't offered is left out."""
@@ -154,7 +202,7 @@ def export(result, decisions=None, tokens=None, versions=VERSIONS, sketches=True
     for k in versions:
         if k == "C" and result["variations"]["C"].get("offered") is False:
             continue
-        name = {"A": "Version A: your text, visuals added", "C": "Version C: lead with one summary visual"}[k]
+        name = {"A": "Version A: your text, visuals added", "B": "Version B: re-ordered", "C": "Version C: lead with one summary visual"}[k]
         chains.append({"name": name, "prefix": f"{k.lower()}-", "placements": placements(result, k, decisions, tokens, sketches)})
     slug = re.sub(r"[^\w-]+", "-", a.get("title") or "article").strip("-").lower()[:60] or "article"
     return cms_project.project({"id": "article", "name": f"{slug}.html", "data": article_html(a)}, chains, cms_project.library())

@@ -30,7 +30,7 @@ def main(argv=None):
     ap.add_argument("--platform", choices=["mobile", "desktop", "print"])
     ap.add_argument("--exclude", nargs="*", default=[], help="library record ids to leave out (for testing)")
     ap.add_argument("--from-capture", action="store_true", help="input is a raw page capture; strip it to prose first")
-    ap.add_argument("--cms", action="store_true", help="also write storyboards.node-cms.json: versions A and C as a Node CMS project")
+    ap.add_argument("--cms", action="store_true", help="also write storyboards.node-cms.json: versions A, B and C as a Node CMS project")
     a = ap.parse_args(argv)
 
     text = sys.stdin.read() if a.article == "-" else Path(a.article).read_text(encoding="utf-8")

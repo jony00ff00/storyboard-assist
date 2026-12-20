@@ -73,13 +73,17 @@ def project(source, chains, lib, saved_at=None):
         pre = ch.get("prefix") or (f"{chr(ord('a') + r)}-" if len(chains) > 1 else "")
         y = 40 + 360 * r
         prev = ("source", "document")
+        x = 40
         for i, p in enumerate(ch["placements"], 1):
+            x += 230
+            if p.get("move"):
+                prev = _move(nodes, edges, prev, p, f"{pre}m{i}-", x, y)
+                x += 230
+                continue
             s = snippet_ref(p["snippet"], lib)
             sel, snip = f"{pre}find-{i}", f"{pre}add-{i}"
-            x = 40 + 230 * i
-            how = {"mode": "css", "selector": p["pattern"]["css"]} if isinstance(p["pattern"], dict) else {"mode": "regex", "pattern": p["pattern"], "flags": "im", "scope": "block"}
             nodes.append({"id": sel, "type": "selector", "name": f"Where: {p['name']}", "position": {"x": x, "y": y},
-                          "config": dict(how, expect={"min": 1, "max": 1})})
+                          "config": dict(selector_config(p["pattern"]), expect={"min": 1, "max": 1})})
             nodes.append({"id": snip, "type": "snippet", "name": p["name"], "position": {"x": x, "y": y + 160},
                           "config": {"snippet": s, "ref": {"id": s["id"], "version": s["version"]}, "params": p.get("params", {})}})
             edges.append(edge(prev[0], prev[1], sel, "document"))
@@ -89,7 +93,7 @@ def project(source, chains, lib, saved_at=None):
         if ch.get("variant"):
             out_cfg["variant"] = ch["variant"]
         oid = f"{pre}output"
-        nodes.append({"id": oid, "type": "output", "name": ch["name"], "position": {"x": 40 + 230 * (len(ch["placements"]) + 1), "y": y + 80}, "config": out_cfg})
+        nodes.append({"id": oid, "type": "output", "name": ch["name"], "position": {"x": x + 230, "y": y + 80}, "config": out_cfg})
         edges.append(edge(prev[0], prev[1], oid, "document"))
     return {
         "format": PROJECT_FORMAT,
@@ -100,6 +104,48 @@ def project(source, chains, lib, saved_at=None):
         "files": [file_entry(source["id"], source["name"], source["data"])],
         "library": lib,
     }
+
+
+def selector_config(pattern):
+    """A paragraph pattern (regular expression, or {"css": selector}) as a Selector's settings."""
+    if isinstance(pattern, dict):
+        return {"mode": "css", "selector": pattern["css"]}
+    return {"mode": "regex", "pattern": pattern, "flags": "im", "scope": "block"}
+
+
+def paragraphs_config(patterns):
+    """Several paragraphs at once: one alternation of their patterns, or a CSS
+    list when any of them can only be found by id."""
+    if any(isinstance(p, dict) for p in patterns):
+        if not all(isinstance(p, dict) for p in patterns):
+            raise ValueError("mix of text patterns and ids: pass ids for all")
+        return {"mode": "css", "selector": ", ".join(p["css"] for p in patterns)}
+    return {"mode": "regex", "pattern": "|".join(f"(?:{p})" for p in patterns), "flags": "im", "scope": "block"}
+
+
+def _move(nodes, edges, prev, p, pre, x, y):
+    """Move paragraphs (version B): pick them, take them out, find the new
+    place in what is left, and put a copy of them there.
+    p: {"name", "move": [patterns], "to": pattern, "place": "before" | "after"}."""
+    what = paragraphs_config(p["move"])
+    n = len(p["move"])
+    pick, cut, where, put = f"{pre}pick", f"{pre}cut", f"{pre}to", f"{pre}put"
+    nodes.append({"id": pick, "type": "selector", "name": f"Move: {p['name']}", "position": {"x": x, "y": y},
+                  "config": dict(what, expect={"min": n, "max": n})})
+    nodes.append({"id": cut, "type": "object", "name": "Take them out", "position": {"x": x, "y": y + 160},
+                  "config": {"content": {"kind": "selection"}, "place": "replace"}})
+    nodes.append({"id": where, "type": "selector", "name": f"New place: {p['place']} {p['to_name']}", "position": {"x": x + 230, "y": y},
+                  "config": dict(selector_config(p["to"]), place=p["place"], expect={"min": 1, "max": 1})})
+    nodes.append({"id": put, "type": "object", "name": "Put them there", "position": {"x": x + 230, "y": y + 160},
+                  "config": {"content": {"kind": "selection", "wrap": "none", "styles": False}}})
+    edges += [
+        edge(prev[0], prev[1], pick, "document"),
+        edge(pick, "selection", cut, "where"),
+        edge(cut, "document", where, "document"),
+        edge(where, "point", put, "where"),
+        edge(pick, "selection", put, "content"),
+    ]
+    return (put, "document")
 
 
 def edge(source, source_port, target, target_port):

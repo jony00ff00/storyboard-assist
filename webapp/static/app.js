@@ -752,7 +752,7 @@ async function storyboard(id, opts = {}) {
         <div class="sbtitle"><b>${esc(a.title || "Untitled article")}</b> <span class="muted">· ${a.words} words</span></div>
         <div class="actions">
           ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
-          ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a><a class="btn" href="/api/storyboards/${p.id}/export.node-cms.json" title="Versions A and C as a Node CMS project: open it there with Open project…">Node CMS</a>`}
+          ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a><a class="btn" href="/api/storyboards/${p.id}/export.node-cms.json" title="Versions A, B and C as a Node CMS project: open it there with Open project…">Node CMS</a>`}
           <button id="pdf">PDF</button>
           ${ro ? "" : `<button id="del">Delete</button><button id="choose" class="primary">${chosen === cur ? `${cur} is the plan` : `Use ${cur} as the plan`}</button>`}
         </div>

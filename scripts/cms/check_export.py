@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check storyboard exports in a real Node CMS: export versions A and C of
+"""Check storyboard exports in a real Node CMS: export versions A, B and C of
 articles as Node CMS projects, open them with Node CMS's own loader, run them
 with its engine, and check that every placement lands once, at its
 paragraph, with no warnings or problems.
@@ -66,19 +66,28 @@ def check(name, result, report, placements_by_version):
             fails.append(f"{name} {k}: no page")
             continue
         pos = {p["n"]: where(html, p["n"]) for p in paras}
+        if k == "B":
+            # The page's paragraphs read in B's order, each once.
+            want = [n for f in result["variations"]["B"]["frames"] for n in f["paragraphs"]]
+            seen = sorted((pos[n], n) for n in want if pos[n] >= 0)
+            got = [n for _, n in seen]
+            dupes = [n for n in want if len(re.findall(rf'id="sb-p{n}"', html)) != 1]
+            if got != want or dupes:
+                fails.append(f"{name} B: paragraphs not in B's order (first difference at {next((i for i, (x, y) in enumerate(zip(got, want)) if x != y), '?')}) or repeated {dupes[:5]}")
         for pl in pls:
+            if pl.get("move"):
+                continue
             sid = pl["params"]["suggestion"]
             at = [m.start() for m in re.finditer(re.escape(f'data-sb-suggestion="{escape(sid)}"'), html)]
             n = int(re.search(r"¶(\d+)\)$", pl["name"]).group(1))
             if len(at) != 1:
                 fails.append(f"{name} {k}: {sid} appears {len(at)} times")
                 continue
-            later = [pos[p["n"]] for p in paras if p["n"] > n and pos[p["n"]] >= 0]
-            earlier = [pos[p["n"]] for p in paras if p["n"] < n and pos[p["n"]] >= 0]
+            others = [pos[p["n"]] for p in paras if p["n"] != n and pos[p["n"]] >= 0]
             if "(after" in pl["name"]:
-                ok = pos[n] >= 0 and pos[n] < at[0] and all(at[0] < x for x in later)
+                ok = 0 <= pos[n] < at[0] and not any(pos[n] < x < at[0] for x in others)
             else:
-                ok = pos[n] >= 0 and at[0] < pos[n] and all(x < at[0] for x in earlier)
+                ok = 0 <= at[0] < pos[n] and not any(at[0] < x < pos[n] for x in others)
             if not ok:
                 fails.append(f"{name} {k}: {sid} is not {pl['name'].rsplit('(', 1)[1][:-1]}")
     return fails
@@ -93,7 +102,7 @@ def main():
     a = ap.parse_args()
     lib = Library()
     tsx = Path(a.cms) / "node_modules" / ".bin" / "tsx"
-    fails, done, figures = [], 0, 0
+    fails, done, figures, moves = [], 0, 0, 0
     with tempfile.TemporaryDirectory() as tmp:
         outdir = Path(a.keep or tmp)
         outdir.mkdir(parents=True, exist_ok=True)
@@ -101,7 +110,7 @@ def main():
         for name, text, rid in articles(a.captures, set(a.only)):
             result = run(text, lib=lib, exclude=[rid] if rid else ())
             proj = cms_export.export(result, tokens=lib.tokens)
-            pls = {k: cms_export.placements(result, k, tokens=lib.tokens, sketches=False) for k in ("A", "C")}
+            pls = {k: cms_export.placements(result, k, tokens=lib.tokens, sketches=False) for k in ("A", "B", "C")}
             if result["variations"]["C"].get("offered") is False:
                 pls.pop("C")
             path = outdir / f"{name}.node-cms.json"
@@ -116,11 +125,12 @@ def main():
             fails += f
             done += 1
             figures += sum(len(x) for x in pls.values())
+            moves += sum(1 for x in pls["B"] if x.get("move"))
     if fails:
         print("FAIL\n  " + "\n  ".join(fails))
         print(f"{len(fails)} problems in {done} articles")
         return 1
-    print(f"ok: {done} articles exported (A and C), opened and run in Node CMS; all {figures} placements land once at their paragraph")
+    print(f"ok: {done} articles exported (A, B and C), opened and run in Node CMS; all {figures} placements land once at their paragraph, and B's {moves} moves put every page in B's order")
     return 0
 
 
