@@ -36,6 +36,15 @@ def main():
         for i in (1, 2):
             ok(seen.index(i) == original.index(i), f"{k}: locked paragraph {i} moved")
     ok(out["variations"]["A"]["order"] == sorted(out["variations"]["A"]["order"]), "A moved text")
+    C = out["variations"]["C"]
+    if C["offered"]:
+        P = C["plan"]
+        ok(C["order"] == sorted(C["order"]), "C moved text: it keeps the writer's order")
+        leads = [v for f in C["frames"] for v in f["visuals"] if v.get("lead")]
+        ok(len(leads) == 1 and leads[0]["central"] and C["frames"][0]["visuals"][0] is leads[0], "C must open with exactly one lead summary visual")
+        ok(len(P["sections"]) >= 2 and [x["marker"] for x in P["sections"]] == list(range(1, len(P["sections"]) + 1)), "C's marked sections are not numbered 1..n")
+        ok(all(x["signpost"] for x in P["sections"]) and P["summary"]["caption"], "C is missing a summary line or a signpost")
+        ok(all(v.get("marker") in {x["marker"] for x in P["sections"]} for f in C["frames"] for v in f["visuals"] if v.get("callback")), "a detail visual points at a marker C does not have")
     html = render_html(out, lib.tokens)
     ok(html.count("<svg") >= 3, "HTML strip has too few sketches")
     # Leave-one-out really removes a record.

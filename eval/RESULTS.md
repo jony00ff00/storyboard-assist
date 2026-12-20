@@ -21,12 +21,18 @@ Pass = story type right, top-5 recall >= 0.6, precision >= 0.5. Holdout rows are
 | holdout (13) | app plan done (rules only) | 1 | 6 | 0.35 | 0.37 | 0.28 | 12/13 | 1 |
 | tuning (22) | app plan done + Claude hints | 10 | 18 | 0.56 | 0.71 | 0.43 | 16/22 | 9 |
 | holdout (13) | app plan done + Claude hints | 5 | 12 | 0.51 | 0.47 | 0.47 | 12/13 | 4 |
+| tuning (22) | C leads with one summary visual (2026-12-20, rules only; library on main) | 1 | 14 | 0.38 | 0.51 | 0.24 | 17/22 | 1 |
+| holdout (13) | C leads with one summary visual (rules only) | 1 | 6 | 0.33 | 0.34 | 0.32 | 11/13 | 2 |
 | tuning (20) | ceiling: story type always right (no visual hints) | 7 | 20 | 0.45 | 0.60 | 0.25 | 16/20 | 7 |
 | holdout (13) | ceiling: story type always right (no visual hints) | 2 | 13 | 0.37 | 0.40 | 0.25 | 12/13 | 2 |
 
 Spacing in the measured library: median words between visuals is 17 in short pieces (under 1,500 words), 68 in medium and 128 in long. Summary visuals are marked on 6 visuals (5 of 33 pieces), too few yet to learn a rule for long pieces.
 
 Stage 4 (map, choice and opening-image candidates) is neutral: the rules have reached their limit on this set. The largest remaining gaps are story type on unseen articles (5/13) and maps and diagrams the publisher used that the engine places in the wrong section or role.
+
+## C leads with one summary visual (2026-12-20)
+
+Jon replaced the rule for C: it no longer rebuilds the whole story around one visual. C now keeps the writer's words and order, puts one summary visual straight after the opening, and marks the sections that flow from it (a signpost sentence back to its numbered marker, and a zoomed-in detail of the summary as that section's visual). The same run with the old C on the same library: tuning 3/22 pass, recall 0.39, precision 0.55; holdout 1/13, recall 0.36, precision 0.37. The drop is in the 10 records whose answer key models C (Sihang, Nikkei, Mamak shops fell below the bar, Guardian bird migration rose above it). Those records were labelled "C" under the old meaning, a whole piece told through one visual, so they are not a fair key for the new C until they are re-read for "leads with a summary".
 
 ## Stage 5: growing the set
 

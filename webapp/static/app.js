@@ -47,7 +47,7 @@ const ROLE_HELP = {
   prove: "shows the evidence for a claim",
   participate: "lets the reader try it",
 };
-const VAR_NAMES = { A: "A  Keep my text", B: "B  Re-order", C: "C  Rebuild around one visual" };
+const VAR_NAMES = { A: "A  Keep my text", B: "B  Re-order", C: "C  Lead with one visual" };
 
 // ---------------------------------------------------------------- router
 const routes = [
@@ -202,7 +202,7 @@ async function home() {
   const list = await api("/api/storyboards");
   view().innerHTML = `
     <h1>Storyboards</h1>
-    <p class="muted">Upload an article and get three storyboards: A keeps the text as written, B re-orders it, C rebuilds it around one central visual.</p>
+    <p class="muted">Upload an article and get three storyboards: A keeps the text as written, B re-orders it, C leads with one summary visual that the rest of the story flows from.</p>
     <p><a class="btn primary" href="#/new">New storyboard</a></p>
     <div class="list">${
       list.length
@@ -568,17 +568,17 @@ async function storyboard(id, opts = {}) {
     const isOpen = openDetails.has(key);
     if (st === "rejected" && mode === "proposed") return "";
     if (st === "rejected" && mode === "changes")
-      return `<div class="figrej"><span><span class="num">${n}</span> Rejected: ${esc(kindName(o.type).toLowerCase())}${opts2.central ? ". C shows your original text" : ""}${dec[key]?.note ? ` (${esc(dec[key].note)})` : ""}.</span>${ro ? "" : `<button class="sm" data-dec="${esc(key)}" data-s="open">Undo</button>`}</div>`;
+      return `<div class="figrej"><span><span class="num">${n}</span> Rejected: ${esc(kindName(o.type).toLowerCase())}${opts2.central ? ". C keeps your text without signposts" : ""}${dec[key]?.note ? ` (${esc(dec[key].note)})` : ""}.</span>${ro ? "" : `<button class="sm" data-dec="${esc(key)}" data-s="open">Undo</button>`}</div>`;
     const chips = (v.options || []).length > 1
       ? `<div class="opts"><span class="small muted">${v.options.length} options fit here:</span>${v.options
           .map((x, i) => `<button class="chip ${i === oi ? "on" : ""}" aria-pressed="${i === oi}" ${ro ? "disabled" : ""} data-opt="${esc(optKey(k, f, v))}" data-i="${i}" data-acc="${esc(key)}">${esc(kindName(x.type))}${i === 0 ? " (recommended)" : ""}</button>`)
           .join("")}</div>`
       : "";
     return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
-      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}${v.summary ? `<span class="pill overview" title="Long pieces in the library often carry one overview visual">Overview</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the spine of the story" : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
+      <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}${v.summary ? `<span class="pill overview" title="Long pieces in the library often carry one overview visual">Overview</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the summary the story flows from" : v.marker ? `, detail of marker ${v.marker}` : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
       ${chips}
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
-      <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}</figcaption>
+      <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}${opts2.central && R.variations.C.plan?.summary ? leadExtras() : ""}</figcaption>
       <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
         <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : "Why and examples"}</button>${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
       ${isOpen ? `<div class="figdet">
@@ -656,44 +656,37 @@ async function storyboard(id, opts = {}) {
     return `<div class="ghost"><span><span class="num">${n}</span>¶${x.m.paragraphs[0]}${x.m.paragraphs.length > 1 ? "–" + x.m.paragraphs[x.m.paragraphs.length - 1] : ""} was here. ${esc(x.m.why)}.</span>${ro ? "" : `<span class="figbtns"><button data-dec="${x.key}" data-s="rejected">Reject move</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${x.key}" data-s="accepted">${st === "accepted" ? "Move accepted" : "Accept move"}</button></span>`}</div>`;
   }
 
-  // ---- C: opening, the central visual, one step per section, ending
+  // ---- C: your text in its own order, a summary visual straight after the
+  // opening, and a signpost back to its marker at each marked section
   function articleC() {
     const C = R.variations.C;
     if (C.offered === false) return `<div class="notoffered"><b>C isn't offered for this article.</b> ${esc(C.reason)}</div>${a.paragraphs.map((x) => paraHTML(x.n)).join("")}`;
+    if (mode === "original") return a.paragraphs.map((x) => paraHTML(x.n)).join("");
     const P = C.plan;
     const ck = cKey();
     const N = num("C");
-    const rejected = state(ck.key) === "rejected";
-    if (mode === "original" || (rejected && mode === "proposed")) return a.paragraphs.map((x) => paraHTML(x.n)).join("");
-    if (rejected) return figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }) + a.paragraphs.map((x) => paraHTML(x.n)).join("");
-    const oi = chosenOpt("C", ck.f, ck.v);
+    const leadOn = state(ck.key) !== "rejected";
+    const signs = leadOn ? Object.fromEntries(P.sections.map((x) => [x.before_paragraph, x])) : {};
+    const lastOpen = P.opening[P.opening.length - 1];
     const out = [];
-    if (mode === "changes") out.push(`<div class="plabel">Your opening, kept as written</div>`);
-    P.opening.forEach((n) => out.push(paraHTML(n)));
-    const extras = (beat) => C.frames.filter((f) => f.beat === beat).flatMap((f) => f.visuals.filter((v) => !v.central && !v.continues).map((v) => figureHTML("C", f, v, N[visKey("C", f, v)])));
-    const firstBeat = R.beats[0].n;
-    if (!P.steps.some((s) => s.beat === firstBeat)) out.push(...extras(firstBeat));
-    out.push(figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }));
-    for (const s of P.steps) {
-      const heads = P.headings_cut.filter((h) => h < s.replaces[0] && h > (s.replaces[0] - 3) && !a.paragraphs.some((y) => !y.heading && y.n > h && y.n < s.replaces[0]));
-      if (mode === "changes") heads.forEach((h) => out.push(`<div class="hcut">${seg(paras[h].text, "del")}</div>`));
-      const sk = p.sketches[`c1@${s.beat}${oi ? "#" + oi : ""}`] || p.sketches[`c1@${s.beat}`] || "";
-      out.push(`<div class="step">
-        <div class="stepsk">${sk}</div>
-        <div class="stepbody">
-          <div class="steph">Step ${s.step} of ${P.steps.length} · ${esc(s.title)}${s.caption_status === "claude" ? ` · <span class="pill claude">Claude</span> wording` : ""}</div>
-          <p class="stepcap">${seg(s.caption, "ins")}</p>
-          ${mode === "changes" && s.replaces.length ? `<div class="small muted">Replaces your ${s.replaces.length === 1 ? "paragraph" : s.replaces.length + " paragraphs"}:</div><div class="stepsrc">${s.replaces.map((n) => seg(paras[n].text, "del")).join(" ")}</div>` : ""}
-        </div></div>`);
-      out.push(...extras(s.beat));
-    }
-    if (P.ending.length) {
-      const h = P.headings_cut.filter((x) => x < P.ending[0] && !a.paragraphs.some((y) => !y.heading && y.n > x && y.n < P.ending[0]));
-      if (mode === "changes") h.forEach((x) => out.push(`<div class="hcut">${seg(paras[x].text, "del")}</div>`));
-      if (mode === "changes") out.push(`<div class="plabel">Your ending, kept as written</div>`);
-      P.ending.forEach((n) => out.push(paraHTML(n)));
+    let lastHeading = null;
+    for (const f of C.frames) {
+      const hParas = a.paragraphs.filter((x) => x.heading && x.n < f.paragraphs[0] && !a.paragraphs.some((y) => !y.heading && y.n > x.n && y.n < f.paragraphs[0]));
+      for (const h of hParas) if (h.n !== lastHeading) { out.push(paraHTML(h.n)); lastHeading = h.n; }
+      f.paragraphs.forEach((n, j) => {
+        const sg = signs[n];
+        const pre = sg ? `<span class="mk" title="Marker ${sg.marker} on the summary">${sg.marker}</span>${seg(sg.signpost + " ", "ins")}${sg.signpost_status === "claude" && mode === "changes" ? `<span class="pill claude">Claude</span> ` : ""}` : "";
+        out.push(paraHTML(n, pre, j === 0 && n === P.opening[0] && mode === "changes" ? "Your opening, kept as written" : ""));
+        if (n === lastOpen) out.push(figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }));
+      });
+      for (const v of f.visuals) if (!v.continues && !v.central) out.push(figureHTML("C", f, v, N[visKey("C", f, v)]));
     }
     return out.join("");
+  }
+  function leadExtras() {
+    const S = R.variations.C.plan.summary;
+    return `<p class="leadcap">${seg(S.caption, "ins")}${S.caption_status === "claude" && mode === "changes" ? ` <span class="pill claude">Claude</span>` : ""}</p>
+      <ol class="markers" aria-label="Markers on the summary">${R.variations.C.plan.sections.map((x) => `<li><span class="mk">${x.marker}</span>${esc(x.title)}</li>`).join("")}</ol>`;
   }
 
   function textLine(k) {
@@ -705,7 +698,8 @@ async function storyboard(id, opts = {}) {
     }
     const P = R.variations.C.plan;
     if (R.variations.C.offered === false) return "C isn't offered for this article";
-    return `${P.steps.length} sections become step captions (drafts), ${P.headings_cut.length} heading${P.headings_cut.length === 1 ? "" : "s"} cut, opening${P.ending.length ? " and ending" : ""} kept`;
+    const n = P.sections.length;
+    return `Your words and order kept; a drafted summary line under the lead visual and ${n} drafted signpost${n === 1 ? "" : "s"}, one per marked section`;
   }
 
   function aboutHTML() {

@@ -1,4 +1,5 @@
-"""Drafted wording for the storyboards: step captions and step titles for C.
+"""Drafted wording for the storyboards: C's summary line, signposts and
+section titles.
 
 Rules only, no model call. Every draft is marked as a draft in the output so
 the writer knows to read it before use. A model pass can replace these
@@ -76,3 +77,41 @@ def step_title(beat):
     if h and _words(h) <= 8:
         return h
     return TITLES.get(beat.function, "The story continues")
+
+
+MAP_KINDS = ("map", "animated-map", "dot-map", "satellite-image", "globe")
+CHART_KINDS = ("line-chart", "bar-chart", "strip-plot", "scatter-plot", "treemap", "icon-grid", "scale-ladder", "radial-chart")
+
+
+def summary_line(texts, limit=CAPTION_WORDS):
+    """The one line under C's lead visual: the whole story in under `limit`
+    words, from whole sentences of the article that carry its numbers, names
+    and quotes. Sentences that lean on the one before ("His entries...")
+    are left out: the line is read before anything else."""
+    sents = [s for t in texts for s in sentences(t) if not LEADS_BACK.match(s)]
+    return caption(sents, limit)
+
+
+def _lower_first(s):
+    return s[0].lower() + s[1:] if s and not s[:2].isupper() else s
+
+
+def signpost(marker, beat, vtype, title=""):
+    """One sentence that opens a marked section and points back to its marker
+    on the summary visual, naming what the marker stands for when the text
+    gives it (a place, a year, a figure), or else the section's subject."""
+    what = ""
+    if vtype in MAP_KINDS:
+        noun, what = "map", beat.places[0] if beat.places else ""
+    elif vtype == "timeline":
+        noun, what = "timeline", beat.years[0] if beat.years else ""
+    elif vtype in CHART_KINDS:
+        noun, what = "chart", ("the " + beat.numbers[0]) if beat.numbers else ""
+    else:
+        noun = vtype.replace("-", " ")
+    if what:
+        return f"On the {noun} above, marker {marker} is {what}."
+    t = (title or "").strip().rstrip(".?!")
+    if t and t not in TITLES.values():
+        return f"Marker {marker} on the {noun} above: {_lower_first(t)}."
+    return f"This is marker {marker} on the {noun} above."

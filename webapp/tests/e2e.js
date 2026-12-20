@@ -117,9 +117,10 @@ async function shot(page, name) {
     await page.waitForSelector('.version[data-var="B"]');
     ok((await page.textContent(".counts")).match(/move|No changes/), "B says what it does to the text");
     await page.click('.controls [data-v="C"]');
-    await page.waitForSelector('.version[data-var="C"] .step');
-    ok(await page.locator(".fig.central").count() === 1 && (await page.locator(".step").count()) >= 3, "C is rebuilt around one central visual with steps");
-    ok(await page.locator(".step .ins").count() >= 3 && (await page.locator(".stepsrc .del").count()) >= 3, "C shows drafted captions and the text they replace");
+    await page.waitForSelector('.version[data-var="C"] .fig.central');
+    ok(await page.locator(".fig.central").count() === 1 && (await page.locator(".paper .mk").count()) >= 2, "C leads with one summary visual and marks the sections that flow from it");
+    ok(await page.evaluate(() => { const ps = [...document.querySelectorAll(".paper > p.ap, .paper > figure.fig")]; const i = ps.findIndex((x) => x.matches(".fig.central")); return i > 0 && i <= 3; }), "the summary visual sits straight after the opening");
+    ok(await page.locator(".leadcap .ins").count() === 1 && (await page.locator("p.ap .ins").count()) >= 2 && (await page.locator(".paper .del").count()) === 0, "C adds a summary line and signposts and cuts none of the writer's text");
     await shot(page, "03-storyboard-C");
     await page.click('[data-mode="original"]');
     ok(await page.locator(".step, .fig").count() === 0, "my original shows the text alone");
@@ -154,7 +155,7 @@ async function shot(page, name) {
     ok(j.variations && j.decisions && j.decisions.choice.note === "C", "JSON export carries the storyboards and decisions");
     ok(Object.values(j.decisions).some((d) => d.state === "rejected"), "JSON export carries rejections");
     const h = await (await page.request.get(`${BASE}/api/storyboards/${sid}/export.html`)).text();
-    ok(h.includes("<svg") && h.includes("C: rebuild around one central visual"), "HTML export is a standalone strip");
+    ok(h.includes("<svg") && h.includes("C: lead with one summary visual"), "HTML export is a standalone strip");
     const pp = await ctx.newPage();
     await pp.addInitScript(() => (window.print = () => (window.__printed = true)));
     await pp.goto(`${BASE}/#/sb/${sid}/print`);

@@ -9,7 +9,7 @@ from .library import load_tokens
 from .sketch import _tok, render
 
 ROLE_FALLBACK_COLOURS = {"scene": 4, "humanise": 1, "explain": 0, "prove": 2, "participate": 3}
-VAR_NAMES = {"A": "A: keep your text, add visuals", "B": "B: re-order", "C": "C: rebuild around one central visual"}
+VAR_NAMES = {"A": "A: keep your text, add visuals", "B": "B: re-order", "C": "C: lead with one summary visual"}
 
 
 def role_colours(tokens):
@@ -53,11 +53,9 @@ figure.fig.central{border:2px solid %(hi)s}
 .figbody{padding:0 12px 10px;font-size:13px;line-height:1.45}
 .figbody p{margin:4px 0}
 .refs{font-size:12px;color:%(muted)s}.refs a{color:inherit}
-.step{display:flex;gap:14px;margin:10px 0 16px;align-items:flex-start;break-inside:avoid}
-.stepsk{flex:0 0 220px}.stepsk svg{width:100%%;height:auto;border:1px solid #eee;border-radius:4px}
-.steph{font-size:12px;color:%(muted)s;margin-bottom:4px}
-.stepcap{font-family:%(body)s;font-size:16px;line-height:1.5;margin:0}
-.stepsrc{font-family:%(body)s;font-size:14px;line-height:1.5;margin-top:4px}
+.mk{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:%(hi)s;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;margin-right:2px}
+.leadcap{font-family:%(body)s;font-size:15px;line-height:1.5}
+.markers{font-size:13px;margin:4px 0 6px;padding-left:22px}
 .ghost{border:1px dashed #ccc;border-radius:4px;padding:6px 10px;font-size:13px;color:%(muted)s;margin:8px 0 14px}
 .rej{font-size:12px;color:%(muted)s;margin:6px 0 12px;font-style:italic}
 .about{max-width:760px;margin:0 auto 40px;padding:0 20px;font-size:13px}
@@ -145,15 +143,19 @@ class _Version:
         refs = o.get("references") or v["references"]
         col = self.rc.get(v["role"], "#777")
         steps = f", {v['steps']} steps" if v.get("steps", 1) > 1 and not central else ""
-        spine = ", the spine of the story" if central else ""
+        spine = ", the summary the story flows from" if central else (f", detail of marker {v['marker']}" if v.get("marker") else "")
         claude = ("<span class='tag claude'>Claude</span>" if v.get("model") else "") + ("<span class='tag overview'>Overview</span>" if v.get("summary") else "")
         status = "<span class='st acc'>Accepted</span>" if st == "accepted" else "<span class='st'>Suggested</span>"
         out = [f"<figure class='fig{' central' if central else ''}'><div class='fighead'><span class='num'>{n}</span><span class='tag' style='background:{col}'>{escape(v['role'])}</span>{claude}<b>{escape(vis['type'].replace('-', ' ').capitalize())}</b><span class='small'>{escape(vis['form'])}{steps}{spine}</span>{status}</div>"]
         if len(v.get("options") or []) > 1:
             names = [x["type"].replace("-", " ") + (" (chosen)" if i == oi else "") for i, x in enumerate(v["options"])]
             out.append(f"<div class='opts'>Options that fit here: {escape(', '.join(names))}</div>")
-        out.append(f"<div class='sk'>{render(vis, self.beats[f['beat']], self.tokens, self.a['title'])}</div><div class='figbody'>")
+        out.append(f"<div class='sk'>{render(vis, v.get('sketch_beat') or self.beats[f['beat']], self.tokens, self.a['title'])}</div><div class='figbody'>")
         out.append(f"<p><b>Shows:</b> {escape(vis['shows'])}</p>")
+        if central and self.V.get("plan", {}).get("summary"):
+            P = self.V["plan"]
+            out.append(f"<p class='leadcap'><span class='ins'>{escape(P['summary']['caption'])}</span></p>")
+            out.append("<ol class='markers'>" + "".join(f"<li>{escape(x['title'])}</li>" for x in P["sections"]) + "</ol>")
         have = f" <b>On hand:</b> {escape(nd['on_hand'])}" if nd.get("on_hand") else ""
         out.append(f"<p><b>Needs:</b> {escape(nd.get('detail', ''))}.{have}</p>")
         if v.get("model_why"):
@@ -211,46 +213,37 @@ class _Version:
         return "".join(out)
 
     def article_c(self):
+        """The article in its own order and words: the summary visual straight
+        after the opening, a signpost at the start of each marked section."""
         C, a = self.V, self.a
         everything = "".join(self.para(p["n"]) for p in a["paragraphs"])
         if C.get("offered") is False:
             return f"<div class='ghost'><b>C isn't offered for this article.</b> {escape(C['reason'])}</div>{everything}"
-        cf = next((f for f in C["frames"] if any(v["central"] for v in f["visuals"])), None)
+        cf = next((f for f in C["frames"] if any(v.get("lead") or v["central"] for v in f["visuals"])), None)
         if cf is None:
             return everything
-        cv = next(v for v in cf["visuals"] if v["central"])
-        if self.state(f"C:v:{cv['id']}@{cf['beat']}") == "rejected":
-            return self.figure(cf, cv, central=True) + everything
+        cv = next(v for v in cf["visuals"] if v.get("lead") or v["central"])
         P = C["plan"]
-        out = ["<div class='plabel'>Your opening, kept as written</div>"] + [self.para(n) for n in P["opening"]]
-
-        def extras(beat):
-            return [self.figure(f, v) for f in C["frames"] if f["beat"] == beat for v in f["visuals"] if not v["central"] and not v["continues"]]
-
-        first_beat = self.R["beats"][0]["n"]
-        if not any(s["beat"] == first_beat for s in P["steps"]):
-            out += extras(first_beat)
-        out.append(self.figure(cf, cv, central=True))
-        oi = self.chosen(cf, cv)
-        o = (cv.get("options") or [{}])[oi] if cv.get("options") else {}
-        for s in P["steps"]:
-            heads = [h for h in P["headings_cut"] if s["replaces"] and s["replaces"][0] - 3 < h < s["replaces"][0] and not any(not y["heading"] and h < y["n"] < s["replaces"][0] for y in a["paragraphs"])]
-            out += [f"<div class='hcut del'>{escape(self.paras[h]['text'])}</div>" for h in heads]
-            sf = next((f for f in C["frames"] if f["beat"] == s["beat"]), cf)
-            sv = next((v for v in sf["visuals"] if v["central"]), cv)
-            vis = dict(sv, type=o.get("type", sv["type"]), form=o.get("form", sv["form"]))
-            sk = render(vis, self.beats[s["beat"]], self.tokens, a["title"])
-            src = ""
-            if s["replaces"]:
-                what = "paragraph" if len(s["replaces"]) == 1 else f"{len(s['replaces'])} paragraphs"
-                src = f"<div class='small'>Replaces your {what}:</div><div class='stepsrc'>" + " ".join(f"<span class='del'>{escape(self.paras[n]['text'])}</span>" for n in s["replaces"]) + "</div>"
-            out.append(f"<div class='step'><div class='stepsk'>{sk}</div><div><div class='steph'>Step {s['step']} of {len(P['steps'])} · {escape(s['title'])}</div><p class='stepcap'><span class='ins'>{escape(s['caption'])}</span></p>{src}</div></div>")
-            out += extras(s["beat"])
-        if P["ending"]:
-            heads = [x for x in P["headings_cut"] if x < P["ending"][0] and not any(not y["heading"] and x < y["n"] < P["ending"][0] for y in a["paragraphs"])]
-            out += [f"<div class='hcut del'>{escape(self.paras[x]['text'])}</div>" for x in heads]
-            out.append("<div class='plabel'>Your ending, kept as written</div>")
-            out += [self.para(n) for n in P["ending"]]
+        lead_on = self.state(f"C:v:{cv['id']}@{cf['beat']}") != "rejected"
+        signs = {x["before_paragraph"]: x for x in P["sections"]} if lead_on else {}
+        last_open = P["opening"][-1]
+        out, last_heading = [], None
+        for f in C["frames"]:
+            first = f["paragraphs"][0]
+            heads = [p["n"] for p in a["paragraphs"] if p["heading"] and p["n"] < first and not any(not y["heading"] and p["n"] < y["n"] < first for y in a["paragraphs"])]
+            for hn in heads:
+                if hn != last_heading:
+                    out.append(self.para(hn))
+                    last_heading = hn
+            for n in f["paragraphs"]:
+                sg = signs.get(n)
+                pre = f"<span class='mk'>{sg['marker']}</span> <span class='ins'>{escape(sg['signpost'])}</span> " if sg else ""
+                out.append(self.para(n, pre))
+                if n == last_open:
+                    out.append(self.figure(cf, cv, central=True))
+            for v in f["visuals"]:
+                if not v["continues"] and v is not cv:
+                    out.append(self.figure(f, v))
         return "".join(out)
 
     def text_line(self):
@@ -263,7 +256,8 @@ class _Version:
         if self.V.get("offered") is False:
             return "C isn't offered for this article"
         P = self.V["plan"]
-        return f"{len(P['steps'])} sections become step captions (drafts), {len(P['headings_cut'])} heading{'s' if len(P['headings_cut']) != 1 else ''} cut, opening{' and ending' if P['ending'] else ''} kept"
+        n = len(P["sections"])
+        return f"Your words and order kept; one drafted summary line under the lead visual and {n} drafted signpost{'s' if n != 1 else ''}, one per marked section"
 
     def html(self):
         a = self.a
