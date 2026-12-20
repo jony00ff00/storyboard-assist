@@ -77,7 +77,10 @@ def project(source, chains, lib, saved_at=None):
         for i, p in enumerate(ch["placements"], 1):
             x += 230
             if p.get("move"):
-                prev = _move(nodes, edges, prev, p, f"{pre}m{i}-", x, y)
+                # A storyboard move keeps its key in the node ids (b-move0-pick for B:m:0), so a project
+                # built from this one can be read back (storyboard/cms_feedback.py).
+                mid = f"move{p['key'].rsplit(':', 1)[-1]}" if p.get("key") else f"m{i}"
+                prev = _move(nodes, edges, prev, p, f"{pre}{mid}-", x, y)
                 x += 230
                 continue
             s = snippet_ref(p["snippet"], lib)

@@ -83,12 +83,18 @@ writes a project file for the version the writer chose:
 Then the usual Node CMS flow takes over: the designer swaps placeholders for real graphics, the writer keeps editing
 in Word, and **Update from new version** or a re-chosen file keeps the page current.
 
-### 3. Back from Node CMS (later)
+### 3. Back from Node CMS (phase 5, done)
 
-- Node CMS gets **"Load kit from URL"**, so a plain CMS project can use the same house snippets.
-- Storyboard preview can render a figure with its kit snippet instead of the rough sketch, where one exists.
-- A built project can be read back to see which suggestions were actually built, as a stronger feedback signal than
-  accept/reject.
+- Node CMS has **Load snippets…** (CMS-test PR 2): an address, by default this repo's `kit/snippets.json` on Pages, or a
+  file. New snippets and newer versions are added; saved versions never change. So a kit change reaches the CMS on the
+  next load, and Snippet nodes offer the update.
+- **Read back from Node CMS…** in the storyboard (`storyboard/cms_feedback.py`, route `cms-built`): open the project as
+  saved in the CMS. Each placement carries its storyboard key (Snippet parameter `suggestion`; B's moves in their node
+  ids, `b-move0-pick` for `B:m:0`), so the app can tell what was built (accepted), taken out (rejected, "Taken out in
+  Node CMS") or built as another of the visual's options (that option chosen). These are logged like a writer's
+  decisions, with `"source": "node-cms"`, so they feed the library's learning.
+- Not done: drawing figures with their kit snippet in the storyboard preview. The sketches say more about the visual
+  than the kit's placeholder frames do, so this was left out.
 
 ## Phases
 
@@ -101,9 +107,9 @@ Each phase ends in something to try. Python stays standard-library only, so the 
 | 2. Kit snippets (done) | Write `kit/snippets.json` in Node CMS library format; a Python check of its shape (fields, unique `id@version`, params) in `scripts/validate.py` | Opening a project that holds only the library in Node CMS shows every snippet, no errors |
 | 3. Export versions A and C (done) | `storyboard/cms_export.py`, CLI flag, webapp button | A Playwright test builds the export for the sample article, opens it in a local build of CMS-test, and finds each placeholder (and C's signposts) at the right paragraph with no problems |
 | 4. Version B (done) | Move, remove and bridge items for B | Same test for B on the sample and on two library articles |
-| 5. Round trip | "Load kit from URL" in CMS-test; kit snippets in the storyboard preview; built-vs-suggested feedback | A kit change on `main` shows in both apps after their Pages builds |
+| 5. Round trip (done) | "Load snippets…" in CMS-test (PR 2); built-vs-suggested feedback ("Read back from Node CMS…") | A kit change on `main` shows in both apps after their Pages builds (once both PRs are merged) |
 
-Phases 1 to 4 change only storyboard-assist. Phase 5 needs changes to CMS-test.
+Phases 1 to 4 change only storyboard-assist. Phase 5 also changes CMS-test.
 
 ## Risks and open questions
 
@@ -116,5 +122,4 @@ Phases 1 to 4 change only storyboard-assist. Phase 5 needs changes to CMS-test.
   are the fallback.
 - **Where the kit lives.** In storyboard-assist is simplest (one PR, one Pages build). A separate `newsroom-kit` repo
   is cleaner if more apps will use it. Recommended: start in storyboard-assist and move it later if needed.
-- **Access.** This session can push to storyboard-assist only. Phase 5 needs CMS-test added to the project with push
-  access.
+- **Access.** CMS-test was added with push access for phase 5.

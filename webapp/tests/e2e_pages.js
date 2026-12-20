@@ -98,6 +98,12 @@ async function shot(page, name) {
     const [cmsDl] = await Promise.all([page.waitForEvent("download"), page.click("a.btn:has-text('Node CMS')")]);
     const proj = JSON.parse(fs.readFileSync(await cmsDl.path(), "utf8"));
     ok(cmsDl.suggestedFilename().endsWith(".node-cms.json") && proj.format === "node-cms-project" && proj.graph.nodes.some((n) => n.type === "snippet"), "Node CMS export works without a server");
+    proj.graph.nodes = proj.graph.nodes.filter((n) => n !== proj.graph.nodes.find((x) => x.type === "snippet" && /^A:v:/.test(x.config.params.suggestion)));
+    const built = path.join(os.tmpdir(), "sb-pages-built.node-cms.json");
+    fs.writeFileSync(built, JSON.stringify(proj));
+    await page.setInputFiles("#cmsfile", built);
+    await page.waitForSelector("#toast.show:has-text('From Node CMS')");
+    ok((await page.textContent("#toast")).includes("taken out"), "reading back a Node CMS project works without a server");
     ok(errors.length === 0, `no console errors${errors.length ? ": " + errors.join(" | ") : ""}`);
     console.log(`all ${step} checks passed`);
   } catch (e) {

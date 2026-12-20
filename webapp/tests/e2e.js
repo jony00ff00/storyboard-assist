@@ -163,6 +163,20 @@ async function shot(page, name) {
     ok(cms.format === "node-cms-project" && cms.files.length === 1 && cms.library["sb-summary"] && cms.graph.nodes.filter((n) => n.type === "output").length === 3 && /node-cms\.json/.test(cr.headers()["content-disposition"]),
       "Node CMS export is a project with the article, the kit library and a page for A, B and C");
     ok(placed.length > 0 && rejected.every((k) => !placed.includes(k)), "Node CMS export leaves out rejected suggestions");
+    // Read back what was built in Node CMS: one suggestion taken out there becomes a reject here.
+    const out = cms.graph.nodes.find((n) => n.type === "snippet" && /^A:v:/.test(n.config.params.suggestion) && j.decisions[n.config.params.suggestion]?.state !== "rejected");
+    cms.graph.nodes = cms.graph.nodes.filter((n) => n !== out);
+    const built = path.join(os.tmpdir(), "sb-built.node-cms.json");
+    fs.writeFileSync(built, JSON.stringify(cms));
+    await page.goto(`${BASE}/#/sb/${sid}/A`);
+    await page.waitForSelector("#cmsback");
+    await page.setInputFiles("#cmsfile", built);
+    await page.waitForSelector("#toast.show:has-text('From Node CMS')");
+    const said = await page.textContent("#toast");
+    ok(said.includes("1 taken out"), `reading back a Node CMS project says what was taken out (${said})`);
+    await shot(page, "05-cms-read-back");
+    const after = await (await page.request.get(`${BASE}/api/storyboards/${sid}`)).json();
+    ok(after.decisions[out.config.params.suggestion].note === "Taken out in Node CMS", "a suggestion taken out in Node CMS is rejected in the storyboard");
     const pp = await ctx.newPage();
     await pp.addInitScript(() => (window.print = () => (window.__printed = true)));
     await pp.goto(`${BASE}/#/sb/${sid}/print`);

@@ -93,6 +93,10 @@ def main():
         got = [n["config"]["params"]["suggestion"] for n in rows[k] if n["config"]["params"]["suggestion"].startswith(f"{k}:v:")]
         ok(sorted(got) == sorted(want), f"Node CMS export of {k} places {sorted(got)}, expected {sorted(want)}")
     ok(sum(n["config"]["ref"]["id"] == "sb-signpost" for n in rows["C"]) == len(out["variations"]["C"]["plan"]["sections"]) and not any(n["config"]["ref"]["id"] in ("sb-summary", "sb-signpost") for n in rows["A"]), "Node CMS export: signposts and the summary belong to C only")
+    # Reading the export back as if built unchanged in Node CMS: everything built, nothing taken out.
+    from storyboard import cms_feedback  # noqa: E402
+    fb_rows, fb_dec = cms_feedback.read_back(out, proj, lib.tokens)
+    ok(fb_rows and all(r["status"] == "built" for r in fb_rows) and all(d["state"] == "accepted" for d in fb_dec.values()), f"Node CMS read-back of an unchanged export: {[r for r in fb_rows if r['status'] != 'built'][:3]}")
     # The kit's generated files (snippets, tokens.css, snippet names) are up to date and the snippets are valid.
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "make_kit.py"), "--check"], capture_output=True, text=True)
     ok(r.returncode == 0, f"kit: {r.stdout.strip()}")
