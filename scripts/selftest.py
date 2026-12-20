@@ -4,7 +4,12 @@ the plan says must never break. No network, no captures needed.
 
 Usage: python3 scripts/selftest.py
 """
+import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +75,31 @@ def main():
     # Leave-one-out really removes a record.
     lib2 = Library(exclude=["hcn-rural-power"])
     ok("hcn-rural-power" not in lib2.by_id and len(lib2.records) == len(lib.records) - 1, "exclude did not remove the record")
+    # The kit drives the engine: a kit with max_visuals 2 gives at most 2 visuals.
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(ROOT / "kit" / "visual-kinds.json", tmp)
+        eng = json.loads((ROOT / "kit" / "engine.json").read_text(encoding="utf-8"))
+        eng["values"]["max_visuals"]["value"] = 2
+        Path(tmp, "engine.json").write_text(json.dumps(eng), encoding="utf-8")
+        probe = "import json,sys;from storyboard.pipeline import run;o=run(open(sys.argv[1]).read());print(json.dumps(len([v for f in o['variations']['A']['frames'] for v in f['visuals']])))"
+        r = subprocess.run([sys.executable, "-c", probe, str(ROOT / "examples" / "sample-article.txt")], cwd=ROOT, env={**os.environ, "SB_KIT": tmp}, capture_output=True, text=True)
+        ok(r.returncode == 0 and int(r.stdout.strip() or 99) <= 2, f"kit max_visuals not applied: {r.stdout.strip()} {r.stderr[-300:]}")
+    # Node CMS export: a page for A, B and C, every kept visual placed once, C's lead and signposts in C only.
+    from storyboard import cms_export  # noqa: E402
+    proj = cms_export.export(out, tokens=lib.tokens)
+    rows = {k: [n for n in proj["graph"]["nodes"] if n["type"] == "snippet" and n["id"].startswith(k.lower() + "-")] for k in "ABC"}
+    for k in "ABC":
+        want = {f"{k}:v:{v['id']}@{f['beat']}" for f in out["variations"][k]["frames"] for v in f["visuals"] if not v["continues"]}
+        got = [n["config"]["params"]["suggestion"] for n in rows[k] if n["config"]["params"]["suggestion"].startswith(f"{k}:v:")]
+        ok(sorted(got) == sorted(want), f"Node CMS export of {k} places {sorted(got)}, expected {sorted(want)}")
+    ok(sum(n["config"]["ref"]["id"] == "sb-signpost" for n in rows["C"]) == len(out["variations"]["C"]["plan"]["sections"]) and not any(n["config"]["ref"]["id"] in ("sb-summary", "sb-signpost") for n in rows["A"]), "Node CMS export: signposts and the summary belong to C only")
+    # Reading the export back as if built unchanged in Node CMS: everything built, nothing taken out.
+    from storyboard import cms_feedback  # noqa: E402
+    fb_rows, fb_dec = cms_feedback.read_back(out, proj, lib.tokens)
+    ok(fb_rows and all(r["status"] == "built" for r in fb_rows) and all(d["state"] == "accepted" for d in fb_dec.values()), f"Node CMS read-back of an unchanged export: {[r for r in fb_rows if r['status'] != 'built'][:3]}")
+    # The kit's generated files (snippets, tokens.css, snippet names) are up to date and the snippets are valid.
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "make_kit.py"), "--check"], capture_output=True, text=True)
+    ok(r.returncode == 0, f"kit: {r.stdout.strip()}")
     if fails:
         print("FAIL\n  " + "\n  ".join(fails))
         sys.exit(1)

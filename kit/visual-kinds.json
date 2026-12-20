@@ -1,0 +1,232 @@
+{
+  "$schema": "../schema/kit-visual-kinds.schema.json",
+  "version": 1,
+  "about": "Every kind of visual the engine can suggest, grouped as the settings panel shows them. on_by_default is the desk's default; a writer's own settings in the browser sit on top. cms_snippet names the Node CMS snippet (id@version in kit/snippets.json) that builds it; null until phase 2.",
+  "groups": [
+    {
+      "name": "Photos, video and audio",
+      "kinds": [
+        {
+          "id": "photo",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "photo-grid",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "photo-pair",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "archive-photo",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "portrait",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "cut-out",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "video-clip",
+          "on_by_default": true,
+          "cms_snippet": "sb-media@1"
+        },
+        {
+          "id": "audio-clip",
+          "on_by_default": true,
+          "cms_snippet": "sb-media@1"
+        },
+        {
+          "id": "satellite-image",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        },
+        {
+          "id": "annotated-still",
+          "on_by_default": true,
+          "cms_snippet": "sb-photo@1"
+        }
+      ]
+    },
+    {
+      "name": "Charts",
+      "kinds": [
+        {
+          "id": "line-chart",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "bar-chart",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "strip-plot",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "scatter-plot",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "treemap",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "radial-chart",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "icon-grid",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "scale-ladder",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        },
+        {
+          "id": "framework-chart",
+          "on_by_default": true,
+          "cms_snippet": "sb-chart@1"
+        }
+      ]
+    },
+    {
+      "name": "Maps",
+      "kinds": [
+        {
+          "id": "map",
+          "on_by_default": true,
+          "cms_snippet": "sb-map@1"
+        },
+        {
+          "id": "animated-map",
+          "on_by_default": true,
+          "cms_snippet": "sb-map@1"
+        },
+        {
+          "id": "dot-map",
+          "on_by_default": true,
+          "cms_snippet": "sb-map@1"
+        },
+        {
+          "id": "globe",
+          "on_by_default": true,
+          "cms_snippet": "sb-map@1"
+        }
+      ]
+    },
+    {
+      "name": "Diagrams and illustration",
+      "kinds": [
+        {
+          "id": "illustration",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "analogy-illustration",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "step-diagram",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "exploded-diagram",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "3d-model",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "timeline",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        },
+        {
+          "id": "annotated-document",
+          "on_by_default": true,
+          "cms_snippet": "sb-diagram@1"
+        }
+      ]
+    },
+    {
+      "name": "Text cards",
+      "kinds": [
+        {
+          "id": "quote-card",
+          "on_by_default": true,
+          "cms_snippet": "sb-card@1"
+        },
+        {
+          "id": "fact-box",
+          "on_by_default": true,
+          "cms_snippet": "sb-card@1"
+        },
+        {
+          "id": "title-graphic",
+          "on_by_default": true,
+          "cms_snippet": "sb-card@1"
+        },
+        {
+          "id": "teaser-cards",
+          "on_by_default": true,
+          "cms_snippet": "sb-card@1"
+        },
+        {
+          "id": "thumbnail-grid",
+          "on_by_default": true,
+          "cms_snippet": "sb-card@1"
+        }
+      ]
+    },
+    {
+      "name": "Interactive",
+      "kinds": [
+        {
+          "id": "calculator",
+          "on_by_default": true,
+          "cms_snippet": "sb-interactive@1"
+        },
+        {
+          "id": "simulator",
+          "on_by_default": true,
+          "cms_snippet": "sb-interactive@1"
+        },
+        {
+          "id": "builder-game",
+          "on_by_default": true,
+          "cms_snippet": "sb-interactive@1"
+        },
+        {
+          "id": "embedded-tracker",
+          "on_by_default": true,
+          "cms_snippet": "sb-interactive@1"
+        }
+      ]
+    }
+  ]
+}

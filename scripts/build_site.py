@@ -25,13 +25,15 @@ def main():
         shutil.copy(ROOT / "webapp" / "static" / name, out / name)
     shutil.copytree(ROOT / "webapp" / "static" / "vendor", out / "vendor")
     files = {}
-    for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json"):
+    for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json", "kit/*.json"):
         for p in sorted(ROOT.glob(pattern)):
             files[p.relative_to(ROOT).as_posix()] = p.read_text(encoding="utf-8")
     media = []
     if (ROOT / "media").is_dir():
         shutil.copytree(ROOT / "media", out / "media")
         media = sorted(p.relative_to(ROOT / "media").as_posix() for p in (ROOT / "media").rglob("*") if p.is_file())
+    # The kit is also published on its own, so Node CMS can load it by URL.
+    shutil.copytree(ROOT / "kit", out / "kit")
     (out / "engine.json").write_text(json.dumps({"files": files, "media": media}), encoding="utf-8")
     (out / "sample-article.txt").write_text((ROOT / "examples" / "sample-article.txt").read_text(encoding="utf-8"), encoding="utf-8")
     shutil.copy(ROOT / "examples" / "sample-output" / "storyboards.html", out / "sample.html")

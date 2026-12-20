@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +44,9 @@ class ApiTest(unittest.TestCase):
         sid = self.call("/api/storyboards", {"kind": "text", "text": parsed["text"], "locks": [1, 2], "platform": "mobile", "assets": [{"kind": "asset", "description": "portrait of Aminah Rahman"}]})["id"]
         p = self.call(f"/api/storyboards/{sid}")
         self.assertEqual(set(p["result"]["variations"]), {"A", "B", "C"})
+        kinds = self.call("/api/visual-types")
+        self.assertEqual(len([t for g in kinds["groups"] for t in g["types"]]), 39)
+        self.assertEqual(kinds["defaultOff"], [])  # the kit has every kind on by default
         self.assertTrue(p["sketches"] and all(s.startswith("<svg") for s in p["sketches"].values()))
         for v in p["result"]["variations"].values():
             self.assertEqual(v["check"]["problems"], [])
@@ -59,6 +63,33 @@ class ApiTest(unittest.TestCase):
         self.assertIn("decisions", exp)
         html = self.call(f"/api/storyboards/{sid}/export.html")
         self.assertIn("<svg", html)
+
+    def test_cms_read_back(self):
+        """A Node CMS project built from the export, read back as decisions."""
+        text = (ROOT / "examples" / "sample-article.txt").read_text(encoding="utf-8")
+        sid = self.call("/api/storyboards", {"kind": "text", "text": text})["id"]
+        R = self.call(f"/api/storyboards/{sid}")["result"]
+        proj = self.call(f"/api/storyboards/{sid}/export.node-cms.json")
+        snips = {n["config"]["params"]["suggestion"]: n for n in proj["graph"]["nodes"] if n["type"] == "snippet"}
+        f, v = next((f, v) for f in R["variations"]["A"]["frames"] for v in f["visuals"] if len(v.get("options") or []) > 1 and not v["continues"])
+        opt_key = f"A:v:{v['id']}@{f['beat']}"
+        o = v["options"][1]
+        snips[opt_key]["config"]["params"]["kind"] = o["type"].replace("-", " ") + ("" if o["form"] == "static" else f" ({o['form']})")
+        gone = next(k for k in snips if k.startswith("A:v:") and k != opt_key)
+        proj["graph"]["nodes"].remove(snips[gone])
+        r = self.call(f"/api/storyboards/{sid}/cms-built", {"project": proj})
+        status = {x["key"]: x["status"] for x in r["rows"] if x["key"]}
+        self.assertEqual(status[gone], "removed")
+        self.assertEqual(status[opt_key], "changed")
+        self.assertEqual(r["decisions"][gone], {"state": "rejected", "note": "Taken out in Node CMS"})
+        self.assertEqual(r["decisions"][opt_key], {"state": "accepted", "note": "option=1"})
+        self.assertEqual(r["decisions"][opt_key.replace(":v:", ":o:")]["note"], "1")
+        self.assertTrue(all(r["decisions"][k]["state"] == "accepted" for k, s in status.items() if s == "built" and ":s:" not in k))
+        self.assertEqual(self.call(f"/api/storyboards/{sid}/cms-built", {"project": proj})["changed"], 0)
+        jl = self.call("/api/feedback/export.jsonl")
+        self.assertIn('"source": "node-cms"', jl)
+        with self.assertRaises(urllib.error.HTTPError):
+            self.call(f"/api/storyboards/{sid}/cms-built", {"project": {"format": "other"}})
 
     def test_style_and_queue(self):
         for name in ("house-chart-1.svg", "house-chart-2.svg", "house-chart-3.svg"):
@@ -99,6 +130,9 @@ class LibraryTest(ApiTest):
         pass
 
     def test_style_and_queue(self):  # covered by ApiTest
+        pass
+
+    def test_cms_read_back(self):  # covered by ApiTest
         pass
 
     def test_upload_review_save(self):

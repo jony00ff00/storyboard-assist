@@ -1,0 +1,693 @@
+{
+  "sb-photo": [
+    {
+      "kind": "snippet",
+      "id": "sb-photo",
+      "name": "Storyboard: photo frame",
+      "description": "A photo or picture to find or commission. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-photo sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-media": [
+    {
+      "kind": "snippet",
+      "id": "sb-media",
+      "name": "Storyboard: video or audio frame",
+      "description": "A clip to film, record or license. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-media sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:16 / 9\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-chart": [
+    {
+      "kind": "snippet",
+      "id": "sb-chart",
+      "name": "Storyboard: chart frame",
+      "description": "A chart to build from data. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-chart sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-map": [
+    {
+      "kind": "snippet",
+      "id": "sb-map",
+      "name": "Storyboard: map frame",
+      "description": "A map to draw. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-map sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:1 / 1\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-diagram": [
+    {
+      "kind": "snippet",
+      "id": "sb-diagram",
+      "name": "Storyboard: diagram frame",
+      "description": "A diagram or illustration to draw. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-diagram sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-card": [
+    {
+      "kind": "snippet",
+      "id": "sb-card",
+      "name": "Storyboard: text card",
+      "description": "A quote, fact box or title card. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-card sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:auto;min-height:6rem\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-interactive": [
+    {
+      "kind": "snippet",
+      "id": "sb-interactive",
+      "name": "Storyboard: interactive frame",
+      "description": "Something the reader works: a calculator, simulator or game. A placeholder after the paragraph it belongs to, from a storyboard suggestion.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-interactive sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">{{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-summary": [
+    {
+      "kind": "snippet",
+      "id": "sb-summary",
+      "name": "Storyboard: summary visual (version C)",
+      "description": "The one visual after the opening that shows the whole story, with a numbered marker per section it covers.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-summary sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">Summary: {{params.kind}}</span>{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}{{#if params.summary}}<span class=\"sb-fig-summary-line\">{{params.summary}}</span>{{/if}}{{#if params.markers}}<span class=\"sb-fig-markers\">Markers: {{params.markers}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "summary",
+          "label": "One-line summary",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "markers",
+          "label": "Markers (one per section it covers)",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-detail": [
+    {
+      "kind": "snippet",
+      "id": "sb-detail",
+      "name": "Storyboard: detail of the summary (version C)",
+      "description": "A zoomed-in part of the summary visual for one marked section.",
+      "version": 1,
+      "mode": "append",
+      "template": "<figure class=\"sb-fig sb-fig-detail sb-role-{{params.role}}\" data-sb-kind=\"{{params.kind}}\" data-sb-suggestion=\"{{params.suggestion}}\"><div class=\"sb-fig-frame\" style=\"--sb-ratio:4 / 3\"><span class=\"sb-fig-label\">Detail: {{params.kind}}</span>{{#if params.marker}}<span class=\"sb-fig-marker\">{{params.marker}}</span>{{/if}}{{#if params.sketch}}<img class=\"sb-fig-sketch\" src=\"{{params.sketch}}\" alt=\"Sketch: {{params.shows}}\">{{/if}}</div><figcaption><span class=\"sb-fig-shows\">{{params.shows}}</span>{{#if params.claim}}<span class=\"sb-fig-claim\">Supports: {{params.claim}}</span>{{/if}}{{#if params.needs}}<span class=\"sb-fig-needs\">Needs: {{params.needs}}</span>{{/if}}{{#if params.refs}}<span class=\"sb-fig-refs\">Done well in: {{params.refs}}</span>{{/if}}</figcaption></figure>",
+      "params": [
+        {
+          "name": "kind",
+          "label": "Kind of visual",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "select",
+          "options": [
+            "scene",
+            "humanise",
+            "explain",
+            "prove",
+            "participate"
+          ],
+          "default": "explain"
+        },
+        {
+          "name": "shows",
+          "label": "What it shows",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "claim",
+          "label": "Claim it supports",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "needs",
+          "label": "Data or material needed",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "refs",
+          "label": "Done well in",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "sketch",
+          "label": "Sketch (image address)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "marker",
+          "label": "Marker number",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-fig{margin:1.5rem 0;font-family:var(--sb-font-chart,system-ui, sans-serif);color:var(--sb-text,#1F1F1F)}.sb-fig-frame{position:relative;aspect-ratio:var(--sb-ratio,4/3);background:var(--sb-background,#FFFFFF);border:2px dashed var(--sb-role,var(--sb-gridline,#E3E3E3));border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}.sb-fig-sketch{max-width:100%;max-height:100%;object-fit:contain}.sb-fig-label{position:absolute;top:.5rem;left:.5rem;font-size:var(--sb-size-caption,13px);font-weight:var(--sb-weight-emphasis,600);background:var(--sb-role,#6B6B6B);color:#fff;padding:.1rem .45rem;border-radius:3px}.sb-fig-marker{position:absolute;top:.5rem;right:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sb-highlight,#D9480F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--sb-weight-emphasis,600)}.sb-fig figcaption{font-size:var(--sb-size-caption,13px);color:var(--sb-muted,#6B6B6B);margin-top:.4rem;display:flex;flex-direction:column;gap:.15rem}.sb-fig figcaption .sb-fig-shows{color:var(--sb-text,#1F1F1F)}.sb-fig-summary-line{font-family:var(--sb-font-body,Georgia, serif);color:var(--sb-text,#1F1F1F)}.sb-role-scene{--sb-role:var(--sb-role-scene,#9C755F)}.sb-role-humanise{--sb-role:var(--sb-role-humanise,#F28E2B)}.sb-role-explain{--sb-role:var(--sb-role-explain,#4E79A7)}.sb-role-prove{--sb-role:var(--sb-role-prove,#59A14F)}.sb-role-participate{--sb-role:var(--sb-role-participate,#B07AA1)}"
+    }
+  ],
+  "sb-signpost": [
+    {
+      "kind": "snippet",
+      "id": "sb-signpost",
+      "name": "Storyboard: signpost (version C)",
+      "description": "A drafted line at the start of a marked section that points back to its marker.",
+      "version": 1,
+      "mode": "prepend",
+      "template": "<p class=\"sb-signpost\" data-sb-suggestion=\"{{params.suggestion}}\">{{params.text}}<span class=\"sb-draft\">(draft)</span></p>",
+      "params": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-signpost,.sb-bridge{font-family:var(--sb-font-body,Georgia, serif);border-left:3px solid var(--sb-highlight,#D9480F);padding-left:.6rem}.sb-draft{font-size:.75em;color:var(--sb-muted,#6B6B6B);margin-left:.4rem}"
+    }
+  ],
+  "sb-bridge": [
+    {
+      "kind": "snippet",
+      "id": "sb-bridge",
+      "name": "Storyboard: bridge sentence (version B)",
+      "description": "A drafted sentence that joins text the storyboard moved.",
+      "version": 1,
+      "mode": "prepend",
+      "template": "<p class=\"sb-bridge\" data-sb-suggestion=\"{{params.suggestion}}\">{{params.text}}<span class=\"sb-draft\">(draft)</span></p>",
+      "params": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suggestion",
+          "label": "Storyboard suggestion id",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "css": ".sb-signpost,.sb-bridge{font-family:var(--sb-font-body,Georgia, serif);border-left:3px solid var(--sb-highlight,#D9480F);padding-left:.6rem}.sb-draft{font-size:.75em;color:var(--sb-muted,#6B6B6B);margin-left:.4rem}"
+    }
+  ]
+}

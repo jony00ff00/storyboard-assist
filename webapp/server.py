@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from storyboard import hints as model_hints  # noqa: E402
+from storyboard import cms_export, cms_feedback, kit  # noqa: E402
 from storyboard.html import render_html, role_colours  # noqa: E402
 from storyboard.ingest import ingest  # noqa: E402
 from storyboard.library import Library  # noqa: E402
@@ -155,6 +156,39 @@ class App:
         if body["key"] != "choice":
             self.refresh_lib()
         return {"decisions": self.store.decisions(sid)}
+
+    def read_cms(self, sid, body):
+        """A Node CMS project built from this storyboard's export, read back:
+        what was built becomes accepted, what was taken out rejected, a visual
+        built as another option chooses that option. Decisions that already
+        say the same are left alone; each change is logged like a writer's."""
+        sb = self.store.storyboard(sid)
+        if not sb:
+            raise KeyError("storyboard not found")
+        proj = body.get("project")
+        if not isinstance(proj, dict) or proj.get("format") != "node-cms-project":
+            raise ValueError("not a Node CMS project file")
+        rows, found = cms_feedback.read_back(sb["result"], proj, self.store.tokens())
+        if not any(r["status"] != "added" for r in rows):
+            raise ValueError("this project has none of this storyboard's suggestions: was it exported from another storyboard?")
+        cur = self.store.decisions(sid)
+        for r in rows:
+            # Rejected here before the export, so never in the CMS: not news.
+            if r["status"] == "removed" and (cur.get(r["key"]) or {}).get("state") == "rejected":
+                r["status"] = "rejected before"
+        changed = 0
+        for key, d in found.items():
+            if (cur.get(key) or {}).get("state") == d["state"] and ((cur.get(key) or {}).get("note") or "") == d["note"]:
+                continue
+            if d["state"] == "accepted" and not d["note"] and (cur.get(key) or {}).get("state") == "accepted":
+                continue  # already accepted (with a note of the writer's own)
+            self.store.decide(sid, key, d["state"], d["note"])
+            if ":o:" not in key:
+                self.store.log_event(sid, key, d["state"], d["note"], self.visual_context(sb["result"], key, d["note"]) | {"source": "node-cms"})
+            changed += 1
+        if changed:
+            self.refresh_lib()
+        return {"rows": rows, "changed": changed, "decisions": self.store.decisions(sid)}
 
     def feedback_jsonl(self):
         keep = ("created", "storyboard", "key", "state", "note", "context")
@@ -663,6 +697,9 @@ def _export(app, sid, fmt):
     if not p:
         return Reply(404, {"error": "not found"})
     title = re.sub(r"[^\w-]+", "-", p["result"]["article"]["title"] or "storyboard").strip("-").lower()[:60] or "storyboard"
+    if fmt == "node-cms.json":
+        proj = cms_export.export(p["result"], p["decisions"], app.store.tokens())
+        return Reply(200, json.dumps(proj, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.node-cms.json"})
     if fmt == "json":
         out = dict(p["result"], decisions=p["decisions"])
         return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
@@ -684,7 +721,7 @@ def api_get(app, path, qs):
         sid = app.store.shared(m.group(1))
         p = app.payload(sid, shared=True) if sid else None
         return Reply(200, p) if p else Reply(404, {"error": "This share link is not valid."})
-    m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html)", path)
+    m = re.fullmatch(r"/api/storyboards/(\w+)/export\.(json|html|node-cms\.json)", path)
     if m:
         return _export(app, m.group(1), m.group(2))
     if path == "/api/style":
@@ -709,7 +746,7 @@ def api_get(app, path, qs):
 
 
 def visual_types():
-    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS]}
+    return {"groups": [{"name": n, "types": ts} for n, ts in model_hints.TYPE_GROUPS], "defaultOff": kit.default_off()}
 
 
 def api_post(app, path, body):
@@ -728,6 +765,9 @@ def api_post(app, path, body):
     m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
     if m:
         return Reply(200, app.decide(m.group(1), body))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/cms-built", path)
+    if m:
+        return Reply(200, app.read_cms(m.group(1), body))
     if path == "/api/library/capture":
         return Reply(200, app.start_capture(body))
     if path == "/api/library/upload":

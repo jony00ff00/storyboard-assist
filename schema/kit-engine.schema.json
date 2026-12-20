@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kit: engine settings",
+  "type": "object",
+  "required": ["version", "values"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"const": 1},
+    "about": {"type": "string"},
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "about"],
+        "additionalProperties": false,
+        "properties": {
+          "value": {"type": ["number", "array", "object"]},
+          "about": {"type": "string"}
+        }
+      }
+    }
+  }
+}

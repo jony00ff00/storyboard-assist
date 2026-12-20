@@ -28,7 +28,7 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  toast._t = setTimeout(() => t.classList.remove("show"), Math.max(2200, msg.length * 50));
 }
 
 function fileToBase64(file) {
@@ -108,20 +108,27 @@ async function refreshQueueCount() {
 
 // ---------------------------------------------------------------- settings
 // App settings, behind the gear at the top right on every page, remembered in
-// this browser: which kinds of visual may be suggested (all by default) and
-// whether new storyboards start with the paragraph lock (off by default).
+// this browser: which kinds of visual may be suggested and whether new
+// storyboards start with the paragraph lock (off by default). Until a writer
+// changes the kinds, the desk's defaults from the kit (kit/visual-kinds.json)
+// apply.
 const SET_STORE = "sb.settings";
 let TYPE_GROUPS = null;
+let DEFAULT_OFF = [];
 function settings() {
   const s = JSON.parse(localStorage.getItem(SET_STORE) || "{}");
-  return { offTypes: s.offTypes || [], useLock: !!s.useLock };
+  return { offTypes: s.offTypes || DEFAULT_OFF.slice(), useLock: !!s.useLock };
 }
 function saveSettings(s) {
   localStorage.setItem(SET_STORE, JSON.stringify(s));
   window.dispatchEvent(new Event("sb-settings"));
 }
 async function loadTypes() {
-  TYPE_GROUPS ||= (await api("/api/visual-types")).groups;
+  if (!TYPE_GROUPS) {
+    const r = await api("/api/visual-types");
+    TYPE_GROUPS = r.groups;
+    DEFAULT_OFF = r.defaultOff || [];
+  }
   return TYPE_GROUPS;
 }
 const allTypes = () => (TYPE_GROUPS || []).flatMap((g) => g.types);
@@ -136,7 +143,7 @@ async function drawSettings() {
   const all = allTypes();
   const panel = $("#settingsPanel");
   panel.innerHTML = `<div class="sphead"><h2>Settings</h2><button class="sm" id="closesettings" aria-label="Close settings">Close</button></div>
-    <p class="small muted">These apply to every new storyboard made in this browser.</p>
+    <p class="small muted">These apply to every new storyboard made in this browser. Until you change them, your desk's defaults apply.</p>
     <h3>Kinds of visual to suggest</h3>
     <p class="small muted">Switch a kind off and the storyboards use another kind that does the same job, or leave that spot as text.</p>
     <div class="row"><button class="sm" id="tall" type="button">Select all</button> <button class="sm" id="tnone" type="button">Clear all</button> <span class="small muted" id="tcount">${all.length - all.filter((t) => off.has(t)).length} of ${all.length} kinds on</span></div>
@@ -745,7 +752,7 @@ async function storyboard(id, opts = {}) {
         <div class="sbtitle"><b>${esc(a.title || "Untitled article")}</b> <span class="muted">· ${a.words} words</span></div>
         <div class="actions">
           ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
-          ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a>`}
+          ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a><a class="btn" href="/api/storyboards/${p.id}/export.node-cms.json" title="Versions A, B and C as a Node CMS project: open it there with Open project…">Node CMS</a><button id="cmsback" title="Open the project file you saved in Node CMS: what you built there becomes accepted, what you took out rejected">Read back from Node CMS…</button><input type="file" id="cmsfile" accept=".json,application/json" hidden>`}
           <button id="pdf">PDF</button>
           ${ro ? "" : `<button id="del">Delete</button><button id="choose" class="primary">${chosen === cur ? `${cur} is the plan` : `Use ${cur} as the plan`}</button>`}
         </div>
@@ -801,6 +808,22 @@ async function storyboard(id, opts = {}) {
       const url = `${location.origin}/#/s/${r.token}`;
       $("#sharebox").innerHTML = `<div class="sharebar">Anyone who can reach this app can open the read-only storyboard at <a href="${esc(url)}">${esc(url)}</a> <button class="sm" id="copy">Copy</button></div>`;
       $("#copy").addEventListener("click", () => navigator.clipboard?.writeText(url).then(() => toast("Link copied")));
+    });
+    $("#cmsback")?.addEventListener("click", () => $("#cmsfile").click());
+    $("#cmsfile")?.addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      try {
+        const r = await api(`/api/storyboards/${p.id}/cms-built`, { project: JSON.parse(await f.text()) });
+        Object.keys(dec).forEach((k) => delete dec[k]);
+        Object.assign(dec, r.decisions);
+        const n = (s) => r.rows.filter((x) => x.status === s).length;
+        redraw();
+        toast(`From Node CMS: ${n("built")} built as suggested, ${n("changed")} built as another kind, ${n("removed")} taken out, ${n("added")} added by hand. ${r.changed ? `${r.changed} decision${r.changed === 1 ? "" : "s"} updated.` : "Your decisions already said so."}`);
+      } catch (err) {
+        toast(`Could not read it: ${err.message}`);
+      }
     });
     $("#pdf")?.addEventListener("click", () => {
       if (opts.print) return window.print();

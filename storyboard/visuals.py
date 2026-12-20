@@ -4,6 +4,8 @@ for the same beat function and evidence type."""
 import re
 from collections import Counter
 
+from . import kit
+
 ROLE_FALLBACK = {
     "number": "prove",
     "date-sequence": "explain",
@@ -162,8 +164,8 @@ def choose_visual(b, lib, force_role=None):
 
 # How close (in score) another kind of visual must be to be offered as an
 # option, and how many options a visual shows at most.
-OPTION_MARGIN = 0.75
-MAX_OPTIONS = 3
+OPTION_MARGIN = kit.value("option_margin")
+MAX_OPTIONS = kit.value("max_options")
 
 
 def needs_visual(b, lib):
