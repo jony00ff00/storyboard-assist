@@ -23,6 +23,8 @@ Pass = story type right, top-5 recall >= 0.6, precision >= 0.5. Holdout rows are
 | holdout (13) | app plan done + Claude hints | 5 | 12 | 0.51 | 0.47 | 0.47 | 12/13 | 4 |
 | tuning (22) | C leads with one summary visual (2026-12-20, rules only; library on main) | 1 | 14 | 0.38 | 0.51 | 0.24 | 17/22 | 1 |
 | holdout (13) | C leads with one summary visual (rules only) | 1 | 6 | 0.33 | 0.34 | 0.32 | 11/13 | 2 |
+| tuning (22) | + B fix: no beat moved twice (2026-12-20, rules only) | 2 | 14 | 0.39 | 0.51 | 0.23 | 17/22 | 1 |
+| holdout (13) | + B fix (rules only) | 1 | 6 | 0.33 | 0.34 | 0.32 | 11/13 | 2 |
 | tuning (20) | ceiling: story type always right (no visual hints) | 7 | 20 | 0.45 | 0.60 | 0.25 | 16/20 | 7 |
 | holdout (13) | ceiling: story type always right (no visual hints) | 2 | 13 | 0.37 | 0.40 | 0.25 | 12/13 | 2 |
 
