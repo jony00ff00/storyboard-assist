@@ -25,7 +25,7 @@ It is a separate app in this repo and shares `library/` and `media/`.
 
 **Handoff pack:** for a scroll-driven visual, a working scroll page with simple fades and its step sheet; editable SVG plus a PDF (desktop, phone, one still per step); the rewritten passage with changes shown
 and each sentence tied to its step; a CSV of the data with sources; lettered notes for the desk (what must stay, what is
-open); open questions and reference clips.
+open); open questions; reference clips, each with what it lends and a link.
 
 ## Worked example
 
@@ -60,6 +60,20 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 - Desk notes sit beside the graphic and can be switched off to see what the reader sees.
 - A step sheet shows every step side by side. Reduced-motion settings swap states with no fade.
 
+## Reference images and clips
+
+269 of the 287 visuals have a screenshot or clip in `media/reference-media/`.
+
+- Choosing a visual: each option shows its reference, a looping clip if it moves, a screenshot if not.
+- Beside the mock-up: up to three references, or one per step of a scroll-driven visual, cut to the matching moment.
+- Every reference says what it lends. One with nothing specific to lend is left out.
+- Like for like: scroll-driven suggestions show scroll-driven references (the rule in `plan.references_for`).
+- Tapping opens it larger with its note, publisher and link. Clips play only on screen, and not with reduced motion.
+- References hide with the desk notes and never appear in the reader's view. No clip: give the link and a description.
+
+The ferry page shows this (`REFS`, clips in `single-visual/refs/`): 1 `straitstimes-bus-waits` v1, 2 and 4
+`ft-emperors-men` v2, 3 `straitstimes-mamak-shops` v5, cut and slowed to 1.6 times their length.
+
 ## Prose moves (first list)
 
 Edits: keep, split, trim, move, add, cut. Purposes: teach the visual, build the unit first, one sentence per step,
@@ -82,6 +96,7 @@ step and a measured beat. It counts all text in the beat, so it is a rough figur
 - `encodings[]`: `channel`, `means`, `taught_at_step` (or null)
 - `steps[]`: `on_screen`, `change`, `words`, `move`, `quote` (short)
 - `labels`: title, notes, highlight, source, `facts_only_here[]`
+- `clip_moments[]`: `step`, `start`, `end`, `lends`
 - `lead_in`, `pick_up`, `phone`
 
 The repo is public: short quotes and structure only. Full article text stays in the project files.
@@ -89,7 +104,8 @@ The repo is public: short quotes and structure only. Full article text stays in 
 **Visual description**, one file per piece of work, shared by the text and the drawing.
 
 - `facts[]`: `id`, `value`, `unit`, `source` (paragraph and sentence, or data file cell), `home` (text, label, caption, note)
-- `point`, `kind`, `reference` (study id)
+- `point`, `kind`
+- `references[]`: `study`, `clip_moment`, `lends`, `step` (null for a still visual)
 - `data[]`: values as fact ids, never bare numbers
 - `parts[]`: `name`, `states[]` (one per step, null when not shown)
 - `steps[]`: `sentence_ids`

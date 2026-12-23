@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ferry scrolling mock-up</title>
-<meta name="claude:search" content="A working scrollytelling mock-up for a graphics desk. A drawing of a ferry with one dot per passenger stays in place while the article text scrolls and parts of it fade in and out. Desk notes list what stays, changes, fades in and fades out at each of four steps, and a step sheet at the end compares them. The article is an invented sample.">
+<meta name="claude:search" content="A working scrollytelling mock-up for a graphics desk. A drawing of a ferry with one dot per passenger stays in place while the article text scrolls and parts of it fade in and out. Desk notes list what stays, changes, fades in and fades out at each of four steps, with a short looping clip of the published graphic each step borrows from, and a step sheet at the end compares them. The article is an invented sample.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -48,12 +48,24 @@ svg .hi{fill:var(--hi)}
 .layer.on{opacity:1}
 .static .layer{transition:none}
 
+/* References: the published piece each step borrows from */
+.ref{margin:20px 0 0;max-width:340px;font:14px/1.4 "Libre Franklin",system-ui,sans-serif}
+.ref button{display:block;width:100%;padding:0;border:1px solid var(--rule);background:none;cursor:zoom-in}
+video{display:block;width:100%;aspect-ratio:8/5;background:var(--hull)}
+.ref figcaption{margin-top:8px}
+.ref b,dialog b{color:var(--note)}
+dialog a,.ref a{color:inherit}
+dialog{width:min(860px,calc(100vw - 32px));padding:16px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+dialog p{margin:12px 0}
+dialog .close{min-height:44px;padding:0 18px;font:600 15px "Libre Franklin",system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+
 /* Desk notes */
 .notes{background:var(--notebg);border-radius:6px;padding:12px 16px;font-size:14px;min-height:128px}
 .notes dl{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:4px 10px;margin:0}
 .notes dt{font-weight:700;color:var(--note)}
 .notes dd{margin:0}
-.quiet .notes,.quiet .step small,.quiet .sheet{display:none}
+.quiet .notes,.quiet .step small,.quiet .ref,.quiet .sheet{display:none}
 
 .skip{font:600 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--soft)}
 details{margin:24px 0;border-block:1px solid var(--rule)}
@@ -76,6 +88,7 @@ td.stay{color:var(--soft)}td.stay b{color:inherit;font-weight:600}
   .scrolly{display:block}
   .stage{height:auto;background:var(--bg);z-index:2;padding-block:12px;justify-content:start;gap:8px;border-bottom:1px solid var(--rule)}
   .step{min-height:80vh;justify-content:start;padding-top:24vh;font-size:20px;scroll-margin-top:42vh}
+  .ref{max-width:260px;margin-top:14px;font-size:13px}
   .notes{padding:8px 12px;font-size:13px;line-height:1.35;min-height:142px}
   .notes dl{gap:2px 8px;grid-template-columns:4.8rem minmax(0,1fr)}
 }
@@ -135,8 +148,11 @@ td.stay{color:var(--soft)}td.stay b{color:inherit;font-weight:600}
   </section>
 </main>
 
+<dialog id="big" aria-label="Reference clip"><video id="big-video" muted loop playsinline controls></video><p id="big-text"></p><button class="close" id="big-close">Close</button></dialog>
+
 <script>
 {
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 // What each part of the graphic looks like at steps 1 to 4 (null = not on screen).
 // The notes, the step sheet and the words stays / changes / fades all come from this list.
 const PARTS = [
@@ -154,6 +170,17 @@ const LAYERS = [
   ['first-blue', [3, 4]], ['eight-blue', [3]], ['eight-pale', [4]],
   ['label-1', [1]], ['label-2', [2]], ['number-9', [3, 4]], ['label-3', [3]], ['label-4', [4]], ['aminah', [4]],
 ];
+// What each step borrows, and from which published piece (clips are cut from the reference library).
+const FT = ['Financial Times', 'All the Emperor’s men', 'https://ig.ft.com/xi-jinping-emperors-men/'];
+const REFS = {
+  1: {clip: 'bus-waits-teach', borrows: 'one short sentence teaches the mark before the full data arrives.',
+    from: ['The Straits Times', 'Inside Singapore’s bus network', 'https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html']},
+  2: {clip: 'ft-dots-fill', borrows: 'one dot per person, all in fixed places while groups light up.', from: FT},
+  3: {clip: 'mamak-dots-vanish', borrows: 'the scene holds still while about 3,000 dots become 250.',
+    from: ['The Straits Times', 'More than a convenience store', 'https://www.straitstimes.com/multimedia/graphics/2025/09/disappearing-mamak-shops/index.html']},
+  4: {clip: 'ft-one-dot', borrows: 'one named person picked out in colour while the other dots stay quiet.', from: FT},
+};
+const refText = ({borrows, from: [publisher, title, url]}) => `<b>Borrows:</b> ${borrows} <a href="${url}" target="_blank" rel="noopener">${publisher}, “${title}”</a>`;
 const DESCRIBE = ['', 'A ferry with one dot aboard, for one passenger.', 'The ferry with 112 dots, a typical Saturday in 2010.',
   'The same ferry last Saturday: 9 dots left and 103 empty places.', 'The ferry with 9 aboard, Aminah marked among them.'];
 
@@ -199,6 +226,29 @@ const notes = step => ['Stays', 'Changes', 'Fades in', 'Fades out'].map(kind => 
   return hits.length ? `<dt>${kind}</dt><dd>${hits.join(', ')}</dd>` : '';
 }).join('');
 
+for (const el of document.querySelectorAll('.step')) {
+  const ref = REFS[el.dataset.step];
+  el.insertAdjacentHTML('beforeend', `<figure class="ref"><button aria-label="Enlarge the clip from ${ref.from[0]}">
+    <video src="refs/${ref.clip}.mp4" poster="refs/${ref.clip}.jpg" muted loop playsinline preload="none"></video></button><figcaption>${refText(ref)}</figcaption></figure>`);
+  el.querySelector('.ref button').addEventListener('click', () => {
+    const video = document.getElementById('big-video');
+    video.src = `refs/${ref.clip}.mp4`;
+    video.poster = `refs/${ref.clip}.jpg`;
+    document.getElementById('big-text').innerHTML = refText(ref);
+    document.getElementById('big').showModal();
+    if (!still.matches) video.play().catch(() => {});
+  });
+}
+const big = document.getElementById('big');
+document.getElementById('big-close').addEventListener('click', () => big.close());
+big.addEventListener('click', e => { if (e.target === big) big.close(); });
+big.addEventListener('close', () => document.getElementById('big-video').pause());
+// Clips loop only while on screen, and not at all when the reader asks for less motion.
+const watcher = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) if (isIntersecting && !still.matches) target.play().catch(() => {}); else target.pause();
+}, {threshold: .4});
+for (const video of document.querySelectorAll('.ref video')) watcher.observe(video);
+
 const stages = [...document.querySelectorAll('.stage')].map(el => {
   const from = +el.dataset.from;
   el.innerHTML = drawing(from) + `<div class="notes"><dl>${notes(from)}</dl></div>`;
@@ -238,7 +288,8 @@ document.getElementById('sheet').innerHTML =
   PARTS.map(([name, states]) => `<tr><th scope="row">${name}</th>${states.map((now, i) => {
     const kind = status(states, i + 1);
     return kind ? `<td class="${kind === 'Stays' ? 'stay' : ''}"><b>${kind}</b>${['Same', 'Shown', null].includes(now) ? '' : now}</td>` : '<td class="stay">Not shown</td>';
-  }).join('')}</tr>`).join('') + '</tbody>';
+  }).join('')}</tr>`).join('') +
+  `<tr><th scope="row">Borrows from</th>${[1, 2, 3, 4].map(n => `<td>${REFS[n].from[0]}, “${REFS[n].from[1]}”</td>`).join('')}</tr></tbody>`;
 
 update();
 }
