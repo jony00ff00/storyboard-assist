@@ -152,6 +152,24 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 .notoffered{font:14px/1.5 system-ui,sans-serif;background:#fff8e6;border-radius:8px;padding:10px 14px;margin-bottom:18px}
 .about{max-width:780px;margin:0 auto 40px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px}
 .about summary{cursor:pointer;font-weight:600}
+/* Wide screens: the current figure's examples beside the article. The width is
+   also in app.js (storyboard, "wide"). */
+.side{display:none}
+@media screen and (min-width:1240px){
+  .sbbar,.controls,.sbgrid{max-width:1500px}
+  .sbgrid{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:28px;margin:0 auto}
+  .side{display:flex;flex-direction:column;position:sticky;top:56px;align-self:start;height:calc(100vh - 68px);margin-top:16px;overflow:auto}
+  .sidehead{font-size:14px;margin:0 0 8px}
+  .sidelist{display:grid;gap:12px}
+  /* Captions sit beside the pictures, and --n pictures share the window's
+     height, so each is as large as it can be with all of them in view. */
+  .side .ex{flex-direction:row}
+  .side .exm{flex:none;align-self:flex-start;width:clamp(240px,calc((100vh - 100px - var(--n)*14px)/var(--n)*1.6),calc(100% - 140px))}
+  .side .exm img,.side .exm video{object-fit:contain}
+  .side .exc{flex:1;min-width:0;align-self:flex-start;font-size:13px;padding-bottom:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+  .side .ex:hover .play,.side .ex:focus .play{display:none}
+  .fig.current{box-shadow:0 0 0 3px #1c5d9933}
+}
 .lightbox{position:fixed;inset:0;background:#000c;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
 .lbinner{background:#fff;border-radius:10px;max-width:1200px;width:100%;max-height:100%;overflow:auto;display:flex;flex-wrap:wrap}
 .lbmedia{flex:3 1 520px;background:#111;display:flex;align-items:center;justify-content:center;min-height:300px}

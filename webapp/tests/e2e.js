@@ -88,11 +88,34 @@ async function shot(page, name) {
     await fig1.locator(".chip").nth(1).click();
     await page.waitForFunction(() => document.querySelector(".fig .chip.on") && [...document.querySelectorAll(".fig")][0].querySelectorAll(".chip")[1].classList.contains("on"));
     ok((await page.locator(".fig").first().locator(".sk svg").innerHTML()) !== before, "choosing another option redraws the sketch");
-    // Examples open in a lightbox.
+    // Wide window: examples sit beside the article and follow the reader.
+    await page.waitForSelector(".side .ex");
+    const sideFor = () => page.getAttribute(".side", "data-for");
+    const figKey = (i) => page.locator(".fig").nth(i).getAttribute("data-key");
+    ok((await sideFor()) === (await figKey(0)), "examples of the visual being read sit beside the article");
+    ok(await page.evaluate(() => document.querySelector(".side").getBoundingClientRect().left >= document.querySelector(".paper").getBoundingClientRect().right), "they are to the right of the article");
+    const nFigs = await page.locator(".fig").count();
+    for (let i = 0; i < nFigs; i++) {
+      await page.locator(".fig").nth(i).evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.3));
+      const key = await figKey(i);
+      await page.waitForFunction((k) => document.querySelector(".side").dataset.for === k, key, { timeout: 5000 });
+    }
+    ok(nFigs > 1, "scrolling to each visual brings up its examples");
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator(".fig").first().locator("[data-det]").click();
+    ok((await page.locator(".figdet").count()) === 1 && (await page.locator(".figdet .ex").count()) === 0, "the details don't repeat the examples");
+    await page.locator(".fig").first().locator("[data-det]").click();
+    // Narrow window: they stay under the figure.
+    await page.setViewportSize({ width: 1100, height: 950 });
+    await page.waitForSelector('.fig [data-det]:has-text("Why and examples")');
+    ok((await page.locator(".ex").count()) === 0 && !(await page.locator(".side").isVisible()), "a narrow window has no side column");
     await page.locator(".fig").first().locator("[data-det]").click();
     await page.waitForSelector(".fig .exgrid .ex");
-    ok((await page.locator(".fig .exgrid .ex").count()) >= 1, "why and examples opens the library examples");
-    await page.locator(".fig .exgrid .ex").first().click();
+    ok((await page.locator(".fig .exgrid .ex").count()) >= 1, "why and examples opens the library examples under the figure");
+    await page.setViewportSize({ width: 1400, height: 950 });
+    await page.waitForSelector(".side .ex");
+    // Examples open in a lightbox.
+    await page.locator(".side .ex").first().click();
     await page.waitForSelector(".lightbox");
     ok((await page.textContent(".lightbox")).includes("Open the article"), "an example opens in a lightbox with its article link");
     if (MEDIA) ok((await page.locator(".lightbox img, .lightbox video").count()) === 1, "the lightbox shows the screenshot or clip");

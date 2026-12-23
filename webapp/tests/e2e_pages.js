@@ -67,8 +67,7 @@ async function shot(page, name) {
     ok(calls >= 1 && (await page.locator(".fig .pill.claude").count()) >= 1 && (await page.textContent("body")).includes("chosen by Claude"), "Claude pass runs on Pages with the writer's key (API faked)");
     ok((await page.locator(".controls [data-v]").count()) === 3, "three storyboards with sketches inline");
     ok((await page.locator("#share").count()) === 0, "no share link (data stays in this browser)");
-    await page.locator("[data-det]").first().click();
-    await page.waitForSelector(".exgrid .ex");
+    await page.waitForSelector(".side .ex");
     const withMedia = page.locator(".ex:has(img), .ex:has(video)");
     ok((await withMedia.count()) > 0, "reference examples carry screenshots or clips");
     const src = await withMedia.first().locator("img, video").first().getAttribute("src");
