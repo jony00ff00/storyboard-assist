@@ -1,0 +1,105 @@
+{
+  "record": "straitstimes-bus-waits",
+  "visual": "v4",
+  "family": "interactive",
+  "point": "Waiting feels longer off-peak because you can count the buses that would have come at peak.",
+  "encodings": [
+    {
+      "channel": "lane",
+      "means": "a time of day",
+      "taught_at_step": 1
+    },
+    {
+      "channel": "passing bus",
+      "means": "one arrival, at the scheduled rate",
+      "taught_at_step": 4
+    },
+    {
+      "channel": "counter",
+      "means": "buses since the reader arrived",
+      "taught_at_step": 4
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "One lane, with a person waiting and a counter running",
+      "change": null,
+      "words": 17,
+      "purposes": [
+        "one-change"
+      ],
+      "quote": "Buses usually have the shortest intervals during peak hours"
+    },
+    {
+      "n": 2,
+      "on_screen": "A second lane below it",
+      "change": "The first lane dims; the second starts with its own counter",
+      "words": 12,
+      "purposes": [
+        "one-change"
+      ],
+      "quote": "Morning off-peak buses run less frequently"
+    },
+    {
+      "n": 3,
+      "on_screen": "A third lane",
+      "change": "The first two dim; the third starts",
+      "words": 39,
+      "purposes": [
+        "one-change",
+        "call-back"
+      ],
+      "quote": "The off-peak bus that Tan used to take in the evening"
+    },
+    {
+      "n": 4,
+      "on_screen": "All three lanes, equally bright",
+      "change": "Everything returns to full strength for comparison",
+      "words": 36,
+      "purposes": [
+        "return-to-argument",
+        "name-the-source"
+      ],
+      "quote": "can make buses feel late"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "Hours of the day",
+      "Average scheduled wait, per lane",
+      "Running count"
+    ],
+    "highlight": "Lanes not being read are dimmed",
+    "source": null,
+    "facts_only_here": [
+      "Average scheduled wait in each period"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 1,
+      "start": 0,
+      "end": 3,
+      "lends": "one lane alone, so the counter explains itself"
+    },
+    {
+      "step": 2,
+      "start": 4.9,
+      "end": 8.2,
+      "lends": "the earlier lane stays, dimmed"
+    },
+    {
+      "step": 4,
+      "start": 16.5,
+      "end": 22,
+      "lends": "every lane returns to full strength for the comparison"
+    }
+  ],
+  "lead_in": "Gerald Tan’s waits: five minutes one day, 25 the next.",
+  "pick_up": "Tan says why he now drives.",
+  "phone": null,
+  "lesson": "The person in the story returns at the third step, so the comparison lands on someone the reader knows.",
+  "weakness": "How the counter works is explained only at the last step."
+}

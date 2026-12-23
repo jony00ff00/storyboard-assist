@@ -1,0 +1,40 @@
+{
+  "record": "texty-female-journalists-fakes",
+  "visual": "v7",
+  "family": "text-card",
+  "point": "The abuse meant for the fake lands on the real woman.",
+  "encodings": [
+    {
+      "channel": "card",
+      "means": "one comment",
+      "taught_at_step": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "Nine overlapping comment cards",
+      "change": null,
+      "words": 0,
+      "purposes": [
+        "let-it-speak"
+      ],
+      "quote": null
+    }
+  ],
+  "labels": {
+    "title": "Comments under the fake video",
+    "notes": [],
+    "highlight": null,
+    "source": null,
+    "facts_only_here": [
+      "The wording of the comments"
+    ]
+  },
+  "clip_moments": [],
+  "lead_in": "Sums up what the comments accuse her of, then warns that some may not come from real users.",
+  "pick_up": "Moves to fake accounts that copy media brands.",
+  "phone": null,
+  "lesson": "The text gives the pattern and the doubt first, so the cards can be left as raw evidence.",
+  "weakness": "Names and faces of the commenters are shown. A mock-up should ask whether to hide them."
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 44 350 197" width="350" height="197" font-family="Libre Franklin, Arial, sans-serif">
+  <title>A ferry with one dot aboard, for one passenger.</title>
+  <g id="base"><path d="M8 152H342L318 176H32Z" fill="#e6e7e8"/><text x="28" y="218" font-size="12" font-weight="400" fill="#5b5e63">Saturday counts: crossing notebook of Captain</text><text x="28" y="233" font-size="12" font-weight="400" fill="#5b5e63">Lim Boon Hock</text></g>
+  <g id="first-dot"><circle cx="26.5" cy="142" r="3.9" fill="#17181a"/></g>
+  <g id="label"><text x="39.5" y="147" font-size="15" font-weight="400" fill="#17181a">one passenger</text></g>
+</svg>

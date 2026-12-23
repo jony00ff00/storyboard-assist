@@ -1,0 +1,115 @@
+{
+  "record": "straitstimes-bus-waits",
+  "visual": "v1",
+  "family": "chart",
+  "point": "The worry of waiting has a shape: big circles are long waits and spikes are delays.",
+  "encodings": [
+    {
+      "channel": "size of circle",
+      "means": "how long the wait is",
+      "taught_at_step": 2
+    },
+    {
+      "channel": "spike",
+      "means": "a delay",
+      "taught_at_step": 3
+    },
+    {
+      "channel": "one circle",
+      "means": "one bus route",
+      "taught_at_step": 4
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "Drawing of a person at a stop as a bus pulls in, a red scribble for a head",
+      "change": null,
+      "words": 53,
+      "purposes": [
+        "hand-over"
+      ],
+      "quote": "if the bus doesn’t come, you are going to be late"
+    },
+    {
+      "n": 2,
+      "on_screen": "One red circle on a scale of minutes, with an arrow note",
+      "change": "The drawing gives way to one route as a circle",
+      "words": 41,
+      "purposes": [
+        "teach-the-mark",
+        "build-the-unit"
+      ],
+      "quote": "The bigger the circle, the longer the wait."
+    },
+    {
+      "n": 3,
+      "on_screen": "The same circle grows spikes",
+      "change": "Spikes push out where buses ran late",
+      "words": 39,
+      "purposes": [
+        "teach-the-mark",
+        "one-change"
+      ],
+      "quote": "the spikier the circle, the more delays there are"
+    },
+    {
+      "n": 4,
+      "on_screen": "Many months laid over each other, labelled 89",
+      "change": "The single line becomes a tangle",
+      "words": 24,
+      "purposes": [
+        "return-to-argument"
+      ],
+      "quote": "Every delay you experience forms your “wait expectation”."
+    },
+    {
+      "n": 5,
+      "on_screen": "A wall of circles, one for each route",
+      "change": "One route becomes hundreds",
+      "words": 22,
+      "purposes": [
+        "name-the-source",
+        "one-change"
+      ],
+      "quote": "more than 300 bus routes in Singapore"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "Rings marked 5, 10 and 15 minutes",
+      "An arrow note: this bus comes about every 10 minutes"
+    ],
+    "highlight": "Red against grey",
+    "source": null,
+    "facts_only_here": [
+      "How one route compares with the others"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 2,
+      "start": 0.9,
+      "end": 1.7,
+      "lends": "one short rule teaches the mark before the full data arrives"
+    },
+    {
+      "step": 3,
+      "start": 2,
+      "end": 3.2,
+      "lends": "the second rule comes only after the first has been seen"
+    },
+    {
+      "step": 5,
+      "start": 4.4,
+      "end": 5.4,
+      "lends": "from one to all, once the reader can read one"
+    }
+  ],
+  "lead_in": null,
+  "pick_up": "The headline follows, asking the question the reader now has.",
+  "phone": null,
+  "lesson": "One rule to a step, in bold: size first, spikes second. The full set waits until both are learnt.",
+  "weakness": null
+}

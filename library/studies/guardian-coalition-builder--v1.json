@@ -1,0 +1,98 @@
+{
+  "record": "guardian-coalition-builder",
+  "visual": "v1",
+  "family": "interactive",
+  "point": "Getting the numbers is one problem; getting on together is another.",
+  "encodings": [
+    {
+      "channel": "size of head",
+      "means": "seats",
+      "taught_at_step": null
+    },
+    {
+      "channel": "expression",
+      "means": "whether the parties would work together",
+      "taught_at_step": 1
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "Party leaders’ heads above an empty box",
+      "change": null,
+      "words": 50,
+      "purposes": [
+        "hand-over",
+        "keep-the-doubt"
+      ],
+      "quote": "You need 323 votes, probably, to survive a confidence vote"
+    },
+    {
+      "n": 2,
+      "on_screen": "One head in the box and a running total",
+      "change": "The total goes from nothing to 273",
+      "words": 4,
+      "purposes": [
+        "one-change",
+        "let-it-speak"
+      ],
+      "quote": "You have",
+      "quote_from": "clip"
+    },
+    {
+      "n": 3,
+      "on_screen": "Two heads close together, smiling",
+      "change": "The total rises and a verdict appears",
+      "words": 9,
+      "purposes": [
+        "one-change",
+        "return-to-argument"
+      ],
+      "quote": "it’s a match because",
+      "quote_from": "clip"
+    },
+    {
+      "n": 4,
+      "on_screen": "Three heads, pushed apart",
+      "change": "The total rises but the verdict turns bad",
+      "words": 10,
+      "purposes": [
+        "one-change",
+        "return-to-argument"
+      ],
+      "quote": "it’s a bad match because",
+      "quote_from": "clip"
+    }
+  ],
+  "labels": {
+    "title": "Can you form a stable government?",
+    "notes": [
+      "Party name and seats under each head"
+    ],
+    "highlight": null,
+    "source": null,
+    "facts_only_here": [
+      "Seats for each party",
+      "Which pairs get on"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 2,
+      "start": 1.3,
+      "end": 3,
+      "lends": "the first move gives an instant total"
+    },
+    {
+      "step": 4,
+      "start": 9.4,
+      "end": 12,
+      "lends": "the number improves while the verdict gets worse"
+    }
+  ],
+  "lead_in": "The introduction is the instructions: a target, a warning and a first move.",
+  "pick_up": null,
+  "phone": null,
+  "lesson": "The text gives a goal and one first action. Everything after that is an answer to what the reader did.",
+  "weakness": "The reasons for each verdict are folded away behind a small arrow."
+}

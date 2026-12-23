@@ -1,0 +1,112 @@
+{
+  "record": "ft-emperors-men",
+  "visual": "v2",
+  "family": "chart",
+  "point": "A party of millions is run by a few rows of people around one man.",
+  "encodings": [
+    {
+      "channel": "dot",
+      "means": "one person",
+      "taught_at_step": null
+    },
+    {
+      "channel": "distance from the centre",
+      "means": "rank",
+      "taught_at_step": 3
+    },
+    {
+      "channel": "colour",
+      "means": "the body they belong to",
+      "taught_at_step": 2
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "A half circle of grey dots",
+      "change": null,
+      "words": 46,
+      "purposes": [
+        "text-as-key"
+      ],
+      "quote": "Every five years, the party holds its national congress"
+    },
+    {
+      "n": 2,
+      "on_screen": "One dot turns red at the centre",
+      "change": "One dot changes",
+      "words": 17,
+      "purposes": [
+        "text-as-key",
+        "one-change"
+      ],
+      "quote": "is general secretary of the party central committee"
+    },
+    {
+      "n": 3,
+      "on_screen": "The inner row turns yellow",
+      "change": "A row lights up; every dot keeps its place",
+      "words": 22,
+      "purposes": [
+        "text-as-key",
+        "one-change"
+      ],
+      "quote": "The highest-level political body is the standing committee."
+    },
+    {
+      "n": 4,
+      "on_screen": "Two more rows turn dark blue",
+      "change": "The next rows light up",
+      "words": 18,
+      "purposes": [
+        "text-as-key",
+        "one-change"
+      ],
+      "quote": "Beneath the standing committee is the 25-member politburo"
+    },
+    {
+      "n": 5,
+      "on_screen": "All remaining dots turn red",
+      "change": "The rest light up",
+      "words": 49,
+      "purposes": [
+        "text-as-key",
+        "one-change",
+        "return-to-argument"
+      ],
+      "quote": "The selection process for China’s top leaders is opaque"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [],
+    "highlight": "The name of each body wears the colour of its dots",
+    "source": null,
+    "facts_only_here": []
+  },
+  "clip_moments": [
+    {
+      "step": 2,
+      "start": 0.8,
+      "end": 1.6,
+      "lends": "one named person picked out while every other dot stays quiet"
+    },
+    {
+      "step": 3,
+      "start": 2,
+      "end": 2.8,
+      "lends": "the key is inside the sentence"
+    },
+    {
+      "step": 5,
+      "start": 4.4,
+      "end": 5.2,
+      "lends": "the last group arrives with the argument, not only the count"
+    }
+  ],
+  "lead_in": "Sets up a leader who has bent the party’s rules.",
+  "pick_up": "Swaps the dots of the inner row for portraits, so the count becomes people.",
+  "phone": null,
+  "lesson": "All the places are on screen from the start. Each step only colours in one more group, which keeps the whole in view.",
+  "weakness": "Nothing says that a dot is a person. The yellow row has nine dots: the committee’s size in 2007, not the seven the text gives for today."
+}

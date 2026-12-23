@@ -1,7 +1,7 @@
 # Single-visual storyboarding app: plan
 
-Status: plan only, 23 Dec 2026, revised the same day: the output is a **detailed mock-up for a graphics desk**, not a
-publishable graphic (Jon's decision). Nothing is built, and nothing should be until Jon gives the go-ahead. The readable version, with the before and after picture, is the
+Status, 23 Dec 2026: Jon gave the go-ahead to build. Stage 1 is built; stages 2 to 4 are not. The output is a **detailed
+mock-up for a graphics desk**, not a publishable graphic (Jon's decision). The readable version, with the before and after picture, is the
 project's plan doc: https://claude.ai/artifact/2Nc8sK7RNbRSBksDJpk3M4. This copy adds what a builder needs.
 
 ## What it does
@@ -31,8 +31,8 @@ open); open questions; reference clips, each with what it lends and a link.
 
 From `examples/sample-article.txt`: "the boat carried 112 passengers on a typical Saturday in 2010. Last Saturday it
 carried nine." Today `storyboard/sketch.py` draws this as a line chart from 112 to 9, which implies a trend the article
-does not report. The mock-up is a working scroll page, made by hand:
-[`single-visual/ferry-scrolly.html`](single-visual/ferry-scrolly.html) (open it in a browser). One boat holds still while the
+does not report. The mock-up is a working scroll page:
+[`single-visual/ferry/index.html`](single-visual/ferry/index.html) (open it in a browser). One boat holds still while the
 text scrolls, and parts of it only fade in or out.
 
 | Step | Original sentence | Move | New text | Stays | Changes or fades |
@@ -54,7 +54,7 @@ article does not say the ending is last Saturday's crossing, so step 4 says "abo
 Made only when the chosen treatment is scroll-driven. Other visuals stay as still frames.
 
 - One scene carries across the steps. If a step would replace nearly everything, propose separate visuals instead.
-- Every part has a state at every step (`PARTS` in the ferry page). Stays, changes, fades in and fades out are worked
+- Every part has a state at every step (`parts` in the description). Stays, changes, fades in and fades out are worked
   out by comparing a step with the one before, never written by hand, so notes and graphic cannot disagree.
 - Opacity fades only, in place. Nothing moves, grows or zooms. Scrolling back reverses the step.
 - Desk notes sit under the graphic. The Proposed view hides them, to show what the reader sees.
@@ -74,7 +74,7 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 - Tapping opens it larger with its note, publisher and link. Clips play only on screen, and not with reduced motion.
 - References hide with the desk notes in the Proposed view and never appear in the reader's view. No clip: give the link and a description.
 
-The ferry page shows this (`REFS`, clips in `single-visual/refs/`): 1 `straitstimes-bus-waits` v1, 2 and 4
+The ferry page shows this (clips in `single-visual/ferry/refs/`): 1 `straitstimes-bus-waits` v1, 2 and 4
 `ft-emperors-men` v2, 3 `straitstimes-mamak-shops` v5, cut and slowed to 1.6 times their length.
 
 ## Prose moves (first list)
@@ -88,8 +88,12 @@ and doubt).
 
 Rules: every fact has a listed home; quotes are never reworded; a number on a label is not repeated without a reason.
 
-The 28 is the median of beat `word_count` / visual `size.steps` over the 51 scroll-driven visuals with more than one
-step and a measured beat. It counts all text in the beat, so it is a rough figure. Visual studies should replace it.
+The studies bear the 28 out: over the 45 steps in the 10 stepped visuals studied, the median is 30 words, from 4 to 111.
+The change itself often gets the fewest words ("Today, only about 250 remain."). `python3 scripts/studies.py` prints this.
+
+The full list is now `library/prose-moves.json`: 6 edits and 14 purposes. The studies added "use the text as the key" (a word
+wears the colour of its mark), "name the places", "keep the doubt", "name the source", "state the finding" and "let the
+visual speak". "Pick out extremes" has not been seen in a study yet.
 
 ## Showing how the text changed
 
@@ -100,16 +104,17 @@ step and a measured beat. It counts all text in the beat, so it is a rough figur
 - After the visual: the original passage beside the marked-up one, every change with its reason, and every fact in the
   original with where it now lives (sentence, number, label, source line).
 - Accept or reject each change. If a step depends on a rejected change, the app says so and offers to redraw it.
-- All three views are drawn from one list of edits (`TEXT` in the ferry page), so they cannot disagree.
+- All three views are drawn from one list of edits (`sentences` in the description), so they cannot disagree.
 - The pack carries the marked-up passage, the reasons and the fact list.
 
 ## Data shapes
 
-**Visual study**, `library/studies/<record>--<visual>.json`. Links to a record; the record itself does not change.
+**Visual study**, `library/studies/<record>--<visual>.json`, checked against `schema/visual-study.schema.json`. Links to a
+record; the record itself does not change.
 
 - `record`, `visual`, `point` (one sentence)
 - `encodings[]`: `channel`, `means`, `taught_at_step` (or null)
-- `steps[]`: `on_screen`, `change`, `words`, `move`, `quote` (short)
+- `steps[]`: `on_screen`, `change`, `words`, `purposes`, `quote` (short)
 - `labels`: title, notes, highlight, source, `facts_only_here[]`
 - `clip_moments[]`: `step`, `start`, `end`, `lends`
 - `lead_in`, `pick_up`, `phone`
@@ -118,15 +123,9 @@ The repo is public: short quotes and structure only. Full article text stays in 
 
 **Visual description**, one file per piece of work, shared by the text and the drawing.
 
-- `facts[]`: `id`, `value`, `unit`, `source` (paragraph and sentence, or data file cell), `home` (text, label, caption, note)
-- `point`, `kind`
-- `references[]`: `study`, `clip_moment`, `lends`, `step` (null for a still visual)
-- `data[]`: values as fact ids, never bare numbers
-- `parts[]`: `name`, `states[]` (one per step, null when not shown)
-- `steps[]`: `sentence_ids`
-- `sentences[]`: `original`, `edit`, `purpose`, `text`, `parts[]` (kept, `add` or `cut`), `reason`, `decision`
-- `labels`, `questions[]`, `phone`
-- `desk_notes[]`: `letter`, `target`, `must_stay`, `open`
+The shape is `schema/visual-description.schema.json`; the worked example is `single-visual/ferry/description.json`.
+`single_visual/check.py` catches what a schema cannot: a number or quote that is not in the article, a reworded quote, a cut
+number with no new home, a fact missing from where it is said to be, and marks that do not add up to the figure.
 
 Claude writes the description; code draws the mock-up as SVG from it. Claude does not draw charts freehand. A checker compares
 every drawn value and printed number with `facts`.
@@ -144,7 +143,10 @@ every drawn value and printed number with `facts`.
 
 ## Stages
 
-1. **Studies and the pack format.** Schema plus 12 studies, two per family, from the `dev` articles in
+1. **Studies and the pack format.** *Built 2026-12-23; waiting for a designer to read the ferry pack.* 14 studies in
+   `library/studies/` (two per family, plus two the ferry example borrows from), the two schemas, and `single_visual/`,
+   which makes the pack: `python3 -m single_visual docs/single-visual/ferry`. Test: `python3 scripts/test_single_visual.py`.
+   The plan was: schema plus 12 studies, two per family, from the `dev` articles in
    `eval/captures.json`; the 13 `holdout` articles stay unread for testing. Done when the list of moves covers all 12 and
    a designer has read the ferry pack and said what is missing.
 2. **Three passages, end to end.** Command line: a chart, a map and a diagram passage, each to a full pack, at least one

@@ -5,12 +5,14 @@ Usage: python3 scripts/validate.py
 Needs: pip install jsonschema
 Also checks things a schema cannot: file name matches id, beats numbered
 1..n in order, every visual id referenced by a beat exists, every visual
-points at a real beat, and no visual is orphaned.
+points at a real beat, and no visual is orphaned. Visual studies are checked by
+studies.py.
 """
 import json
 import sys
 from pathlib import Path
 
+import studies as visual_studies
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,7 +82,13 @@ def main():
             print(f"FAIL kit/{name}.json")
             for e in errs:
                 print(f"  - {e}")
-    print(f"{len(records)} records, 1 token file, 2 kit files checked; {failed} failed")
+    studies, bad_studies = visual_studies.run()
+    failed += len(bad_studies)
+    for name, errs in bad_studies.items():
+        print(f"FAIL library/studies/{name}")
+        for e in errs:
+            print(f"  - {e}")
+    print(f"{len(records)} records, {len(studies)} visual studies, 1 token file, 2 kit files checked; {failed} failed")
     return 1 if failed else 0
 
 

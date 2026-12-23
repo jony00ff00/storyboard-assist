@@ -1,0 +1,439 @@
+{
+  "title": "The boat to Pulau Kecil",
+  "article": {
+    "file": "examples/sample-article.txt",
+    "headline": "The last ferry to Pulau Kecil",
+    "note": "The article and its figures are an invented sample."
+  },
+  "point": "A boat that carried 112 people now carries nine, and one of them is Aminah.",
+  "kind": "dot-count",
+  "scroll": true,
+  "scene": {
+    "container": "boat",
+    "columns": 28,
+    "source": "Saturday counts: crossing notebook of Captain Lim Boon Hock"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "label": "Added",
+      "describe": "A ferry with one dot aboard, for one passenger."
+    },
+    {
+      "n": 2,
+      "label": "Reordered and trimmed",
+      "describe": "The ferry with 112 dots, a typical Saturday in 2010."
+    },
+    {
+      "n": 3,
+      "label": "Unchanged",
+      "describe": "The same ferry last Saturday: 9 dots left and 103 empty places."
+    },
+    {
+      "n": 4,
+      "label": "Unchanged. The boat returns as the reader left it, then fades to this",
+      "describe": "The ferry with 9 aboard, Aminah marked among them."
+    }
+  ],
+  "parts": [
+    {
+      "name": "Boat and source line",
+      "draw": "base",
+      "states": [
+        "Same",
+        "Same",
+        "Same",
+        "Same"
+      ]
+    },
+    {
+      "name": "First dot",
+      "draw": "marks",
+      "count": 1,
+      "states": [
+        "Filled",
+        "Filled",
+        "Blue",
+        "Blue"
+      ]
+    },
+    {
+      "name": "Next 8 dots",
+      "draw": "marks",
+      "count": 8,
+      "states": [
+        null,
+        "Filled",
+        "Blue",
+        "Pale blue"
+      ]
+    },
+    {
+      "name": "Other 103 dots",
+      "draw": "marks",
+      "count": 103,
+      "states": [
+        null,
+        "Filled",
+        "Empty outline",
+        "Empty outline"
+      ]
+    },
+    {
+      "name": "Big number",
+      "draw": "number",
+      "states": [
+        null,
+        "112",
+        "9",
+        "9"
+      ]
+    },
+    {
+      "name": "Label",
+      "draw": "label",
+      "states": [
+        "one passenger",
+        "typical Saturday, 2010",
+        "last Saturday",
+        "aboard, with Aminah"
+      ]
+    },
+    {
+      "name": "Aminah’s ring and name",
+      "draw": "callout",
+      "text": "Aminah",
+      "states": [
+        null,
+        null,
+        null,
+        "Shown"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "then",
+      "value": 112,
+      "says": "112 passengers",
+      "source": "the boat carried 112 passengers",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "112"
+        },
+        {
+          "in": "part",
+          "name": "Big number",
+          "step": 2,
+          "as": "112"
+        },
+        {
+          "in": "marks",
+          "step": 2,
+          "states": [
+            "Filled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "then-when",
+      "value": 2010,
+      "says": "A typical Saturday in 2010",
+      "source": "on a typical Saturday in 2010",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "On a typical Saturday in 2010"
+        },
+        {
+          "in": "part",
+          "name": "Label",
+          "step": 2,
+          "as": "typical Saturday, 2010"
+        }
+      ]
+    },
+    {
+      "id": "now",
+      "value": 9,
+      "says": "Nine last Saturday",
+      "source": "Last Saturday it carried nine.",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 3,
+          "as": "nine"
+        },
+        {
+          "in": "part",
+          "name": "Big number",
+          "step": 3,
+          "as": "9"
+        },
+        {
+          "in": "part",
+          "name": "Label",
+          "step": 3,
+          "as": "last Saturday"
+        },
+        {
+          "in": "marks",
+          "step": 3,
+          "states": [
+            "Blue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aminah",
+      "value": 9,
+      "says": "Aminah and eight others aboard",
+      "source": "Aminah boards with eight other passengers",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 4,
+          "as": "Aminah boards with eight other passengers"
+        },
+        {
+          "in": "part",
+          "name": "Big number",
+          "step": 4,
+          "as": "9"
+        },
+        {
+          "in": "part",
+          "name": "Label",
+          "step": 4,
+          "as": "aboard, with Aminah"
+        },
+        {
+          "in": "marks",
+          "step": 4,
+          "states": [
+            "Blue",
+            "Pale blue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notebook",
+      "value": null,
+      "says": "The captain’s notebook",
+      "source": "keeps a notebook of every crossing",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "notebook"
+        },
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "his entries show"
+        },
+        {
+          "in": "source-line",
+          "as": "crossing notebook"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "name-the-source"
+      ],
+      "parts": [
+        "Captain Lim Boon Hock, who has piloted the Kecil route since 1988, keeps a notebook of every crossing."
+      ]
+    },
+    {
+      "step": 1,
+      "edits": [
+        "add"
+      ],
+      "purposes": [
+        "teach-the-mark"
+      ],
+      "parts": [
+        {
+          "add": "Each dot is a passenger."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "edits": [
+        "move",
+        "trim"
+      ],
+      "purposes": [
+        "one-change"
+      ],
+      "parts": [
+        {
+          "cut": "His entries show "
+        },
+        {
+          "add": "On a typical Saturday in 2010, his entries show, "
+        },
+        "the boat carried 112",
+        {
+          "cut": " passengers on a typical Saturday in 2010"
+        },
+        "."
+      ]
+    },
+    {
+      "step": 3,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "one-change",
+        "let-it-speak"
+      ],
+      "parts": [
+        "Last Saturday it carried nine."
+      ]
+    },
+    {
+      "step": 4,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "call-back"
+      ],
+      "parts": [
+        "Back on the jetty, Aminah boards with eight other passengers."
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "what": "Added: “Each dot is a passenger.”",
+      "why": "The reader needs to know what a dot means before 112 of them appear."
+    },
+    {
+      "what": "Moved forward: “On a typical Saturday in 2010”",
+      "why": "The date sets the scene, so the sentence ends on 112 as the dots fill in."
+    },
+    {
+      "what": "Cut: “passengers”",
+      "why": "Step 1 has just said that each dot is a passenger."
+    },
+    {
+      "what": "Kept: the other sentences",
+      "why": "Each already makes one point, so it can carry one step."
+    }
+  ],
+  "layout": [
+    {
+      "skip": "The first four paragraphs are unchanged and not shown here."
+    },
+    {
+      "sentence": 0
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "folded": "The article continues here, unchanged",
+      "from": "What the islanders lose",
+      "to": "Other coastal states have tried three fixes"
+    },
+    {
+      "steps": [
+        4
+      ]
+    },
+    {
+      "text": "The crossing takes 35 minutes. She sits where she always sits, by the window on the left, so she can watch the island come into view."
+    }
+  ],
+  "references": [
+    {
+      "step": 1,
+      "study": "straitstimes-bus-waits--v1",
+      "clip": "bus-waits-teach",
+      "lends": "one short sentence teaches the mark before the full data arrives."
+    },
+    {
+      "step": 2,
+      "study": "ft-emperors-men--v2",
+      "clip": "ft-dots-fill",
+      "lends": "one dot per person, all in fixed places while groups light up."
+    },
+    {
+      "step": 3,
+      "study": "straitstimes-mamak-shops--v5",
+      "clip": "mamak-dots-vanish",
+      "lends": "the scene holds still while about 3,000 dots become 250."
+    },
+    {
+      "step": 4,
+      "study": "ft-emperors-men--v2",
+      "clip": "ft-one-dot",
+      "lends": "one named person picked out in colour while the other dots stay quiet."
+    }
+  ],
+  "desk_notes": [
+    {
+      "letter": "A",
+      "target": "Dots",
+      "must_stay": "One mark for each passenger, in the same 112 places at every step, so the loss can be seen.",
+      "open": "The shape of the mark and how the places are arranged."
+    },
+    {
+      "letter": "B",
+      "target": "Highlight",
+      "must_stay": "The nine are the only thing in colour.",
+      "open": "Which colour."
+    },
+    {
+      "letter": "C",
+      "target": "Boat",
+      "must_stay": "It keeps its place and size from step to step.",
+      "open": "How it is drawn, and how much detail it has."
+    },
+    {
+      "letter": "D",
+      "target": "Source line",
+      "must_stay": "The captain’s notebook is named as the source of the Saturday counts.",
+      "open": "Where it sits."
+    },
+    {
+      "letter": "E",
+      "target": "Fades",
+      "must_stay": "Parts fade in place. Nothing slides, grows or zooms.",
+      "open": "How long a fade takes."
+    }
+  ],
+  "questions": [
+    {
+      "title": "Unlike figures",
+      "ask": "112 is a typical Saturday and nine is one particular Saturday. Does the notebook give a typical figure for this year?"
+    },
+    {
+      "title": "Is it the same trip?",
+      "ask": "The article does not say that the ending is last Saturday’s crossing, so step 4 reads “aboard, with Aminah”. Is it the same trip?"
+    }
+  ],
+  "phone": "The drawing stays at the top of the screen and the sentences scroll below it. Nothing is dropped. The dots are smaller and the type keeps a readable size."
+}

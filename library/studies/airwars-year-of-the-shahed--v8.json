@@ -1,0 +1,114 @@
+{
+  "record": "airwars-year-of-the-shahed",
+  "visual": "v8",
+  "family": "diagram",
+  "point": "The drone is an assembly of ordinary parts, many of them made far from Iran.",
+  "encodings": [
+    {
+      "channel": "orange fill",
+      "means": "the part being described",
+      "taught_at_step": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "White line drawing of the whole drone on black",
+      "change": null,
+      "words": 111,
+      "purposes": [
+        "name-the-source",
+        "keep-the-doubt"
+      ],
+      "quote": "The engine is allegedly manufactured by",
+      "quote_from": "clip"
+    },
+    {
+      "n": 2,
+      "on_screen": "The same drawing",
+      "change": "Only the text changes in the clip",
+      "words": 94,
+      "purposes": [
+        "name-the-source",
+        "keep-the-doubt"
+      ],
+      "quote": "This antenna is a key part of the Shahed’s navigation",
+      "quote_from": "clip"
+    },
+    {
+      "n": 3,
+      "on_screen": "The same drawing",
+      "change": "Only the text changes in the clip",
+      "words": 36,
+      "purposes": [
+        "one-change"
+      ],
+      "quote": "The nose of the Shahed contains the warhead",
+      "quote_from": "clip"
+    },
+    {
+      "n": 4,
+      "on_screen": "Two thin tubes on the wings turn orange",
+      "change": "The part named is filled in",
+      "words": 50,
+      "purposes": [
+        "one-change"
+      ],
+      "quote": "The pitot tubes are standard for aerial vehicles",
+      "quote_from": "clip"
+    },
+    {
+      "n": 5,
+      "on_screen": "Both wing tips turn orange",
+      "change": "The highlight moves to the wing tips",
+      "words": 34,
+      "purposes": [
+        "one-change"
+      ],
+      "quote": "The wings are a ‘delta-wing’ shape",
+      "quote_from": "clip"
+    },
+    {
+      "n": 6,
+      "on_screen": "The strip along the back edge turns orange",
+      "change": "The highlight moves to the back edge",
+      "words": 99,
+      "purposes": [
+        "one-change",
+        "name-the-source"
+      ],
+      "quote": "Ailerons are hinged surfaces on the back or edges of wings",
+      "quote_from": "clip"
+    }
+  ],
+  "labels": {
+    "title": "Foreign Components",
+    "notes": [
+      "The part’s name as a heading over its text"
+    ],
+    "highlight": "One orange fill at a time",
+    "source": null,
+    "facts_only_here": [
+      "Where each part sits on the drone"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 4,
+      "start": 6.4,
+      "end": 7.4,
+      "lends": "the drawing never moves; only the named part is filled"
+    },
+    {
+      "step": 6,
+      "start": 9.4,
+      "end": 10.9,
+      "lends": "part name as heading, one part to a step"
+    }
+  ],
+  "lead_in": "Explains how civilian parts end up in a weapon.",
+  "pick_up": "Turns to the two countries’ cooperation, with photos.",
+  "phone": null,
+  "lesson": "The drawing stays still and one part lights up under a heading with its name. Maker, use and denial sit together in one step.",
+  "weakness": "In the clip the first three parts (engine, antenna, warhead) never light up, so the reader has to find them. The first step runs to over 100 words."
+}

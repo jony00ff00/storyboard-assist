@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual description",
+  "description": "One visual and the passage around it, worked out step by step. The mock-up, the text views, the notes and the handoff pack are all made from this file, so they cannot disagree. single_visual/check.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "article", "point", "kind", "scroll", "scene", "steps", "parts", "facts", "sentences", "changes", "layout", "references", "desk_notes", "questions", "phone"],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "step": {"type": "integer", "minimum": 1}
+  },
+  "properties": {
+    "title": {"$ref": "#/$defs/text"},
+    "article": {
+      "type": "object", "additionalProperties": false, "required": ["file", "headline"],
+      "properties": {"file": {"$ref": "#/$defs/text", "description": "From the repo root."}, "headline": {"$ref": "#/$defs/text"}, "note": {"type": "string"}}
+    },
+    "point": {"$ref": "#/$defs/text", "description": "What the visual makes the reader see, in one sentence."},
+    "kind": {"enum": ["dot-count"], "description": "Which drawing code to use. More kinds come with stage 2 of the plan."},
+    "scroll": {"type": "boolean"},
+    "scene": {
+      "type": "object", "additionalProperties": false, "required": ["container", "columns", "source"],
+      "properties": {"container": {"enum": ["boat", "none"]}, "columns": {"type": "integer", "minimum": 1}, "source": {"$ref": "#/$defs/text"}}
+    },
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["n", "label", "describe"],
+        "properties": {
+          "n": {"$ref": "#/$defs/step"},
+          "label": {"$ref": "#/$defs/text", "description": "What happened to the sentence."},
+          "describe": {"$ref": "#/$defs/text", "description": "What the drawing shows, for a reader who cannot see it."}
+        }
+      }
+    },
+    "parts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "draw", "states"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "draw": {"enum": ["base", "marks", "number", "label", "callout"]},
+          "count": {"type": "integer", "minimum": 1},
+          "text": {"$ref": "#/$defs/text"},
+          "states": {"type": "array", "items": {"type": ["string", "null"]}, "description": "One for each step; null when not on screen."}
+        },
+        "allOf": [
+          {"if": {"properties": {"draw": {"const": "marks"}}}, "then": {"required": ["count"], "properties": {"states": {"items": {"enum": ["Filled", "Blue", "Pale blue", "Empty outline", null]}}}}},
+          {"if": {"properties": {"draw": {"const": "callout"}}}, "then": {"required": ["text"]}}
+        ]
+      }
+    },
+    "facts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "value", "says", "source", "homes"],
+        "properties": {
+          "id": {"$ref": "#/$defs/text"},
+          "value": {"type": ["number", "null"]},
+          "unit": {"type": "string"},
+          "says": {"$ref": "#/$defs/text"},
+          "source": {"$ref": "#/$defs/text", "description": "The article's own words."},
+          "homes": {
+            "type": "array", "minItems": 1, "description": "Every place the fact can be found in the mock-up.",
+            "items": {
+              "oneOf": [
+                {"type": "object", "additionalProperties": false, "required": ["in", "step", "as"], "properties": {"in": {"const": "sentence"}, "step": {"type": "integer", "minimum": 0}, "as": {"$ref": "#/$defs/text"}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "name", "step", "as"], "properties": {"in": {"const": "part"}, "name": {"$ref": "#/$defs/text"}, "step": {"$ref": "#/$defs/step"}, "as": {"$ref": "#/$defs/text"}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "step", "states"], "properties": {"in": {"const": "marks"}, "step": {"$ref": "#/$defs/step"}, "states": {"type": "array", "minItems": 1, "items": {"type": "string"}}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "as"], "properties": {"in": {"const": "source-line"}, "as": {"$ref": "#/$defs/text"}}}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sentences": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "edits", "purposes", "parts"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 0, "description": "0 = in the text before the visual."},
+          "edits": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "purposes": {"type": "array", "items": {"type": "string"}},
+          "parts": {
+            "type": "array", "minItems": 1, "description": "A plain string is kept, add is new, cut is removed.",
+            "items": {
+              "oneOf": [
+                {"type": "string"},
+                {"type": "object", "additionalProperties": false, "required": ["add"], "properties": {"add": {"type": "string"}}},
+                {"type": "object", "additionalProperties": false, "required": ["cut"], "properties": {"cut": {"type": "string"}}}
+              ]
+            }
+          },
+          "decision": {"enum": ["accepted", "rejected"], "description": "Left out until the writer decides."}
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["what", "why"], "properties": {"what": {"$ref": "#/$defs/text"}, "why": {"$ref": "#/$defs/text"}}}
+    },
+    "layout": {
+      "type": "array", "minItems": 1, "description": "The page from top to bottom.",
+      "items": {
+        "oneOf": [
+          {"type": "object", "additionalProperties": false, "required": ["skip"], "properties": {"skip": {"$ref": "#/$defs/text"}}},
+          {"type": "object", "additionalProperties": false, "required": ["sentence"], "properties": {"sentence": {"const": 0}}},
+          {"type": "object", "additionalProperties": false, "required": ["steps"], "properties": {"steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}}},
+          {"type": "object", "additionalProperties": false, "required": ["folded", "from", "to"], "properties": {"folded": {"$ref": "#/$defs/text"}, "from": {"$ref": "#/$defs/text", "description": "Article line it starts at."}, "to": {"$ref": "#/$defs/text", "description": "Article line it ends at."}}},
+          {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"$ref": "#/$defs/text"}}}
+        ]
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "study", "lends"],
+        "properties": {
+          "step": {"type": ["integer", "null"], "description": "null for a still visual."},
+          "study": {"$ref": "#/$defs/text", "description": "A file in library/studies/."},
+          "clip": {"type": "string", "description": "Name in the refs folder beside this file, without its extension."},
+          "lends": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "desk_notes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["letter", "target", "must_stay", "open"],
+        "properties": {"letter": {"type": "string", "pattern": "^[A-Z]$"}, "target": {"$ref": "#/$defs/text"}, "must_stay": {"$ref": "#/$defs/text"}, "open": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["title", "ask"], "properties": {"title": {"$ref": "#/$defs/text"}, "ask": {"$ref": "#/$defs/text"}}}
+    },
+    "phone": {"$ref": "#/$defs/text"}
+  }
+}

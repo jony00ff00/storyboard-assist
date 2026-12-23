@@ -1,0 +1,107 @@
+{
+  "record": "abc-stage-three-tax-cuts",
+  "visual": "v1",
+  "family": "chart",
+  "point": "$243 billion is too large to picture until you have climbed to it from one salary.",
+  "encodings": [
+    {
+      "channel": "area",
+      "means": "dollars",
+      "taught_at_step": 1
+    },
+    {
+      "channel": "grid line",
+      "means": "one $5 million house",
+      "taught_at_step": 3
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "One speck, labelled $92,000, with an arrow pointing at it",
+      "change": null,
+      "words": 8,
+      "purposes": [
+        "teach-the-mark",
+        "build-the-unit"
+      ],
+      "quote": "This little block represents the average Australian salary."
+    },
+    {
+      "n": 2,
+      "on_screen": "A square about the size of a stamp, labelled $5 million",
+      "change": "A second, larger block appears below the first",
+      "words": 25,
+      "purposes": [
+        "build-the-unit",
+        "hand-over"
+      ],
+      "quote": "It’s pretty tiny, but you’ll be thanking us for that soon."
+    },
+    {
+      "n": 3,
+      "on_screen": "A bar of 20 of those squares, labelled $100 million",
+      "change": "Twenty copies of the house make one row",
+      "words": 30,
+      "purposes": [
+        "build-the-unit",
+        "one-change"
+      ],
+      "quote": "Line up 20 of those houses in a row"
+    },
+    {
+      "n": 4,
+      "on_screen": "The edge of a much larger blue area",
+      "change": "The next block starts and does not end",
+      "words": 14,
+      "purposes": [
+        "hand-over"
+      ],
+      "quote": "Think again."
+    },
+    {
+      "n": 5,
+      "on_screen": "Blue fills the screen, divided into the same squares",
+      "change": "The block keeps going as the reader scrolls",
+      "words": 4,
+      "purposes": [
+        "let-it-speak"
+      ],
+      "quote": "This is $243 billion."
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "An amount above each block"
+    ],
+    "highlight": null,
+    "source": "Listed at the end of the article",
+    "facts_only_here": []
+  },
+  "clip_moments": [
+    {
+      "step": 1,
+      "start": 0,
+      "end": 0.6,
+      "lends": "a tiny first mark with an arrow, so nobody misses the unit"
+    },
+    {
+      "step": 3,
+      "start": 0.9,
+      "end": 1.6,
+      "lends": "the new amount is built from copies of the last one"
+    },
+    {
+      "step": 5,
+      "start": 2.2,
+      "end": 3.5,
+      "lends": "four words over a shape that will not end"
+    }
+  ],
+  "lead_in": "Admits the figure is hard to picture and promises concrete amounts.",
+  "pick_up": "Uses the same wall as a ruler for a bridge, a hospital and a rebrand.",
+  "phone": null,
+  "lesson": "Each block is measured in the one before it, so the reader never meets a scale they have not used.",
+  "weakness": null
+}
