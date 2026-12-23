@@ -159,14 +159,14 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
   .sbbar,.controls,.sbgrid{max-width:1500px}
   .sbgrid{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:28px;margin:0 auto}
   .side{display:block}
-  /* app.js sets the top margin that puts the pictures level with their figure;
-     once the figure's top scrolls away the box sticks under the nav bar. */
+  /* app.js sets the top margin that puts the pictures level with the sketch;
+     once the sketch's top scrolls away the box sticks under the nav bar. */
   .sidebox{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto}
   .sidehead{font-size:14px;margin:0 0 8px}
   .sidelist{display:grid;gap:12px}
   /* Captions sit beside the pictures, and --n pictures share the window's
      height, so each is as large as it can be with all of them in view. */
-  .side .ex{flex-direction:row}
+  .side .ex{flex-direction:row;border-top:0}
   .side .exm{flex:none;align-self:flex-start;width:clamp(240px,calc((100vh - 100px - var(--n)*14px)/var(--n)*1.6),calc(100% - 140px))}
   .side .exm img,.side .exm video{object-fit:contain}
   .side .exc{flex:1;min-width:0;align-self:flex-start;font-size:13px;padding-bottom:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}

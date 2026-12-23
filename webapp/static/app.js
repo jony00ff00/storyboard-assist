@@ -790,9 +790,11 @@ async function storyboard(id, opts = {}) {
     const refs = lightboxSets[key] || [];
     const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
     if (sig !== sideSig) fillSide(sig, fig, key, refs);
-    // Level with the figure, leaving room below the last one for its examples.
+    // Pictures level with the figure's sketch (not its card), leaving room below the last one for its examples.
     const top = side.getBoundingClientRect().top;
-    const levelAt = (f) => Math.max(0, f.getBoundingClientRect().top - top - ($(".sidelist", sideBox)?.offsetTop || 0));
+    const list = $(".sidelist", sideBox);
+    const head = list ? list.getBoundingClientRect().top - sideBox.getBoundingClientRect().top + sideBox.scrollTop : 0;
+    const levelAt = (f) => Math.max(0, ($(".sk svg", f) || f).getBoundingClientRect().top - top - head);
     sideBox.style.marginTop = fig ? `${levelAt(fig)}px` : "";
     const last = beside() && $$("#vars .fig").pop();
     side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
