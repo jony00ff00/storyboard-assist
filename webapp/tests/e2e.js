@@ -100,8 +100,8 @@ async function shot(page, name) {
       const key = await figKey(i);
       await page.waitForFunction((k) => document.querySelector(".side").dataset.for === k, key, { timeout: 5000 });
     }
-    const level = () => page.evaluate(() => Math.abs(document.querySelector(".side .exm").getBoundingClientRect().top - document.querySelector(".fig.current .sk").getBoundingClientRect().top));
-    ok((await level()) < 0.5, "the top of the reference images is level with the sketch's panel");
+    const level = () => page.evaluate(() => Math.abs(document.querySelector(".side .num").getBoundingClientRect().top - document.querySelector(".fig.current .num").getBoundingClientRect().top));
+    ok((await level()) < 0.5, "the examples' number is on the same line as the visual's number");
     ok(nFigs > 1, "scrolling to each visual brings up its examples");
     await page.evaluate(() => scrollTo(0, 0));
     await page.locator(".fig").first().locator("[data-det]").click();
@@ -114,7 +114,10 @@ async function shot(page, name) {
     await page.click(".side .sidetoggle");
     ok((await page.locator(".side .ex").count()) === 0 && (await paperX()) === paperAt, "hiding the examples leaves the article where it is");
     ok((await page.textContent(".side .exmenu .sidetoggle")) === "Show examples", "a drop-down stays to the right of the article, with a button to expand it");
-    ok(await page.evaluate(() => Math.abs(document.querySelector(".exmenu").getBoundingClientRect().top - document.querySelector(".fig.current .sk").getBoundingClientRect().top)) < 0.5, "the drop-down is level with the sketch's panel");
+    // Level while the visual's title is on screen; once it scrolls off, the bar stays under the nav.
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(100);
+    ok(await page.evaluate(() => Math.abs(document.querySelector(".exmenu .num").getBoundingClientRect().top - document.querySelector(".fig.current .num").getBoundingClientRect().top)) < 0.5, "the folded drop-down's number is on that line too");
     await page.waitForFunction(() => !document.querySelector(".exfly"));
     ok((await page.locator(".side .exmenu .exthumb").count()) >= 1, "the pictures are folded into the drop-down");
     await page.locator(".exthumb").first().click();
