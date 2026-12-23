@@ -487,6 +487,13 @@ async function storyboard(id, opts = {}) {
   if (cur === "C" && R.variations.C.offered === false) cur = "A";
   let mode = opts.print ? "proposed" : "changes";
   const openDetails = new Set();
+  // Room for the examples beside the article (same width as in app.css).
+  const wide = matchMedia("(min-width:1240px)");
+  const SIDE_STORE = "sb.sideHidden";
+  let sideHidden = localStorage.getItem(SIDE_STORE) === "1";
+  const roomy = () => wide.matches && !opts.print;
+  const beside = () => roomy() && !sideHidden;
+  const sideToggle = () => `<button class="sidetoggle" aria-expanded="${!sideHidden}">${sideHidden ? "Show" : "Hide"} examples</button>`;
   const base = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}`;
 
   const a = R.article;
@@ -548,20 +555,21 @@ async function storyboard(id, opts = {}) {
     return m;
   };
 
+  const NO_EXAMPLES = "The library has no example of this kind of visual yet.";
+  function exampleHTML(r, i, attr) {
+    const thumb = r.media
+      ? r.media.kind === "clip"
+        ? `<video src="${esc(r.media.url)}" muted loop playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`
+        : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`
+      : `<span class="nomedia">No capture yet</span>`;
+    return `<button class="ex" ${attr} data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><span class="exk">${esc(kindName(r.type))}${r.form ? ` · ${esc(r.form)}` : ""}${(r.why || []).some((w) => w.startsWith("a related kind")) ? " · related kind" : ""}</span><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
+  }
   function examplesGrid(refs, gkey) {
-    if (!refs?.length) return `<div class="small muted">The library has no example of this kind of visual yet.</div>`;
-    return `<div class="exgrid">${refs
-      .map((r, i) => {
-        const thumb = r.media
-          ? r.media.kind === "clip"
-            ? `<video src="${esc(r.media.url)}" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`
-            : `<img loading="lazy" src="${esc(r.media.url)}" alt="">`
-          : `<span class="nomedia">No capture yet</span>`;
-        return `<button class="ex" data-lb="${esc(gkey)}" data-i="${i}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}"><span class="exm">${thumb}</span><span class="exc"><span class="exk">${esc(r.type.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()))}${r.form ? ` · ${esc(r.form)}` : ""}${(r.why || []).some((w) => w.startsWith("a related kind")) ? " · related kind" : ""}</span><b>${esc(r.publisher)}</b><br>${esc(r.shows)}</span></button>`;
-      })
-      .join("")}</div>`;
+    if (!refs?.length) return `<div class="small muted">${NO_EXAMPLES}</div>`;
+    return `<div class="exgrid">${refs.map((r, i) => exampleHTML(r, i, `data-lb="${esc(gkey)}"`)).join("")}</div>`;
   }
   const lightboxSets = {};
+  const sideHeads = {};
 
   function figureHTML(k, f, v, n, opts2 = {}) {
     const key = visKey(k, f, v);
@@ -572,6 +580,7 @@ async function storyboard(id, opts = {}) {
     const nd = o.needs || v.needs || {};
     const refs = o.references || v.references || [];
     lightboxSets[key] = refs;
+    sideHeads[key] = { n, kind: kindName(o.type) };
     const isOpen = openDetails.has(key);
     if (st === "rejected" && mode === "proposed") return "";
     if (st === "rejected" && mode === "changes")
@@ -587,13 +596,13 @@ async function storyboard(id, opts = {}) {
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}${opts2.central && R.variations.C.plan?.summary ? leadExtras() : ""}</figcaption>
       <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
-        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : "Why and examples"}</button>${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
+        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : roomy() ? "Why here" : "Why and examples"}</button>${roomy() ? sideToggle() : ""}${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
       ${isOpen ? `<div class="figdet">
         <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
         ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
         ${v.model ? `<div><b>Claude suggested it.</b> ${esc(v.model_why || "")}</div>` : ""}
         ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
-        <div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}
+        ${roomy() ? "" : `<div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}`}
       </div>` : ""}
     </figure>`;
   }
@@ -743,6 +752,104 @@ async function storyboard(id, opts = {}) {
     </section>`;
   }
 
+  // ---- wide screens: the examples of the figure being read, beside the
+  // article. The panel element outlives redraws so its clips don't reload.
+  const side = document.createElement("aside");
+  side.className = "side noprint";
+  side.setAttribute("aria-label", "Examples from the reference library");
+  side.innerHTML = `<div class="sidebox"></div>`;
+  const sideBox = side.firstChild;
+  let sideSig = null;
+  let picked = null; // a figure the writer clicked: kept until they scroll on
+  let queued = false;
+
+  // The figure at the reading line, or the nearest one to it. The line sits
+  // a little above the middle of the window and slides to the top and bottom
+  // edges at the ends of the page, so the first and last figures get a turn.
+  function currentFigure() {
+    const figs = $$("#vars .fig");
+    if (picked && Math.abs(scrollY - picked.y) > 80) picked = null;
+    const own = picked && figs.find((f) => f.dataset.key === picked.key);
+    if (own) return own;
+    const h = innerHeight;
+    const left = document.documentElement.scrollHeight - h - scrollY;
+    let line = h * 0.45;
+    if (scrollY < line) line = scrollY;
+    else if (left < h - line) line = h - left;
+    let best = null, gap = Infinity;
+    for (const f of figs) {
+      const b = f.getBoundingClientRect();
+      const d = Math.max(b.top - line, line - b.bottom, 0);
+      if (d < gap) { gap = d; best = f; }
+    }
+    return best;
+  }
+  function syncSide() {
+    queued = false;
+    if (!side.isConnected) return;
+    const fig = beside() ? currentFigure() : null;
+    $$("#vars .fig.current").forEach((f) => f !== fig && f.classList.remove("current"));
+    fig?.classList.add("current");
+    const key = fig?.dataset.key;
+    const refs = lightboxSets[key] || [];
+    const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
+    if (sig !== sideSig) fillSide(sig, fig, key, refs);
+    // Pictures level with the figure's sketch (not its card), leaving room below the last one for its examples.
+    const top = side.getBoundingClientRect().top;
+    const list = $(".sidelist", sideBox);
+    const head = list ? list.getBoundingClientRect().top - sideBox.getBoundingClientRect().top + sideBox.scrollTop : 0;
+    const levelAt = (f) => Math.max(0, ($(".sk svg", f) || f).getBoundingClientRect().top - top - head);
+    sideBox.style.marginTop = fig ? `${levelAt(fig)}px` : "";
+    const last = beside() && $$("#vars .fig").pop();
+    side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
+  }
+  // From a figure's button or the one above the pictures: focus stays with
+  // that figure.
+  function toggleSide(e) {
+    const key = e.currentTarget.closest(".fig")?.dataset.key || side.dataset.for;
+    sideHidden = !sideHidden;
+    if (sideHidden) localStorage.setItem(SIDE_STORE, "1");
+    else localStorage.removeItem(SIDE_STORE);
+    redraw();
+    syncSide();
+    const fig = $$("#vars .fig").find((f) => f.dataset.key === key);
+    if (fig) $(".sidetoggle", fig).focus({ preventScroll: true });
+  }
+  function fillSide(sig, fig, key, refs) {
+    sideSig = sig;
+    side.dataset.for = key || "";
+    sideBox.innerHTML = !beside() ? "" : !fig
+      ? `<div class="sidehead">${sideToggle()}</div><p class="small muted">Examples appear here next to each suggested visual. This view has none.</p>`
+      : `<div class="sidehead"><span class="num">${sideHeads[key].n}</span><b>${esc(sideHeads[key].kind)}</b> <span class="muted">done well elsewhere</span>${sideToggle()}</div>
+        ${refs.length ? `<div class="sidelist" style="--n:${refs.length}">${refs.map((r, i) => exampleHTML(r, i, "data-side")).join("")}</div>` : `<p class="small muted">${NO_EXAMPLES}</p>`}`;
+    sideBox.scrollTop = 0;
+    $(".sidetoggle", sideBox)?.addEventListener("click", toggleSide);
+    // Clips stay still beside the text and play under the pointer or focus.
+    $$(".ex", side).forEach((b) => {
+      b.addEventListener("click", () => lightbox(refs, +b.dataset.i));
+      const v = $("video", b);
+      if (!v) return;
+      const play = () => v.play().catch(() => {});
+      const stop = () => v.pause();
+      b.addEventListener("pointerenter", play);
+      b.addEventListener("pointerleave", stop);
+      b.addEventListener("focus", play);
+      b.addEventListener("blur", stop);
+    });
+  }
+  const queueSide = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(syncSide);
+  };
+  function watchSide() {
+    const off = new AbortController();
+    const on = (target, type, fn) => target.addEventListener(type, () => (side.isConnected ? fn() : off.abort()), { signal: off.signal });
+    on(window, "scroll", queueSide);
+    on(window, "resize", queueSide);
+    on(wide, "change", () => redraw());
+  }
+
   function draw() {
     const chosen = dec.choice?.note;
     const offered = (k) => k !== "C" || R.variations.C.offered !== false;
@@ -763,10 +870,14 @@ async function storyboard(id, opts = {}) {
         <div><div class="ctl">Show</div><div class="seg" role="group" aria-label="Text view">${[["changes", "Changes"], ["proposed", "Proposed"], ["original", "My original"]].map(([m, l]) => `<button data-mode="${m}" aria-pressed="${m === mode}" class="${m === mode ? "on" : ""}">${l}</button>`).join("")}</div></div>
         ${STATIC && !ro ? `<div class="small"><a href="#/feedback">Send your accepts and rejects to the library</a></div>` : ""}
       </div>
+      <div class="sbgrid ${sideHidden ? "nosides" : ""}"><div class="sbmain">
       <div id="vars">${opts.print ? ["A", "B", "C"].filter(offered).map(versionHTML).join("") : versionHTML(cur)}</div>
-      ${opts.print ? "" : aboutHTML()}`;
+      ${opts.print ? "" : aboutHTML()}
+      </div></div>`;
+    if (!opts.print) $(".sbgrid").appendChild(side);
     $$(".printonly").forEach((h) => (h.hidden = !opts.print));
     wire();
+    queueSide();
   }
 
   function redraw() {
@@ -776,9 +887,15 @@ async function storyboard(id, opts = {}) {
   }
 
   function wire() {
+    // Capture phase: a figure's own buttons redraw the page and detach it.
+    $("#vars").addEventListener("click", (e) => {
+      const fig = e.target.closest(".fig");
+      if (fig) { picked = { key: fig.dataset.key, y: scrollY }; queueSide(); }
+    }, true);
     $$(".controls [data-v]").forEach((b) => b.addEventListener("click", () => { cur = b.dataset.v; history.replaceState(null, "", `${base}/${cur}`); draw(); }));
     $$(".controls [data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; redraw(); }));
     $$("[data-det]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.det; openDetails.has(k) ? openDetails.delete(k) : openDetails.add(k); redraw(); }));
+    $$("#vars .sidetoggle").forEach((b) => b.addEventListener("click", toggleSide));
     $$("[data-dec]").forEach((b) =>
       b.addEventListener("click", async () => {
         const key = b.dataset.dec;
@@ -858,6 +975,7 @@ async function storyboard(id, opts = {}) {
   }
 
   draw();
+  watchSide();
   if (opts.print) setTimeout(() => window.print(), 400);
 }
 
