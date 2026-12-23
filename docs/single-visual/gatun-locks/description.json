@@ -1,0 +1,1333 @@
+{
+  "title": "Three steps up to the lake",
+  "article": {
+    "file": "examples/up-to-the-lake.txt",
+    "headline": "How Panama lifts a ship",
+    "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
+  },
+  "depth": "stepped",
+  "names": [
+    "Atlantic"
+  ],
+  "point": "A ship is carried up 26 metres by water that only ever runs down.",
+  "kind": "diagram",
+  "scroll": true,
+  "scene": {
+    "height": 256,
+    "source": "Simplified side view of the locks at Gatun, not to scale"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "label": "Split in two",
+      "describe": "A side view. The sea is on the left and the lake, 26 metres higher, is on the right. Three chambers climb between them like stairs, with a gate at each end. A ship waits at sea level."
+    },
+    {
+      "n": 2,
+      "label": "Split from the next sentence",
+      "describe": "The ship is in the lowest chamber, still at sea level. The gate behind it is closed."
+    },
+    {
+      "n": 3,
+      "label": "Split from the last sentence",
+      "describe": "Water has run down from the second chamber into the first. The two are level, the ship has risen with the water and the gate ahead is open."
+    },
+    {
+      "n": 4,
+      "label": "Unchanged",
+      "describe": "All three chambers are full and the ship is on the lake."
+    },
+    {
+      "n": 5,
+      "label": "Split in two",
+      "describe": "The same drawing with arrows running down from the lake, chamber by chamber, to the sea."
+    }
+  ],
+  "parts": [
+    {
+      "name": "Ground and gate walls",
+      "draw": "shapes",
+      "states": [
+        "Same",
+        "Same",
+        "Same",
+        "Same",
+        "Same"
+      ],
+      "looks": {
+        "Same": [
+          {
+            "shape": "area",
+            "tone": "Pale grey",
+            "points": [
+              [
+                0,
+                236
+              ],
+              [
+                112,
+                236
+              ],
+              [
+                112,
+                222
+              ],
+              [
+                202,
+                222
+              ],
+              [
+                202,
+                182
+              ],
+              [
+                292,
+                182
+              ],
+              [
+                292,
+                142
+              ],
+              [
+                382,
+                142
+              ],
+              [
+                382,
+                102
+              ],
+              [
+                480,
+                102
+              ],
+              [
+                480,
+                256
+              ],
+              [
+                0,
+                256
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sea and lake",
+      "draw": "shapes",
+      "states": [
+        "Same",
+        "Same",
+        "Same",
+        "Same",
+        "Same"
+      ],
+      "looks": {
+        "Same": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                0,
+                200
+              ],
+              [
+                112,
+                200
+              ],
+              [
+                112,
+                236
+              ],
+              [
+                0,
+                236
+              ]
+            ]
+          },
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                382,
+                80
+              ],
+              [
+                480,
+                80
+              ],
+              [
+                480,
+                102
+              ],
+              [
+                382,
+                102
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "First chamber",
+      "draw": "shapes",
+      "states": [
+        "Low water",
+        "Low water",
+        "High water",
+        "High water",
+        "High water"
+      ],
+      "looks": {
+        "Low water": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                112,
+                200
+              ],
+              [
+                202,
+                200
+              ],
+              [
+                202,
+                222
+              ],
+              [
+                112,
+                222
+              ]
+            ]
+          }
+        ],
+        "High water": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                112,
+                160
+              ],
+              [
+                202,
+                160
+              ],
+              [
+                202,
+                222
+              ],
+              [
+                112,
+                222
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Second chamber",
+      "draw": "shapes",
+      "states": [
+        "High water",
+        "High water",
+        "Low water",
+        "High water",
+        "High water"
+      ],
+      "looks": {
+        "Low water": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                202,
+                160
+              ],
+              [
+                292,
+                160
+              ],
+              [
+                292,
+                182
+              ],
+              [
+                202,
+                182
+              ]
+            ]
+          }
+        ],
+        "High water": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                202,
+                120
+              ],
+              [
+                292,
+                120
+              ],
+              [
+                292,
+                182
+              ],
+              [
+                202,
+                182
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Third chamber",
+      "draw": "shapes",
+      "states": [
+        "High water",
+        "High water",
+        "High water",
+        "High water",
+        "High water"
+      ],
+      "looks": {
+        "High water": [
+          {
+            "shape": "area",
+            "tone": "Pale blue",
+            "points": [
+              [
+                292,
+                80
+              ],
+              [
+                382,
+                80
+              ],
+              [
+                382,
+                142
+              ],
+              [
+                292,
+                142
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Gate to the sea",
+      "draw": "shapes",
+      "states": [
+        "Open",
+        "Closed, in blue",
+        "Closed",
+        "Closed",
+        "Closed"
+      ],
+      "looks": {
+        "Open": [
+          {
+            "shape": "line",
+            "tone": "Grey",
+            "points": [
+              [
+                112,
+                150
+              ],
+              [
+                112,
+                222
+              ]
+            ],
+            "width": 2,
+            "dashed": true
+          }
+        ],
+        "Closed": [
+          {
+            "shape": "line",
+            "tone": "Dark",
+            "points": [
+              [
+                112,
+                150
+              ],
+              [
+                112,
+                222
+              ]
+            ],
+            "width": 5
+          }
+        ],
+        "Closed, in blue": [
+          {
+            "shape": "line",
+            "tone": "Blue",
+            "points": [
+              [
+                112,
+                150
+              ],
+              [
+                112,
+                222
+              ]
+            ],
+            "width": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "Second gate",
+      "draw": "shapes",
+      "states": [
+        "Closed",
+        "Closed",
+        "Open",
+        "Closed",
+        "Closed"
+      ],
+      "looks": {
+        "Open": [
+          {
+            "shape": "line",
+            "tone": "Grey",
+            "points": [
+              [
+                202,
+                110
+              ],
+              [
+                202,
+                182
+              ]
+            ],
+            "width": 2,
+            "dashed": true
+          }
+        ],
+        "Closed": [
+          {
+            "shape": "line",
+            "tone": "Dark",
+            "points": [
+              [
+                202,
+                110
+              ],
+              [
+                202,
+                182
+              ]
+            ],
+            "width": 5
+          }
+        ],
+        "Closed, in blue": [
+          {
+            "shape": "line",
+            "tone": "Blue",
+            "points": [
+              [
+                202,
+                110
+              ],
+              [
+                202,
+                182
+              ]
+            ],
+            "width": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "Third gate",
+      "draw": "shapes",
+      "states": [
+        "Closed",
+        "Closed",
+        "Closed",
+        "Closed",
+        "Closed"
+      ],
+      "looks": {
+        "Closed": [
+          {
+            "shape": "line",
+            "tone": "Dark",
+            "points": [
+              [
+                292,
+                70
+              ],
+              [
+                292,
+                142
+              ]
+            ],
+            "width": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Gate to the lake",
+      "draw": "shapes",
+      "states": [
+        "Closed",
+        "Closed",
+        "Closed",
+        "Open",
+        "Closed"
+      ],
+      "looks": {
+        "Open": [
+          {
+            "shape": "line",
+            "tone": "Grey",
+            "points": [
+              [
+                382,
+                68
+              ],
+              [
+                382,
+                102
+              ]
+            ],
+            "width": 2,
+            "dashed": true
+          }
+        ],
+        "Closed": [
+          {
+            "shape": "line",
+            "tone": "Dark",
+            "points": [
+              [
+                382,
+                68
+              ],
+              [
+                382,
+                102
+              ]
+            ],
+            "width": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ship",
+      "draw": "shapes",
+      "states": [
+        "At sea",
+        "In the first chamber",
+        "Lifted one step",
+        "On the lake",
+        "On the lake"
+      ],
+      "looks": {
+        "At sea": [
+          {
+            "shape": "area",
+            "tone": "Dark",
+            "points": [
+              [
+                28,
+                193
+              ],
+              [
+                32,
+                193
+              ],
+              [
+                32,
+                180
+              ],
+              [
+                41,
+                180
+              ],
+              [
+                41,
+                189
+              ],
+              [
+                87,
+                189
+              ],
+              [
+                95,
+                187
+              ],
+              [
+                87,
+                211
+              ],
+              [
+                32,
+                211
+              ]
+            ]
+          }
+        ],
+        "In the first chamber": [
+          {
+            "shape": "area",
+            "tone": "Dark",
+            "points": [
+              [
+                125,
+                193
+              ],
+              [
+                129,
+                193
+              ],
+              [
+                129,
+                180
+              ],
+              [
+                138,
+                180
+              ],
+              [
+                138,
+                189
+              ],
+              [
+                184,
+                189
+              ],
+              [
+                192,
+                187
+              ],
+              [
+                184,
+                211
+              ],
+              [
+                129,
+                211
+              ]
+            ]
+          }
+        ],
+        "Lifted one step": [
+          {
+            "shape": "area",
+            "tone": "Dark",
+            "points": [
+              [
+                125,
+                153
+              ],
+              [
+                129,
+                153
+              ],
+              [
+                129,
+                140
+              ],
+              [
+                138,
+                140
+              ],
+              [
+                138,
+                149
+              ],
+              [
+                184,
+                149
+              ],
+              [
+                192,
+                147
+              ],
+              [
+                184,
+                171
+              ],
+              [
+                129,
+                171
+              ]
+            ]
+          }
+        ],
+        "On the lake": [
+          {
+            "shape": "area",
+            "tone": "Dark",
+            "points": [
+              [
+                399,
+                73
+              ],
+              [
+                403,
+                73
+              ],
+              [
+                403,
+                60
+              ],
+              [
+                412,
+                60
+              ],
+              [
+                412,
+                69
+              ],
+              [
+                458,
+                69
+              ],
+              [
+                466,
+                67
+              ],
+              [
+                458,
+                91
+              ],
+              [
+                403,
+                91
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Height mark",
+      "draw": "shapes",
+      "states": [
+        "Shown",
+        null,
+        null,
+        null,
+        "Shown"
+      ],
+      "looks": {
+        "Shown": [
+          {
+            "shape": "line",
+            "tone": "Soft",
+            "points": [
+              [
+                14,
+                80
+              ],
+              [
+                372,
+                80
+              ]
+            ],
+            "width": 1,
+            "dashed": true
+          },
+          {
+            "shape": "arrow",
+            "tone": "Soft",
+            "points": [
+              [
+                14,
+                176
+              ],
+              [
+                14,
+                87
+              ]
+            ],
+            "width": 1.5
+          },
+          {
+            "shape": "text",
+            "tone": "Dark",
+            "points": [
+              [
+                24,
+                72
+              ]
+            ],
+            "words": "26 metres up",
+            "big": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Names of the waters",
+      "draw": "shapes",
+      "states": [
+        "Shown",
+        "Shown",
+        "Shown",
+        "Shown",
+        "Shown"
+      ],
+      "looks": {
+        "Shown": [
+          {
+            "shape": "text",
+            "tone": "Dark",
+            "points": [
+              [
+                8,
+                251
+              ]
+            ],
+            "words": "Atlantic"
+          },
+          {
+            "shape": "text",
+            "tone": "Dark",
+            "points": [
+              [
+                472,
+                128
+              ]
+            ],
+            "words": "Lake",
+            "anchor": "end"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Water running in",
+      "draw": "shapes",
+      "states": [
+        null,
+        null,
+        "Shown",
+        null,
+        null
+      ],
+      "looks": {
+        "Shown": [
+          {
+            "shape": "arrow",
+            "tone": "Blue",
+            "points": [
+              [
+                228,
+                214
+              ],
+              [
+                228,
+                234
+              ],
+              [
+                176,
+                234
+              ],
+              [
+                176,
+                220
+              ]
+            ],
+            "width": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Water running down",
+      "draw": "shapes",
+      "states": [
+        null,
+        null,
+        null,
+        null,
+        "Shown"
+      ],
+      "looks": {
+        "Shown": [
+          {
+            "shape": "arrow",
+            "tone": "Blue",
+            "points": [
+              [
+                408,
+                134
+              ],
+              [
+                408,
+                154
+              ],
+              [
+                356,
+                154
+              ],
+              [
+                356,
+                140
+              ]
+            ],
+            "width": 3
+          },
+          {
+            "shape": "arrow",
+            "tone": "Blue",
+            "points": [
+              [
+                318,
+                174
+              ],
+              [
+                318,
+                194
+              ],
+              [
+                266,
+                194
+              ],
+              [
+                266,
+                180
+              ]
+            ],
+            "width": 3
+          },
+          {
+            "shape": "arrow",
+            "tone": "Blue",
+            "points": [
+              [
+                228,
+                214
+              ],
+              [
+                228,
+                234
+              ],
+              [
+                176,
+                234
+              ],
+              [
+                176,
+                220
+              ]
+            ],
+            "width": 3
+          },
+          {
+            "shape": "arrow",
+            "tone": "Blue",
+            "points": [
+              [
+                138,
+                214
+              ],
+              [
+                138,
+                232
+              ],
+              [
+                86,
+                232
+              ],
+              [
+                86,
+                218
+              ]
+            ],
+            "width": 3
+          }
+        ]
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "up",
+      "value": 26,
+      "says": "The lake lies 26 metres above the sea",
+      "source": "an artificial lake that lies 26 metres above the sea",
+      "homes": [
+        {
+          "in": "part",
+          "name": "Height mark",
+          "step": 1,
+          "as": "26 metres"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "value": 3,
+      "says": "Three steps at Gatun",
+      "source": "climbs to the lake at Gatun, in three steps",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 1,
+          "as": "in three steps"
+        },
+        {
+          "in": "source-line",
+          "as": "Gatun"
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "value": 320,
+      "says": "Each chamber is 320 metres long, gated at both ends",
+      "source": "a chamber 320 metres long with gates at both ends",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 1,
+          "as": "320 metres long with gates at both ends"
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "value": null,
+      "says": "The gates close behind the ship",
+      "source": "the gates close behind it",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "the gates close behind it"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "value": null,
+      "says": "Water comes from the chamber above",
+      "source": "water runs in from the chamber above",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 3,
+          "as": "from the chamber above"
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "value": null,
+      "says": "The gates ahead open once the levels match",
+      "source": "level with the next step, where the gates ahead open",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 3,
+          "as": "where the gates ahead open"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "value": null,
+      "says": "The same happens twice more",
+      "source": "Twice more it is shut in and lifted",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 4,
+          "as": "Twice more"
+        }
+      ]
+    },
+    {
+      "id": "gravity",
+      "value": null,
+      "says": "No pumps, only gravity",
+      "source": "No pumps are needed, because the water is moved by gravity alone",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 5,
+          "as": "moved by gravity alone"
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "value": 10,
+      "says": "A chamber can fill in ten minutes",
+      "source": "a chamber can fill in as little as ten minutes",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 5,
+          "as": "ten minutes"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "step": 1,
+      "edits": [
+        "split"
+      ],
+      "purposes": [
+        "name-the-places"
+      ],
+      "parts": [
+        "A ship that arrives from the Atlantic climbs to the lake at Gatun",
+        {
+          "cut": ","
+        },
+        " in three steps",
+        {
+          "cut": ", each of them"
+        },
+        {
+          "add": ". Each is"
+        },
+        " a chamber 320 metres long with gates at both ends."
+      ]
+    },
+    {
+      "step": 2,
+      "edits": [
+        "split"
+      ],
+      "purposes": [
+        "one-change"
+      ],
+      "parts": [
+        "The ship sails into the lowest chamber and the gates close behind it",
+        {
+          "cut": ", then"
+        },
+        {
+          "add": "."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "edits": [
+        "split"
+      ],
+      "purposes": [
+        "one-change"
+      ],
+      "parts": [
+        {
+          "cut": "water"
+        },
+        {
+          "add": "Water"
+        },
+        " runs in from the chamber above and lifts the ship until it is level with the next step, where the gates ahead open."
+      ]
+    },
+    {
+      "step": 4,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "let-it-speak"
+      ],
+      "parts": [
+        "Twice more it is shut in and lifted, and then it sails out onto the lake."
+      ]
+    },
+    {
+      "step": 5,
+      "edits": [
+        "split"
+      ],
+      "purposes": [
+        "return-to-argument"
+      ],
+      "parts": [
+        "No pumps are needed, because the water is moved by gravity alone",
+        {
+          "cut": ", and a"
+        },
+        {
+          "add": ". A"
+        },
+        " chamber can fill in as little as ten minutes."
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "what": "Split: the long sentence about the first chamber",
+      "why": "It held three events: in, shut, lifted. Closing the gate and raising the water are now separate steps, so each can be seen.",
+      "sentences": [
+        1,
+        2
+      ]
+    },
+    {
+      "what": "Split: “each of them a chamber 320 metres long”",
+      "why": "The reader sees three steps first, then learns what a step is.",
+      "sentences": [
+        0
+      ]
+    },
+    {
+      "what": "Split: the sentence about gravity",
+      "why": "The arrows show that the water only runs down. How long it takes is a second point.",
+      "sentences": [
+        4
+      ]
+    },
+    {
+      "what": "Kept: “Twice more…”",
+      "why": "The reader has just watched one lift, so one short sentence can stand for the other two.",
+      "sentences": [
+        3
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "text": "The Panama Canal is not a ditch cut between two oceans. On the way across, a ship sails over an artificial lake that lies 26 metres above the sea."
+    },
+    {
+      "text": "The canal opened in August 1914. A passage from one ocean to the other is about 80km long."
+    },
+    {
+      "text": "Three steps up"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": "What it costs"
+    },
+    {
+      "text": "The price is fresh water. On average, 200 million litres of it are used each time a ship passes, and it comes from the lake."
+    },
+    {
+      "text": "At the other end the ship is let down again, one step at Pedro Miguel and two at Miraflores, and sails out into the Pacific."
+    }
+  ],
+  "references": [
+    {
+      "step": 1,
+      "study": "nikkei-north-korea-daughter--v8",
+      "clip": "nikkei-all-first",
+      "lends": "the whole set first, so the reader knows how much there is.",
+      "moment": 1
+    },
+    {
+      "step": 2,
+      "study": "airwars-year-of-the-shahed--v8",
+      "clip": "airwars-one-part",
+      "lends": "the drawing never moves, and only the part being described is coloured.",
+      "moment": 4
+    },
+    {
+      "step": 3,
+      "study": "straitstimes-bus-waits--v1",
+      "clip": "bus-second-rule",
+      "lends": "the second idea comes only after the first has been seen.",
+      "moment": 3
+    },
+    {
+      "step": 4,
+      "study": "abc-stage-three-tax-cuts--v1",
+      "clip": "abc-copies",
+      "lends": "once one unit is understood, the rest arrive together.",
+      "moment": 3
+    },
+    {
+      "step": 5,
+      "study": "straitstimes-bus-waits--v1",
+      "clip": "bus-one-to-all",
+      "lends": "from one to all, once the reader can read one.",
+      "moment": 5
+    }
+  ],
+  "desk_notes": [
+    {
+      "letter": "A",
+      "target": "Water levels",
+      "must_stay": "In step 3 the first two chambers share one level. A ship can only move on when the levels match.",
+      "open": "The drawing is a side view here. A cutaway or a view from above could work too."
+    },
+    {
+      "letter": "B",
+      "target": "Ship",
+      "must_stay": "It sits at the water’s level in every step, and fades from place to place.",
+      "open": "What kind of ship, and how much detail."
+    },
+    {
+      "letter": "C",
+      "target": "Gates",
+      "must_stay": "Dark when shut, dashed when open. The gate that has just closed is in blue.",
+      "open": "How the gates look and swing."
+    },
+    {
+      "letter": "D",
+      "target": "Arrows",
+      "must_stay": "They only ever point down and towards the sea, apart from the last bend up into a chamber.",
+      "open": "The culverts are not drawn. Show them if there is room."
+    },
+    {
+      "letter": "E",
+      "target": "Scale",
+      "must_stay": "The three steps are the same height, and the lake is labelled 26 metres above the sea.",
+      "open": "Everything else. The chambers are drawn far too short for their height."
+    }
+  ],
+  "questions": [
+    {
+      "title": "Equal steps?",
+      "ask": "The article gives 26 metres for all three steps together. Are the three lifts equal? The drawing assumes so."
+    },
+    {
+      "title": "Which locks?",
+      "ask": "Panama has older locks and larger ones added later. The article describes the older ones. Should it say so?"
+    },
+    {
+      "title": "What happens to the water between lifts?",
+      "ask": "Step 4 shows all three chambers full. The article does not say how the second chamber is refilled from the third."
+    }
+  ],
+  "phone": "The drawing stays at the top of the screen and the sentences scroll below it. It shrinks to fit, and its labels keep a readable size."
+}

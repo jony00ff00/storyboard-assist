@@ -1,0 +1,99 @@
+{
+  "record": "nikkei-north-korea-daughter",
+  "visual": "v8",
+  "family": "diagram",
+  "point": "The state paper’s words for the daughter grew more formal, front page by front page.",
+  "encodings": [
+    {
+      "channel": "page",
+      "means": "one front-page report that mentions her",
+      "taught_at_step": 1
+    },
+    {
+      "channel": "magnified circle",
+      "means": "the words used for her",
+      "taught_at_step": 2
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "A wall of 24 front pages",
+      "change": null,
+      "words": 11,
+      "purposes": [
+        "teach-the-mark"
+      ],
+      "quote": "There were 24 descriptions of Kim Ju Ae in Rodong Sinmun."
+    },
+    {
+      "n": 2,
+      "on_screen": "One page enlarged, with a phrase magnified and translated",
+      "change": "The wall dims and one page comes forward",
+      "words": 31,
+      "purposes": [
+        "point",
+        "one-change"
+      ],
+      "quote": "which described her as the \"loved child.\""
+    },
+    {
+      "n": 3,
+      "on_screen": "The wall again, with four pages lit",
+      "change": "Back to the wall; all but four pages dim",
+      "words": 29,
+      "purposes": [
+        "one-change",
+        "point"
+      ],
+      "quote": "appeared in four consecutive articles about her"
+    },
+    {
+      "n": 4,
+      "on_screen": "A second page enlarged, with its phrase magnified",
+      "change": "A later page comes forward",
+      "words": 28,
+      "purposes": [
+        "point",
+        "one-change"
+      ],
+      "quote": "the paper introduced her in a standalone sentence"
+    }
+  ],
+  "labels": {
+    "title": "Articles on Kim Ju Ae’s whereabouts",
+    "notes": [
+      "English translation inside each magnified circle"
+    ],
+    "highlight": "A blue circle and the pages left bright",
+    "source": "Rodong Sinmun, on screen throughout",
+    "facts_only_here": [
+      "Where on the page the words appear"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 1,
+      "start": 0,
+      "end": 0.7,
+      "lends": "the whole set first, so the reader knows how much there is"
+    },
+    {
+      "step": 2,
+      "start": 1.4,
+      "end": 3.5,
+      "lends": "from the set to one item, with the exact words enlarged and translated"
+    },
+    {
+      "step": 3,
+      "start": 4.9,
+      "end": 6.9,
+      "lends": "four items stay bright to show a run"
+    }
+  ],
+  "lead_in": "Says how many pages were searched and for which word.",
+  "pick_up": "Two professors explain what the change of word implies.",
+  "phone": null,
+  "lesson": "It goes from all, to one, to a few, to one. The text gives dates and events; the meaning waits until the pages have been seen.",
+  "weakness": null
+}

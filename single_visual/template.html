@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%%title: mock-up</title>
+<meta name="claude:search" content="%%search">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#131416);--ink:light-dark(#17181a,#f0f0ee);--soft:light-dark(#5b5e63,#aeb1b6);
+  --rule:light-dark(#d9dadc,#383a3e);--hull:light-dark(#e6e7e8,#2c2e32);--empty:light-dark(#a3a6ab,#6d7177);
+  --hi:light-dark(#1b62d1,#74abff);--water:light-dark(#cfe0f7,#1d3a63);--note:light-dark(#a81e64,#ff8fc0);--notebg:light-dark(#fdf1f6,#2b1a22);
+  --insbg:light-dark(#ddf0e2,#143524);--ins:light-dark(#14532d,#a5e3bb);--delbg:light-dark(#fbe4e2,#43201f);--del:light-dark(#8b1e1e,#f5b3ad);
+  --bar:52px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:auto;padding-inline:20px}
+.prose{max-width:38rem;margin-inline:auto;font:19px/1.6 "Source Serif 4",Georgia,serif}
+h1{font:600 clamp(34px,6vw,52px)/1.08 "Source Serif 4",Georgia,serif;margin:56px 0 24px;text-wrap:balance}
+h2{font:700 24px/1.2 "Libre Franklin",system-ui,sans-serif;margin:0 0 8px}
+
+/* Review bar: for the desk, not part of the graphic */
+.bar{position:sticky;top:0;z-index:5;background:var(--notebg);color:var(--note);border-bottom:1px solid var(--rule);font-size:14px}
+.bar .wrap{display:flex;gap:4px 16px;align-items:center;min-height:52px}
+.bar b{flex:1}
+.bar nav{display:flex}
+.bar a{display:grid;place-items:center;width:38px;height:44px;color:inherit;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
+.bar a[aria-current]{border-color:currentColor}
+.seg{display:flex;border:1px solid currentColor;border-radius:4px;overflow:hidden}
+.seg button{min-height:36px;padding:0 12px;border:0;background:none;color:inherit;font:600 14px "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid currentColor}
+.seg button[aria-pressed=true]{background:var(--note);color:var(--bg)}
+:focus-visible{outline:2px solid var(--note);outline-offset:2px}
+
+/* The scrolling section: text on the left moves; the graphic and, on wide screens, the reference at its side hold still */
+.scrolly{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,44px)}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));align-self:start;grid-column:2;grid-row:1;
+  display:grid;align-content:center;gap:8px clamp(20px,2.5vw,36px)}
+.stage h3,.ref h3{margin:0;font:700 20px/28px "Libre Franklin",system-ui,sans-serif}
+.scrolly>div:last-child{grid-column:1;grid-row:1}
+.step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;font:21px/1.5 "Source Serif 4",Georgia,serif;scroll-margin-top:30px}
+.step p[data-text],.prose p[data-text],figcaption p[data-text]{display:none}
+.step p{margin:0}
+.step small{font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--note);margin-bottom:6px}
+
+svg{display:block;font-weight:400;width:100%;height:auto;font-family:"Libre Franklin",system-ui,sans-serif}
+.phone{display:none}
+.layer{opacity:0;transition:opacity .6s ease}
+.layer.on{opacity:1}
+.static .layer{transition:none}
+.stage .art svg{max-height:calc(100vh - 290px)}
+
+/* A still: one graphic in the column of text, with its reference at the side */
+.still{display:grid;grid-template-columns:minmax(0,40rem);justify-content:center;gap:8px 32px;margin-block:36px;scroll-margin-top:70px}
+figure{margin:0}
+figure h3{margin:0 0 12px;font:700 22px/1.3 "Libre Franklin",system-ui,sans-serif}
+figcaption{margin:12px 0;font:16px/1.5 "Libre Franklin",system-ui,sans-serif}figcaption p{margin:0}
+.still .notes{min-height:0}
+.still .open-ref{justify-self:start;min-height:44px}
+.still .ref{display:none}
+.still img,dialog img{display:block;width:100%}
+@media(min-width:1100px){.still{grid-template-columns:250px minmax(0,40rem) 250px}.still figure{grid-column:2}.still .ref{display:block;grid-column:3;grid-row:1}.still .open-ref{display:none}}
+
+/* The text: what was added and cut, the new text, or the original */
+ins{background:var(--insbg);color:var(--ins);text-decoration:underline;text-underline-offset:3px}
+del{background:var(--delbg);color:var(--del);text-decoration:line-through}
+[data-view=changes] [data-text=changes],[data-view=proposed] [data-text=proposed],[data-view=original] [data-text=original]{display:block!important}
+.none{color:var(--soft);font-style:italic}
+
+/* The reference for the current step, at the side only */
+.ref{font:14px/1.4 "Libre Franklin",system-ui,sans-serif;align-self:start}
+.ref .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ref h3{font-size:16px;color:var(--note)}
+.text-button{min-height:28px;padding:0 4px;border:0;background:none;color:var(--note);font:600 14px "Libre Franklin",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.ref .clip{display:block;width:100%;padding:0;border:1px solid var(--rule);background:none;cursor:zoom-in}
+.ref p{margin:8px 0 0}
+.fold .ref .clip,.fold .ref p{display:none}
+.stage .open-ref{justify-self:start;min-height:44px}
+@media(min-width:1100px){
+  .scrolly{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}
+  .stage{grid-template-columns:minmax(0,1fr) 250px}
+  .stage>*{grid-column:1}
+  .stage .ref{grid-column:2;grid-row:1/span 3}
+  .stage .open-ref{display:none}
+}
+@media(max-width:1099px){.stage .ref{display:none}}
+video{display:block;width:100%;aspect-ratio:8/5;background:var(--hull)}
+.ref b,dialog b{color:var(--note)}
+dialog a,.ref a{color:inherit}
+dialog{width:min(860px,calc(100vw - 32px));padding:16px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+dialog p{margin:12px 0}
+dialog .close{min-height:44px;padding:0 18px;font:600 15px "Libre Franklin",system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+
+/* Desk notes */
+.notes{background:var(--notebg);border-radius:6px;padding:12px 16px;font-size:14px;min-height:128px}
+.notes dl{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:4px 10px;margin:0}
+.notes dt{font-weight:700;color:var(--note)}
+.notes dd{margin:0}
+.step :is(.notes,.open-ref){display:none}
+.plain :is(.notes,.step small,.ref,.open-ref,.sheet){display:none!important}
+
+.skip{font:600 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--soft)}
+details{margin:24px 0;border-block:1px solid var(--rule)}
+summary{padding:14px 0;cursor:pointer;font:600 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--soft)}
+details h3{font:600 21px/1.3 "Source Serif 4",Georgia,serif;margin:20px 0 0}
+
+.sheet{border-top:1px solid var(--rule);margin-top:72px;padding-block:48px 72px}
+.sheet>p{max-width:44rem;margin:0 0 20px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed;font-size:14px;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th:first-child{width:132px}
+thead th{font-weight:700}
+thead svg{margin-top:6px}
+td b{display:block;color:var(--note)}
+td.stay{color:var(--soft)}td.stay b{color:inherit;font-weight:600}
+
+@media(max-width:699px){
+  :root{--bar:97px}
+  .bar b{display:none}.bar .wrap{flex-wrap:wrap;gap:0 8px;padding-block:4px}.bar nav{flex:1;justify-content:space-around}
+  .seg{width:100%}.seg button{flex:1;padding:0 4px;min-height:40px}
+  .scrolly{display:block}
+  .stage{height:auto;background:var(--bg);z-index:2;padding-block:8px;gap:4px;border-bottom:1px solid var(--rule)}
+  .stage h3{font-size:16px;line-height:22px}
+  .stage .wide{display:none}.stage .phone{display:block}
+  .step{min-height:80vh;justify-content:start;padding-top:20vh;font-size:20px;scroll-margin-top:45vh}
+  .stage :is(.notes,.open-ref){display:none}
+  .stage .art svg{max-height:calc(56vh - var(--bar))}
+  .step .notes{display:block;margin-top:20px;font-family:"Libre Franklin",system-ui,sans-serif}.step .open-ref{display:block;align-self:start;min-height:44px}
+  .notes{padding:8px 12px;font-size:13px;line-height:1.35;min-height:0}
+  .notes dl{gap:2px 8px;grid-template-columns:4.8rem minmax(0,1fr)}
+}
+/* How the text changed */
+.full{max-width:72rem}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;padding:8px 0;font:18px/1.6 "Source Serif 4",Georgia,serif}
+.row p{margin:0}.row h3{margin:16px 0 0;font:600 20px/1.3 "Source Serif 4",Georgia,serif}
+.head{border-bottom:1px solid var(--ink);font:700 16px/1.4 "Libre Franklin",system-ui,sans-serif}
+.row .with-step{margin:20px 0;padding-left:14px;border-left:3px solid var(--hi)}
+.with-step small{display:block;color:var(--hi);font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif}
+table.why{min-width:0;max-width:60rem;font-size:15px;margin-bottom:28px}
+table.why th:first-child{width:42%}
+table.desk th:first-child{width:18%}
+.open dt{font-weight:700}.open dd{margin:0 0 14px;max-width:44rem}
+/* No room for two columns: changed paragraphs show the original first, unchanged ones show once */
+@media(max-width:699px){.row{grid-template-columns:minmax(0,1fr)}.head{display:none}.same>:first-child{display:none}
+  .row:not(.same){margin:16px 0;padding:12px 0;border-block:1px solid var(--rule)}.row:not(.same)>p::before,.row:not(.same)>div::before{display:block;font:700 14px/1.6 "Libre Franklin",system-ui,sans-serif}
+  .row:not(.same)>p::before{content:"My original"}.row:not(.same)>div::before{content:"Proposed";margin-top:12px}
+  table.why{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.layer{transition:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-view="proposed">
+
+<div class="bar"><div class="wrap">
+  <b>Mock-up for the graphics desk</b>
+  <nav aria-label="Go to step">%%nav</nav>
+  <button class="text-button" id="notes" aria-pressed="true">Hide notes</button>
+  <div class="seg" role="group" aria-label="Text view"><button data-mode="proposed">Proposed</button><button data-mode="changes">Changes</button><button data-mode="original">My original</button></div>
+</div></div>
+
+<main class="wrap">
+  <div class="prose">
+    <h1>%%headline</h1>
+  </div>
+%%body
+%%sheet
+  <section class="sheet">
+    <h2>For the graphics desk</h2>
+    <p><b>On a phone:</b> %%phone</p>
+    <table class="why desk">%%desk</table>
+    <h3>Still to be answered by the writer</h3>
+    <dl class="open">%%questions</dl>
+  </section>
+
+  <section class="sheet">
+    <h2>How the text changed</h2>
+    <table class="why">%%why</table>
+    <table class="why">%%facts</table>
+    <h2>Original and proposed text, in full</h2>
+    <p>%%key</p>
+    <div class="full">%%fulltext</div>
+  </section>
+</main>
+
+<dialog id="big" aria-label="Reference"><video id="big-video" muted loop playsinline controls></video><img id="big-image" alt="The published graphic"><p id="big-text"></p><button class="close" id="big-close">Close</button></dialog>
+
+<script>
+{
+const PACK = %%pack;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const refText = ({lends, publisher, title, url}) => `<b>Borrows:</b> ${lends} <a href="${url}" target="_blank" rel="noopener">${publisher}, “${title}”</a>`;
+// A reference is a clip of its own, or a moment (start to end) of a longer one.
+const play = (video, {src, image, start = 0, end}) => {
+  video.poster = image || '';
+  video.src = src + (end ? `#t=${start}` : '');
+  video.loop = !end;
+  video.ontimeupdate = end ? () => { if (video.currentTime >= end || video.currentTime < start - .3) video.currentTime = start; } : null;
+};
+const openRef = step => {
+  const video = document.getElementById('big-video'), image = document.getElementById('big-image'), {src} = PACK.refs[step], moving = !!src;
+  video.hidden = !moving;
+  image.hidden = moving;
+  if (moving) play(video, PACK.refs[step]); else image.src = PACK.refs[step].image;
+  document.getElementById('big-text').innerHTML = refText(PACK.refs[step]);
+  document.getElementById('big').showModal();
+  if (moving && !still.matches) video.play().catch(() => {});
+};
+const big = document.getElementById('big');
+document.getElementById('big-close').addEventListener('click', () => big.close());
+big.addEventListener('click', e => { if (e.target === big) big.close(); });
+big.addEventListener('close', () => document.getElementById('big-video').pause());
+// Clips loop only while on screen, and not at all when the reader asks for less motion.
+const watcher = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) if (isIntersecting && !still.matches) target.play().catch(() => {}); else target.pause();
+}, {threshold: .4});
+
+const stages = [...document.querySelectorAll('.stage')].map(el => {
+  const from = +el.dataset.from;
+  const stage = {el, from, now: from, steps: [...el.parentElement.querySelectorAll('.step')]};
+  for (const button of el.querySelectorAll('.open-ref,.clip')) button.addEventListener('click', () => openRef(stage.ref));
+  el.querySelector('.fold-ref').addEventListener('click', () => { document.body.classList.toggle('fold'); foldLabels(); });
+  watcher.observe(el.querySelector('video'));
+  return stage;
+});
+for (const button of document.querySelectorAll('[data-ref]')) button.addEventListener('click', () => openRef(+button.dataset.ref));
+const foldLabels = () => {
+  for (const button of document.querySelectorAll('.fold-ref')) button.textContent = document.body.classList.contains('fold') ? 'Show' : 'Hide';
+};
+foldLabels();
+// The side column always shows the reference for the step being read.
+const showRef = (stage, step) => {
+  if (stage.ref === step) return;
+  const video = stage.el.querySelector('video'), changed = !stage.ref || PACK.refs[stage.ref].clip !== PACK.refs[step].clip;
+  stage.ref = step;
+  stage.el.querySelector('.ref h3').textContent = `Reference for step ${step}`;
+  stage.el.querySelector('.open-ref').textContent = `Reference for step ${step}`;
+  stage.el.querySelector('.clip').setAttribute('aria-label', `Enlarge the clip from ${PACK.refs[step].publisher}`);
+  stage.el.querySelector('.ref p').innerHTML = refText(PACK.refs[step]);
+  if (!changed) return;
+  play(video, PACK.refs[step]);
+  const box = video.getBoundingClientRect();
+  if (!still.matches && box.width && box.top < innerHeight && box.bottom > 0) video.play().catch(() => {});
+};
+
+const show = (stage, step) => {
+  if (stage.now === step) return;
+  stage.now = step;
+  for (const layer of stage.el.querySelectorAll('.layer')) layer.classList.toggle('on', layer.dataset.steps.split(' ').includes(String(step)));
+  for (const svg of stage.el.querySelectorAll('.art svg')) svg.setAttribute('aria-label', PACK.describe[step]);
+  stage.el.querySelector('dl').innerHTML = PACK.notes[step];
+};
+// A step takes over when its sentence passes a line across the screen; scrolling back undoes it.
+const update = () => {
+  const line = innerHeight * (innerWidth < 700 ? .86 : .68);
+  let current = 0;
+  for (const stage of stages) {
+    let step = stage.from;
+    for (const s of stage.steps) if (s.querySelector(`[data-text=${document.body.dataset.view}]`).getBoundingClientRect().top < line) current = step = +s.dataset.step;
+    show(stage, step);
+    showRef(stage, Math.max(step, +stage.steps[0].dataset.step));
+  }
+  for (const a of document.querySelectorAll('.bar a')) {
+    if (a.hash === `#step-${current}`) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+  }
+};
+addEventListener('scroll', update, {passive: true});
+addEventListener('resize', update);
+
+const notes = document.getElementById('notes');
+notes.addEventListener('click', () => {
+  const plain = document.body.classList.toggle('plain');
+  notes.textContent = plain ? 'Show notes' : 'Hide notes';
+  notes.setAttribute('aria-pressed', !plain);
+  update();
+});
+const setView = view => {
+  document.body.dataset.view = view;
+  for (const button of document.querySelectorAll('.seg button')) button.setAttribute('aria-pressed', button.dataset.mode === view);
+  update();
+};
+for (const button of document.querySelectorAll('.seg button')) button.addEventListener('click', () => setView(button.dataset.mode));
+
+setView('proposed');
+}
+</script>
+</body>
+</html>

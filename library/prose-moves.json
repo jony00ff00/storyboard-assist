@@ -1,0 +1,27 @@
+{
+  "description": "What a sentence can do to support one visual. 'edits' are what happens to the writer's sentence; 'purposes' are why. The studies in library/studies/ tag published sentences with purposes only: the published text is all we have, so nobody can say how it was edited. Which studies show a purpose is worked out by scripts/studies.py, not written here.",
+  "edits": [
+    {"id": "keep", "label": "Keep", "does": "The sentence stays as written."},
+    {"id": "split", "label": "Split", "does": "One sentence becomes two or more, so each can have its own step."},
+    {"id": "trim", "label": "Trim", "does": "Words the visual now shows are cut."},
+    {"id": "move", "label": "Move", "does": "Words or a whole sentence go to another place."},
+    {"id": "add", "label": "Add", "does": "A new sentence. It may only state facts the article already holds."},
+    {"id": "cut", "label": "Cut", "does": "The sentence goes. Its facts need another home."}
+  ],
+  "purposes": [
+    {"id": "teach-the-mark", "label": "Teach the mark", "does": "Says what one dot, block or shape stands for before many appear."},
+    {"id": "build-the-unit", "label": "Build the unit first", "does": "Starts from an amount the reader can picture and grows from it."},
+    {"id": "one-change", "label": "One sentence, one change", "does": "Makes a single point, matched by a single change on screen."},
+    {"id": "text-as-key", "label": "Use the text as the key", "does": "Colours a word like the mark it names, so no separate legend is needed."},
+    {"id": "point", "label": "Point, don’t describe", "does": "Tells the reader where to look and leaves the seeing to them."},
+    {"id": "name-the-places", "label": "Name the places", "does": "Names only the parts or places the view has just moved to."},
+    {"id": "pick-out-extremes", "label": "Pick out extremes", "does": "Names the highest, lowest or odd one out."},
+    {"id": "state-the-finding", "label": "State the finding", "does": "Says the conclusion in the title or caption, not the subject."},
+    {"id": "keep-the-doubt", "label": "Keep the doubt", "does": "Keeps the hedge or limit right beside the evidence."},
+    {"id": "name-the-source", "label": "Name the source", "does": "Says who counted, or how, where the figure appears."},
+    {"id": "hand-over", "label": "Hand over", "does": "Asks the reader to do or expect something before the visual takes over."},
+    {"id": "let-it-speak", "label": "Let the visual speak", "does": "Holds back: a few words, or none, while the change makes the point."},
+    {"id": "return-to-argument", "label": "Return to the argument", "does": "Says what the visual means for the story."},
+    {"id": "call-back", "label": "Call back", "does": "Brings the visual back later with something new to say."}
+  ]
+}

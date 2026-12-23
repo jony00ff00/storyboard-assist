@@ -1,0 +1,84 @@
+{
+  "record": "csis-taiwan-strait-trade",
+  "visual": "v3",
+  "family": "map",
+  "point": "Each way round the strait costs a ship more than the last.",
+  "encodings": [
+    {
+      "channel": "line",
+      "means": "one ship’s route from Singapore to Busan",
+      "taught_at_step": 1
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "East and Southeast Asia with one route through the Taiwan Strait",
+      "change": null,
+      "words": 39,
+      "purposes": [
+        "teach-the-mark",
+        "name-the-places"
+      ],
+      "quote": "would typically route through the South China Sea and the Taiwan Strait"
+    },
+    {
+      "n": 2,
+      "on_screen": "The same map with a second route east of Taiwan",
+      "change": "A second line is drawn; the first stays",
+      "words": 43,
+      "purposes": [
+        "one-change",
+        "return-to-argument"
+      ],
+      "quote": "the same container ship could reroute through the Luzon Strait"
+    },
+    {
+      "n": 3,
+      "on_screen": "A third route loops south of the Philippines",
+      "change": "A third, much longer line is drawn; the others stay",
+      "words": 54,
+      "purposes": [
+        "one-change",
+        "return-to-argument"
+      ],
+      "quote": "This would extend the journey by roughly 1,000 miles"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "The two ports and the straits"
+    ],
+    "highlight": "A bright section travels along the route being described",
+    "source": null,
+    "facts_only_here": [
+      "How the three routes compare in shape"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 1,
+      "start": 0.5,
+      "end": 2,
+      "lends": "one example ship, both ends named"
+    },
+    {
+      "step": 2,
+      "start": 2.6,
+      "end": 4.2,
+      "lends": "the old route stays on screen while the new one is drawn"
+    },
+    {
+      "step": 3,
+      "start": 4.7,
+      "end": 6.5,
+      "lends": "the longest route is saved for last"
+    }
+  ],
+  "lead_in": "Says ships follow the cheapest routes, so a detour has a cost.",
+  "pick_up": "Turns the longer route into missed port calls and higher prices.",
+  "phone": null,
+  "lesson": "One ship, one pair of ports and three routes: only the path changes, so the paths can be compared.",
+  "weakness": "Text cards cover the middle of a narrow map, hiding the strait while the text describes it."
+}

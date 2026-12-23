@@ -1,0 +1,42 @@
+{
+  "record": "istories-more-soldiers",
+  "visual": "v6",
+  "family": "text-card",
+  "point": "The number to remember is 426,000, not the ministry’s.",
+  "encodings": [
+    {
+      "channel": "size of type",
+      "means": "importance",
+      "taught_at_step": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "A large figure, a line saying what it counts and a smaller line with the rival claim",
+      "change": null,
+      "words": 0,
+      "purposes": [
+        "let-it-speak",
+        "return-to-argument"
+      ],
+      "quote": null
+    }
+  ],
+  "labels": {
+    "title": "426 000",
+    "notes": [
+      "people could receive payments for signing the contract",
+      "The Defense Ministry claims the figure is 1.5 times higher"
+    ],
+    "highlight": "The figure itself",
+    "source": null,
+    "facts_only_here": []
+  },
+  "clip_moments": [],
+  "lead_in": "The figure was established in the first section, with its source.",
+  "pick_up": "The text beside it carries on about debt and motives.",
+  "phone": null,
+  "lesson": "Three lines do three jobs: the figure, what it counts and what it disputes.",
+  "weakness": "It repeats an earlier figure beside a passage about something else, and drops the source."
+}

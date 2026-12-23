@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One visual: Storyboard assist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><a href="#/" class="brand">One visual</a><a href="../">Storyboard assist</a></header>
+<main id="view">
+  <h1>Work on one visual</h1>
+  <p id="boot" role="status">Loading (about 10 MB the first time)…</p>
+</main>
+<dialog id="big" aria-label="Reference"><video id="big-video" muted playsinline controls></video><img id="big-image" alt="The published graphic"><p id="big-text"></p><button id="big-close">Close</button></dialog>
+<dialog id="reader" aria-label="Mock-up"><div class="bar"><b>Mock-up</b><button id="reader-close">Close</button></div><iframe title="The working page"></iframe></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

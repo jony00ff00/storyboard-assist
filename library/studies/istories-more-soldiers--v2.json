@@ -1,0 +1,48 @@
+{
+  "record": "istories-more-soldiers",
+  "visual": "v2",
+  "family": "chart",
+  "point": "In every period, far fewer people were paid for signing than the ministry says signed.",
+  "encodings": [
+    {
+      "channel": "height",
+      "means": "people",
+      "taught_at_step": null
+    },
+    {
+      "channel": "colour",
+      "means": "payments (light) or the ministry’s claim (dark)",
+      "taught_at_step": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "Paired columns for 2022, 2023 and the first quarter of 2024",
+      "change": null,
+      "words": 0,
+      "purposes": [
+        "state-the-finding",
+        "let-it-speak"
+      ],
+      "quote": null
+    }
+  ],
+  "labels": {
+    "title": "The Defense Ministry’s data on the number of contract recruits may be overstated by one and a half times",
+    "notes": [
+      "Two-colour key under the title"
+    ],
+    "highlight": null,
+    "source": "Budget spending data and ministry statements, named under the chart",
+    "facts_only_here": [
+      "The yearly split: the gap is widest in 2023"
+    ]
+  },
+  "clip_moments": [],
+  "lead_in": "Gives both totals, the gap between them and where the data came from.",
+  "pick_up": "Offers the calculation behind a toggle, then answers the obvious objection.",
+  "phone": null,
+  "lesson": "The title states the finding, hedge included, so the chart can be read without the paragraph.",
+  "weakness": "The text gives totals and the chart gives years, so the reader has to add up columns to match them. The missing 2022 claim is not explained."
+}

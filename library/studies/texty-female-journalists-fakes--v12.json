@@ -1,0 +1,118 @@
+{
+  "record": "texty-female-journalists-fakes",
+  "visual": "v12",
+  "family": "photo",
+  "point": "You can spot this fake yourself once you know where to look.",
+  "encodings": [
+    {
+      "channel": "yellow box and arrow",
+      "means": "where the giveaway is",
+      "taught_at_step": 2
+    },
+    {
+      "channel": "yellow words",
+      "means": "the giveaway being shown",
+      "taught_at_step": 3
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "The fake video, unmarked",
+      "change": null,
+      "words": 45,
+      "purposes": [
+        "keep-the-doubt"
+      ],
+      "quote": "It is highly probable that the image of Solomiia Vitvitska was used"
+    },
+    {
+      "n": 2,
+      "on_screen": "Arrow and box on one hand",
+      "change": "The first mark appears",
+      "words": 35,
+      "purposes": [
+        "point",
+        "one-change"
+      ],
+      "quote": "just look closely at the «host's» hands"
+    },
+    {
+      "n": 3,
+      "on_screen": "Boxes on the face and the folder",
+      "change": "The video moves on and new marks appear",
+      "words": 32,
+      "purposes": [
+        "point",
+        "text-as-key"
+      ],
+      "quote": "At the 3-second mark"
+    },
+    {
+      "n": 4,
+      "on_screen": "An outline around the hair",
+      "change": "The mark moves to the hair",
+      "words": 22,
+      "purposes": [
+        "point",
+        "text-as-key",
+        "one-change"
+      ],
+      "quote": "individual hair strands appear and disappear"
+    },
+    {
+      "n": 5,
+      "on_screen": "Boxes on the mouth and body",
+      "change": "The marks move",
+      "words": 26,
+      "purposes": [
+        "point",
+        "text-as-key"
+      ],
+      "quote": "You can also notice the lip articulation"
+    },
+    {
+      "n": 6,
+      "on_screen": "The face enlarged, forehead boxed",
+      "change": "The view moves in on the face",
+      "words": 38,
+      "purposes": [
+        "point",
+        "text-as-key"
+      ],
+      "quote": "especially in the forehead and eyebrow area"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [],
+    "highlight": "Same yellow on the frame and on the words",
+    "source": null,
+    "facts_only_here": []
+  },
+  "clip_moments": [
+    {
+      "step": 2,
+      "start": 0.6,
+      "end": 1.4,
+      "lends": "“look closely” and an arrow land together"
+    },
+    {
+      "step": 3,
+      "start": 2.2,
+      "end": 3.2,
+      "lends": "time stamp in the text, box on the frame"
+    },
+    {
+      "step": 6,
+      "start": 6.4,
+      "end": 7.6,
+      "lends": "moves in only for the detail too small to see"
+    }
+  ],
+  "lead_in": "Invites the reader into a quick analysis of one video.",
+  "pick_up": "Lists signs that run through the whole video, then turns from picture to wording.",
+  "phone": null,
+  "lesson": "Every step opens with where to look, by time or by body part, before saying what is wrong.",
+  "weakness": "Steps 3 and 5 mark two things but colour the words for one."
+}

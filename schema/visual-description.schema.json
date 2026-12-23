@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual description",
+  "description": "One visual and the passage around it, worked out step by step. The mock-up, the text views, the notes and the handoff pack are all made from this file, so they cannot disagree. single_visual/check.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "article", "point", "kind", "scroll", "scene", "steps", "parts", "facts", "sentences", "changes", "layout", "references", "desk_notes", "questions", "phone"],
+  "$defs": {
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "points": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 1},
+    "side": {"enum": ["left", "right", "above", "below"]},
+    "shape": {
+      "type": "object", "additionalProperties": false, "required": ["shape", "tone", "points"],
+      "properties": {
+        "shape": {"enum": ["area", "line", "arrow", "text"]},
+        "tone": {"enum": ["Dark", "Blue", "Grey", "Soft", "Pale grey", "Pale blue", "White"]},
+        "points": {"$ref": "#/$defs/points", "description": "On a grid 480 wide, y down. Text uses one point: where its first line starts, or its anchor."},
+        "words": {"$ref": "#/$defs/text"}, "big": {"type": "boolean"}, "anchor": {"enum": ["start", "middle", "end"]},
+        "width": {"type": "number"}, "dashed": {"type": "boolean"}
+      },
+      "if": {"properties": {"shape": {"const": "text"}}}, "then": {"required": ["words"]}
+    },
+    "text": {"type": "string", "minLength": 1},
+    "step": {"type": "integer", "minimum": 1}
+  },
+  "properties": {
+    "title": {"$ref": "#/$defs/text"},
+    "article": {
+      "type": "object", "additionalProperties": false, "required": ["file", "headline"],
+      "properties": {"file": {"$ref": "#/$defs/text", "description": "From the repo root."}, "headline": {"$ref": "#/$defs/text"}, "note": {"type": "string"}}
+    },
+    "names": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "Names that keep their capital when a part is listed in the notes."},
+    "depth": {"enum": ["light", "stepped", "visual-led"], "description": "How far the text changes. light: the writer’s sentences stay and only a title, labels, a caption and at most one lead-in are added. stepped: the passage is split into steps that build the visual. visual-led: the visual carries the facts and the prose keeps cause, voice and doubt."},
+    "point": {"$ref": "#/$defs/text", "description": "What the visual makes the reader see, in one sentence."},
+    "kind": {"enum": ["dot-count", "bar-chart", "map", "diagram"], "description": "Which drawing code to use: a module in single_visual/draw/."},
+    "scroll": {"type": "boolean", "description": "true = the drawing holds still while the text scrolls and parts fade. false = one still graphic with a caption: one step, whose sentence is the caption."},
+    "scene": {"type": "object", "required": ["source"], "properties": {"source": {"$ref": "#/$defs/text", "description": "The source line under the drawing."}}},
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["n", "label", "describe"],
+        "properties": {
+          "n": {"$ref": "#/$defs/step"},
+          "label": {"$ref": "#/$defs/text", "description": "What happened to the sentence."},
+          "describe": {"$ref": "#/$defs/text", "description": "What the drawing shows, for a reader who cannot see it."}
+        }
+      }
+    },
+    "parts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "draw", "states"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "draw": {"enum": ["base", "marks", "number", "label", "callout", "bars", "note", "place", "route", "length", "total", "shapes"]},
+          "states": {"type": "array", "items": {"type": ["string", "null"]}, "description": "One for each step; null when not on screen."}
+        }
+      }
+    },
+    "facts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "value", "says", "source", "homes"],
+        "properties": {
+          "id": {"$ref": "#/$defs/text"},
+          "value": {"type": ["number", "null"]},
+          "unit": {"type": "string"},
+          "says": {"$ref": "#/$defs/text"},
+          "source": {"$ref": "#/$defs/text", "description": "The article's own words."},
+          "homes": {
+            "type": "array", "minItems": 1, "description": "Every place the fact can be found in the mock-up.",
+            "items": {
+              "oneOf": [
+                {"type": "object", "additionalProperties": false, "required": ["in", "step", "as"], "properties": {"in": {"const": "sentence"}, "step": {"type": "integer", "minimum": 0}, "as": {"$ref": "#/$defs/text"}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "name", "step", "as"], "properties": {"in": {"const": "part"}, "name": {"$ref": "#/$defs/text"}, "step": {"$ref": "#/$defs/step"}, "as": {"$ref": "#/$defs/text"}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "step", "states"], "properties": {"in": {"const": "marks"}, "step": {"$ref": "#/$defs/step"}, "states": {"type": "array", "minItems": 1, "items": {"type": "string"}}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "name", "step"], "properties": {"in": {"const": "drawn", "description": "A bar or length whose size is this fact."}, "name": {"$ref": "#/$defs/text"}, "step": {"$ref": "#/$defs/step"}}},
+                {"type": "object", "additionalProperties": false, "required": ["in", "as"], "properties": {"in": {"const": "source-line"}, "as": {"$ref": "#/$defs/text"}}}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sentences": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "edits", "purposes", "parts"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 0, "description": "0 = in the text before the visual."},
+          "edits": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "purposes": {"type": "array", "items": {"type": "string"}},
+          "parts": {
+            "type": "array", "minItems": 1, "description": "A plain string is kept, add is new, cut is removed.",
+            "items": {
+              "oneOf": [
+                {"type": "string"},
+                {"type": "object", "additionalProperties": false, "required": ["add"], "properties": {"add": {"type": "string"}}},
+                {"type": "object", "additionalProperties": false, "required": ["cut"], "properties": {"cut": {"type": "string"}}}
+              ]
+            }
+          },
+          "decision": {"enum": ["accepted", "rejected"], "description": "Left out until the writer decides."}
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["what", "why"], "properties": {"sentences": {"type": "array", "items": {"type": "integer", "minimum": 0}, "description": "Places in the sentences list this change is about, from 0."}, "what": {"$ref": "#/$defs/text"}, "why": {"$ref": "#/$defs/text"}}}
+    },
+    "layout": {
+      "type": "array", "minItems": 1, "description": "The page from top to bottom.",
+      "items": {
+        "oneOf": [
+          {"type": "object", "additionalProperties": false, "required": ["skip"], "properties": {"skip": {"$ref": "#/$defs/text"}}},
+          {"type": "object", "additionalProperties": false, "required": ["sentences"], "properties": {"sentences": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}, "description": "One paragraph outside the visual: places in the sentences list, from 0."}}},
+          {"type": "object", "additionalProperties": false, "required": ["steps"], "properties": {"steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}}},
+          {"type": "object", "additionalProperties": false, "required": ["folded", "from", "to"], "properties": {"folded": {"$ref": "#/$defs/text"}, "from": {"$ref": "#/$defs/text", "description": "Article line it starts at."}, "to": {"$ref": "#/$defs/text", "description": "Article line it ends at."}}},
+          {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"$ref": "#/$defs/text"}}}
+        ]
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "study", "lends"],
+        "properties": {
+          "step": {"type": ["integer", "null"], "description": "null for a still visual."},
+          "study": {"$ref": "#/$defs/text", "description": "A file in library/studies/."},
+          "clip": {"type": "string", "description": "Name in the refs folder beside this file, without its extension: an mp4 with a jpg, or only a jpg for a still."},
+          "moment": {"$ref": "#/$defs/step", "description": "Step of the study to cut the clip from, when the file is not there yet."},
+          "lends": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "desk_notes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["letter", "target", "must_stay", "open"],
+        "properties": {"letter": {"type": "string", "pattern": "^[A-Z]$"}, "target": {"$ref": "#/$defs/text"}, "must_stay": {"$ref": "#/$defs/text"}, "open": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["title", "ask"], "properties": {"title": {"$ref": "#/$defs/text"}, "ask": {"$ref": "#/$defs/text"}}}
+    },
+    "phone": {"$ref": "#/$defs/text"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "dot-count"}}},
+      "then": {"properties": {
+        "scene": {"additionalProperties": false, "required": ["container", "columns"], "properties": {"source": true, "container": {"enum": ["boat", "none"]}, "columns": {"type": "integer", "minimum": 1}}},
+        "parts": {"items": {
+          "additionalProperties": false,
+          "properties": {"name": true, "states": true, "draw": {"enum": ["base", "marks", "number", "label", "callout"]}, "count": {"type": "integer", "minimum": 1}, "text": {"$ref": "#/$defs/text"}},
+          "allOf": [
+            {"if": {"properties": {"draw": {"const": "marks"}}}, "then": {"required": ["count"], "properties": {"states": {"items": {"enum": ["Filled", "Blue", "Pale blue", "Empty outline", null]}}}}},
+            {"if": {"properties": {"draw": {"const": "callout"}}}, "then": {"required": ["text"]}}
+          ]
+        }}
+      }}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "bar-chart"}}},
+      "then": {"properties": {
+        "scene": {"additionalProperties": false, "required": ["columns"], "properties": {"source": true, "columns": {"type": "array", "minItems": 2, "maxItems": 8, "description": "Every column, left to right. Its height and its number are the fact’s value.", "items": {"type": "object", "additionalProperties": false, "required": ["label", "fact"], "properties": {"label": {"$ref": "#/$defs/text"}, "fact": {"$ref": "#/$defs/text"}}}}}},
+        "parts": {"items": {"oneOf": [
+          {"additionalProperties": false, "properties": {"name": true, "draw": {"const": "base"}, "states": true}},
+          {"additionalProperties": false, "required": ["facts"], "properties": {"name": true, "draw": {"const": "bars"}, "facts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}, "states": {"items": {"enum": ["Grey", "Blue", "Dark", "Pale blue", null]}}}},
+          {"additionalProperties": false, "required": ["at", "span", "text"], "properties": {"name": true, "draw": {"const": "note"}, "at": {"$ref": "#/$defs/text", "description": "The fact of the first column it sits above."}, "span": {"type": "integer", "minimum": 1, "description": "How many columns wide."}, "text": {"$ref": "#/$defs/text"}, "tone": {"const": "Blue"}, "states": {"items": {"enum": ["Shown", null]}}}}
+        ]}}
+      }}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "map"}}},
+      "then": {"properties": {
+        "scene": {"additionalProperties": false, "required": ["west", "east", "south", "north"], "description": "The edges of the map, in degrees.", "properties": {"source": true, "west": {"type": "number", "minimum": -180}, "east": {"type": "number", "maximum": 180}, "south": {"type": "number", "minimum": -85}, "north": {"type": "number", "maximum": 85}}},
+        "parts": {"items": {"oneOf": [
+          {"additionalProperties": false, "properties": {"name": true, "draw": {"const": "base"}, "states": true}},
+          {"additionalProperties": false, "required": ["at", "side", "text"], "properties": {"name": true, "draw": {"const": "place"}, "at": {"$ref": "#/$defs/point", "description": "Longitude, latitude."}, "side": {"$ref": "#/$defs/side"}, "text": {"$ref": "#/$defs/text"}, "approximate": {"const": true, "description": "The article does not give the exact position. Drawn as a dashed ring, and a question to the writer must name the place."}, "states": {"items": {"enum": ["Shown", null]}}}},
+          {"additionalProperties": false, "required": ["at", "side", "text"], "properties": {"name": true, "draw": {"const": "label"}, "at": {"$ref": "#/$defs/point"}, "side": {"$ref": "#/$defs/side"}, "text": {"$ref": "#/$defs/text"}, "states": {"items": {"enum": ["Shown", null]}}}},
+          {"additionalProperties": false, "required": ["paths"], "properties": {"name": true, "draw": {"const": "route"}, "paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/points"}}, "over_land_at": {"$ref": "#/$defs/points", "description": "Canals and straits too narrow for the base map."}, "states": {"items": {"enum": ["Dark", "Blue", "Grey", null]}}}},
+          {"additionalProperties": false, "required": ["fact", "text"], "properties": {"name": true, "draw": {"const": "length"}, "fact": {"$ref": "#/$defs/text", "description": "The ruler under the map is as long as this fact’s value."}, "text": {"$ref": "#/$defs/text"}, "states": {"items": {"enum": ["Dark", "Blue", "Grey", null]}}}},
+          {"additionalProperties": false, "required": ["text"], "properties": {"name": true, "draw": {"const": "total"}, "text": {"$ref": "#/$defs/text"}, "states": {"items": {"enum": ["Shown", null]}}}}
+        ]}}
+      }}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "diagram"}}},
+      "then": {"properties": {
+        "scene": {"additionalProperties": false, "required": ["height"], "properties": {"source": true, "height": {"type": "number", "minimum": 100, "maximum": 480, "description": "Of the grid, which is 480 wide."}}},
+        "parts": {"items": {"additionalProperties": false, "required": ["looks"], "properties": {"name": true, "draw": {"const": "shapes"}, "states": true, "looks": {"type": "object", "description": "What to draw in each state. Parts are drawn in the order listed, back to front.", "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shape"}}}}}}
+      }}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "record": "straitstimes-light-pollution",
+  "visual": "v6",
+  "family": "photo",
+  "point": "The same island from space, years apart, shines whiter and brighter.",
+  "encodings": [
+    {
+      "channel": "side",
+      "means": "left 2016, right 2024",
+      "taught_at_step": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "Two night photos of Singapore from orbit, side by side",
+      "change": null,
+      "words": 11,
+      "purposes": [
+        "state-the-finding",
+        "keep-the-doubt"
+      ],
+      "quote": "Singapore looks to have become brighter over the years."
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "The year on each photo"
+    ],
+    "highlight": null,
+    "source": "NASA, credited in the caption",
+    "facts_only_here": [
+      "The light changed from orange to white"
+    ]
+  },
+  "clip_moments": [],
+  "lead_in": "Gives street-light brightness levels; it does not mention the photos.",
+  "pick_up": "Moves on to event lighting.",
+  "phone": null,
+  "lesson": "With matching frames and a year on each, one hedged caption is enough.",
+  "weakness": "Nothing in the text sends the reader to the photos, and the most visible change, orange to white, goes unexplained."
+}

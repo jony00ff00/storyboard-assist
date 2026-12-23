@@ -1,0 +1,11 @@
+fact,value,what it is,source in the article,where it is shown
+one-ship,16,"One ship at 16 knots, without stopping",Take one ship sailing from Shanghai to Rotterdam at 16 knots without stopping,"Step 1 sentence, Shanghai, Rotterdam, source line"
+malacca,,Both routes start through the Strait of Malacca,on either route it first passes through the Strait of Malacca,"Step 1 sentence, Strait of Malacca"
+suez-miles,10600,"10,600 nautical miles through Suez","the trip is 10,600 nautical miles","Step 2 sentence, Suez ruler"
+suez-days,27,About 27 days through Suez,takes about 27 days,"Step 2 sentence, Suez ruler"
+suez-way,,By way of the Red Sea and the Mediterranean,by way of the Red Sea and the Mediterranean,"Red Sea, Mediterranean"
+cape-miles,13800,"13,800 nautical miles around the Cape","it is 13,800 nautical miles","Step 3 sentence, Cape ruler"
+cape-days,35,About 35 days around the Cape,takes about 35 days,"Step 3 sentence, Cape ruler"
+cape-way,,"Across the Indian Ocean, round Africa, up the Atlantic","crosses the Indian Ocean, rounds the southern end of Africa and comes up the Atlantic","Indian Ocean, Cape of Good Hope, Atlantic"
+more-miles,3200,"3,200 nautical miles further","The difference is 3,200 nautical miles","Step 4 sentence, difference"
+more-days,8,About eight days longer,about eight days,"Step 4 sentence, difference"

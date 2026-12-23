@@ -1,0 +1,91 @@
+{
+  "record": "straitstimes-mamak-shops",
+  "visual": "v5",
+  "family": "map",
+  "point": "A shop on almost every corner became a scattering, and what is left sits in the old estates.",
+  "encodings": [
+    {
+      "channel": "dot",
+      "means": "one provision shop",
+      "taught_at_step": 1
+    },
+    {
+      "channel": "colour",
+      "means": "then (teal) or now (red)",
+      "taught_at_step": 1
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "on_screen": "The whole island with about 3,000 teal dots",
+      "change": null,
+      "words": 26,
+      "purposes": [
+        "teach-the-mark",
+        "text-as-key",
+        "name-the-source"
+      ],
+      "quote": "Singapore had around 3,000 provision shops"
+    },
+    {
+      "n": 2,
+      "on_screen": "The same island with about 250 red dots",
+      "change": "Most dots vanish and the rest turn red; the map does not move",
+      "words": 5,
+      "purposes": [
+        "one-change",
+        "text-as-key",
+        "let-it-speak"
+      ],
+      "quote": "Today, only about 250 remain."
+    },
+    {
+      "n": 3,
+      "on_screen": "The south of the island, estates shaded, shophouse areas boxed and named",
+      "change": "The view moves in and place names appear",
+      "words": 23,
+      "purposes": [
+        "name-the-places",
+        "text-as-key"
+      ],
+      "quote": "These are usually found in HDB estates like Bedok and Hougang"
+    }
+  ],
+  "labels": {
+    "title": null,
+    "notes": [
+      "Estate and shophouse names, only after the zoom"
+    ],
+    "highlight": "The number in the sentence has the dot colour behind it",
+    "source": "Named in the first sentence",
+    "facts_only_here": [
+      "Where each remaining shop is"
+    ]
+  },
+  "clip_moments": [
+    {
+      "step": 1,
+      "start": 0.6,
+      "end": 2,
+      "lends": "the figure in the sentence wears the colour of the dots"
+    },
+    {
+      "step": 2,
+      "start": 2.6,
+      "end": 4.3,
+      "lends": "one short sentence while most of the dots go; nothing else moves"
+    },
+    {
+      "step": 3,
+      "start": 5.2,
+      "end": 7,
+      "lends": "names arrive only once the view is close enough to need them"
+    }
+  ],
+  "lead_in": "A question asks why the shops are disappearing.",
+  "pick_up": "Goes straight to the causes, in an expert’s words.",
+  "phone": null,
+  "lesson": "The longest sentence sits on the first view, when there is time to read. The change itself gets five words.",
+  "weakness": null
+}

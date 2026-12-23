@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual study",
+  "description": "One published visual read step by step: what is on screen, what changes, and what the sentence beside it is doing. Links to a library record, which it never changes. Short quotes and structure only: publishers' full text is not kept in this public repo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "visual", "family", "point", "encodings", "steps", "labels", "clip_moments", "lead_in", "pick_up", "phone", "lesson"],
+  "properties": {
+    "record": {"type": "string"},
+    "visual": {"type": "string", "pattern": "^v[0-9]+$"},
+    "family": {"enum": ["photo", "chart", "map", "diagram", "text-card", "interactive"]},
+    "point": {"type": "string", "description": "What the visual makes the reader see, in one sentence."},
+    "encodings": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["channel", "means", "taught_at_step"],
+        "properties": {
+          "channel": {"type": "string"},
+          "means": {"type": "string"},
+          "taught_at_step": {"type": ["integer", "null"], "description": "Step whose words explain it; null when only a label or nothing does."}
+        }
+      }
+    },
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["n", "on_screen", "change", "words", "purposes", "quote"],
+        "properties": {
+          "n": {"type": "integer", "minimum": 1},
+          "on_screen": {"type": "string"},
+          "change": {"type": ["string", "null"], "description": "What is different from the step before; null at the first step."},
+          "words": {"type": "integer", "minimum": 0, "description": "Words in the running text of this step, without labels."},
+          "purposes": {"type": "array", "items": {"type": "string"}, "description": "Ids from library/prose-moves.json."},
+          "quote": {"type": ["string", "null"], "maxLength": 90},
+          "quote_from": {"enum": ["text", "clip"], "default": "text", "description": "clip = read off the clip, because the text capture misses it."}
+        }
+      }
+    },
+    "labels": {
+      "type": "object", "additionalProperties": false, "required": ["title", "notes", "highlight", "source", "facts_only_here"],
+      "properties": {
+        "title": {"type": ["string", "null"], "maxLength": 120},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "highlight": {"type": ["string", "null"]},
+        "source": {"type": ["string", "null"]},
+        "facts_only_here": {"type": "array", "items": {"type": "string"}, "description": "Facts the visual carries that the text never states."}
+      }
+    },
+    "clip_moments": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "start", "end", "lends"],
+        "properties": {
+          "step": {"type": "integer"},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number"},
+          "lends": {"type": "string", "description": "What a new piece could borrow from this moment."}
+        }
+      }
+    },
+    "lead_in": {"type": ["string", "null"], "description": "What the text just before does for the visual."},
+    "pick_up": {"type": ["string", "null"], "description": "What the text just after does with it."},
+    "phone": {"type": ["string", "null"], "description": "null = not captured at phone size."},
+    "lesson": {"type": "string"},
+    "weakness": {"type": ["string", "null"]}
+  }
+}
