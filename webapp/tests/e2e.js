@@ -108,13 +108,15 @@ async function shot(page, name) {
     ok((await page.locator(".figdet").count()) === 1 && (await page.locator(".figdet .ex").count()) === 0, "the details don't repeat the examples");
     await page.locator(".fig").first().locator("[data-det]").click();
     // The column can be hidden and shown; the choice is remembered.
-    const paperX = () => page.evaluate(() => { const r = document.querySelector(".paper").getBoundingClientRect(); return Math.round(r.left + r.right - document.documentElement.clientWidth); });
+    const paperX = () => page.evaluate(() => document.querySelector(".paper").getBoundingClientRect().left);
+    const paperAt = await paperX();
     ok((await page.locator(".fig .sidetoggle").count()) === nFigs, "every suggested visual has the hide/show button");
     await page.click(".side .sidetoggle");
-    ok((await page.locator(".side .ex").count()) === 0 && Math.abs(await paperX()) <= 2, "hiding the examples centres the article");
-    ok((await page.locator(".side .sidetoggle").count()) === 0 && (await page.locator('.fig .sidetoggle:has-text("Show examples")').count()) === nFigs, "with the column hidden, only the visuals offer to show it");
+    ok((await page.locator(".side .ex").count()) === 0 && (await paperX()) === paperAt, "hiding the examples leaves the article where it is");
+    ok((await page.textContent(".side .exmenu .sidetoggle")) === "Show examples", "a drop-down stays to the right of the article, with a button to expand it");
+    ok(await page.evaluate(() => Math.abs(document.querySelector(".exmenu").getBoundingClientRect().top - document.querySelector(".fig.current .sk").getBoundingClientRect().top)) < 0.5, "the drop-down is level with the sketch's panel");
     await page.waitForFunction(() => !document.querySelector(".exfly"));
-    ok((await page.locator(".fig").first().locator(".exmenu .exthumb").count()) >= 1, "the pictures are folded into each visual's drop-down");
+    ok((await page.locator(".side .exmenu .exthumb").count()) >= 1, "the pictures are folded into the drop-down");
     await page.locator(".exthumb").first().click();
     await page.waitForSelector(".lightbox");
     await page.keyboard.press("Escape");
