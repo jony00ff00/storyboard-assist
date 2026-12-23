@@ -1,7 +1,7 @@
 """Check a visual description and make its handoff pack.
 
 Usage: python3 -m single_visual FOLDER [--check]
-       python3 -m single_visual FOLDER --draft ARTICLE.txt --passage "First words" [--kind map] [--scroll | --still]
+       python3 -m single_visual FOLDER --draft ARTICLE.txt --passage "First words" [--kind map] [--scroll | --still] [--depth stepped]
 
 FOLDER holds description.json. The pack is written beside it, and any reference
 clip that is not in refs/ yet is cut from media/reference-media/ with ffmpeg. --check only checks. Needs jsonschema; the PDF
@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--kind", choices=draw.KINDS)
     parser.add_argument("--scroll", action="store_const", const=True)
     parser.add_argument("--still", dest="scroll", action="store_const", const=False)
+    parser.add_argument("--depth", choices=draft.DEPTHS)
     args = parser.parse_args()
     if args.draft:
         if not args.passage:

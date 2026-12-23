@@ -194,12 +194,18 @@ table.desk th:first-child{width:18%}
 const PACK = %%pack;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const refText = ({lends, publisher, title, url}) => `<b>Borrows:</b> ${lends} <a href="${url}" target="_blank" rel="noopener">${publisher}, “${title}”</a>`;
+// A reference is a clip of its own, or a moment (start to end) of a longer one.
+const play = (video, {src, image, start = 0, end}) => {
+  video.poster = image || '';
+  video.src = src + (end ? `#t=${start}` : '');
+  video.loop = !end;
+  video.ontimeupdate = end ? () => { if (video.currentTime >= end || video.currentTime < start - .3) video.currentTime = start; } : null;
+};
 const openRef = step => {
-  const video = document.getElementById('big-video'), image = document.getElementById('big-image'), moving = stages.length > 0;
+  const video = document.getElementById('big-video'), image = document.getElementById('big-image'), {src} = PACK.refs[step], moving = !!src;
   video.hidden = !moving;
   image.hidden = moving;
-  if (moving) video.src = `refs/${PACK.refs[step].clip}.mp4`;
-  image.src = video.poster = `refs/${PACK.refs[step].clip}.jpg`;
+  if (moving) play(video, PACK.refs[step]); else image.src = PACK.refs[step].image;
   document.getElementById('big-text').innerHTML = refText(PACK.refs[step]);
   document.getElementById('big').showModal();
   if (moving && !still.matches) video.play().catch(() => {});
@@ -236,8 +242,7 @@ const showRef = (stage, step) => {
   stage.el.querySelector('.clip').setAttribute('aria-label', `Enlarge the clip from ${PACK.refs[step].publisher}`);
   stage.el.querySelector('.ref p').innerHTML = refText(PACK.refs[step]);
   if (!changed) return;
-  video.poster = `refs/${PACK.refs[step].clip}.jpg`;
-  video.src = `refs/${PACK.refs[step].clip}.mp4`;
+  play(video, PACK.refs[step]);
   const box = video.getBoundingClientRect();
   if (!still.matches && box.width && box.top < innerHeight && box.bottom > 0) video.play().catch(() => {});
 };

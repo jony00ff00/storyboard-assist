@@ -59,15 +59,15 @@ def drafting(good, fails):
     right = json.dumps(good, ensure_ascii=False)
     wrong = right.replace("13,800 nautical miles and takes", "14,800 nautical miles and takes")
     claude = FakeClaude("Here it is: " + wrong, right)
-    desc, problems, rounds = draft.draft(claude, good["article"], "Take one ship")
+    desc, problems, rounds = draft.draft(claude, good["article"], [8])
     if problems or rounds != 2 or desc != good:
         fails.append(f"a corrected draft should pass in round 2, got round {rounds}: {problems}")
     if "14800 is not in the article" not in claude.sent[1][-1]["content"]:
         fails.append("the second request should name the problem")
-    _, problems, rounds = draft.draft(FakeClaude(*[wrong] * draft.ROUNDS), good["article"], "Take one ship")
+    _, problems, rounds = draft.draft(FakeClaude(*[wrong] * draft.ROUNDS), good["article"], [8])
     if not problems or rounds != draft.ROUNDS:
         fails.append("a draft that stays wrong should be handed back with its problems")
-    _, problems, _ = draft.draft(FakeClaude(*["Sorry"] * draft.ROUNDS), good["article"], "Take one ship")
+    _, problems, _ = draft.draft(FakeClaude(*["Sorry"] * draft.ROUNDS), good["article"], [8])
     if not any("not one JSON object" in p for p in problems):
         fails.append("a reply without JSON should be a problem, not a crash")
 

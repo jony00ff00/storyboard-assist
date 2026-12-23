@@ -5,6 +5,7 @@
     "headline": "The long way round",
     "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
   },
+  "depth": "stepped",
   "names": [
     "Suez",
     "Cape"
@@ -825,19 +826,31 @@
   "changes": [
     {
       "what": "Split: “Take one ship…”",
-      "why": "The first half sets the rules of the comparison and the second starts the journey. Two short sentences are easier to follow beside a map."
+      "why": "The first half sets the rules of the comparison and the second starts the journey. Two short sentences are easier to follow beside a map.",
+      "sentences": [
+        0
+      ]
     },
     {
       "what": "Cut: “by way of the Red Sea and the Mediterranean”",
-      "why": "The route now runs through both, and both are named on the map."
+      "why": "The route now runs through both, and both are named on the map.",
+      "sentences": [
+        1
+      ]
     },
     {
       "what": "Cut: “where the ship crosses the Indian Ocean, rounds the southern end of Africa and comes up the Atlantic”",
-      "why": "The blue line shows it. The sentence can go straight to the distance."
+      "why": "The blue line shows it. The sentence can go straight to the distance.",
+      "sentences": [
+        2
+      ]
     },
     {
       "what": "Kept: the last sentence",
-      "why": "It is the point of the comparison, and it lands on its own step."
+      "why": "It is the point of the comparison, and it lands on its own step.",
+      "sentences": [
+        3
+      ]
     }
   ],
   "layout": [

@@ -30,6 +30,7 @@
       "properties": {"file": {"$ref": "#/$defs/text", "description": "From the repo root."}, "headline": {"$ref": "#/$defs/text"}, "note": {"type": "string"}}
     },
     "names": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "Names that keep their capital when a part is listed in the notes."},
+    "depth": {"enum": ["light", "stepped", "visual-led"], "description": "How far the text changes. light: the writer’s sentences stay and only a title, labels, a caption and at most one lead-in are added. stepped: the passage is split into steps that build the visual. visual-led: the visual carries the facts and the prose keeps cause, voice and doubt."},
     "point": {"$ref": "#/$defs/text", "description": "What the visual makes the reader see, in one sentence."},
     "kind": {"enum": ["dot-count", "bar-chart", "map", "diagram"], "description": "Which drawing code to use: a module in single_visual/draw/."},
     "scroll": {"type": "boolean", "description": "true = the drawing holds still while the text scrolls and parts fade. false = one still graphic with a caption: one step, whose sentence is the caption."},
@@ -105,7 +106,7 @@
     },
     "changes": {
       "type": "array",
-      "items": {"type": "object", "additionalProperties": false, "required": ["what", "why"], "properties": {"what": {"$ref": "#/$defs/text"}, "why": {"$ref": "#/$defs/text"}}}
+      "items": {"type": "object", "additionalProperties": false, "required": ["what", "why"], "properties": {"sentences": {"type": "array", "items": {"type": "integer", "minimum": 0}, "description": "Places in the sentences list this change is about, from 0."}, "what": {"$ref": "#/$defs/text"}, "why": {"$ref": "#/$defs/text"}}}
     },
     "layout": {
       "type": "array", "minItems": 1, "description": "The page from top to bottom.",

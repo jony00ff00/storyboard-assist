@@ -10,7 +10,7 @@ from pathlib import Path
 from string import Template
 
 from . import draw
-from .model import change_kind, folded_lines, full_text, homes, is_heading, reference, sentence, shows, step_notes, text_view
+from .model import ROOT, change_kind, folded_lines, full_text, homes, is_heading, load, reference, sentence, shows, step_notes, text_view
 
 HERE = Path(__file__).parent
 
@@ -74,7 +74,7 @@ def _full_text(desc):
             rows += f'<div class="row same"><h3>{escape(block["original"])}</h3><h3>{escape(block["original"])}</h3></div>'
             continue
         lines = "".join(f'<p class="with-step"><small>{_spot(desc, step)}</small>{marked(parts)}</p>' if step else f"<p>{marked(parts)}</p>"
-                        for step, parts in block["lines"])
+                        for step, parts in block["lines"] if marked(parts))
         touched = any(step or parts != [block["original"]] for step, parts in block["lines"])
         rows += f'<div class="row{"" if touched else " same"}"><p>{escape(block["original"])}</p><div>{lines}</div></div>'
     return rows
@@ -111,14 +111,14 @@ def _art(desc, step):
     return draw.drawing(desc, step, "wide", 'class="wide"') + draw.drawing(desc, step, "phone", 'class="phone"')
 
 
-def _still(desc):
+def _still(desc, clips):
     """One graphic with its caption between two paragraphs, and its reference at the side."""
     r = next(iter(desc["references"]), None)
     aside = ""
     if r:
         r = reference(r)
         aside = f"""<button class="text-button open-ref" data-ref="1">Reference</button>
-    <aside class="ref"><h3>Reference</h3><button class="clip" data-ref="1" aria-label="Enlarge the image from {escape(r["publisher"])}"><img src="refs/{r["clip"]}.jpg" alt="The published graphic"></button>
+    <aside class="ref"><h3>Reference</h3><button class="clip" data-ref="1" aria-label="Enlarge the image from {escape(r["publisher"])}"><img src="{escape(clips[r["clip"]]["image"])}" alt="The published graphic"></button>
       <p><b>Borrows:</b> {escape(r["lends"])} <a href="{escape(r["url"])}" target="_blank" rel="noopener">{escape(r["publisher"])}, “{escape(r["title"])}”</a></p></aside>"""
     return f"""  <section class="still">
     <figure><h3>{escape(desc["title"])}</h3><div class="art">{_art(desc, 1)}</div>
@@ -152,11 +152,11 @@ def _step(desc, n):
     return f'      <div class="step" id="step-{n}" data-step="{n}"><small>Step {n}. {escape(desc["steps"][n - 1]["label"])}</small>{_views(desc, n)}{beside}</div>'
 
 
-def _body(desc):
+def _body(desc, clips):
     out = []
     for b in desc["layout"]:
         if "steps" in b and not desc["scroll"]:
-            out.append(_still(desc))
+            out.append(_still(desc, clips))
             continue
         if "steps" in b:
             # A later scene opens on the state the reader last saw.
@@ -182,12 +182,23 @@ def _body(desc):
     return "\n".join(out)
 
 
-def page(desc):
-    """The working scroll page."""
+def clip_files(desc):
+    """Where each reference is beside the pack: {clip: {"src": clip or None, "image": still}}. A still has no src."""
+    out = {}
+    for ref in filter(lambda r: "clip" in r, desc["references"]):
+        study = load(ROOT / f"library/studies/{ref['study']}.json")
+        name = f"refs/{ref['clip']}"
+        out[ref["clip"]] = {"src": f"{name}.mp4" if study["clip_moments"] else None, "image": f"{name}.jpg"}
+    return out
+
+
+def page(desc, clips=None):
+    """The working page. clips says where the references are, as clip_files does; start and end pick a moment of a whole clip."""
+    clips = clips or clip_files(desc)
     tables = {k: _table(*v) for k, v in _tables(desc).items()}
     numbers = range(1, len(desc["steps"]) + 1)
     data = {"notes": {n: _notes(desc, n) for n in numbers}, "describe": {s["n"]: s["describe"] for s in desc["steps"]},
-            "refs": {r["step"] or 1: reference(r) for r in desc["references"]}}
+            "refs": {r["step"] or 1: {**reference(r), **clips.get(r.get("clip"), {})} for r in desc["references"]}}
     how = ("A working scroll mock-up for a graphics desk." if desc["scroll"] else "A mock-up of one still graphic for a graphics desk.",
            "The drawing stays in place while the text scrolls and parts of it fade in and out." if desc["scroll"] else "The graphic sits between two paragraphs with its caption.")
     return Page((HERE / "template.html").read_text(encoding="utf-8")).substitute(
@@ -195,7 +206,7 @@ def page(desc):
         search=escape(f"{how[0]} {desc['point']} {how[1]} A switch shows the proposed text, its changes or the original, and the whole article is compared at the end. "
                       "A side column shows the published graphics it borrows from. "
                       f"Notes for the desk and open questions are at the end. {desc['article'].get('note', '')}", quote=True),
-        nav="".join(f'<a href="#step-{n}">{n}</a>' for n in numbers) if desc["scroll"] else "", body=_body(desc),
+        nav="".join(f'<a href="#step-{n}">{n}</a>' for n in numbers) if desc["scroll"] else "", body=_body(desc, clips),
         fulltext=_full_text(desc), sheet=_glance(desc), key=KEY if desc["scroll"] else KEY.replace("a step number", "the word “Visual”"), phone=escape(desc["phone"]),
         questions="".join(f"<dt>{escape(q['title'])}</dt><dd>{escape(q['ask'])}</dd>" for q in desc["questions"]),
         pack=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), **tables)
@@ -232,6 +243,7 @@ def readme(desc, files):
     t = _tables(desc)
     about = {
         "index.html": f"The {'working scroll page' if desc['scroll'] else 'graphic in its place in the text'}. Keep the refs folder beside it.", "pack.pdf": "Everything on paper: steps, phone, notes, and the text in full at the end.",
+        "print.html": "Everything on paper: open it and print, or save as PDF.",
         "passage.md": "The whole article, proposed and original, with a reason for each change.", "data.csv": "Every figure, with its source and where it is shown."}
     refs = [f"- {f'Step {r["step"]}' if r['step'] else 'The graphic'}: {r['lends']} [{r['publisher']}, “{r['title']}”]({r['url']})" for r in map(reference, desc["references"])]
     listing = [f"- `{f}`: {about[f]}" for f in files if f in about]

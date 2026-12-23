@@ -5,6 +5,7 @@
     "headline": "How Panama lifts a ship",
     "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
   },
+  "depth": "stepped",
   "names": [
     "Atlantic"
   ],
@@ -1188,19 +1189,32 @@
   "changes": [
     {
       "what": "Split: the long sentence about the first chamber",
-      "why": "It held three events: in, shut, lifted. Closing the gate and raising the water are now separate steps, so each can be seen."
+      "why": "It held three events: in, shut, lifted. Closing the gate and raising the water are now separate steps, so each can be seen.",
+      "sentences": [
+        1,
+        2
+      ]
     },
     {
       "what": "Split: “each of them a chamber 320 metres long”",
-      "why": "The reader sees three steps first, then learns what a step is."
+      "why": "The reader sees three steps first, then learns what a step is.",
+      "sentences": [
+        0
+      ]
     },
     {
       "what": "Split: the sentence about gravity",
-      "why": "The arrows show that the water only runs down. How long it takes is a second point."
+      "why": "The arrows show that the water only runs down. How long it takes is a second point.",
+      "sentences": [
+        4
+      ]
     },
     {
       "what": "Kept: “Twice more…”",
-      "why": "The reader has just watched one lift, so one short sentence can stand for the other two."
+      "why": "The reader has just watched one lift, so one short sentence can stand for the other two.",
+      "sentences": [
+        3
+      ]
     }
   ],
   "layout": [

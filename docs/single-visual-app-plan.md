@@ -1,6 +1,6 @@
 # Single-visual storyboarding app: plan
 
-Status, 23 Dec 2026: Jon gave the go-ahead to build. Stages 1 and 2 are built; stages 3 and 4 are not. The output is a **detailed
+Status, 23 Dec 2026: Jon gave the go-ahead to build. Stages 1 to 3 are built; stage 4 is not. The output is a **detailed
 mock-up for a graphics desk**, not a publishable graphic (Jon's decision). The readable version, with the before and after picture, is the
 project's plan doc: https://claude.ai/artifact/2Nc8sK7RNbRSBksDJpk3M4. This copy adds what a builder needs.
 
@@ -158,7 +158,7 @@ every drawn value and printed number with `facts`.
    cross land, guessed places and missing looks. `--draft` asks Claude for the description and sends problems back up to
    three times. It has only been run against a stand-in, never the real model, because no API key was available.
    The three descriptions were written by hand. Only column charts exist so far; lines and scatters are not drawn yet.
-3. **The app.** Text beside visual, linked highlights, step strip, three depths, fact list, pack export.
+3. **The app.** *Built 2026-12-23, on the branch only. Drafting has only run against a stand-in for Claude.* `single_visual/app/`, built into `visual/` beside Storyboard assist. Text beside visual, linked highlights, step strip, three depths, fact list, pack export.
 4. **The rest.** Photo, text card and interactive mock-ups; the remaining 28 studies (40 in all); "Develop this visual"
    in Storyboard assist; learning from accepts and rejects.
 

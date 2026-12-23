@@ -5,6 +5,7 @@
     "headline": "The long way round",
     "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
   },
+  "depth": "visual-led",
   "names": [
     "Red Sea"
   ],
@@ -342,15 +343,26 @@
   "changes": [
     {
       "what": "Cut: the counts for 2020, 2021, 2022 and 2025",
-      "why": "Four numbers in a row are hard to compare in a sentence and easy to compare as columns. Each is written on its column."
+      "why": "Four numbers in a row are hard to compare in a sentence and easy to compare as columns. Each is written on its column.",
+      "sentences": [
+        1,
+        5
+      ]
     },
     {
       "what": "Kept: 26,434 and 13,213",
-      "why": "These two make the point, so a reader who skips the graphic still gets it."
+      "why": "These two make the point, so a reader who skips the graphic still gets it.",
+      "sentences": [
+        1,
+        4
+      ]
     },
     {
       "what": "Added: a caption",
-      "why": "It says what is counted. The title states the finding, so the caption does not have to."
+      "why": "It says what is counted. The title states the finding, so the caption does not have to.",
+      "sentences": [
+        6
+      ]
     },
     {
       "what": "Placed: after the fall, not after the record",

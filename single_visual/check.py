@@ -99,6 +99,8 @@ def _text(desc):
         original, proposed = (text_view(s["parts"], v) for v in ("original", "proposed"))
         if plain(original) not in article:
             problems.append(f"{where}: the original is not in the article: {original}")
+        if desc.get("depth") == "light" and not set(s["edits"]) <= {"keep", "add"}:
+            problems.append(f"{where}: at the light depth the writer's sentences stay as they are")
         if (s["edits"] == ["keep"]) != (original == proposed):
             problems.append(f"{where}: 'keep' and the words disagree")
         # Quotes are never reworded: any quote touched by an edit is a problem.

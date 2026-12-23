@@ -5,6 +5,7 @@
     "headline": "The last ferry to Pulau Kecil",
     "note": "The article and its figures are an invented sample."
   },
+  "depth": "stepped",
   "point": "A boat that carried 112 people now carries nine, and one of them is Aminah.",
   "kind": "dot-count",
   "scroll": true,
@@ -324,19 +325,33 @@
   "changes": [
     {
       "what": "Added: “Each dot is a passenger.”",
-      "why": "The reader needs to know what a dot means before 112 of them appear."
+      "why": "The reader needs to know what a dot means before 112 of them appear.",
+      "sentences": [
+        1
+      ]
     },
     {
       "what": "Moved forward: “On a typical Saturday in 2010”",
-      "why": "The date sets the scene, so the sentence ends on 112 as the dots fill in."
+      "why": "The date sets the scene, so the sentence ends on 112 as the dots fill in.",
+      "sentences": [
+        2
+      ]
     },
     {
       "what": "Cut: “passengers”",
-      "why": "Step 1 has just said that each dot is a passenger."
+      "why": "Step 1 has just said that each dot is a passenger.",
+      "sentences": [
+        2
+      ]
     },
     {
       "what": "Kept: the other sentences",
-      "why": "Each already makes one point, so it can carry one step."
+      "why": "Each already makes one point, so it can carry one step.",
+      "sentences": [
+        0,
+        3,
+        4
+      ]
     }
   ],
   "layout": [
@@ -344,7 +359,9 @@
       "skip": "The first four paragraphs are unchanged and not shown here."
     },
     {
-      "sentences": [0]
+      "sentences": [
+        0
+      ]
     },
     {
       "steps": [

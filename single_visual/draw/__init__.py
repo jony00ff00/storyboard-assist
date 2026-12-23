@@ -40,8 +40,8 @@ def drawing(desc, step, view, extra=""):
     top, width, height = _box(desc, view)
     label = escape(desc["steps"][step - 1]["describe"], quote=True)
     body = "".join(svg if steps is None else
-                   f'<g class="layer{" on" if step in steps else ""}" data-steps="{" ".join(map(str, steps))}">{svg}</g>'
-                   for _, steps, svg in layers(desc, view))
+                   f'<g class="layer{" on" if step in steps else ""}" data-steps="{" ".join(map(str, steps))}" data-part="{escape(name, quote=True)}">{svg}</g>'
+                   for name, steps, svg in layers(desc, view))
     return f'<svg {extra} viewBox="0 {top:g} {width:g} {height:g}" role="img" aria-label="{label}">{body}</svg>'
 
 
