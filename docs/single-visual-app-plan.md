@@ -18,12 +18,12 @@ It is a separate app in this repo and shares `library/` and `media/`.
 | Content | The point, every figure, all wording, sources | Nothing, unless a fact turns out wrong |
 | Layout | Composition, order of attention, what sits beside what | Fine spacing and the grid |
 | Data | The kind of visual, true scale, what each mark stands for | A better chart form that makes the same point |
-| Steps | What appears at each step and the sentence beside it | Timing, movement and transitions |
+| Steps | What stays, changes, fades in and fades out at each step, and the sentence beside it | Timing, movement, richer transitions |
 | Phone | What stacks, shrinks or drops out | Exact sizes |
 | Style | One highlight and a neutral palette | Final type, colour and illustration |
 | Build | Nothing | Tools and code |
 
-**Handoff pack:** editable SVG plus a PDF (desktop, phone, one still per step); the rewritten passage with changes shown
+**Handoff pack:** for a scroll-driven visual, a working scroll page with simple fades and its step sheet; editable SVG plus a PDF (desktop, phone, one still per step); the rewritten passage with changes shown
 and each sentence tied to its step; a CSV of the data with sources; lettered notes for the desk (what must stay, what is
 open); open questions and reference clips.
 
@@ -31,23 +31,34 @@ open); open questions and reference clips.
 
 From `examples/sample-article.txt`: "the boat carried 112 passengers on a typical Saturday in 2010. Last Saturday it
 carried nine." Today `storyboard/sketch.py` draws this as a line chart from 112 to 9, which implies a trend the article
-does not report. The mock-up's main
-frame, drawn by hand (the plan doc also shows the step frames and lettered notes):
+does not report. The mock-up is a working scroll page, made by hand:
+[`single-visual/ferry-scrolly.html`](single-visual/ferry-scrolly.html) (open it in a browser). One boat holds still while the
+text scrolls, and parts of it only fade in or out.
 
-![Two boats, one with 112 dots and one with 9](single-visual/ferry-example.svg)
+| Step | Original sentence | Move | New text | Stays | Changes or fades |
+| --- | --- | --- | --- | --- | --- |
+| before | Captain Lim Boon Hock ... keeps a notebook of every crossing. | keep | unchanged | | graphic not on screen yet |
+| 1 | (none) | add, teach | Each dot is a passenger. | | boat, source, first dot and its label fade in |
+| 2 | His entries show the boat carried 112 passengers on a typical Saturday in 2010. | trim, reorder | On a typical Saturday in 2010, his entries show, the boat carried 112. | boat, source, first dot | 111 dots and "112" fade in; label changes |
+| 3 | Last Saturday it carried nine. | keep | unchanged | boat, source | nine dots turn blue, 103 become empty outlines, 112 becomes 9 |
+| 4 (the ending) | Aminah boards with eight other passengers. | keep, call back | unchanged | boat, source, 103 outlines, "9" | eight dots pale; Aminah's ring and name fade in; label changes |
 
-| Original sentence | Move | New text | On screen |
-| --- | --- | --- | --- |
-| Captain Lim Boon Hock ... keeps a notebook of every crossing. | keep | unchanged | nothing yet |
-| His entries show the boat carried 112 passengers on a typical Saturday in 2010. | split, teach | Each dot is a passenger. On a typical Saturday in 2010, his entries show, the boat carried 112. | full boat |
-| Last Saturday it carried nine. | keep, own step | unchanged | 103 empty, 9 lit |
-| Aminah boards with eight other passengers. (the ending) | call back, if confirmed | unchanged | the nine return, one marked |
+Notes for the desk: one mark per passenger; the same 112 places at every step, so the loss is visible; the nine are the
+only highlight; the notebook is named as the source of the Saturday counts.
 
-Notes for the desk: both numbers stay in the title; 112 marks, one per passenger, in any form; the same 112 places in
-both boats so the loss is visible; the notebook is named as the source.
+Question it must raise: a typical Saturday is compared with one particular Saturday. It must also avoid a claim: the
+article does not say the ending is last Saturday's crossing, so step 4 says "aboard, with Aminah", not "last Saturday".
 
-Questions it must raise: a typical Saturday is compared with one particular Saturday; and are the nine at the ending
-the same nine?
+## Scroll-driven mock-ups
+
+Made only when the chosen treatment is scroll-driven. Other visuals stay as still frames.
+
+- One scene carries across the steps. If a step would replace nearly everything, propose separate visuals instead.
+- Every part has a state at every step (`PARTS` in the ferry page). Stays, changes, fades in and fades out are worked
+  out by comparing a step with the one before, never written by hand, so notes and graphic cannot disagree.
+- Opacity fades only, in place. Nothing moves, grows or zooms. Scrolling back reverses the step.
+- Desk notes sit beside the graphic and can be switched off to see what the reader sees.
+- A step sheet shows every step side by side. Reduced-motion settings swap states with no fade.
 
 ## Prose moves (first list)
 
@@ -80,7 +91,8 @@ The repo is public: short quotes and structure only. Full article text stays in 
 - `facts[]`: `id`, `value`, `unit`, `source` (paragraph and sentence, or data file cell), `home` (text, label, caption, note)
 - `point`, `kind`, `reference` (study id)
 - `data[]`: values as fact ids, never bare numbers
-- `steps[]`: `state`, `sentence_ids`
+- `parts[]`: `name`, `states[]` (one per step, null when not shown)
+- `steps[]`: `sentence_ids`
 - `sentences[]`: `original`, `edit`, `purpose`, `text`
 - `labels`, `questions[]`, `phone`
 - `desk_notes[]`: `letter`, `target`, `must_stay`, `open`
@@ -104,13 +116,14 @@ every drawn value and printed number with `facts`.
 1. **Studies and the pack format.** Schema plus 12 studies, two per family, from the `dev` articles in
    `eval/captures.json`; the 13 `holdout` articles stay unread for testing. Done when the list of moves covers all 12 and
    a designer has read the ferry pack and said what is missing.
-2. **Three passages, end to end.** Command line: a chart, a map and a diagram passage, each to a full pack. Done when
+2. **Three passages, end to end.** Command line: a chart, a map and a diagram passage, each to a full pack, at least one
+   of them scroll-driven. Done when
    each reaches the detail of the ferry example.
 3. **The app.** Text beside visual, linked highlights, step strip, three depths, fact list, pack export.
 4. **The rest.** Photo, text card and interactive mock-ups; the remaining 28 studies (40 in all); "Develop this visual"
    in Storyboard assist; learning from accepts and rejects.
 
-Out of scope: finished styling, working animation, publishable code.
+Out of scope: finished styling, animation beyond simple fades, publishable code.
 
 Tests: a designer given only the pack has no questions about content, wording or data; 100% of drawn values trace to a
 fact; rebuild a held-out reference from its plain passage.
