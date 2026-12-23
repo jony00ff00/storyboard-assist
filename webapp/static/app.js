@@ -491,7 +491,9 @@ async function storyboard(id, opts = {}) {
   const wide = matchMedia("(min-width:1240px)");
   const SIDE_STORE = "sb.sideHidden";
   let sideHidden = localStorage.getItem(SIDE_STORE) === "1";
-  const beside = () => wide.matches && !opts.print && !sideHidden;
+  const roomy = () => wide.matches && !opts.print;
+  const beside = () => roomy() && !sideHidden;
+  const sideToggle = () => `<button class="sidetoggle" aria-expanded="${!sideHidden}">${sideHidden ? "Show" : "Hide"} examples</button>`;
   const base = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}`;
 
   const a = R.article;
@@ -594,13 +596,13 @@ async function storyboard(id, opts = {}) {
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}${opts2.central && R.variations.C.plan?.summary ? leadExtras() : ""}</figcaption>
       <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
-        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : beside() ? "Why here" : "Why and examples"}</button>${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
+        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : roomy() ? "Why here" : "Why and examples"}</button>${roomy() ? sideToggle() : ""}${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
       ${isOpen ? `<div class="figdet">
         <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
         ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
         ${v.model ? `<div><b>Claude suggested it.</b> ${esc(v.model_why || "")}</div>` : ""}
         ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
-        ${beside() ? "" : `<div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}`}
+        ${roomy() ? "" : `<div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}`}
       </div>` : ""}
     </figure>`;
   }
@@ -790,7 +792,7 @@ async function storyboard(id, opts = {}) {
     fig?.classList.add("current");
     const key = fig?.dataset.key;
     const refs = lightboxSets[key] || [];
-    const sig = !beside() ? (sideHidden ? "hidden" : "") : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
+    const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
     if (sig !== sideSig) fillSide(sig, fig, key, refs);
     // Pictures level with the figure's sketch (not its card), leaving room below the last one for its examples.
     const top = side.getBoundingClientRect().top;
@@ -801,19 +803,22 @@ async function storyboard(id, opts = {}) {
     const last = beside() && $$("#vars .fig").pop();
     side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
   }
-  const sideToggle = () => `<button class="sm sidetoggle" aria-expanded="${!sideHidden}">${sideHidden ? "Show" : "Hide"} examples</button>`;
-  function toggleSide() {
+  // From a figure's button or the one above the pictures: focus stays with
+  // that figure.
+  function toggleSide(e) {
+    const key = e.currentTarget.closest(".fig")?.dataset.key || side.dataset.for;
     sideHidden = !sideHidden;
     if (sideHidden) localStorage.setItem(SIDE_STORE, "1");
     else localStorage.removeItem(SIDE_STORE);
     redraw();
     syncSide();
-    $(".sidetoggle", side)?.focus({ preventScroll: true });
+    const fig = $$("#vars .fig").find((f) => f.dataset.key === key);
+    if (fig) $(".sidetoggle", fig).focus({ preventScroll: true });
   }
   function fillSide(sig, fig, key, refs) {
     sideSig = sig;
     side.dataset.for = key || "";
-    sideBox.innerHTML = !beside() ? (sideHidden ? sideToggle() : "") : !fig
+    sideBox.innerHTML = !beside() ? "" : !fig
       ? `<div class="sidehead">${sideToggle()}</div><p class="small muted">Examples appear here next to each suggested visual. This view has none.</p>`
       : `<div class="sidehead"><span class="num">${sideHeads[key].n}</span><b>${esc(sideHeads[key].kind)}</b> <span class="muted">done well elsewhere</span>${sideToggle()}</div>
         ${refs.length ? `<div class="sidelist" style="--n:${refs.length}">${refs.map((r, i) => exampleHTML(r, i, "data-side")).join("")}</div>` : `<p class="small muted">${NO_EXAMPLES}</p>`}`;
@@ -890,6 +895,7 @@ async function storyboard(id, opts = {}) {
     $$(".controls [data-v]").forEach((b) => b.addEventListener("click", () => { cur = b.dataset.v; history.replaceState(null, "", `${base}/${cur}`); draw(); }));
     $$(".controls [data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; redraw(); }));
     $$("[data-det]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.det; openDetails.has(k) ? openDetails.delete(k) : openDetails.add(k); redraw(); }));
+    $$("#vars .sidetoggle").forEach((b) => b.addEventListener("click", toggleSide));
     $$("[data-dec]").forEach((b) =>
       b.addEventListener("click", async () => {
         const key = b.dataset.dec;

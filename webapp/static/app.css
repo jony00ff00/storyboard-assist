@@ -158,17 +158,14 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 @media screen and (min-width:1240px){
   .sbbar,.controls,.sbgrid{max-width:1500px}
   .sbgrid{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:28px;margin:0 auto}
-  /* Examples hidden: the article is centred, with the button to its right. */
-  .sbgrid.nosides{grid-template-columns:1fr minmax(0,780px) 1fr}
-  .nosides .sbmain{grid-column:2}
-  .nosides .sidebox{margin-top:16px}
   .side{display:block}
+  .sbgrid.nosides{display:block}
+  .nosides .side{display:none}
   /* app.js sets the top margin that puts the pictures level with the sketch;
      once the sketch's top scrolls away the box sticks under the nav bar. */
   .sidebox{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto}
   .sidehead{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;margin:0 0 8px}
-  .sidetoggle{margin-left:auto}
-  .nosides .sidetoggle{margin-left:0}
+  .sidehead .sidetoggle{margin-left:auto;font-size:12px;padding:2px 8px}
   .sidelist{display:grid;gap:12px}
   /* Captions sit beside the pictures, and --n pictures share the window's
      height, so each is as large as it can be with all of them in view. */
