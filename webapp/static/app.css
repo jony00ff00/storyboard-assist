@@ -171,8 +171,8 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
   .sbbar,.controls,.sbgrid{max-width:1500px}
   .sbgrid{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:28px;margin:0 auto}
   .side{display:block;container-type:inline-size}
-  /* app.js sets the top margin that puts the pictures level with the sketch's panel;
-     once the panel's top scrolls away the box sticks under the nav bar. */
+  /* app.js sets the top margin that puts the column's number level with the figure's;
+     once the figure's title scrolls away the box sticks under the nav bar. */
   .sidebox{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto}
   .sidehead{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;margin:0 0 8px}
   .sidehead .sidetoggle{margin-left:auto;font-size:12px;padding:2px 8px}

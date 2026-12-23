@@ -800,11 +800,11 @@ async function storyboard(id, opts = {}) {
     const refs = lightboxSets[key] || [];
     const sig = !beside() ? "" : JSON.stringify([sideHidden, key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
     if (sig !== sideSig) fillSide(sig, fig, key, refs);
-    // Pictures level with the panel the figure's sketch sits in, leaving room below the last one for its examples.
+    // The column's number on the same line as the figure's number, leaving room below the last one for its examples.
     const top = side.getBoundingClientRect().top;
-    const list = $(".sidelist,.exmenu", sideBox);
-    const head = list ? list.getBoundingClientRect().top - sideBox.getBoundingClientRect().top + sideBox.scrollTop : 0;
-    const levelAt = (f) => Math.max(0, ($(".sk", f) || f).getBoundingClientRect().top - top - head);
+    const mark = $(".num", sideBox);
+    const head = mark ? mark.getBoundingClientRect().top - sideBox.getBoundingClientRect().top + sideBox.scrollTop : 0;
+    const levelAt = (f) => Math.max(0, $(".fighead .num", f).getBoundingClientRect().top - top - head);
     sideBox.style.marginTop = fig ? `${levelAt(fig)}px` : "";
     const last = beside() && $$("#vars .fig").pop();
     side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
