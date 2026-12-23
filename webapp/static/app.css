@@ -158,7 +158,10 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 @media screen and (min-width:1240px){
   .sbbar,.controls,.sbgrid{max-width:1500px}
   .sbgrid{display:grid;grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:28px;margin:0 auto}
-  .side{display:flex;flex-direction:column;position:sticky;top:56px;align-self:start;height:calc(100vh - 68px);margin-top:16px;overflow:auto}
+  .side{display:block}
+  /* app.js sets the top margin that puts the pictures level with their figure;
+     once the figure's top scrolls away the box sticks under the nav bar. */
+  .sidebox{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto}
   .sidehead{font-size:14px;margin:0 0 8px}
   .sidelist{display:grid;gap:12px}
   /* Captions sit beside the pictures, and --n pictures share the window's

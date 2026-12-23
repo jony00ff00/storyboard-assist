@@ -100,6 +100,8 @@ async function shot(page, name) {
       const key = await figKey(i);
       await page.waitForFunction((k) => document.querySelector(".side").dataset.for === k, key, { timeout: 5000 });
     }
+    const level = () => page.evaluate(() => Math.abs(document.querySelector(".side .ex").getBoundingClientRect().top - document.querySelector(".fig.current").getBoundingClientRect().top));
+    ok((await level()) < 2, "the top of the examples is level with the visual");
     ok(nFigs > 1, "scrolling to each visual brings up its examples");
     await page.evaluate(() => scrollTo(0, 0));
     await page.locator(".fig").first().locator("[data-det]").click();

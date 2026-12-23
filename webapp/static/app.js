@@ -753,6 +753,8 @@ async function storyboard(id, opts = {}) {
   const side = document.createElement("aside");
   side.className = "side noprint";
   side.setAttribute("aria-label", "Examples from the reference library");
+  side.innerHTML = `<div class="sidebox"></div>`;
+  const sideBox = side.firstChild;
   let sideSig = null;
   let picked = null; // a figure the writer clicked: kept until they scroll on
   let queued = false;
@@ -787,14 +789,22 @@ async function storyboard(id, opts = {}) {
     const key = fig?.dataset.key;
     const refs = lightboxSets[key] || [];
     const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
-    if (sig === sideSig) return;
+    if (sig !== sideSig) fillSide(sig, fig, key, refs);
+    // Level with the figure, leaving room below the last one for its examples.
+    const top = side.getBoundingClientRect().top;
+    const levelAt = (f) => Math.max(0, f.getBoundingClientRect().top - top - ($(".sidelist", sideBox)?.offsetTop || 0));
+    sideBox.style.marginTop = fig ? `${levelAt(fig)}px` : "";
+    const last = beside() && $$("#vars .fig").pop();
+    side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
+  }
+  function fillSide(sig, fig, key, refs) {
     sideSig = sig;
     side.dataset.for = key || "";
-    side.innerHTML = !beside() ? "" : !fig
+    sideBox.innerHTML = !beside() ? "" : !fig
       ? `<p class="small muted">Examples appear here next to each suggested visual. This view has none.</p>`
       : `<div class="sidehead"><span class="num">${sideHeads[key].n}</span><b>${esc(sideHeads[key].kind)}</b> <span class="muted">done well elsewhere</span></div>
         ${refs.length ? `<div class="sidelist" style="--n:${refs.length}">${refs.map((r, i) => exampleHTML(r, i, "data-side")).join("")}</div>` : `<p class="small muted">${NO_EXAMPLES}</p>`}`;
-    side.scrollTop = 0;
+    sideBox.scrollTop = 0;
     // Clips stay still beside the text and play under the pointer or focus.
     $$(".ex", side).forEach((b) => {
       b.addEventListener("click", () => lightbox(refs, +b.dataset.i));
