@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Test the single-visual checks: the ferry example passes, and each kind of
-mistake is caught. Also checks that the pack in the repo is up to date.
+"""Test the single-visual app: the four examples pass, each kind of mistake is
+caught, the packs in the repo are up to date, and a bad draft goes back to
+Claude (a stand-in, so no key is needed and nothing is billed).
 
 Usage: python3 scripts/test_single_visual.py
 """
 import copy
+import json
 import sys
+from contextlib import contextmanager
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from single_visual import draw, pack  # noqa: E402
+from single_visual import draft, draw, pack  # noqa: E402
 from single_visual.check import check  # noqa: E402
 from single_visual.model import full_text, load, text_view  # noqa: E402
 
-FERRY = ROOT / "docs/single-visual/ferry"
+PACKS = ROOT / "docs/single-visual"
+FERRY = PACKS / "ferry"
 
 
 def edit(desc, *path, value):
@@ -26,6 +31,45 @@ def edit(desc, *path, value):
         spot = spot[key]
     spot[path[-1]] = value
     return new
+
+
+class Reply:
+    """What the Anthropic SDK gives back, as far as draft.py looks."""
+    stop_reason = "end_turn"
+
+    def __init__(self, text):
+        self.content = [SimpleNamespace(type="text", text=text)]
+
+
+class FakeClaude:
+    """Answers with the given texts in turn and keeps what it was sent."""
+
+    def __init__(self, *texts):
+        self.texts, self.sent = list(texts), []
+        self.beta = SimpleNamespace(messages=SimpleNamespace(stream=self.stream))
+
+    @contextmanager
+    def stream(self, **request):
+        self.sent.append(copy.deepcopy(request["messages"]))
+        yield SimpleNamespace(get_final_message=lambda: Reply(self.texts.pop(0)))
+
+
+def drafting(good, fails):
+    """A draft with a mistake goes back to Claude with the problem named, and is given up after ROUNDS tries."""
+    right = json.dumps(good, ensure_ascii=False)
+    wrong = right.replace("13,800 nautical miles and takes", "14,800 nautical miles and takes")
+    claude = FakeClaude("Here it is: " + wrong, right)
+    desc, problems, rounds = draft.draft(claude, good["article"], "Take one ship")
+    if problems or rounds != 2 or desc != good:
+        fails.append(f"a corrected draft should pass in round 2, got round {rounds}: {problems}")
+    if "14800 is not in the article" not in claude.sent[1][-1]["content"]:
+        fails.append("the second request should name the problem")
+    _, problems, rounds = draft.draft(FakeClaude(*[wrong] * draft.ROUNDS), good["article"], "Take one ship")
+    if not problems or rounds != draft.ROUNDS:
+        fails.append("a draft that stays wrong should be handed back with its problems")
+    _, problems, _ = draft.draft(FakeClaude(*["Sorry"] * draft.ROUNDS), good["article"], "Take one ship")
+    if not any("not one JSON object" in p for p in problems):
+        fails.append("a reply without JSON should be a problem, not a crash")
 
 
 def main():
@@ -52,20 +96,38 @@ def main():
         fails.append("trimming around a quote should be allowed")
     expect("a reworded quote", edit(good, "sentences", 0, value=trimmed_quote), "a quote was changed")
 
-    whole = full_text(good)
-    steps = [step for block in whole for step, _ in block["lines"] if step]
-    if steps != [1, 2, 3, 4]:
-        fails.append(f"the full text should hold every step once, in order, got {steps}")
-    for block in whole:
-        original = " ".join(filter(None, (text_view(parts, "original") for _, parts in block["lines"])))
-        if original != block["original"]:
-            fails.append(f"the full text lost words: {block['original'][:50]}")
+    chart, route_map, diagram = (load(PACKS / f"{n}/description.json") for n in ("suez-ships", "two-routes", "gatun-locks"))
+    expect("a column nobody draws", edit(chart, "parts", 1, "facts", value=["ships-2020"]), "each column must be drawn by one bars part")
+    expect("a column with an invented height", edit(chart, "facts", 4, "value", value=15000), "15000 is not in the article")
+    expect("a route over land", edit(route_map, "parts", 1, "over_land_at", value=[[-5.5, 36]]), "runs over land")
+    expect("a ruler with an invented number", edit(route_map, "parts", 13, "text", value="Through Suez: 9,000 nautical miles"), "9000 is not in the article")
+    expect("a guessed place nobody asks about", edit(route_map, "parts", 4, "approximate", value=True), "a question must ask about it")
+    expect("a state with no look", edit(diagram, "parts", 9, "states", value=["At sea", "Sunk", None, None, None]), "no look for 'Sunk'")
+    expect("a still with steps", edit(route_map, "scroll", value=False), "a still has one step")
+    expect("a clip moment that does not exist", edit(route_map, "references", 0, "moment", value=9), "no clip moment at step 9")
 
-    for name, made in {"index.html": pack.page(good), "passage.md": pack.passage(good), "data.csv": pack.data(good),
-                       "step-3.svg": draw.still(good, 3, draw.WIDE)}.items():
-        if (FERRY / name).read_text(encoding="utf-8") != made:
-            fails.append(f"{name} is out of date: run python3 -m single_visual docs/single-visual/ferry")
-    if draw.still(good, 3, draw.WIDE).count("<circle") != 112:
+    for folder in sorted(p.parent for p in PACKS.glob("*/description.json")):
+        desc = load(folder / "description.json")
+        if check(desc, folder):
+            fails.append(f"{folder.name} should pass: {check(desc, folder)}")
+            continue
+        whole = full_text(desc)
+        steps = [step for block in whole for step, _ in block["lines"] if step]
+        if steps != [s["n"] for s in desc["steps"]]:
+            fails.append(f"{folder.name}: the full text should hold every step once, in order, got {steps}")
+        for block in whole:
+            original = " ".join(" ".join(text_view(parts, "original") for _, parts in block["lines"]).split())
+            if original != block["original"]:
+                fails.append(f"{folder.name}: the full text lost words: {block['original'][:50]}")
+        made = {"index.html": pack.page(desc), "passage.md": pack.passage(desc), "data.csv": pack.data(desc)}
+        for step in steps:
+            made |= {f"step-{step}.svg": draw.still(desc, step, "wide"), f"step-{step}-phone.svg": draw.still(desc, step, "phone")}
+        for name, text in made.items():
+            if (folder / name).read_text(encoding="utf-8") != text:
+                fails.append(f"{folder.name}/{name} is out of date: run python3 -m single_visual docs/single-visual/{folder.name}")
+
+    drafting(route_map, fails)
+    if draw.still(good, 3, "wide").count("<circle") != 112:
         fails.append("step 3 should draw 112 places")
 
     for f in fails:

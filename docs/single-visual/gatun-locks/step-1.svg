@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 292" width="480" height="292" font-family="Libre Franklin, Arial, sans-serif">
+  <title>A side view. The sea is on the left and the lake, 26 metres higher, is on the right. Three chambers climb between them like stairs, with a gate at each end. A ship waits at sea level.</title>
+  <g id="base"><text x="0" y="278" font-size="13" font-weight="400" fill="#5b5e63">Simplified side view of the locks at Gatun, not to scale</text></g>
+  <g id="ground-and-gate-walls"><polygon points="0.0,236.0 112.0,236.0 112.0,222.0 202.0,222.0 202.0,182.0 292.0,182.0 292.0,142.0 382.0,142.0 382.0,102.0 480.0,102.0 480.0,256.0 0.0,256.0" fill="#e6e7e8"/></g>
+  <g id="sea-and-lake"><polygon points="0.0,200.0 112.0,200.0 112.0,236.0 0.0,236.0" fill="#cfe0f7"/><polygon points="382.0,80.0 480.0,80.0 480.0,102.0 382.0,102.0" fill="#cfe0f7"/></g>
+  <g id="first-chamber"><polygon points="112.0,200.0 202.0,200.0 202.0,222.0 112.0,222.0" fill="#cfe0f7"/></g>
+  <g id="second-chamber"><polygon points="202.0,120.0 292.0,120.0 292.0,182.0 202.0,182.0" fill="#cfe0f7"/></g>
+  <g id="third-chamber"><polygon points="292.0,80.0 382.0,80.0 382.0,142.0 292.0,142.0" fill="#cfe0f7"/></g>
+  <g id="gate-to-the-sea"><polyline points="112.0,150.0 112.0,222.0" fill="none" stroke="#a3a6ab" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 4"/></g>
+  <g id="second-gate"><polyline points="202.0,110.0 202.0,182.0" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="third-gate"><polyline points="292.0,70.0 292.0,142.0" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="gate-to-the-lake"><polyline points="382.0,68.0 382.0,102.0" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="ship"><polygon points="28.0,193.0 32.0,193.0 32.0,180.0 41.0,180.0 41.0,189.0 87.0,189.0 95.0,187.0 87.0,211.0 32.0,211.0" fill="#17181a"/></g>
+  <g id="height-mark"><polyline points="14.0,80.0 372.0,80.0" fill="none" stroke="#5b5e63" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="14.0,176.0 14.0,87.0" fill="none" stroke="#5b5e63" stroke-width="1.5" stroke-linejoin="round"/><polygon points="14.0,82.0 19.0,92.0 9.0,92.0" fill="#5b5e63"/><text x="24" y="72" font-size="24" font-weight="700" fill="#17181a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26 metres up</text></g>
+  <g id="names-of-the-waters"><text x="8" y="251" font-size="15" font-weight="400" fill="#17181a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Atlantic</text><text x="472" y="128" font-size="15" font-weight="400" fill="#17181a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Lake</text></g>
+</svg>

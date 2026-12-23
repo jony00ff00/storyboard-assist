@@ -1,12 +1,6 @@
-"""Draw a dot-count visual as SVG layers.
+"""A count drawn as dots, one for each person or thing."""
+from .ink import text as _text, wrap as _lines
 
-Each part is drawn once for each look it takes, and each look is a layer that
-is on at the steps where the part has it. A step therefore only fades layers;
-nothing can move or change size.
-"""
-from html import escape
-
-COLOURS = {"ink": "#17181a", "soft": "#5b5e63", "hull": "#e6e7e8", "empty": "#a3a6ab", "hi": "#1b62d1"}
 WIDE = dict(width=480, top=48, height=242, x=37, y=177, dx=15, dy=15, r=5, hull="M16 190H464L434 222H46Z",
             number_y=98, label=17, callout_y=254, source_y=280, source=13, wrap=80)
 PHONE = dict(width=350, top=44, height=197, x=26.5, y=142, dx=11, dy=11, r=3.9, hull="M8 152H342L318 176H32Z",
@@ -19,27 +13,19 @@ MARKS = {
 }
 
 
-def _text(x, y, size, words, colour="ink", weight=400):
-    return f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{weight}" fill="var(--{colour})">{escape(words)}</text>'
-
-
-def _lines(words, width):
-    lines = [""]
-    for word in words.split():
-        if lines[-1] and len(lines[-1]) + 1 + len(word) > width:
-            lines.append("")
-        lines[-1] = f"{lines[-1]} {word}".strip()
-    return lines
-
-
 def _dots(first, count, state, g, columns):
     r = g["r"] - .5 if state == "Empty outline" else g["r"]
     return "".join(f'<circle cx="{g["x"] + g["dx"] * (i % columns):g}" cy="{g["y"] - g["dy"] * (i // columns):g}" '
                    f'r="{r:g}" {MARKS[state]}/>' for i in range(first, first + count))
 
 
-def layers(desc, g):
+def geometry(desc, view):
+    return WIDE if view == "wide" else PHONE
+
+
+def layers(desc, view):
     """[(part name, steps it is on, svg)], back to front. The base has steps None: always on."""
+    g = geometry(desc, view)
     base = f'<path d="{g["hull"]}" fill="var(--hull)"/>' if desc["scene"]["container"] == "boat" else ""
     for i, line in enumerate(_lines(desc["scene"]["source"], g["wrap"])):
         base += _text(28, g["source_y"] + 15 * i, g["source"], line, "soft")
@@ -75,22 +61,6 @@ def layers(desc, g):
     return out
 
 
-def drawing(desc, step, g, extra=""):
-    """The whole drawing at one step, for the page. Layers that are off stay in the markup so they can fade."""
-    label = escape(desc["steps"][step - 1]["describe"], quote=True)
-    body = "".join(svg if steps is None else
-                   f'<g class="layer{" on" if step in steps else ""}" data-steps="{" ".join(map(str, steps))}">{svg}</g>'
-                   for _, steps, svg in layers(desc, g))
-    return f'<svg {extra} viewBox="0 {g["top"]} {g["width"]} {g["height"]}" role="img" aria-label="{label}">{body}</svg>'
-
-
-def still(desc, step, g):
-    """One step as a standalone SVG file: only what is on screen, in named groups, with plain colours."""
-    title = escape(desc["steps"][step - 1]["describe"])
-    body = "".join(f'\n  <g id="{escape(name.lower().replace(" ", "-"), quote=True)}">{svg}</g>'
-                   for name, steps, svg in layers(desc, g) if steps is None or step in steps)
-    for name, value in COLOURS.items():
-        body = body.replace(f"var(--{name})", value)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {g["top"]} {g["width"]} {g["height"]}" '
-            f'width="{g["width"]}" height="{g["height"]}" font-family="Libre Franklin, Arial, sans-serif">'
-            f'\n  <title>{title}</title>{body}\n</svg>\n')
+def words(part, state):
+    """The words a part puts on screen."""
+    return {"number": state, "label": state, "callout": part.get("text")}.get(part["draw"]) or ""

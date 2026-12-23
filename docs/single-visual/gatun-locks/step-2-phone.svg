@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 222.667" width="350" height="222.667" font-family="Libre Franklin, Arial, sans-serif">
+  <title>The ship is in the lowest chamber, still at sea level. The gate behind it is closed.</title>
+  <g id="base"><text x="0" y="208.667" font-size="12" font-weight="400" fill="#5b5e63">Simplified side view of the locks at Gatun, not to scale</text></g>
+  <g id="ground-and-gate-walls"><polygon points="0.0,172.1 81.7,172.1 81.7,161.9 147.3,161.9 147.3,132.7 212.9,132.7 212.9,103.5 278.5,103.5 278.5,74.4 350.0,74.4 350.0,186.7 0.0,186.7" fill="#e6e7e8"/></g>
+  <g id="sea-and-lake"><polygon points="0.0,145.8 81.7,145.8 81.7,172.1 0.0,172.1" fill="#cfe0f7"/><polygon points="278.5,58.3 350.0,58.3 350.0,74.4 278.5,74.4" fill="#cfe0f7"/></g>
+  <g id="first-chamber"><polygon points="81.7,145.8 147.3,145.8 147.3,161.9 81.7,161.9" fill="#cfe0f7"/></g>
+  <g id="second-chamber"><polygon points="147.3,87.5 212.9,87.5 212.9,132.7 147.3,132.7" fill="#cfe0f7"/></g>
+  <g id="third-chamber"><polygon points="212.9,58.3 278.5,58.3 278.5,103.5 212.9,103.5" fill="#cfe0f7"/></g>
+  <g id="gate-to-the-sea"><polyline points="81.7,109.4 81.7,161.9" fill="none" stroke="#1b62d1" stroke-width="6" stroke-linejoin="round"/></g>
+  <g id="second-gate"><polyline points="147.3,80.2 147.3,132.7" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="third-gate"><polyline points="212.9,51.0 212.9,103.5" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="gate-to-the-lake"><polyline points="278.5,49.6 278.5,74.4" fill="none" stroke="#17181a" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="ship"><polygon points="91.1,140.7 94.1,140.7 94.1,131.2 100.6,131.2 100.6,137.8 134.2,137.8 140.0,136.4 134.2,153.9 94.1,153.9" fill="#17181a"/></g>
+  <g id="names-of-the-waters"><text x="5.8" y="183" font-size="13" font-weight="400" fill="#17181a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Atlantic</text><text x="344.2" y="93.3" font-size="13" font-weight="400" fill="#17181a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Lake</text></g>
+</svg>

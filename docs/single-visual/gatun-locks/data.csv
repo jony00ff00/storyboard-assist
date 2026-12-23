@@ -1,0 +1,10 @@
+fact,value,what it is,source in the article,where it is shown
+up,26,The lake lies 26 metres above the sea,an artificial lake that lies 26 metres above the sea,Height mark
+three,3,Three steps at Gatun,"climbs to the lake at Gatun, in three steps","Step 1 sentence, source line"
+long,320,"Each chamber is 320 metres long, gated at both ends",a chamber 320 metres long with gates at both ends,Step 1 sentence
+gates,,The gates close behind the ship,the gates close behind it,Step 2 sentence
+water,,Water comes from the chamber above,water runs in from the chamber above,Step 3 sentence
+level,,The gates ahead open once the levels match,"level with the next step, where the gates ahead open",Step 3 sentence
+again,,The same happens twice more,Twice more it is shut in and lifted,Step 4 sentence
+gravity,,"No pumps, only gravity","No pumps are needed, because the water is moved by gravity alone",Step 5 sentence
+minutes,10,A chamber can fill in ten minutes,a chamber can fill in as little as ten minutes,Step 5 sentence

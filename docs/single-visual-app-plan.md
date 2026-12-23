@@ -1,6 +1,6 @@
 # Single-visual storyboarding app: plan
 
-Status, 23 Dec 2026: Jon gave the go-ahead to build. Stage 1 is built; stages 2 to 4 are not. The output is a **detailed
+Status, 23 Dec 2026: Jon gave the go-ahead to build. Stages 1 and 2 are built; stages 3 and 4 are not. The output is a **detailed
 mock-up for a graphics desk**, not a publishable graphic (Jon's decision). The readable version, with the before and after picture, is the
 project's plan doc: https://claude.ai/artifact/2Nc8sK7RNbRSBksDJpk3M4. This copy adds what a builder needs.
 
@@ -152,9 +152,12 @@ every drawn value and printed number with `facts`.
    The plan was: schema plus 12 studies, two per family, from the `dev` articles in
    `eval/captures.json`; the 13 `holdout` articles stay unread for testing. Done when the list of moves covers all 12 and
    a designer has read the ferry pack and said what is missing.
-2. **Three passages, end to end.** Command line: a chart, a map and a diagram passage, each to a full pack, at least one
-   of them scroll-driven. Done when
-   each reaches the detail of the ferry example.
+2. **Three passages, end to end.** *Built 2026-12-23.* A still bar chart (`docs/single-visual/suez-ships`), a map that
+   scrolls (`two-routes`) and a diagram that scrolls (`gatun-locks`), each to a full pack at the ferry's detail. Each
+   kind of drawing is a module in `single_visual/draw/`. The checks also cover column heights, rulers, sea routes that
+   cross land, guessed places and missing looks. `--draft` asks Claude for the description and sends problems back up to
+   three times. It has only been run against a stand-in, never the real model, because no API key was available.
+   The three descriptions were written by hand. Only column charts exist so far; lines and scatters are not drawn yet.
 3. **The app.** Text beside visual, linked highlights, step strip, three depths, fact list, pack export.
 4. **The rest.** Photo, text card and interactive mock-ups; the remaining 28 studies (40 in all); "Develop this visual"
    in Storyboard assist; learning from accepts and rejects.

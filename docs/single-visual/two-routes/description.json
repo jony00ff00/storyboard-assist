@@ -1,0 +1,943 @@
+{
+  "title": "Two ways from Shanghai to Rotterdam",
+  "article": {
+    "file": "examples/long-way-round.txt",
+    "headline": "The long way round",
+    "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
+  },
+  "names": [
+    "Suez",
+    "Cape"
+  ],
+  "point": "Avoiding the Suez Canal takes a ship all the way around Africa, 3,200 nautical miles further.",
+  "kind": "map",
+  "scroll": true,
+  "scene": {
+    "west": -24,
+    "east": 130,
+    "south": -42,
+    "north": 60,
+    "source": "Distances at 16 knots without stops: Port Economics, Management and Policy. Routes are drawn by hand and approximate. Base map: Natural Earth"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "label": "Split in two",
+      "describe": "A map from Europe to East Asia. Shanghai, Rotterdam and the Strait of Malacca are marked, and the first stretch, from Shanghai through the strait, is drawn."
+    },
+    {
+      "n": 2,
+      "label": "Trimmed",
+      "describe": "The route through the Red Sea, the Suez Canal and the Mediterranean is drawn: 10,600 nautical miles, about 27 days."
+    },
+    {
+      "n": 3,
+      "label": "Trimmed",
+      "describe": "A second route, in blue, crosses the Indian Ocean, rounds the Cape of Good Hope and comes up the Atlantic: 13,800 nautical miles, about 35 days. The Suez route has turned grey."
+    },
+    {
+      "n": 4,
+      "label": "Unchanged",
+      "describe": "Both routes at full strength. The longer ruler is marked with the difference: 3,200 nautical miles and about eight days."
+    }
+  ],
+  "parts": [
+    {
+      "name": "Base map and source line",
+      "draw": "base",
+      "states": [
+        "Same",
+        "Same",
+        "Same",
+        "Same"
+      ]
+    },
+    {
+      "name": "Suez route",
+      "draw": "route",
+      "states": [
+        null,
+        "Dark",
+        "Grey",
+        "Dark"
+      ],
+      "paths": [
+        [
+          [
+            95,
+            6.3
+          ],
+          [
+            80.5,
+            5.2
+          ],
+          [
+            73,
+            7.6
+          ],
+          [
+            58,
+            12.6
+          ],
+          [
+            51.5,
+            12.8
+          ],
+          [
+            45,
+            11.9
+          ],
+          [
+            43.3,
+            12.6
+          ],
+          [
+            41.4,
+            15.5
+          ],
+          [
+            38.4,
+            20.2
+          ],
+          [
+            35.6,
+            25
+          ],
+          [
+            34,
+            27.4
+          ],
+          [
+            32.6,
+            29.8
+          ],
+          [
+            32.4,
+            31.6
+          ],
+          [
+            28,
+            33
+          ],
+          [
+            22,
+            34.6
+          ],
+          [
+            15.5,
+            35.9
+          ],
+          [
+            11.2,
+            37.8
+          ],
+          [
+            4,
+            37.8
+          ],
+          [
+            -2,
+            36.2
+          ],
+          [
+            -5.6,
+            35.95
+          ],
+          [
+            -8.5,
+            36.4
+          ],
+          [
+            -9.6,
+            36.6
+          ]
+        ]
+      ],
+      "over_land_at": [
+        [
+          32.5,
+          30.5
+        ],
+        [
+          33.8,
+          28
+        ],
+        [
+          -5.5,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "Cape route",
+      "draw": "route",
+      "states": [
+        null,
+        null,
+        "Blue",
+        "Blue"
+      ],
+      "paths": [
+        [
+          [
+            95,
+            6.3
+          ],
+          [
+            75,
+            -8
+          ],
+          [
+            58,
+            -23
+          ],
+          [
+            45,
+            -29.5
+          ],
+          [
+            33,
+            -33
+          ],
+          [
+            26,
+            -35.2
+          ],
+          [
+            20,
+            -35.9
+          ],
+          [
+            17.3,
+            -34.2
+          ],
+          [
+            10,
+            -24
+          ],
+          [
+            -4,
+            -5
+          ],
+          [
+            -14,
+            5.5
+          ],
+          [
+            -19,
+            13.5
+          ],
+          [
+            -19.2,
+            21
+          ],
+          [
+            -15.8,
+            29
+          ],
+          [
+            -11.5,
+            35
+          ],
+          [
+            -9.6,
+            36.6
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Shared stretches",
+      "draw": "route",
+      "states": [
+        "Dark",
+        "Dark",
+        "Dark",
+        "Dark"
+      ],
+      "paths": [
+        [
+          [
+            122.2,
+            31
+          ],
+          [
+            122.6,
+            29
+          ],
+          [
+            120.3,
+            25.3
+          ],
+          [
+            118.9,
+            23.4
+          ],
+          [
+            114.5,
+            20
+          ],
+          [
+            111.3,
+            14
+          ],
+          [
+            108,
+            7.5
+          ],
+          [
+            105,
+            2.6
+          ],
+          [
+            104.2,
+            1.25
+          ],
+          [
+            103,
+            1.6
+          ],
+          [
+            100.8,
+            3.2
+          ],
+          [
+            98,
+            5.6
+          ],
+          [
+            95,
+            6.3
+          ]
+        ],
+        [
+          [
+            -9.6,
+            36.6
+          ],
+          [
+            -10,
+            39
+          ],
+          [
+            -10,
+            43.5
+          ],
+          [
+            -6.2,
+            48
+          ],
+          [
+            -4,
+            49.2
+          ],
+          [
+            -1,
+            50.1
+          ],
+          [
+            1.4,
+            50.95
+          ],
+          [
+            2.6,
+            51.7
+          ],
+          [
+            4,
+            52
+          ]
+        ]
+      ],
+      "over_land_at": [
+        [
+          104,
+          1.3
+        ]
+      ]
+    },
+    {
+      "name": "Shanghai",
+      "draw": "place",
+      "states": [
+        "Shown",
+        "Shown",
+        "Shown",
+        "Shown"
+      ],
+      "at": [
+        121.8,
+        31.2
+      ],
+      "side": "left",
+      "text": "Shanghai"
+    },
+    {
+      "name": "Rotterdam",
+      "draw": "place",
+      "states": [
+        "Shown",
+        "Shown",
+        "Shown",
+        "Shown"
+      ],
+      "at": [
+        4.3,
+        51.95
+      ],
+      "side": "right",
+      "text": "Rotterdam"
+    },
+    {
+      "name": "Strait of Malacca",
+      "draw": "label",
+      "states": [
+        "Shown",
+        null,
+        null,
+        null
+      ],
+      "at": [
+        100,
+        3
+      ],
+      "side": "left",
+      "text": "Strait of\nMalacca"
+    },
+    {
+      "name": "Suez Canal",
+      "draw": "place",
+      "states": [
+        null,
+        "Shown",
+        "Shown",
+        "Shown"
+      ],
+      "at": [
+        32.5,
+        30.4
+      ],
+      "side": "right",
+      "text": "Suez Canal"
+    },
+    {
+      "name": "Red Sea",
+      "draw": "label",
+      "states": [
+        null,
+        "Shown",
+        null,
+        null
+      ],
+      "at": [
+        39.5,
+        18.5
+      ],
+      "side": "right",
+      "text": "Red Sea"
+    },
+    {
+      "name": "Mediterranean",
+      "draw": "label",
+      "states": [
+        null,
+        "Shown",
+        null,
+        null
+      ],
+      "at": [
+        7,
+        34
+      ],
+      "side": "below",
+      "text": "Mediterranean"
+    },
+    {
+      "name": "Cape of Good Hope",
+      "draw": "place",
+      "states": [
+        null,
+        null,
+        "Shown",
+        "Shown"
+      ],
+      "at": [
+        18.5,
+        -34.3
+      ],
+      "side": "left",
+      "text": "Cape of\nGood Hope"
+    },
+    {
+      "name": "Indian Ocean",
+      "draw": "label",
+      "states": [
+        null,
+        null,
+        "Shown",
+        null
+      ],
+      "at": [
+        78,
+        -20
+      ],
+      "side": "below",
+      "text": "Indian Ocean"
+    },
+    {
+      "name": "Atlantic",
+      "draw": "label",
+      "states": [
+        null,
+        null,
+        "Shown",
+        null
+      ],
+      "at": [
+        -8,
+        -14
+      ],
+      "side": "below",
+      "text": "Atlantic"
+    },
+    {
+      "name": "Suez ruler",
+      "draw": "length",
+      "states": [
+        null,
+        "Dark",
+        "Grey",
+        "Dark"
+      ],
+      "fact": "suez-miles",
+      "text": "Through Suez: 10,600 nautical miles, about 27 days"
+    },
+    {
+      "name": "Cape ruler",
+      "draw": "length",
+      "states": [
+        null,
+        null,
+        "Blue",
+        "Blue"
+      ],
+      "fact": "cape-miles",
+      "text": "Around the Cape: 13,800 nautical miles, about 35 days"
+    },
+    {
+      "name": "Difference",
+      "draw": "total",
+      "states": [
+        null,
+        null,
+        null,
+        "Shown"
+      ],
+      "text": "3,200 nautical miles and about eight days longer"
+    }
+  ],
+  "facts": [
+    {
+      "id": "one-ship",
+      "value": 16,
+      "says": "One ship at 16 knots, without stopping",
+      "source": "Take one ship sailing from Shanghai to Rotterdam at 16 knots without stopping",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 1,
+          "as": "at 16 knots without stopping"
+        },
+        {
+          "in": "part",
+          "name": "Shanghai",
+          "step": 1,
+          "as": "Shanghai"
+        },
+        {
+          "in": "part",
+          "name": "Rotterdam",
+          "step": 1,
+          "as": "Rotterdam"
+        },
+        {
+          "in": "source-line",
+          "as": "16 knots without stops"
+        }
+      ]
+    },
+    {
+      "id": "malacca",
+      "value": null,
+      "says": "Both routes start through the Strait of Malacca",
+      "source": "on either route it first passes through the Strait of Malacca",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 1,
+          "as": "Strait of Malacca"
+        },
+        {
+          "in": "part",
+          "name": "Strait of Malacca",
+          "step": 1,
+          "as": "Strait of Malacca"
+        }
+      ]
+    },
+    {
+      "id": "suez-miles",
+      "value": 10600,
+      "says": "10,600 nautical miles through Suez",
+      "source": "the trip is 10,600 nautical miles",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "10,600 nautical miles"
+        },
+        {
+          "in": "drawn",
+          "name": "Suez ruler",
+          "step": 2
+        },
+        {
+          "in": "part",
+          "name": "Suez ruler",
+          "step": 2,
+          "as": "10,600"
+        }
+      ]
+    },
+    {
+      "id": "suez-days",
+      "value": 27,
+      "says": "About 27 days through Suez",
+      "source": "takes about 27 days",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 2,
+          "as": "about 27 days"
+        },
+        {
+          "in": "part",
+          "name": "Suez ruler",
+          "step": 2,
+          "as": "about 27 days"
+        }
+      ]
+    },
+    {
+      "id": "suez-way",
+      "value": null,
+      "says": "By way of the Red Sea and the Mediterranean",
+      "source": "by way of the Red Sea and the Mediterranean",
+      "homes": [
+        {
+          "in": "part",
+          "name": "Red Sea",
+          "step": 2,
+          "as": "Red Sea"
+        },
+        {
+          "in": "part",
+          "name": "Mediterranean",
+          "step": 2,
+          "as": "Mediterranean"
+        }
+      ]
+    },
+    {
+      "id": "cape-miles",
+      "value": 13800,
+      "says": "13,800 nautical miles around the Cape",
+      "source": "it is 13,800 nautical miles",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 3,
+          "as": "13,800 nautical miles"
+        },
+        {
+          "in": "drawn",
+          "name": "Cape ruler",
+          "step": 3
+        },
+        {
+          "in": "part",
+          "name": "Cape ruler",
+          "step": 3,
+          "as": "13,800"
+        }
+      ]
+    },
+    {
+      "id": "cape-days",
+      "value": 35,
+      "says": "About 35 days around the Cape",
+      "source": "takes about 35 days",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 3,
+          "as": "about 35 days"
+        },
+        {
+          "in": "part",
+          "name": "Cape ruler",
+          "step": 3,
+          "as": "about 35 days"
+        }
+      ]
+    },
+    {
+      "id": "cape-way",
+      "value": null,
+      "says": "Across the Indian Ocean, round Africa, up the Atlantic",
+      "source": "crosses the Indian Ocean, rounds the southern end of Africa and comes up the Atlantic",
+      "homes": [
+        {
+          "in": "part",
+          "name": "Indian Ocean",
+          "step": 3,
+          "as": "Indian Ocean"
+        },
+        {
+          "in": "part",
+          "name": "Cape of Good Hope",
+          "step": 3,
+          "as": "Cape of Good Hope"
+        },
+        {
+          "in": "part",
+          "name": "Atlantic",
+          "step": 3,
+          "as": "Atlantic"
+        }
+      ]
+    },
+    {
+      "id": "more-miles",
+      "value": 3200,
+      "says": "3,200 nautical miles further",
+      "source": "The difference is 3,200 nautical miles",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 4,
+          "as": "3,200 nautical miles"
+        },
+        {
+          "in": "part",
+          "name": "Difference",
+          "step": 4,
+          "as": "3,200 nautical miles"
+        }
+      ]
+    },
+    {
+      "id": "more-days",
+      "value": 8,
+      "says": "About eight days longer",
+      "source": "about eight days",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 4,
+          "as": "about eight days"
+        },
+        {
+          "in": "part",
+          "name": "Difference",
+          "step": 4,
+          "as": "about eight days"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "step": 1,
+      "edits": [
+        "split"
+      ],
+      "purposes": [
+        "teach-the-mark",
+        "name-the-places"
+      ],
+      "parts": [
+        "Take one ship sailing from Shanghai to Rotterdam at 16 knots without stopping",
+        {
+          "cut": ", and on"
+        },
+        {
+          "add": ". On"
+        },
+        " either route it first passes through the Strait of Malacca."
+      ]
+    },
+    {
+      "step": 2,
+      "edits": [
+        "trim"
+      ],
+      "purposes": [
+        "one-change"
+      ],
+      "parts": [
+        "Through the Suez Canal the trip is 10,600 nautical miles and takes about 27 days",
+        {
+          "cut": ", by way of the Red Sea and the Mediterranean"
+        },
+        "."
+      ]
+    },
+    {
+      "step": 3,
+      "edits": [
+        "trim"
+      ],
+      "purposes": [
+        "one-change"
+      ],
+      "parts": [
+        "Around the Cape of Good Hope",
+        {
+          "cut": ", where the ship crosses the Indian Ocean, rounds the southern end of Africa and comes up the Atlantic,"
+        },
+        " it is 13,800 nautical miles and takes about 35 days."
+      ]
+    },
+    {
+      "step": 4,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "return-to-argument"
+      ],
+      "parts": [
+        "The difference is 3,200 nautical miles and about eight days."
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "what": "Split: “Take one ship…”",
+      "why": "The first half sets the rules of the comparison and the second starts the journey. Two short sentences are easier to follow beside a map."
+    },
+    {
+      "what": "Cut: “by way of the Red Sea and the Mediterranean”",
+      "why": "The route now runs through both, and both are named on the map."
+    },
+    {
+      "what": "Cut: “where the ship crosses the Indian Ocean, rounds the southern end of Africa and comes up the Atlantic”",
+      "why": "The blue line shows it. The sentence can go straight to the distance."
+    },
+    {
+      "what": "Kept: the last sentence",
+      "why": "It is the point of the comparison, and it lands on its own step."
+    }
+  ],
+  "layout": [
+    {
+      "text": "A container ship that leaves Shanghai for Rotterdam has two ways to go. The short one runs through the Suez Canal. The long one runs around Africa."
+    },
+    {
+      "folded": "The article continues here, unchanged",
+      "from": "For most of the canal’s life",
+      "to": "Many of the missing ships"
+    },
+    {
+      "text": "What the detour costs"
+    },
+    {
+      "steps": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Real ships do stop, and that makes the gap wider. With port calls on the way, the detour more often adds 10 to 14 days."
+    },
+    {
+      "text": "Those days are paid for in fuel and wages, and in ships that are not free to start their next trip."
+    }
+  ],
+  "references": [
+    {
+      "step": 1,
+      "study": "csis-taiwan-strait-trade--v3",
+      "clip": "csis-first-route",
+      "lends": "one example ship, with both ends of its trip named.",
+      "moment": 1
+    },
+    {
+      "step": 2,
+      "study": "csis-taiwan-strait-trade--v3",
+      "clip": "csis-second-route",
+      "lends": "one route to a step, on a map that never moves.",
+      "moment": 2
+    },
+    {
+      "step": 3,
+      "study": "csis-taiwan-strait-trade--v3",
+      "clip": "csis-long-route",
+      "lends": "the old route stays on screen, and the longest is saved for last.",
+      "moment": 3
+    },
+    {
+      "step": 4,
+      "study": "straitstimes-bus-waits--v4",
+      "clip": "bus-lanes-together",
+      "lends": "everything returns to full strength for the comparison.",
+      "moment": 4
+    }
+  ],
+  "desk_notes": [
+    {
+      "letter": "A",
+      "target": "Routes",
+      "must_stay": "Both start and end together, so only the middle differs. The Suez route stays on screen when the Cape route arrives.",
+      "open": "The exact course of each line. These were drawn by hand to follow the sea."
+    },
+    {
+      "letter": "B",
+      "target": "Rulers",
+      "must_stay": "Both are drawn to one scale and start at the same edge. They carry the true distances, which a flat map distorts.",
+      "open": "Whether they sit under the map or beside it."
+    },
+    {
+      "letter": "C",
+      "target": "Map",
+      "must_stay": "It keeps its place and size from step to step.",
+      "open": "The projection, and how much detail the coast has."
+    },
+    {
+      "letter": "D",
+      "target": "Place names",
+      "must_stay": "Only the places the sentence needs at that step.",
+      "open": "Type and position."
+    },
+    {
+      "letter": "E",
+      "target": "Colour",
+      "must_stay": "The Cape route is the only thing in colour.",
+      "open": "Which colour."
+    }
+  ],
+  "questions": [
+    {
+      "title": "Do ships in this example call anywhere?",
+      "ask": "The figures are for a trip without stops. The next paragraph says port calls make the gap wider. Should the map say so too?"
+    },
+    {
+      "title": "Which Cape route?",
+      "ask": "The article does not say how close to land ships pass or whether they refuel on the way. The line is a sketch."
+    }
+  ],
+  "phone": "The map stays at the top of the screen with both rulers under it. All of Africa stays in view. Place names keep a readable size."
+}

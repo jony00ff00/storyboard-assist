@@ -31,12 +31,19 @@ def change_kind(states, step):
 
 
 def _lower(text, keep=()):
+    """Lower the first letter, unless it starts a name."""
     return text if text.startswith(tuple(keep)) else text[0].lower() + text[1:]
+
+
+def proper(desc):
+    """Words that keep their capital wherever they stand."""
+    return tuple(p["text"].split("\n")[0] for p in desc["parts"]
+                 if p["draw"] in ("callout", "place") or p["draw"] == "label" and p.get("text")) + tuple(desc.get("names", []))
 
 
 def step_notes(desc, step):
     """[(kind, words)] for one step, such as ("Stays", "boat and source line, first dot")."""
-    names = tuple(p["text"] for p in desc["parts"] if p.get("text"))
+    names = proper(desc)
     out = []
     for kind in KINDS:
         hits = []
@@ -46,12 +53,18 @@ def step_notes(desc, step):
             name, now = _lower(part["name"], names), part["states"][step - 1]
             if kind == "Changes":
                 name += f" ({_lower(part['states'][step - 2])} → {_lower(now)})"
-            elif kind == "Fades in" and part["draw"] not in ("base", "callout"):
+            elif kind == "Fades in" and now not in ("Shown", "Same") and part["draw"] not in ("base", "callout"):
                 name += f" ({_lower(now)})"
             hits.append(name)
         if hits:
             out.append((kind, ", ".join(hits)))
     return out
+
+
+def shows(desc):
+    """The parts of a still, in words."""
+    text = ", ".join(_lower(p["name"], proper(desc)) for p in desc["parts"])
+    return text[0].upper() + text[1:]
 
 
 def sentence(desc, step):
@@ -63,9 +76,9 @@ def homes(desc, fact):
     out = []
     for h in fact["homes"]:
         if h["in"] == "sentence":
-            out.append("sentence before the graphic" if h["step"] == 0 else f"step {h['step']} sentence")
-        elif h["in"] == "part":
-            out.append(_lower(h["name"]))
+            out.append("sentence outside the graphic" if h["step"] == 0 else f"step {h['step']} sentence" if desc["scroll"] else "caption")
+        elif h["in"] in ("part", "drawn"):
+            out.append(_lower(h["name"], proper(desc)))
         else:
             out.append({"marks": "dots", "source-line": "source line"}[h["in"]])
     text = ", ".join(dict.fromkeys(out))
@@ -89,6 +102,17 @@ def folded_lines(desc, block):
     return lines[start:end + 1]
 
 
+def _joined(lines):
+    """Text that no visual separates runs on as one line."""
+    out = []
+    for step, parts in lines:
+        if out and step is None and out[-1][0] is None:
+            out[-1] = (None, [*out[-1][1], " ", *parts])
+        else:
+            out.append((step, list(parts)))
+    return out
+
+
 def full_text(desc):
     """The whole article, a paragraph at a time: [{heading, original, lines}].
 
@@ -97,7 +121,7 @@ def full_text(desc):
     two sentences.
     """
     same = str.maketrans("‘’“”", "''\"\"")
-    waiting = [s for s in desc["sentences"]]
+    waiting = list(desc["sentences"])
     out = []
     for line in article_lines(desc):
         lines, done = [], 0
@@ -116,7 +140,7 @@ def full_text(desc):
             waiting, done = waiting[n + 1:], at + len(original)
         if line[done:].strip():
             lines.append((None, [line[done:].strip()]))
-        out.append({"heading": is_heading(line), "original": line, "lines": lines})
+        out.append({"heading": is_heading(line), "original": line, "lines": _joined(lines)})
     if waiting:  # New sentences at the very end.
         out[-1]["lines"] += [(s["step"] or None, s["parts"]) for s in waiting]
     return out[1:] if out[0]["original"] == desc["article"]["headline"] else out

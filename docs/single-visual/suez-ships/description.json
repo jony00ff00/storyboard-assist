@@ -1,0 +1,451 @@
+{
+  "title": "The Suez Canal lost half its ships in a year",
+  "article": {
+    "file": "examples/long-way-round.txt",
+    "headline": "The long way round",
+    "note": "The article was written as a sample. Its figures are real, and their sources are in examples/README.md."
+  },
+  "names": [
+    "Red Sea"
+  ],
+  "point": "Three years of growth, then half the ships gone in one.",
+  "kind": "bar-chart",
+  "scroll": false,
+  "scene": {
+    "source": "Source: Suez Canal Authority",
+    "columns": [
+      {
+        "label": "2020",
+        "fact": "ships-2020"
+      },
+      {
+        "label": "2021",
+        "fact": "ships-2021"
+      },
+      {
+        "label": "2022",
+        "fact": "ships-2022"
+      },
+      {
+        "label": "2023",
+        "fact": "ships-2023"
+      },
+      {
+        "label": "2024",
+        "fact": "ships-2024"
+      },
+      {
+        "label": "2025",
+        "fact": "ships-2025"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "n": 1,
+      "label": "Caption added",
+      "describe": "Six columns of ships through the Suez Canal each year: 18,830 in 2020, 20,694 in 2021, 23,851 in 2022, 26,434 in 2023, then 13,213 in 2024 and 12,758 in 2025."
+    }
+  ],
+  "parts": [
+    {
+      "name": "Baseline, years and source line",
+      "draw": "base",
+      "states": [
+        "Same"
+      ]
+    },
+    {
+      "name": "Columns for 2020 to 2023 in grey",
+      "draw": "bars",
+      "states": [
+        "Grey"
+      ],
+      "facts": [
+        "ships-2020",
+        "ships-2021",
+        "ships-2022",
+        "ships-2023"
+      ]
+    },
+    {
+      "name": "Columns for 2024 and 2025 in blue",
+      "draw": "bars",
+      "states": [
+        "Blue"
+      ],
+      "facts": [
+        "ships-2024",
+        "ships-2025"
+      ]
+    },
+    {
+      "name": "Note on the attacks",
+      "draw": "note",
+      "states": [
+        "Shown"
+      ],
+      "at": "ships-2024",
+      "span": 2,
+      "text": "Ships came under attack in the Red Sea",
+      "tone": "Blue"
+    }
+  ],
+  "facts": [
+    {
+      "id": "ships-2020",
+      "value": 18830,
+      "says": "18,830 ships in 2020",
+      "source": "18,830 ships passed through in 2020",
+      "homes": [
+        {
+          "in": "drawn",
+          "name": "Columns for 2020 to 2023 in grey",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ships-2021",
+      "value": 20694,
+      "says": "20,694 in 2021",
+      "source": "20,694 in 2021",
+      "homes": [
+        {
+          "in": "drawn",
+          "name": "Columns for 2020 to 2023 in grey",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ships-2022",
+      "value": 23851,
+      "says": "23,851 in 2022",
+      "source": "23,851 in 2022",
+      "homes": [
+        {
+          "in": "drawn",
+          "name": "Columns for 2020 to 2023 in grey",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ships-2023",
+      "value": 26434,
+      "says": "A record 26,434 in 2023",
+      "source": "a record 26,434 in 2023",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "a record 26,434"
+        },
+        {
+          "in": "drawn",
+          "name": "Columns for 2020 to 2023 in grey",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ships-2024",
+      "value": 13213,
+      "says": "Half that, 13,213, in 2024",
+      "source": "In 2024 the count fell by half, to 13,213.",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "fell by half, to 13,213"
+        },
+        {
+          "in": "drawn",
+          "name": "Columns for 2024 and 2025 in blue",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ships-2025",
+      "value": 12758,
+      "says": "12,758 in 2025",
+      "source": "In 2025 it slipped again, to 12,758.",
+      "homes": [
+        {
+          "in": "drawn",
+          "name": "Columns for 2024 and 2025 in blue",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "authority",
+      "value": null,
+      "says": "Counted by the Suez Canal Authority",
+      "source": "According to the Suez Canal Authority",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "According to the Suez Canal Authority"
+        },
+        {
+          "in": "source-line",
+          "as": "Suez Canal Authority"
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "value": 6,
+      "says": "Blocked for six days in March 2021",
+      "source": "blocked the canal for six days in March 2021",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "blocked the canal for six days in March 2021"
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "value": null,
+      "says": "Attacks in the Red Sea",
+      "source": "Then ships came under attack in the Red Sea",
+      "homes": [
+        {
+          "in": "sentence",
+          "step": 0,
+          "as": "ships came under attack in the Red Sea"
+        },
+        {
+          "in": "part",
+          "name": "Note on the attacks",
+          "step": 1,
+          "as": "attack in the Red Sea"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [],
+      "parts": [
+        "From 2020 the canal got busier every year."
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "trim"
+      ],
+      "purposes": [
+        "pick-out-extremes",
+        "name-the-source"
+      ],
+      "parts": [
+        "According to the Suez Canal Authority, ",
+        {
+          "cut": "18,830 ships passed through in 2020, 20,694 in 2021, 23,851 in 2022 and "
+        },
+        "a record 26,434 ",
+        {
+          "add": "ships passed through "
+        },
+        "in 2023."
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [],
+      "parts": [
+        "Even the Ever Given, the container ship that blocked the canal for six days in March 2021, did not stop the rise."
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "return-to-argument"
+      ],
+      "parts": [
+        "Then ships came under attack in the Red Sea, the canal’s southern approach."
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "state-the-finding"
+      ],
+      "parts": [
+        "In 2024 the count fell by half, to 13,213."
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "trim"
+      ],
+      "purposes": [
+        "let-it-speak"
+      ],
+      "parts": [
+        "In 2025 it slipped again",
+        {
+          "cut": ", to 12,758"
+        },
+        "."
+      ]
+    },
+    {
+      "step": 1,
+      "edits": [
+        "add"
+      ],
+      "purposes": [
+        "teach-the-mark"
+      ],
+      "parts": [
+        {
+          "add": "Number of ships passing through the Suez Canal each year."
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "edits": [
+        "keep"
+      ],
+      "purposes": [
+        "return-to-argument"
+      ],
+      "parts": [
+        "Many of the missing ships took the long way round instead."
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "what": "Cut: the counts for 2020, 2021, 2022 and 2025",
+      "why": "Four numbers in a row are hard to compare in a sentence and easy to compare as columns. Each is written on its column."
+    },
+    {
+      "what": "Kept: 26,434 and 13,213",
+      "why": "These two make the point, so a reader who skips the graphic still gets it."
+    },
+    {
+      "what": "Added: a caption",
+      "why": "It says what is counted. The title states the finding, so the caption does not have to."
+    },
+    {
+      "what": "Placed: after the fall, not after the record",
+      "why": "The graphic lands once both halves of the story have been told. The next sentence starts from “the missing ships”."
+    }
+  ],
+  "layout": [
+    {
+      "text": "A container ship that leaves Shanghai for Rotterdam has two ways to go. The short one runs through the Suez Canal. The long one runs around Africa."
+    },
+    {
+      "text": "For most of the canal’s life the choice barely needed making. It opened in 1869, and its 193km save a ship the whole length of a continent."
+    },
+    {
+      "text": "A record, then a collapse"
+    },
+    {
+      "sentences": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "sentences": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "steps": [
+        1
+      ]
+    },
+    {
+      "sentences": [
+        7
+      ]
+    },
+    {
+      "folded": "The article continues here, unchanged",
+      "from": "What the detour costs",
+      "to": "Those days are paid for"
+    }
+  ],
+  "references": [
+    {
+      "step": null,
+      "study": "istories-more-soldiers--v2",
+      "clip": "istories-columns",
+      "lends": "a title that states the finding, so the columns can be read without the paragraph."
+    }
+  ],
+  "desk_notes": [
+    {
+      "letter": "A",
+      "target": "Columns",
+      "must_stay": "They start at zero and keep their true heights. All six years are shown.",
+      "open": "Width, gaps and corner shape."
+    },
+    {
+      "letter": "B",
+      "target": "Highlight",
+      "must_stay": "Only 2024 and 2025 are in colour, because they are the news.",
+      "open": "Which colour."
+    },
+    {
+      "letter": "C",
+      "target": "Numbers",
+      "must_stay": "Every column carries its number, since the text no longer gives them all.",
+      "open": "Rounded or in full, if one style is used throughout."
+    },
+    {
+      "letter": "D",
+      "target": "Note",
+      "must_stay": "It sits over the two years it explains.",
+      "open": "Wording and place."
+    },
+    {
+      "letter": "E",
+      "target": "Source line",
+      "must_stay": "The Suez Canal Authority is named.",
+      "open": "Where it sits."
+    }
+  ],
+  "questions": [
+    {
+      "title": "When did the attacks begin?",
+      "ask": "The article gives no date for the first attacks. A date would let the desk mark the moment on the chart."
+    },
+    {
+      "title": "Is a ship counted once or per trip?",
+      "ask": "The article says ships “passed through”. If one ship is counted on every trip, the caption should say “crossings”."
+    }
+  ],
+  "phone": "The same graphic, drawn narrower. All six columns, their numbers and the note stay."
+}

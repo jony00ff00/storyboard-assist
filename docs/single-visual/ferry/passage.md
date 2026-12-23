@@ -17,11 +17,11 @@
 | A typical Saturday in 2010 | Step 2 sentence, label |
 | Nine last Saturday | Step 3 sentence, big number, label, dots |
 | Aminah and eight others aboard | Step 4 sentence, big number, label, dots |
-| The captain’s notebook | Sentence before the graphic, step 2 sentence, source line |
+| The captain’s notebook | Sentence outside the graphic, step 2 sentence, source line |
 
 ## Proposed, in full
 
-<ins>Underlined</ins> words are added and ~~struck~~ words are cut. A line marked with a step sits beside the visual.
+<ins>Underlined</ins> words are added and ~~struck~~ words are cut. A line marked with the visual sits beside it.
 
 At 6.40 every morning, Aminah Rahman, 71, waits at the end of the wooden jetty with a basket of kuih and a folded umbrella. “I have taken this boat for fifty years,” she says. “If it stops, I don't know how I will see my grandchildren.”
 
