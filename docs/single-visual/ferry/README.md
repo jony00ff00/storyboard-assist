@@ -7,9 +7,9 @@ The article and its figures are an invented sample.
 ## What is here
 
 - `index.html`: The working scroll page. Keep the refs folder beside it.
-- `passage.md`: The rewritten passage, with a reason for each change.
+- `passage.md`: The whole article, proposed and original, with a reason for each change.
 - `data.csv`: Every figure, with its source and where it is shown.
-- `pack.pdf`: Everything on paper: text, steps, phone, notes.
+- `pack.pdf`: Everything on paper: steps, phone, notes, and the text in full at the end.
 - `step-N.svg` and `step-N-phone.svg`: each step as an editable drawing, with a named group for each part.
 
 ## Notes for the desk

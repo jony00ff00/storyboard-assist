@@ -10,7 +10,7 @@ from pathlib import Path
 from string import Template
 
 from . import draw
-from .model import change_kind, folded_lines, homes, is_heading, reference, sentence, step_notes, text_view
+from .model import change_kind, folded_lines, full_text, homes, is_heading, reference, sentence, step_notes, text_view
 
 HERE = Path(__file__).parent
 
@@ -30,10 +30,10 @@ def _markdown(parts):
     """The same in Markdown, where marks must hug the words."""
     out = ""
     for what, words in text_view(parts, "changes"):
-        mark = {"keep": "", "add": "**", "cut": "~~"}[what]
+        before, after = {"keep": ("", ""), "add": ("<ins>", "</ins>"), "cut": ("~~", "~~")}[what]
         inner = words.strip()
         lead, tail = words[:len(words) - len(words.lstrip())], words[len(words.rstrip()):]
-        out += f"{lead}{mark}{inner}{mark}{tail}"
+        out += f"{lead}{before}{inner}{after}{tail}"
     return out
 
 
@@ -61,11 +61,18 @@ def _tables(desc):
     }
 
 
-def _edited_passage(desc):
-    """The sentences before the visual and its first run of steps: the part of the article that is edited."""
-    run = next(b["steps"] for b in desc["layout"] if "steps" in b)
-    lead = [0] if any("sentence" in b for b in desc["layout"]) else []
-    return [sentence(desc, n)["parts"] for n in lead + run]
+def _full_text(desc):
+    """The whole article, original beside proposed. Sentences that sit with the visual each get a line and its step."""
+    rows = '<div class="row head"><b>My original</b><b>Proposed</b></div>'
+    for block in full_text(desc):
+        if block["heading"]:
+            rows += f'<div class="row same"><h3>{escape(block["original"])}</h3><h3>{escape(block["original"])}</h3></div>'
+            continue
+        lines = "".join(f'<p class="with-step"><small>Visual, step {step}</small>{marked(parts)}</p>' if step else f"<p>{marked(parts)}</p>"
+                        for step, parts in block["lines"])
+        touched = any(step or parts != [block["original"]] for step, parts in block["lines"])
+        rows += f'<div class="row{"" if touched else " same"}"><p>{escape(block["original"])}</p><div>{lines}</div></div>'
+    return rows
 
 
 def _sheet(desc):
@@ -131,31 +138,33 @@ def page(desc):
     numbers = range(1, len(desc["steps"]) + 1)
     data = {"notes": {n: _notes(desc, n) for n in numbers}, "describe": {s["n"]: s["describe"] for s in desc["steps"]},
             "refs": {r["step"]: reference(r) for r in desc["references"]}}
-    passage = _edited_passage(desc)
     return Page((HERE / "template.html").read_text(encoding="utf-8")).substitute(
         title=escape(desc["title"]), headline=escape(desc["article"]["headline"]), note=escape(desc["article"].get("note", "")),
         search=escape(f"A working scroll mock-up for a graphics desk. {desc['point']} The drawing stays in place while the text scrolls "
-                      "and parts of it fade in and out. Switches show the text with its changes marked, the proposed text or the original. "
+                      "and parts of it fade in and out. A switch shows the proposed text, its changes or the original, and the whole article is compared at the end. "
                       "A side column plays a clip of the published graphic each step borrows from. "
                       f"Notes for the desk and open questions are at the end. {desc['article'].get('note', '')}", quote=True),
         nav="".join(f'<a href="#step-{n}">{n}</a>' for n in numbers), body=_body(desc),
-        original=escape(" ".join(filter(None, (text_view(p, "original") for p in passage)))),
-        changed=" ".join(map(marked, passage)), sheet=_sheet(desc), phone=escape(desc["phone"]),
+        fulltext=_full_text(desc), sheet=_sheet(desc), key=KEY, phone=escape(desc["phone"]),
         questions="".join(f"<dt>{escape(q['title'])}</dt><dd>{escape(q['ask'])}</dd>" for q in desc["questions"]),
         pack=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), **tables)
 
 
 def passage(desc):
-    """The rewritten passage with its changes, for an editor."""
-    t, parts = _tables(desc), _edited_passage(desc)
-    steps = "\n".join(f"{s['n']}. *{s['label']}.* {_markdown(sentence(desc, s['n'])['parts'])}" for s in desc["steps"])
+    """The whole article with its changes, for an editor."""
+    t = _tables(desc)
+    original, proposed = [], []
+    for block in full_text(desc):
+        mark = "### " if block["heading"] else ""
+        original.append(mark + block["original"])
+        proposed += [f"> **Visual, step {step}**\\\n> {_markdown(parts)}" if step else mark + _markdown(parts) for step, parts in block["lines"]]
+    # A plain comment keeps neighbouring steps as separate blocks.
+    joined = "\n\n".join(proposed).replace("\n\n> **Visual", "\n\n<!-- -->\n\n> **Visual")
     return "\n\n".join([
         f"# {desc['article']['headline']}: how the text changed",
-        "**Bold** words are added and ~~struck~~ words are cut.",
-        "## My original\n\n" + " ".join(filter(None, (text_view(p, "original") for p in parts))),
-        "## Proposed\n\n" + " ".join(filter(None, (text_view(p, "proposed") for p in parts))),
-        f"## Sentence by step\n\n{steps}",
-        "## Why each change\n\n" + _md_table(*t["why"]), "## Where each fact went\n\n" + _md_table(*t["facts"])]) + "\n"
+        "## Why each change\n\n" + _md_table(*t["why"]), "## Where each fact went\n\n" + _md_table(*t["facts"]),
+        "## Proposed, in full\n\n<ins>Underlined</ins> words are added and ~~struck~~ words are cut. A line marked with a step sits beside the visual.\n\n" + joined,
+        "## My original, in full\n\n" + "\n\n".join(original)]) + "\n"
 
 
 def data(desc):
@@ -171,8 +180,8 @@ def data(desc):
 def readme(desc, files):
     t = _tables(desc)
     about = {
-        "index.html": "The working scroll page. Keep the refs folder beside it.", "pack.pdf": "Everything on paper: text, steps, phone, notes.",
-        "passage.md": "The rewritten passage, with a reason for each change.", "data.csv": "Every figure, with its source and where it is shown."}
+        "index.html": "The working scroll page. Keep the refs folder beside it.", "pack.pdf": "Everything on paper: steps, phone, notes, and the text in full at the end.",
+        "passage.md": "The whole article, proposed and original, with a reason for each change.", "data.csv": "Every figure, with its source and where it is shown."}
     refs = [f"- Step {r['step']}: {r['lends']} [{r['publisher']}, “{r['title']}”]({r['url']})" for r in map(reference, desc["references"])]
     listing = [f"- `{f}`: {about[f]}" for f in files if f in about]
     listing.append("- `step-N.svg` and `step-N-phone.svg`: each step as an editable drawing, with a named group for each part.")
@@ -184,35 +193,39 @@ def readme(desc, files):
         "Made from `description.json` by `python3 -m single_visual`. Change that file, not these."]) + "\n"
 
 
+KEY = ("<ins>Added words</ins> and <del>cut words</del> are marked. A new line with a step number is a sentence the visual "
+       "sets apart from the ones around it.")
+
 PRINT_CSS = """@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}
 body{margin:0;font:10.5pt/1.4 "Libre Franklin",Arial,sans-serif;color:#17181a;
 --ink:#17181a;--soft:#5b5e63;--hull:#e6e7e8;--empty:#a3a6ab;--hi:#1b62d1}
 section{break-after:page}section:last-child{break-after:auto}h1{font-size:22pt;margin:0 0 2mm}h2{font-size:14pt;margin:0 0 3mm}h3{font-size:11pt;margin:5mm 0 1mm}
 p{margin:0 0 3mm;max-width:190mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm 12mm}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
 svg{display:block;width:100%;height:auto;font-family:"Libre Franklin",Arial,sans-serif}.layer{display:none}.layer.on{display:inline}
-.cell{break-inside:avoid;border-top:.3mm solid #17181a;padding-top:2mm}.cell svg{max-width:92mm}.cell p{margin:1mm 0;font-size:10pt}.cell small{color:#5b5e63;font-size:8pt;display:block;line-height:1.35}
+.cell{break-inside:avoid;border-top:.3mm solid #17181a;padding-top:2mm}.cell svg{max-width:76mm}.cell p{margin:1mm 0;font-size:10pt}.cell small{color:#5b5e63;font-size:8pt;display:block;line-height:1.35}
 .phoneframe{border:.3mm solid #a3a6ab;border-radius:3mm;padding:3mm;height:118mm}.phoneframe p{font-size:9.5pt;margin-top:14mm}
 ins{background:#ddf0e2;color:#14532d}del{background:#fbe4e2;color:#8b1e1e}table{border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:4mm}
-th,td{text-align:left;vertical-align:top;padding:1.5mm 3mm 1.5mm 0;border-bottom:.2mm solid #d9dadc}dt{font-weight:700}dd{margin:0 0 2mm}*{print-color-adjust:exact}"""
+th,td{text-align:left;vertical-align:top;padding:1.5mm 3mm 1.5mm 0;border-bottom:.2mm solid #d9dadc}dt{font-weight:700}dd{margin:0 0 2mm}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;padding:1.5mm 0;break-inside:avoid}.row p{margin:0}.row h3{margin:2mm 0 0;break-after:avoid}.head{border-bottom:.3mm solid #17181a}
+.with-step{margin:3mm 0!important;padding-left:3mm;border-left:.8mm solid #1b62d1}.with-step small{display:block;color:#1b62d1;font-weight:700;font-size:8pt}*{print-color-adjust:exact}"""
 
 
 def print_page(desc):
-    """The pack on paper: text, steps, phone, notes."""
+    """The pack on paper: steps, phone, notes, then the text in full."""
     t = {k: f"<table>{_table(*v)}</table>" for k, v in _tables(desc).items()}
-    parts, numbers = _edited_passage(desc), range(1, len(desc["steps"]) + 1)
+    numbers = range(1, len(desc["steps"]) + 1)
     notes = lambda n: "".join(f"<small><b>{k}:</b> {escape(w)}</small>" for k, w in step_notes(desc, n))  # noqa: E731
-    wide = "".join(f'<div class="cell"><b>Step {n}</b>{draw.drawing(desc, n, draw.WIDE)}<p>{marked(sentence(desc, n)["parts"])}</p>{notes(n)}</div>' for n in numbers)
+    wide = "".join(f'<div class="cell"><b>Step {n}</b>{draw.drawing(desc, n, draw.WIDE)}<p>{escape(text_view(sentence(desc, n)["parts"], "proposed"))}</p>{notes(n)}</div>' for n in numbers)
     phone = "".join(f'<div><b>Step {n}</b><div class="phoneframe">{draw.drawing(desc, n, draw.PHONE)}<p>{escape(text_view(sentence(desc, n)["parts"], "proposed"))}</p></div></div>' for n in numbers)
     refs = "".join(f"<p>Step {r['step']}: {escape(r['lends'])} {escape(r['publisher'])}, “{escape(r['title'])}”<br><a href=\"{escape(r['url'])}\">{escape(r['url'])}</a></p>" for r in map(reference, desc["references"]))
     questions = "".join(f"<dt>{escape(q['title'])}</dt><dd>{escape(q['ask'])}</dd>" for q in desc["questions"])
-    original = escape(" ".join(filter(None, (text_view(p, "original") for p in parts))))
     return f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{escape(desc["title"])}</title><style>{PRINT_CSS}</style>
 <section><h1>{escape(desc["title"])}</h1><p>{escape(desc["point"])} {escape(desc["article"].get("note", ""))}</p>
-<div class="two"><div><h3>My original</h3><p>{original}</p></div><div><h3>Proposed, with changes marked</h3><p>{" ".join(map(marked, parts))}</p></div></div>
-<h3>Why each change</h3>{t["why"]}<h3>Where each fact went</h3>{t["facts"]}</section>
-<section><h2>Step by step</h2><div class="two">{wide}</div></section>
+<h2>Step by step</h2><div class="two">{wide}</div></section>
 <section><h2>On a phone</h2><p>{escape(desc["phone"])}</p><div class="four">{phone}</div></section>
-<section><h2>Notes for the desk</h2>{t["desk"]}<h3>Still to be answered by the writer</h3><dl>{questions}</dl><h3>References</h3>{refs}</section></html>"""
+<section><h2>Notes for the desk</h2>{t["desk"]}<h3>Still to be answered by the writer</h3><dl>{questions}</dl><h3>References</h3>{refs}</section>
+<section><h2>Why each change</h2>{t["why"]}<h2>Where each fact went</h2>{t["facts"]}</section>
+<section class="full"><h2>Original and proposed text, in full</h2><p>{KEY}</p>{_full_text(desc)}</section></html>"""
 
 
 def make_pdf(html, out):

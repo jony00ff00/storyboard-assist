@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from single_visual import draw, pack  # noqa: E402
 from single_visual.check import check  # noqa: E402
-from single_visual.model import load  # noqa: E402
+from single_visual.model import full_text, load, text_view  # noqa: E402
 
 FERRY = ROOT / "docs/single-visual/ferry"
 
@@ -51,6 +51,15 @@ def main():
     if any("quote" in p for p in check(edit(good, "sentences", 0, value=quote), FERRY)):
         fails.append("trimming around a quote should be allowed")
     expect("a reworded quote", edit(good, "sentences", 0, value=trimmed_quote), "a quote was changed")
+
+    whole = full_text(good)
+    steps = [step for block in whole for step, _ in block["lines"] if step]
+    if steps != [1, 2, 3, 4]:
+        fails.append(f"the full text should hold every step once, in order, got {steps}")
+    for block in whole:
+        original = " ".join(filter(None, (text_view(parts, "original") for _, parts in block["lines"])))
+        if original != block["original"]:
+            fails.append(f"the full text lost words: {block['original'][:50]}")
 
     for name, made in {"index.html": pack.page(good), "passage.md": pack.passage(good), "data.csv": pack.data(good),
                        "step-3.svg": draw.still(good, 3, draw.WIDE)}.items():

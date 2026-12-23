@@ -57,7 +57,7 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 - Every part has a state at every step (`parts` in the description). Stays, changes, fades in and fades out are worked
   out by comparing a step with the one before, never written by hand, so notes and graphic cannot disagree.
 - Opacity fades only, in place. Nothing moves, grows or zooms. Scrolling back reverses the step.
-- Desk notes sit under the graphic. The Proposed view hides them, to show what the reader sees.
+- Desk notes sit under the graphic. "Hide notes" removes them, to show what the reader sees.
 - A step sheet shows every step side by side. Reduced-motion settings swap states with no fade.
 
 ## Reference images and clips
@@ -72,7 +72,7 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 - Every reference says what it lends. One with nothing specific to lend is left out.
 - Like for like: scroll-driven suggestions show scroll-driven references (the rule in `plan.references_for`).
 - Tapping opens it larger with its note, publisher and link. Clips play only on screen, and not with reduced motion.
-- References hide with the desk notes in the Proposed view and never appear in the reader's view. No clip: give the link and a description.
+- References hide with the desk notes and never appear in the reader's view. No clip: give the link and a description.
 
 The ferry page shows this (clips in `single-visual/ferry/refs/`): 1 `straitstimes-bus-waits` v1, 2 and 4
 `ft-emperors-men` v2, 3 `straitstimes-mamak-shops` v5, cut and slowed to 1.6 times their length.
@@ -97,12 +97,15 @@ visual speak". "Pick out extremes" has not been seen in a study yet.
 
 ## Showing how the text changed
 
-- **Changes / Proposed / My original** switch, as in Storyboard assist. Changes is the default: added words green and
-  underlined, cut words red and struck through. Proposed is the reader's view, with no marks, notes or references.
+- The full comparison comes last, on the page and in the PDF: the whole article, original beside proposed, with added words
+  green and underlined and cut words red and struck through (Jon's decision).
+- In the proposed text a new line starts wherever the visual separates sentences, marked with its step.
+- The mock-up itself opens on the proposed text, unmarked. A **Proposed / Changes / My original** switch shows a sentence's
+  changes in place. "Hide notes" removes labels, notes and references, to show what a reader sees.
 - Moved words show as cut in the old place and added in the new one; the list of changes names them as one move.
 - Each step is labelled with what happened to its sentence: added, reordered, trimmed, unchanged.
-- After the visual: the original passage beside the marked-up one, every change with its reason, and every fact in the
-  original with where it now lives (sentence, number, label, source line).
+- With the comparison: every change with its reason, and every fact in the original with where it now lives (sentence,
+  number, label, source line).
 - Accept or reject each change. If a step depends on a rejected change, the app says so and offers to redraw it.
 - All three views are drawn from one list of edits (`sentences` in the description), so they cannot disagree.
 - The pack carries the marked-up passage, the reasons and the fact list.

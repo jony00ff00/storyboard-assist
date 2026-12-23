@@ -89,6 +89,39 @@ def folded_lines(desc, block):
     return lines[start:end + 1]
 
 
+def full_text(desc):
+    """The whole article, a paragraph at a time: [{heading, original, lines}].
+
+    lines are [(step, parts)], in the proposed order. step is None for text the
+    visual does not touch, so a new line starts wherever the visual separates
+    two sentences.
+    """
+    same = str.maketrans("‘’“”", "''\"\"")
+    waiting = [s for s in desc["sentences"]]
+    out = []
+    for line in article_lines(desc):
+        lines, done = [], 0
+        while waiting:
+            # A new sentence has no original, so it goes in with the next one that has.
+            n = next((i for i, s in enumerate(waiting) if text_view(s["parts"], "original").strip()), None)
+            if n is None:
+                break
+            original = text_view(waiting[n]["parts"], "original").strip()
+            at = line.translate(same).find(original.translate(same), done)
+            if at < 0:
+                break
+            if line[done:at].strip():
+                lines.append((None, [line[done:at].strip()]))
+            lines += [(s["step"] or None, s["parts"]) for s in waiting[:n + 1]]
+            waiting, done = waiting[n + 1:], at + len(original)
+        if line[done:].strip():
+            lines.append((None, [line[done:].strip()]))
+        out.append({"heading": is_heading(line), "original": line, "lines": lines})
+    if waiting:  # New sentences at the very end.
+        out[-1]["lines"] += [(s["step"] or None, s["parts"]) for s in waiting]
+    return out[1:] if out[0]["original"] == desc["article"]["headline"] else out
+
+
 def reference(ref):
     """A reference with its publisher, title and link from the library."""
     study = load(ROOT / f"library/studies/{ref['study']}.json")
