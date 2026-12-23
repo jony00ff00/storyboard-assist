@@ -44,6 +44,7 @@ async function shot(page, name) {
     await page.goto(BASE);
     await page.waitForFunction(() => !document.getElementById("boot"), null, { timeout: 180000 });
     ok((await page.textContent("#view")).includes("Storyboards"), "the app boots in the browser");
+    ok((await page.request.get(await page.locator("nav >> text=One visual").evaluate((a) => a.href))).ok(), "the One visual tab leads to the other app");
     ok((await page.locator('nav a[data-nav="library"], nav a[data-nav="style"]').count()) === 0, "writer's nav only (no library, style or queue)");
     await page.goto(BASE + "#/new");
     await page.waitForSelector("#text");
