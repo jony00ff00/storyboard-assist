@@ -1,19 +1,38 @@
 # Single-visual storyboarding app: plan
 
-Status: plan only, 23 Dec 2026. Nothing is built. The readable version, with the before and after picture, is the
+Status: plan only, 23 Dec 2026, revised the same day: the output is a **detailed mock-up for a graphics desk**, not a
+publishable graphic (Jon's decision). Nothing is built, and nothing should be until Jon gives the go-ahead. The readable version, with the before and after picture, is the
 project's plan doc: https://claude.ai/artifact/2Nc8sK7RNbRSBksDJpk3M4. This copy adds what a builder needs.
 
 ## What it does
 
-The writer picks one passage (1 to 6 paragraphs) and gets one finished visual, with the passage rewritten sentence by
-sentence to work with it. Storyboard assist decides where visuals go across an article; this app develops one of them.
-It is a separate app in this repo and shares `library/`, `media/`, `tokens/` and `kit/`.
+The writer picks one passage (1 to 6 paragraphs) and gets a detailed mock-up of one visual for the graphics desk, with
+the passage rewritten sentence by sentence to work with it. Storyboard assist decides where visuals go across an
+article; this app works one of them out fully, so the desk can build it without guessing.
+It is a separate app in this repo and shares `library/` and `media/`.
+
+## What the mock-up settles
+
+| Part | The mock-up settles | The desk decides |
+| --- | --- | --- |
+| Content | The point, every figure, all wording, sources | Nothing, unless a fact turns out wrong |
+| Layout | Composition, order of attention, what sits beside what | Fine spacing and the grid |
+| Data | The kind of visual, true scale, what each mark stands for | A better chart form that makes the same point |
+| Steps | What appears at each step and the sentence beside it | Timing, movement and transitions |
+| Phone | What stacks, shrinks or drops out | Exact sizes |
+| Style | One highlight and a neutral palette | Final type, colour and illustration |
+| Build | Nothing | Tools and code |
+
+**Handoff pack:** editable SVG plus a PDF (desktop, phone, one still per step); the rewritten passage with changes shown
+and each sentence tied to its step; a CSV of the data with sources; lettered notes for the desk (what must stay, what is
+open); open questions and reference clips.
 
 ## Worked example
 
 From `examples/sample-article.txt`: "the boat carried 112 passengers on a typical Saturday in 2010. Last Saturday it
 carried nine." Today `storyboard/sketch.py` draws this as a line chart from 112 to 9, which implies a trend the article
-does not report. The target, drawn by hand:
+does not report. The mock-up's main
+frame, drawn by hand (the plan doc also shows the step frames and lettered notes):
 
 ![Two boats, one with 112 dots and one with 9](single-visual/ferry-example.svg)
 
@@ -23,6 +42,9 @@ does not report. The target, drawn by hand:
 | His entries show the boat carried 112 passengers on a typical Saturday in 2010. | split, teach | Each dot is a passenger. On a typical Saturday in 2010, his entries show, the boat carried 112. | full boat |
 | Last Saturday it carried nine. | keep, own step | unchanged | 103 empty, 9 lit |
 | Aminah boards with eight other passengers. (the ending) | call back, if confirmed | unchanged | the nine return, one marked |
+
+Notes for the desk: both numbers stay in the title; 112 marks, one per passenger, in any form; the same 112 places in
+both boats so the loss is visible; the notebook is named as the source.
 
 Questions it must raise: a typical Saturday is compared with one particular Saturday; and are the nine at the ending
 the same nine?
@@ -61,37 +83,42 @@ The repo is public: short quotes and structure only. Full article text stays in 
 - `steps[]`: `state`, `sentence_ids`
 - `sentences[]`: `original`, `edit`, `purpose`, `text`
 - `labels`, `questions[]`, `phone`
+- `desk_notes[]`: `letter`, `target`, `must_stay`, `open`
 
-Claude writes the description; tested code draws SVG from it. Claude does not draw charts freehand. A checker compares
+Claude writes the description; code draws the mock-up as SVG from it. Claude does not draw charts freehand. A checker compares
 every drawn value and printed number with `facts`.
 
-## What each family can reach
+## What each kind of mock-up shows
 
-| Family | Library | Text and media held | Output |
+| Family | Library | Text and media held | Mock-up |
 | --- | --- | --- | --- |
-| Charts | 77 | 66 | finished when the figures exist |
-| Maps | 38 | 34 | finished when places can be located; routes need coordinates |
-| Text cards | 37 | 29 | finished |
-| Diagrams and illustration | 26 | 22 | clean labelled diagram; illustration goes out as a brief |
-| Interactive | 10 | 8 | simple working version |
-| Photos, video and audio | 99 | 78 | layout, crop, caption and shot list; no invented photos |
+| Photos, video and audio | 99 | 78 | grey frames at size and crop, what each must show, caption, shot list |
+| Charts | 77 | 66 | true-scale marks, axes, labels, highlight, notes |
+| Maps | 38 | 34 | simple base map, real places, routes and labels; unknown positions flagged |
+| Text cards | 37 | 29 | final words at real size |
+| Diagrams and illustration | 26 | 22 | composition in simple shapes, parts named, notes for the illustrator |
+| Interactive | 10 | 8 | one frame per state: before, during, after |
 
 ## Stages
 
-1. **Visual studies.** Schema plus 40 studies: 14 charts, 8 maps, 8 diagrams, 6 text cards, 4 interactives, all from the
-   `dev` articles in `eval/captures.json`. The 13 `holdout` articles stay unread for testing. Done when the list of moves
-   covers all 40 without a catch-all.
-2. **One passage, end to end.** Command line, charts only. Done when it produces the ferry example at this quality.
-3. **The app.** Text beside visual, linked highlights, step strip, three depths, fact list.
-4. **More kinds.** Maps, then diagrams and text cards, then simple interactives, then photo layouts and shot lists.
-5. **Connections.** "Develop this visual" in Storyboard assist, Node CMS export, learning from accepts and rejects.
+1. **Studies and the pack format.** Schema plus 12 studies, two per family, from the `dev` articles in
+   `eval/captures.json`; the 13 `holdout` articles stay unread for testing. Done when the list of moves covers all 12 and
+   a designer has read the ferry pack and said what is missing.
+2. **Three passages, end to end.** Command line: a chart, a map and a diagram passage, each to a full pack. Done when
+   each reaches the detail of the ferry example.
+3. **The app.** Text beside visual, linked highlights, step strip, three depths, fact list, pack export.
+4. **The rest.** Photo, text card and interactive mock-ups; the remaining 28 studies (40 in all); "Develop this visual"
+   in Storyboard assist; learning from accepts and rejects.
 
-Tests: rebuild a held-out reference from its plain passage; 100% of drawn values trace to a fact; Jon compares output
-with today's sketch and the published piece.
+Out of scope: finished styling, working animation, publishable code.
+
+Tests: a designer given only the pack has no questions about content, wording or data; 100% of drawn values trace to a
+fact; rebuild a held-out reference from its plain passage.
 
 ## Assumptions to confirm
 
-- "Higher fidelity" means publishable for charts, maps and cards, and a detailed brief for illustration and photos.
+- The desk opens an editable SVG (Figma, Illustrator) and a PDF.
+- One designer Jon chooses does the desk test.
 - Claude is part of the core app, run in the browser with the writer's own key.
-- Neutral defaults from `tokens/design-tokens.json` until the house style is decided.
+- Neutral look, so nobody mistakes the mock-up for final design.
 - Separate app, same repo.
