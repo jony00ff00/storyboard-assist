@@ -152,6 +152,14 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 .notoffered{font:14px/1.5 system-ui,sans-serif;background:#fff8e6;border-radius:8px;padding:10px 14px;margin-bottom:18px}
 .about{max-width:780px;margin:0 auto 40px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px}
 .about summary{cursor:pointer;font-weight:600}
+.exmenu{display:flex;gap:8px;align-items:center;min-height:46px;padding:6px 14px;border-top:1px solid #eceae3;background:#fafaf7;border-radius:0 0 10px 10px;font-size:13px}
+.exthumb{flex:none;width:51.2px;height:32px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#eeece6;outline:1px solid #d5d2c9}
+.exthumb:focus-visible{outline:2px solid var(--acc)}
+.exthumb img,.exthumb video,.exfly img,.exfly video{width:100%;height:100%;object-fit:contain;display:block}
+.exmenu .sidetoggle{margin-left:auto;font-size:13px}
+.sidetoggle::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.sidetoggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.exfly{position:fixed;z-index:4;transform-origin:0 0;border-radius:6px;overflow:hidden;background:#eeece6;pointer-events:none}
 /* Wide screens: the current figure's examples beside the article. The width is
    also in app.js (storyboard, "wide"). */
 .side{display:none}
@@ -161,8 +169,8 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
   .side{display:block}
   .sbgrid.nosides{display:block}
   .nosides .side{display:none}
-  /* app.js sets the top margin that puts the pictures level with the sketch;
-     once the sketch's top scrolls away the box sticks under the nav bar. */
+  /* app.js sets the top margin that puts the pictures level with the sketch's panel;
+     once the panel's top scrolls away the box sticks under the nav bar. */
   .sidebox{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto}
   .sidehead{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;margin:0 0 8px}
   .sidehead .sidetoggle{margin-left:auto;font-size:12px;padding:2px 8px}
@@ -193,7 +201,7 @@ button.accd{border-color:#2f855a;background:#ddf0e2;color:#14532d;font-weight:60
 
 /* Print: the proposed text of each version, figures inline, no controls. */
 @media print{
-  nav.top,.actions,.dec,.vartabs,.fb,.noprint,#toast,.figbtns,.opts,.lightbox{display:none!important}
+  nav.top,.actions,.dec,.vartabs,.fb,.noprint,#toast,.figbtns,.exmenu,.opts,.lightbox{display:none!important}
   body{background:#fff}main{padding:0}
   .version{break-before:page;max-width:none}
   .version:first-of-type{break-before:auto}

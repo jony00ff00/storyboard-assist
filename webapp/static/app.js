@@ -568,6 +568,13 @@ async function storyboard(id, opts = {}) {
     if (!refs?.length) return `<div class="small muted">${NO_EXAMPLES}</div>`;
     return `<div class="exgrid">${refs.map((r, i) => exampleHTML(r, i, `data-lb="${esc(gkey)}"`)).join("")}</div>`;
   }
+  // Wide screens: a bar at the foot of each figure. While the column beside
+  // the article is hidden, its pictures sit here as thumbnails.
+  function exampleMenu(refs, key) {
+    const thumbs = refs.map((r, i) => `<button class="exthumb" data-lb="${esc(key)}" data-i="${i}" title="${esc(r.publisher)}: ${esc(r.shows)}" aria-label="Open example: ${esc(r.publisher)}, ${esc(r.shows)}">${
+      !r.media ? "" : r.media.kind === "clip" ? `<video src="${esc(r.media.url)}" muted playsinline preload="metadata"></video>` : `<img src="${esc(r.media.url)}" alt="">`}</button>`).join("");
+    return `<div class="exmenu"><b>Examples</b><span class="muted">${refs.length || "none yet"}</span>${sideHidden ? thumbs : ""}${sideToggle()}</div>`;
+  }
   const lightboxSets = {};
   const sideHeads = {};
 
@@ -596,7 +603,7 @@ async function storyboard(id, opts = {}) {
       <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}${opts2.central && R.variations.C.plan?.summary ? leadExtras() : ""}</figcaption>
       <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
-        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : roomy() ? "Why here" : "Why and examples"}</button>${roomy() ? sideToggle() : ""}${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
+        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : roomy() ? "Why here" : "Why and examples"}</button>${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
       ${isOpen ? `<div class="figdet">
         <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
         ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
@@ -604,6 +611,7 @@ async function storyboard(id, opts = {}) {
         ${v.history && (v.history.accepted || v.history.rejected) ? `<div class="muted">Writers accepted this kind of visual ${v.history.accepted} time${v.history.accepted === 1 ? "" : "s"} and rejected it ${v.history.rejected} in other storyboards.</div>` : ""}
         ${roomy() ? "" : `<div><b>Done well elsewhere</b></div>${examplesGrid(refs, key)}`}
       </div>` : ""}
+      ${roomy() ? exampleMenu(refs, key) : ""}
     </figure>`;
   }
 
@@ -794,26 +802,60 @@ async function storyboard(id, opts = {}) {
     const refs = lightboxSets[key] || [];
     const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
     if (sig !== sideSig) fillSide(sig, fig, key, refs);
-    // Pictures level with the figure's sketch (not its card), leaving room below the last one for its examples.
+    // Pictures level with the panel the figure's sketch sits in, leaving room below the last one for its examples.
     const top = side.getBoundingClientRect().top;
     const list = $(".sidelist", sideBox);
     const head = list ? list.getBoundingClientRect().top - sideBox.getBoundingClientRect().top + sideBox.scrollTop : 0;
-    const levelAt = (f) => Math.max(0, ($(".sk svg", f) || f).getBoundingClientRect().top - top - head);
+    const levelAt = (f) => Math.max(0, ($(".sk", f) || f).getBoundingClientRect().top - top - head);
     sideBox.style.marginTop = fig ? `${levelAt(fig)}px` : "";
     const last = beside() && $$("#vars .fig").pop();
     side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
   }
-  // From a figure's button or the one above the pictures: focus stays with
+  // Hiding shrinks the pictures into the figure's drop-down bar and showing
+  // grows them back out, while the article slides across.
+  const MOVE = { duration: 450, easing: "cubic-bezier(.4,0,.2,1)" };
+  let landing = []; // ends any move still running
+  const pictures = (fig) => (sideHidden ? $$(".exthumb", fig) : $$(".side .exm")).map((el) => ({ el, box: el.getBoundingClientRect() }));
+  function fly(media, from, to) {
+    const big = from.box.width > to.box.width ? from.box : to.box;
+    const at = (b) => `translate(${b.left - big.left}px,${b.top - big.top}px) scale(${b.width / big.width})`;
+    const ghost = document.createElement("div");
+    ghost.className = "exfly noprint";
+    ghost.style.cssText = `left:${big.left}px;top:${big.top}px;width:${big.width}px;height:${big.height}px`;
+    if (media) ghost.appendChild(media);
+    document.body.appendChild(ghost);
+    to.el.style.visibility = "hidden";
+    const end = () => { ghost.remove(); to.el.style.visibility = ""; };
+    landing.push(end);
+    ghost.animate([{ transform: at(from.box) }, { transform: at(to.box) }], { ...MOVE, fill: "forwards" }).finished.then(end, end);
+  }
+  // From a figure's bar or the button above the pictures: focus stays with
   // that figure.
   function toggleSide(e) {
+    landing.forEach((end) => end());
+    landing = [];
     const key = e.currentTarget.closest(".fig")?.dataset.key || side.dataset.for;
+    const figure = () => $$("#vars .fig").find((f) => f.dataset.key === key);
+    // Another figure's bar: its own pictures are the ones to fold away.
+    if (!sideHidden && key && side.dataset.for !== key) { picked = { key, y: scrollY }; syncSide(); }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const before = figure() && !still ? pictures(figure()) : [];
+    const wasLeft = $(".sbmain").getBoundingClientRect().left;
+    const wasY = scrollY;
     sideHidden = !sideHidden;
     if (sideHidden) localStorage.setItem(SIDE_STORE, "1");
     else localStorage.removeItem(SIDE_STORE);
     redraw();
     syncSide();
-    const fig = $$("#vars .fig").find((f) => f.dataset.key === key);
+    const fig = figure();
     if (fig) $(".sidetoggle", fig).focus({ preventScroll: true });
+    if (still) return;
+    const main = $(".sbmain");
+    const after = fig ? pictures(fig) : [];
+    // Measured before the slide starts, so the pictures head for where the bar ends up.
+    before.forEach((b, i) => after[i] && fly($("img,video", b.el), { box: b.box.toJSON() }, after[i]));
+    main.animate([{ transform: `translate(${wasLeft - main.getBoundingClientRect().left}px,${scrollY - wasY}px)` }, { transform: "none" }], MOVE);
+    if (!sideHidden) $$(".sidehead,.exc", side).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], MOVE));
   }
   function fillSide(sig, fig, key, refs) {
     sideSig = sig;
@@ -848,6 +890,8 @@ async function storyboard(id, opts = {}) {
     on(window, "scroll", queueSide);
     on(window, "resize", queueSide);
     on(wide, "change", () => redraw());
+    // Late fonts or anything else that moves a figure: level again.
+    new ResizeObserver(queueSide).observe(view());
   }
 
   function draw() {

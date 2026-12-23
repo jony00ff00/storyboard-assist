@@ -100,8 +100,8 @@ async function shot(page, name) {
       const key = await figKey(i);
       await page.waitForFunction((k) => document.querySelector(".side").dataset.for === k, key, { timeout: 5000 });
     }
-    const level = () => page.evaluate(() => Math.abs(document.querySelector(".side .exm").getBoundingClientRect().top - document.querySelector(".fig.current .sk svg").getBoundingClientRect().top));
-    ok((await level()) < 0.5, "the top of the reference images is level with the sketch");
+    const level = () => page.evaluate(() => Math.abs(document.querySelector(".side .exm").getBoundingClientRect().top - document.querySelector(".fig.current .sk").getBoundingClientRect().top));
+    ok((await level()) < 0.5, "the top of the reference images is level with the sketch's panel");
     ok(nFigs > 1, "scrolling to each visual brings up its examples");
     await page.evaluate(() => scrollTo(0, 0));
     await page.locator(".fig").first().locator("[data-det]").click();
@@ -113,6 +113,13 @@ async function shot(page, name) {
     await page.click(".side .sidetoggle");
     ok((await page.locator(".side .ex").count()) === 0 && Math.abs(await paperX()) <= 2, "hiding the examples centres the article");
     ok((await page.locator(".side .sidetoggle").count()) === 0 && (await page.locator('.fig .sidetoggle:has-text("Show examples")').count()) === nFigs, "with the column hidden, only the visuals offer to show it");
+    await page.waitForFunction(() => !document.querySelector(".exfly"));
+    ok((await page.locator(".fig").first().locator(".exmenu .exthumb").count()) >= 1, "the pictures are folded into each visual's drop-down");
+    await page.locator(".exthumb").first().click();
+    await page.waitForSelector(".lightbox");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".lightbox", { state: "detached" });
+    ok(true, "a folded picture still opens full size");
     await page.reload();
     await page.waitForSelector(".paper .fig");
     ok((await page.locator(".fig .sidetoggle").first().textContent()) === "Show examples" && (await page.locator(".side .ex").count()) === 0, "the choice survives a reload");
@@ -124,6 +131,8 @@ async function shot(page, name) {
     ok((await page.locator(".side .ex").count()) === 0, "a visual's button hides them too");
     await last.locator(".sidetoggle").click();
     await page.waitForSelector(".side .ex");
+    ok((await page.locator(".exthumb").count()) === 0, "the drop-down's thumbnails move back out when shown");
+    await page.waitForFunction(() => !document.querySelector(".exfly"));
     // Narrow window: they stay under the figure.
     await page.setViewportSize({ width: 1100, height: 950 });
     await page.waitForSelector('.fig [data-det]:has-text("Why and examples")');
