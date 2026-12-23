@@ -107,6 +107,17 @@ async function shot(page, name) {
     await page.locator(".fig").first().locator("[data-det]").click();
     ok((await page.locator(".figdet").count()) === 1 && (await page.locator(".figdet .ex").count()) === 0, "the details don't repeat the examples");
     await page.locator(".fig").first().locator("[data-det]").click();
+    // The column can be hidden and shown; the choice is remembered.
+    const paperX = () => page.evaluate(() => { const r = document.querySelector(".paper").getBoundingClientRect(); return Math.round(r.left + r.right - document.documentElement.clientWidth); });
+    await page.click(".sidetoggle");
+    ok((await page.locator(".side .ex").count()) === 0 && Math.abs(await paperX()) <= 2, "hiding the examples centres the article");
+    ok(await page.locator('.fig [data-det]:has-text("Why and examples")').count() > 0, "with the column hidden the examples are under each figure");
+    await page.reload();
+    await page.waitForSelector(".paper .fig");
+    ok((await page.textContent(".sidetoggle")) === "Show examples" && (await page.locator(".side .ex").count()) === 0, "the choice survives a reload");
+    await page.click(".sidetoggle");
+    await page.waitForSelector(".side .ex");
+    ok((await page.textContent(".sidetoggle")) === "Hide examples", "the same button brings them back");
     // Narrow window: they stay under the figure.
     await page.setViewportSize({ width: 1100, height: 950 });
     await page.waitForSelector('.fig [data-det]:has-text("Why and examples")');

@@ -489,7 +489,9 @@ async function storyboard(id, opts = {}) {
   const openDetails = new Set();
   // Room for the examples beside the article (same width as in app.css).
   const wide = matchMedia("(min-width:1240px)");
-  const beside = () => wide.matches && !opts.print;
+  const SIDE_STORE = "sb.sideHidden";
+  let sideHidden = localStorage.getItem(SIDE_STORE) === "1";
+  const beside = () => wide.matches && !opts.print && !sideHidden;
   const base = opts.share ? `#/s/${opts.share}` : `#/sb/${p.id}`;
 
   const a = R.article;
@@ -788,7 +790,7 @@ async function storyboard(id, opts = {}) {
     fig?.classList.add("current");
     const key = fig?.dataset.key;
     const refs = lightboxSets[key] || [];
-    const sig = !beside() ? "" : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
+    const sig = !beside() ? (sideHidden ? "hidden" : "") : JSON.stringify([key, sideHeads[key], refs.map((r) => [r.url, r.shows])]);
     if (sig !== sideSig) fillSide(sig, fig, key, refs);
     // Pictures level with the figure's sketch (not its card), leaving room below the last one for its examples.
     const top = side.getBoundingClientRect().top;
@@ -799,14 +801,24 @@ async function storyboard(id, opts = {}) {
     const last = beside() && $$("#vars .fig").pop();
     side.style.minHeight = last ? `${levelAt(last) + innerHeight - 68}px` : "";
   }
+  const sideToggle = () => `<button class="sm sidetoggle" aria-expanded="${!sideHidden}">${sideHidden ? "Show" : "Hide"} examples</button>`;
+  function toggleSide() {
+    sideHidden = !sideHidden;
+    if (sideHidden) localStorage.setItem(SIDE_STORE, "1");
+    else localStorage.removeItem(SIDE_STORE);
+    redraw();
+    syncSide();
+    $(".sidetoggle", side)?.focus({ preventScroll: true });
+  }
   function fillSide(sig, fig, key, refs) {
     sideSig = sig;
     side.dataset.for = key || "";
-    sideBox.innerHTML = !beside() ? "" : !fig
-      ? `<p class="small muted">Examples appear here next to each suggested visual. This view has none.</p>`
-      : `<div class="sidehead"><span class="num">${sideHeads[key].n}</span><b>${esc(sideHeads[key].kind)}</b> <span class="muted">done well elsewhere</span></div>
+    sideBox.innerHTML = !beside() ? (sideHidden ? sideToggle() : "") : !fig
+      ? `<div class="sidehead">${sideToggle()}</div><p class="small muted">Examples appear here next to each suggested visual. This view has none.</p>`
+      : `<div class="sidehead"><span class="num">${sideHeads[key].n}</span><b>${esc(sideHeads[key].kind)}</b> <span class="muted">done well elsewhere</span>${sideToggle()}</div>
         ${refs.length ? `<div class="sidelist" style="--n:${refs.length}">${refs.map((r, i) => exampleHTML(r, i, "data-side")).join("")}</div>` : `<p class="small muted">${NO_EXAMPLES}</p>`}`;
     sideBox.scrollTop = 0;
+    $(".sidetoggle", sideBox)?.addEventListener("click", toggleSide);
     // Clips stay still beside the text and play under the pointer or focus.
     $$(".ex", side).forEach((b) => {
       b.addEventListener("click", () => lightbox(refs, +b.dataset.i));
@@ -853,7 +865,7 @@ async function storyboard(id, opts = {}) {
         <div><div class="ctl">Show</div><div class="seg" role="group" aria-label="Text view">${[["changes", "Changes"], ["proposed", "Proposed"], ["original", "My original"]].map(([m, l]) => `<button data-mode="${m}" aria-pressed="${m === mode}" class="${m === mode ? "on" : ""}">${l}</button>`).join("")}</div></div>
         ${STATIC && !ro ? `<div class="small"><a href="#/feedback">Send your accepts and rejects to the library</a></div>` : ""}
       </div>
-      <div class="sbgrid"><div class="sbmain">
+      <div class="sbgrid ${sideHidden ? "nosides" : ""}"><div class="sbmain">
       <div id="vars">${opts.print ? ["A", "B", "C"].filter(offered).map(versionHTML).join("") : versionHTML(cur)}</div>
       ${opts.print ? "" : aboutHTML()}
       </div></div>`;
