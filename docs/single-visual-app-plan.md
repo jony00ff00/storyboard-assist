@@ -57,7 +57,7 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 - Every part has a state at every step (`PARTS` in the ferry page). Stays, changes, fades in and fades out are worked
   out by comparing a step with the one before, never written by hand, so notes and graphic cannot disagree.
 - Opacity fades only, in place. Nothing moves, grows or zooms. Scrolling back reverses the step.
-- Desk notes sit beside the graphic and can be switched off to see what the reader sees.
+- Desk notes sit under the graphic. The Proposed view hides them, to show what the reader sees.
 - A step sheet shows every step side by side. Reduced-motion settings swap states with no fade.
 
 ## Reference images and clips
@@ -65,11 +65,14 @@ Made only when the chosen treatment is scroll-driven. Other visuals stay as stil
 269 of the 287 visuals have a screenshot or clip in `media/reference-media/`.
 
 - Choosing a visual: each option shows its reference, a looping clip if it moves, a screenshot if not.
-- Beside the mock-up: up to three references, or one per step of a scroll-driven visual, cut to the matching moment.
+- With the mock-up: in a side column only, as in Storyboard assist, never under the text or inside the visual. Up to three
+  references, or one per step of a scroll-driven visual, cut to the matching moment and changing with the step.
+- The column's heading sits level with the visual's title. Hide folds it to its heading; the visual and text stay put.
+- With no room at the side (under 1,100 px in the ferry page), a "Reference for step N" button opens it in the larger view.
 - Every reference says what it lends. One with nothing specific to lend is left out.
 - Like for like: scroll-driven suggestions show scroll-driven references (the rule in `plan.references_for`).
 - Tapping opens it larger with its note, publisher and link. Clips play only on screen, and not with reduced motion.
-- References hide with the desk notes and never appear in the reader's view. No clip: give the link and a description.
+- References hide with the desk notes in the Proposed view and never appear in the reader's view. No clip: give the link and a description.
 
 The ferry page shows this (`REFS`, clips in `single-visual/refs/`): 1 `straitstimes-bus-waits` v1, 2 and 4
 `ft-emperors-men` v2, 3 `straitstimes-mamak-shops` v5, cut and slowed to 1.6 times their length.
@@ -87,6 +90,18 @@ Rules: every fact has a listed home; quotes are never reworded; a number on a la
 
 The 28 is the median of beat `word_count` / visual `size.steps` over the 51 scroll-driven visuals with more than one
 step and a measured beat. It counts all text in the beat, so it is a rough figure. Visual studies should replace it.
+
+## Showing how the text changed
+
+- **Changes / Proposed / My original** switch, as in Storyboard assist. Changes is the default: added words green and
+  underlined, cut words red and struck through. Proposed is the reader's view, with no marks, notes or references.
+- Moved words show as cut in the old place and added in the new one; the list of changes names them as one move.
+- Each step is labelled with what happened to its sentence: added, reordered, trimmed, unchanged.
+- After the visual: the original passage beside the marked-up one, every change with its reason, and every fact in the
+  original with where it now lives (sentence, number, label, source line).
+- Accept or reject each change. If a step depends on a rejected change, the app says so and offers to redraw it.
+- All three views are drawn from one list of edits (`TEXT` in the ferry page), so they cannot disagree.
+- The pack carries the marked-up passage, the reasons and the fact list.
 
 ## Data shapes
 
@@ -109,7 +124,7 @@ The repo is public: short quotes and structure only. Full article text stays in 
 - `data[]`: values as fact ids, never bare numbers
 - `parts[]`: `name`, `states[]` (one per step, null when not shown)
 - `steps[]`: `sentence_ids`
-- `sentences[]`: `original`, `edit`, `purpose`, `text`
+- `sentences[]`: `original`, `edit`, `purpose`, `text`, `parts[]` (kept, `add` or `cut`), `reason`, `decision`
 - `labels`, `questions[]`, `phone`
 - `desk_notes[]`: `letter`, `target`, `must_stay`, `open`
 
