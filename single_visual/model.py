@@ -86,7 +86,7 @@ def homes(desc, fact):
 
 
 def article_lines(desc):
-    text = (ROOT / desc["article"]["file"]).read_text(encoding="utf-8")
+    text = desc["article"].get("text") or (ROOT / desc["article"]["file"]).read_text(encoding="utf-8")
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
@@ -97,6 +97,8 @@ def is_heading(line):
 def folded_lines(desc, block):
     """The article lines from one that starts with block['from'] to one that starts with block['to']."""
     lines = article_lines(desc)
+    if isinstance(block["from"], int):  # Places in the article, for one whose paragraphs may repeat.
+        return lines[block["from"]:block["to"] + 1]
     start = next(i for i, line in enumerate(lines) if line.startswith(block["from"]))
     end = next(i for i, line in enumerate(lines) if line.startswith(block["to"]))
     return lines[start:end + 1]
@@ -118,12 +120,13 @@ def full_text(desc):
 
     lines are [(step, parts)], in the proposed order. step is None for text the
     visual does not touch, so a new line starts wherever the visual separates
-    two sentences.
+    two sentences. A sentence with "after" is new and stands under that line of
+    the article, such as the words of a visual that sits between two paragraphs.
     """
     same = str.maketrans("‘’“”", "''\"\"")
-    waiting = list(desc["sentences"])
+    waiting = [s for s in desc["sentences"] if "after" not in s]
     out = []
-    for line in article_lines(desc):
+    for at_line, line in enumerate(article_lines(desc)):
         lines, done = [], 0
         while waiting:
             # A new sentence has no original, so it goes in with the next one that has.
@@ -140,6 +143,7 @@ def full_text(desc):
             waiting, done = waiting[n + 1:], at + len(original)
         if line[done:].strip():
             lines.append((None, [line[done:].strip()]))
+        lines += [(s["step"] or None, s["parts"]) for s in desc["sentences"] if s.get("after") == at_line]
         out.append({"heading": is_heading(line), "original": line, "lines": _joined(lines)})
     if waiting:  # New sentences at the very end.
         out[-1]["lines"] += [(s["step"] or None, s["parts"]) for s in waiting]
@@ -147,7 +151,9 @@ def full_text(desc):
 
 
 def reference(ref):
-    """A reference with its publisher, title and link from the library."""
+    """A reference with its publisher, title and link from the library. One without a study brings its own."""
+    if "study" not in ref:
+        return ref
     study = load(ROOT / f"library/studies/{ref['study']}.json")
     source = load(ROOT / f"library/records/{study['record']}.json")["source"]
     return {**ref, "publisher": source["publisher"], "title": source["title"], "url": source["url"]}

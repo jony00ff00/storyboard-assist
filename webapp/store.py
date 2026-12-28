@@ -33,6 +33,8 @@ create table if not exists captures(
   id text primary key, created real, url text, method text, status text, error text, dir text, draft json, record_id text);
 create table if not exists events(
   id integer primary key autoincrement, created real, storyboard text, key text, state text, note text, context json);
+create table if not exists developed(
+  storyboard text, key text, work json, updated real, primary key(storyboard, key));
 create table if not exists rechecks(change_id text, record text, done integer default 0, primary key(change_id, record));
 create table if not exists token_log(
   id integer primary key autoincrement, created real, token text, old json, new json, status text, source text);
@@ -87,7 +89,7 @@ class Store:
         return self.q("select id, created, title, source from storyboards order by created desc")
 
     def delete_storyboard(self, sid):
-        for t, col in (("storyboards", "id"), ("decisions", "storyboard"), ("shares", "storyboard")):
+        for t, col in (("storyboards", "id"), ("decisions", "storyboard"), ("shares", "storyboard"), ("developed", "storyboard")):
             self.q(f"delete from {t} where {col}=?", (sid,))
 
     def decisions(self, sid):
@@ -98,6 +100,16 @@ class Store:
             self.q("delete from decisions where storyboard=? and key=?", (sid, key))
         else:
             self.q("insert or replace into decisions values(?,?,?,?,?)", (sid, key, state, note or "", time.time()))
+
+    def developed(self, sid):
+        """What has been made of each visual the writer developed, by decision key and option."""
+        return {r["key"]: json.loads(r["work"]) for r in self.q("select key, work from developed where storyboard=?", (sid,))}
+
+    def save_developed(self, sid, key, work):
+        self.q("insert or replace into developed values(?,?,?,?)", (sid, key, json.dumps(work), time.time()))
+
+    def drop_developed(self, sid, key):
+        self.q("delete from developed where storyboard=? and key=?", (sid, key))
 
     def log_event(self, sid, key, state, note, context):
         self.q("insert into events(created, storyboard, key, state, note, context) values(?,?,?,?,?,?)", (time.time(), sid, key, state, note or "", json.dumps(context)))

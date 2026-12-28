@@ -61,7 +61,7 @@ def land_crossings(part):
 def _projection(desc, view):
     s = desc["scene"]
     k = WIDTH[view] / (s["east"] - s["west"])
-    return lambda point: ((point[0] - s["west"]) * k, (s["north"] - point[1]) * k)
+    return lambda point: ((point[0] - s["west"]) * k, (s["north"] - point[1]) * k * s.get("stretch", 1))
 
 
 def _rows(desc):

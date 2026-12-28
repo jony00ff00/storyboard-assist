@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from single_visual.develop import KINDS  # noqa: E402
 from storyboard import hints as model_hints  # noqa: E402
 from storyboard import cms_export, cms_feedback, kit  # noqa: E402
 from storyboard.html import render_html, role_colours  # noqa: E402
@@ -30,6 +31,7 @@ from storyboard.pipeline import run, tokens_needed  # noqa: E402
 from storyboard.sketch import render as render_sketch  # noqa: E402
 
 from . import libflow, style  # noqa: E402
+from .develop import Developing  # noqa: E402
 from .sources import read_source  # noqa: E402
 from .store import Store  # noqa: E402
 
@@ -61,6 +63,7 @@ class App:
         self.media_url = "/media/"  # the in-browser build serves media from a relative path
         self.lib_lock = threading.Lock()
         self._sample = None
+        self.developing = Developing(self)
         self.refresh_lib()
 
     # ------------------------------------------------------------ feedback learning
@@ -339,6 +342,8 @@ class App:
             "result": res,
             "decisions": self.store.decisions(sid),
             "sketches": sketches,
+            "developed": self.developing.shown(sid, res, self.store.decisions(sid)),
+            "developable": KINDS,
             "role_colours": role_colours(tokens),
             "shared": shared,
         }
@@ -703,7 +708,7 @@ def _export(app, sid, fmt):
     if fmt == "json":
         out = dict(p["result"], decisions=p["decisions"])
         return Reply(200, json.dumps(out, indent=1, ensure_ascii=False), "application/json", {"Content-Disposition": f"attachment; filename={title}.json"})
-    html = render_html(p["result"], app.store.tokens(), p["decisions"])
+    html = render_html(p["result"], app.store.tokens(), p["decisions"], p["developed"])
     return Reply(200, html, "text/html", {"Content-Disposition": f"attachment; filename={title}.html"})
 
 
@@ -765,6 +770,9 @@ def api_post(app, path, body):
     m = re.fullmatch(r"/api/storyboards/(\w+)/decisions", path)
     if m:
         return Reply(200, app.decide(m.group(1), body))
+    m = re.fullmatch(r"/api/storyboards/(\w+)/develop", path)
+    if m:
+        return Reply(200, app.developing.do(m.group(1), body))
     m = re.fullmatch(r"/api/storyboards/(\w+)/cms-built", path)
     if m:
         return Reply(200, app.read_cms(m.group(1), body))

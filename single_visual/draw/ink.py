@@ -48,5 +48,11 @@ def fact_value(desc, fact_id):
     return next(f["value"] for f in desc["facts"] if f["id"] == fact_id)
 
 
+def value_text(desc, fact_id):
+    """A value as the article writes it ("$1.2 million"), or in plain figures."""
+    fact = next(f for f in desc["facts"] if f["id"] == fact_id)
+    return fact.get("shown") or shown_number(fact["value"])
+
+
 def shown_number(value):
     return f"{value:,.10g}" if value >= 10000 else f"{value:g}"

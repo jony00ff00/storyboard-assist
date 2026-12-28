@@ -1,8 +1,6 @@
 """Check a visual description: nothing invented, nothing lost, nothing drawn wrong."""
 import re
 
-from jsonschema import Draft202012Validator
-
 from . import draw
 from .draw import maps
 from .model import ROOT, article_lines, load, text_view
@@ -23,8 +21,7 @@ def numbers(text):
 
 def check(desc, folder=None):
     """A list of problems; empty when the description holds together."""
-    schema = Draft202012Validator(load(ROOT / "schema/visual-description.schema.json"))
-    problems = [f"{e.json_path}: {e.message}" for e in schema.iter_errors(desc)]
+    problems = _shape(desc)
     if problems:
         return problems
     n_steps = len(desc["steps"])
@@ -47,16 +44,32 @@ def check(desc, folder=None):
     return problems or _text(desc) + _facts(desc, parts) + _links(desc, folder)
 
 
+def _shape(desc):
+    """What the schema finds. Storyboard assist has no jsonschema in the browser; what it
+    checks is put together by develop.py, and the tests hold that to the schema."""
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError:
+        return []
+    schema = Draft202012Validator(load(ROOT / "schema/visual-description.schema.json"))
+    return [f"{e.json_path}: {e.message}" for e in schema.iter_errors(desc)]
+
+
+def _measured(desc):
+    """The columns of a bar chart or the points of a line, left to right."""
+    return desc["scene"].get({"bar-chart": "columns", "line-chart": "points"}.get(desc["kind"]), [])
+
+
 def _drawing(desc):
     """What each kind of drawing needs before it can be drawn."""
     values = {f["id"]: f["value"] for f in desc["facts"]}
-    columns = [c["fact"] for c in desc["scene"]["columns"]] if desc["kind"] == "bar-chart" else []
+    columns = [c["fact"] for c in _measured(desc)]
     problems = [f"column {f} has no fact with a value" for f in columns if values.get(f) is None]
-    drawn = [f for p in desc["parts"] if p["draw"] == "bars" for f in p["facts"]]
+    drawn = [f for p in desc["parts"] if p["draw"] in ("bars", "points") for f in p["facts"]]
     if columns and sorted(drawn) != sorted(columns):
         problems.append("each column must be drawn by one bars part")
     for part in desc["parts"]:
-        if part["draw"] == "note" and (part["at"] not in columns or columns.index(part["at"]) + part["span"] > len(columns)):
+        if part["draw"] == "note" and (part["at"] not in columns or columns.index(part["at"]) + part.get("span", 1) > len(columns)):
             problems.append(f"{part['name']}: does not sit above the columns")
         if part["draw"] == "length" and values.get(part["fact"]) is None:
             problems.append(f"{part['name']}: no fact {part['fact']} with a value")
@@ -77,21 +90,23 @@ def _drawing(desc):
 
 def _on_screen(desc):
     """Every word and number the drawing shows at some step."""
-    values = {f["id"]: f["value"] for f in desc["facts"]}
+    values, shown = {f["id"]: f["value"] for f in desc["facts"]}, {f["id"]: f["shown"] for f in desc["facts"] if "shown" in f}
     out = []
     for part in desc["parts"]:
         out += [draw.words(desc, part, state) for state in part["states"] if state]
-        if part["draw"] == "bars":
-            out += [f"{values[f]:.10g}" for f in part["facts"]]
-    return out + ([c["label"] for c in desc["scene"]["columns"]] if desc["kind"] == "bar-chart" else [])
+        if part["draw"] in ("bars", "points"):
+            out += [f"{values[f]:.10g} {shown.get(f, '')}" for f in part["facts"]]
+    return out + [c["label"] for c in _measured(desc)]
 
 
 def _text(desc):
     article = plain(" ".join(article_lines(desc)))
     moves = load(ROOT / "library/prose-moves.json")
     edits, purposes = ({m["id"] for m in moves[k]} for k in ("edits", "purposes"))
-    known = numbers(article)
-    problems = [f"fact '{f['says']}': {f['value']:g} is not in the article" for f in desc["facts"] if f["value"] is not None and f["value"] not in known]
+    # A figure the writer added is theirs to answer for: a question to them says so.
+    known = numbers(article) | {f["value"] for f in desc["facts"] if f.get("by") == "writer" and f["value"] is not None} | set(desc.get("markers", []))
+    problems = [f"fact '{f['says']}': {f['value']:g} is not in the article" for f in desc["facts"]
+                if f["value"] is not None and f["value"] not in known and not ("shown" in f and f["shown"] in f["source"])]
     for s in desc["sentences"]:
         where = f"sentence at step {s['step']}"
         problems += [f"{where}: unknown move {m}" for m in s["edits"] if m not in edits]
@@ -114,7 +129,7 @@ def _text(desc):
     problems += [f"layout text is not in the article: {b['text'][:50]}" for b in desc["layout"]
                  if "text" in b and plain(b["text"]) not in article]
     lines = article_lines(desc)
-    problems += [f"layout: no article line starts with '{b[k]}'" for b in desc["layout"] if "folded" in b
+    problems += [f"layout: no article line starts with '{b[k]}'" for b in desc["layout"] if "folded" in b and isinstance(b["from"], str)
                  for k in ("from", "to") if not any(line.startswith(b[k]) for line in lines)]
     return problems
 
@@ -127,7 +142,7 @@ def _facts(desc, parts):
     problems = []
     for fact in desc["facts"]:
         name = f"fact '{fact['says']}'"
-        if plain(fact["source"]) not in article:
+        if fact.get("by") != "writer" and plain(fact["source"]) not in article:
             problems.append(f"{name}: source words are not in the article")
         for h in fact["homes"]:
             if h["in"] == "sentence":
@@ -163,6 +178,8 @@ def _facts(desc, parts):
 def _links(desc, folder):
     problems = []
     for ref in desc["references"]:
+        if "study" not in ref:
+            continue
         if not (ROOT / f"library/studies/{ref['study']}.json").exists():
             problems.append(f"no study {ref['study']}")
         elif "moment" in ref and ref["moment"] not in [m["step"] for m in load(ROOT / f"library/studies/{ref['study']}.json")["clip_moments"]]:

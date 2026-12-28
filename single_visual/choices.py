@@ -32,6 +32,22 @@ def changed(sentence):
     return text_view(sentence["parts"], "original") != text_view(sentence["parts"], "proposed")
 
 
+def parts(original, proposed):
+    """One sentence marked against another: what stays, what is cut, what is added."""
+    old, new = re.findall(r"\s+|[^\s]+", original), re.findall(r"\s+|[^\s]+", proposed)
+    out = []
+    match = difflib.SequenceMatcher(None, [w for w in old if w.strip()], [w for w in new if w.strip()], autojunk=False)
+    # A sentence with little left of the original reads better as one cut and one addition.
+    spans = difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if match.ratio() > 0.5 else [("replace", 0, len(old), 0, len(new))]
+    for what, a, b, c, d in spans:
+        if what == "equal":
+            out.append("".join(old[a:b]))
+        else:
+            out += [{"cut": "".join(old[a:b])}] if b > a else []
+            out += [{"add": "".join(new[c:d])}] if d > c else []
+    return out
+
+
 def reword(desc, i, words):
     """A copy with the writer's own wording for sentence i, marked against the original."""
     desc = copy.deepcopy(desc)
@@ -39,19 +55,9 @@ def reword(desc, i, words):
     original = text_view(sentence["parts"], "original")
     words = " ".join(words.split())
     lead, tail = original[:len(original) - len(original.lstrip())], original[len(original.rstrip()):]
-    old, new = re.findall(r"\s+|[^\s]+", original), re.findall(r"\s+|[^\s]+", lead + words + tail if words else "")
-    parts = []
-    match = difflib.SequenceMatcher(None, [w for w in old if w.strip()], [w for w in new if w.strip()], autojunk=False)
-    # A sentence with little left of the original reads better as one cut and one addition.
-    spans = difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if match.ratio() > 0.5 else [("replace", 0, len(old), 0, len(new))]
-    for what, a, b, c, d in spans:
-        if what == "equal":
-            parts.append("".join(old[a:b]))
-        else:
-            parts += [{"cut": "".join(old[a:b])}] if b > a else []
-            parts += [{"add": "".join(new[c:d])}] if d > c else []
-    sentence["parts"] = parts or [""]
-    added, cut = (any(isinstance(p, dict) and k in p for p in parts) for k in ("add", "cut"))
+    marked = parts(original, lead + words + tail if words else "")
+    sentence["parts"] = marked or [""]
+    added, cut = (any(isinstance(p, dict) and k in p for p in marked) for k in ("add", "cut"))
     sentence["edits"] = ["trim"] * cut * bool(words) + ["add"] * added + ["cut"] * (cut and not words) or ["keep"]
     sentence["decision"] = "accepted"
     if not (added or cut):

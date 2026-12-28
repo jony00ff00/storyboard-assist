@@ -234,7 +234,8 @@ const foldLabels = () => {
 foldLabels();
 // The side column always shows the reference for the step being read.
 const showRef = (stage, step) => {
-  if (stage.ref === step) return;
+  if (!PACK.refs[step]) for (const el of stage.el.querySelectorAll('.ref,.open-ref')) el.hidden = true;
+  if (!PACK.refs[step] || stage.ref === step) return;
   const video = stage.el.querySelector('video'), changed = !stage.ref || PACK.refs[stage.ref].clip !== PACK.refs[step].clip;
   stage.ref = step;
   stage.el.querySelector('.ref h3').textContent = `Reference for step ${step}`;

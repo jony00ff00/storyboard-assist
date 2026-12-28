@@ -9,6 +9,9 @@ const view = () => $("#view");
 // The Pages build sets window.SB: the same API, answered in the browser by
 // the Python app running in Pyodide, with data kept in this browser only.
 const STATIC = !!window.SB;
+// The build that opens inside Claude (scripts/build_site.py --claude) sets
+// SB.claude: Claude is asked on the reader's own Claude account, with no API key.
+const IN_CLAUDE = STATIC && window.SB.claude;
 
 async function api(path, body) {
   if (STATIC) {
@@ -53,6 +56,7 @@ const VAR_NAMES = { A: "A  Keep my text", B: "B  Re-order", C: "C  Lead with one
 const routes = [
   [/^#\/?$/, home],
   [/^#\/new$/, newStoryboard],
+  [/^#\/sb\/(\w+)\/develop\/([^/]+)\/(\d+)$/, (...a) => developVisual(...a)],
   [/^#\/sb\/(\w+)\/print$/, (id) => storyboard(id, { print: true })],
   [/^#\/sb\/(\w+)(?:\/(A|B|C))?$/, (id, v) => storyboard(id, { variation: v })],
   [/^#\/s\/([\w-]+)(?:\/(A|B|C))?$/, (tok, v) => storyboard(null, { share: tok, variation: v })],
@@ -86,6 +90,14 @@ if (STATIC) {
     e.preventDefault();
     const r = await window.SB.call(a.getAttribute("href"));
     const name = (/filename=([^;]+)/.exec(r.headers["Content-Disposition"] || "") || [])[1] || "download";
+    if (IN_CLAUDE) {
+      try {
+        await IN_CLAUDE.save(name, new Blob([r.text], { type: r.ctype }));
+      } catch (err) {
+        toast(`Not saved: ${err.message || "the download was declined"}`);
+      }
+      return;
+    }
     const url = URL.createObjectURL(new Blob([r.text], { type: r.ctype }));
     const link = Object.assign(document.createElement("a"), { href: url, download: name });
     document.body.appendChild(link);
@@ -274,11 +286,12 @@ async function newStoryboard() {
       </div>
       <div class="row"><label>Platform priority <select id="platform"><option value="">No preference</option><option>mobile</option><option>desktop</option><option>print</option></select></label></div>
       <h3>4. Ask Claude to read it first (optional)</h3>
-      <p class="small muted">With your own Anthropic API key, Claude reads the article and suggests its story type and up to five visuals before the storyboards are made. The key stays in this browser and goes only to Anthropic; your article text is sent to Anthropic too. Without a key the storyboards are made by the rules alone.</p>
+      ${IN_CLAUDE ? `<p class="small muted">Claude reads the article on your own Claude account, with no API key, and suggests its story type and up to five visuals before the storyboards are made. Claude asks your permission the first time, and it counts towards your plan's usage. Turn it off to use the rules alone.</p>
+      <div class="row"><label><input type="checkbox" id="usemodel" checked> Use Claude for this article</label></div>` : `<p class="small muted">With your own Anthropic API key, Claude reads the article and suggests its story type and up to five visuals before the storyboards are made. The key stays in this browser and goes only to Anthropic; your article text is sent to Anthropic too. Without a key the storyboards are made by the rules alone.</p>
       <div class="row"><label><input type="checkbox" id="usemodel"> Use Claude for this article</label>
         <input type="password" id="apikey" size="40" placeholder="sk-ant-..." autocomplete="off">
         <label class="small"><input type="checkbox" id="keepkey"> Remember the key in this browser</label>
-        <button class="sm" id="forgetkey" type="button">Forget key</button></div>
+        <button class="sm" id="forgetkey" type="button">Forget key</button></div>`}
       <button class="primary" id="make">Make storyboards</button> <span id="makemsg"></span>
     </div>`;
   $$("#src button").forEach((b) =>
@@ -350,26 +363,30 @@ async function newStoryboard() {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
   });
-  const saved = localStorage.getItem(KEY_STORE) || "";
-  $("#apikey").value = saved;
-  $("#keepkey").checked = !!saved;
-  $("#usemodel").checked = !!saved;
-  $("#forgetkey").addEventListener("click", () => {
-    localStorage.removeItem(KEY_STORE);
-    $("#apikey").value = "";
-    $("#keepkey").checked = $("#usemodel").checked = false;
-    toast("Key removed from this browser");
-  });
-  $("#apikey").addEventListener("input", () => { if ($("#apikey").value.trim()) $("#usemodel").checked = true; });
+  if (!IN_CLAUDE) {
+    const saved = localStorage.getItem(KEY_STORE) || "";
+    $("#apikey").value = saved;
+    $("#keepkey").checked = !!saved;
+    $("#usemodel").checked = !!saved;
+    $("#forgetkey").addEventListener("click", () => {
+      localStorage.removeItem(KEY_STORE);
+      $("#apikey").value = "";
+      $("#keepkey").checked = $("#usemodel").checked = false;
+      toast("Key removed from this browser");
+    });
+    $("#apikey").addEventListener("input", () => { if ($("#apikey").value.trim()) $("#usemodel").checked = true; });
+  }
   $("#make").addEventListener("click", async () => {
     $("#make").disabled = true;
     $("#makemsg").innerHTML = `<span class="spinner"></span> Building storyboards…`;
     try {
       let hints, modelNote = "";
-      const key = $("#apikey").value.trim();
-      if ($("#keepkey").checked && key) localStorage.setItem(KEY_STORE, key);
-      else localStorage.removeItem(KEY_STORE);
-      if ($("#usemodel").checked && key) {
+      const key = IN_CLAUDE ? "" : $("#apikey").value.trim();
+      if (!IN_CLAUDE) {
+        if ($("#keepkey").checked && key) localStorage.setItem(KEY_STORE, key);
+        else localStorage.removeItem(KEY_STORE);
+      }
+      if ($("#usemodel").checked && (key || IN_CLAUDE)) {
         $("#makemsg").innerHTML = `<span class="spinner"></span> Claude is reading the article (this can take a minute)…`;
         try {
           hints = await modelHints(key, $("#title").value.trim() || st.parsed.title, st.parsed.paragraphs);
@@ -430,6 +447,7 @@ function loadSdk() {
 }
 
 async function claudeJSON(apiKey, spec) {
+  if (IN_CLAUDE) return IN_CLAUDE.ask(spec);
   await loadSdk();
   const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   // Streaming avoids request timeouts on long articles; server-side fallbacks
@@ -536,6 +554,19 @@ async function storyboard(id, opts = {}) {
     return keys;
   }
 
+  // ---- developed visuals (develop.js): the detailed drawing stands where its sketch stood
+  const asSketch = new Set(); // figures the writer turned back to the sketch for a look
+  const devAt = (k, f, v) => {
+    const key = visKey(k, f, v);
+    return mode === "original" || state(key) === "rejected" || asSketch.has(key) ? null : p.developed?.[`${key}#${chosenOpt(k, f, v)}`] || null;
+  };
+  let fits = {}; // {paragraph: its parts}, the text changes that came with this version's developed visuals
+  function fitsOf(k) {
+    const out = {};
+    if (k !== "A") for (const f of R.variations[k].frames) for (const v of f.visuals) if (!v.continues) Object.assign(out, devAt(k, f, v)?.fit);
+    return out;
+  }
+
   // ---- pieces
   const seg = (text, kind) => {
     if (kind === "ins") return mode === "original" ? "" : `<span class="${mode === "changes" ? "ins" : ""}">${esc(text)}</span>`;
@@ -546,7 +577,7 @@ async function storyboard(id, opts = {}) {
     const x = paras[n];
     if (!x) return "";
     if (x.heading) return `<h2 class="ah">${esc(x.text)}</h2>`;
-    return `${label ? `<div class="plabel">${label}</div>` : ""}<p class="ap">${pre}${esc(x.text)}</p>`;
+    return `${label ? `<div class="plabel">${label}</div>` : ""}<p class="ap">${pre}${fits[n] ? devText(fits[n], seg) : esc(x.text)}</p>`;
   };
   const num = (k) => {
     const m = {};
@@ -596,13 +627,19 @@ async function storyboard(id, opts = {}) {
           .map((x, i) => `<button class="chip ${i === oi ? "on" : ""}" aria-pressed="${i === oi}" ${ro ? "disabled" : ""} data-opt="${esc(optKey(k, f, v))}" data-i="${i}" data-acc="${esc(key)}">${esc(kindName(x.type))}${i === 0 ? " (recommended)" : ""}</button>`)
           .join("")}</div>`
       : "";
+    const dev = devAt(k, f, v), made = p.developed?.[`${key}#${oi}`];
+    const ready = (v.options || [v]).filter((x) => p.developable?.[x.type]).map((x) => kindName(x.type).toLowerCase());
+    const develop = ro || opts.print ? "" : p.developable?.[o.type]
+      ? `<a class="btn ${made ? "" : "primary"}" href="#/sb/${p.id}/develop/${encodeURIComponent(key)}/${oi}">${made ? "Edit the developed visual" : "Develop this visual"}</a>`
+      : `<span class="small muted">${ready.length ? `To develop it in detail, choose ${ready.join(" or ")} above.` : "This kind can’t be developed in detail yet."}</span>`;
     return `<figure class="fig ${st} ${opts2.central ? "central" : ""}" data-key="${esc(key)}">
       <div class="fighead"><span class="num">${n}</span>${roleTag(v.role)}${v.model ? `<span class="pill claude" title="${esc(v.model_why || "")}">Claude</span>` : ""}${v.summary ? `<span class="pill overview" title="Long pieces in the library often carry one overview visual">Overview</span>` : ""}<b>${esc(kindName(o.type))}</b><span class="muted">${esc(o.form || v.form)}${v.steps > 1 && !opts2.central ? `, ${v.steps} steps` : ""}${opts2.central ? ", the summary the story flows from" : v.marker ? `, detail of marker ${v.marker}` : ""}</span><span class="figst">${st === "accepted" ? "Accepted" : "Suggested"}</span></div>
       ${chips}
-      <div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>
+      ${made && !opts.print ? `<div class="devswitch"><button class="chip ${dev ? "on" : ""}" aria-pressed="${!!dev}" data-devsk="${esc(key)}" data-on="1">Developed</button><button class="chip ${dev ? "" : "on"}" aria-pressed="${!dev}" data-devsk="${esc(key)}">Rough sketch</button></div>` : ""}
+      ${dev ? devHTML(dev, seg) : `<div class="sk">${sk}${ro ? "" : `<button class="fb" data-fb="${esc(v.id)}" data-vtype="${esc(o.type)}">style feedback</button>`}</div>`}
       <figcaption><b>Shows:</b> ${esc(o.shows || v.shows)}${opts2.central && R.variations.C.plan?.summary ? leadExtras() : ""}</figcaption>
       <div class="figfoot"><span><b>Needs:</b> ${esc(nd.detail || "")}${nd.on_hand ? ` <b>On hand:</b> ${esc(nd.on_hand)}` : ""}</span>
-        <span class="figbtns"><button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : beside() ? "Why here" : "Why and examples"}</button>${beside() ? sideToggle() : ""}${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
+        <span class="figbtns">${develop}<button data-det="${esc(key)}" aria-expanded="${isOpen}">${isOpen ? "Hide details" : beside() ? "Why here" : "Why and examples"}</button>${beside() ? sideToggle() : ""}${ro ? "" : `<button data-dec="${esc(key)}" data-s="rejected">Reject</button><button class="${st === "accepted" ? "accd" : "primary"}" data-dec="${esc(key)}" data-s="accepted" data-note="option=${oi}">${st === "accepted" ? "Accepted" : "Accept"}</button>`}</span></div>
       ${isOpen ? `<div class="figdet">
         <div><b>Why here.</b> It supports: ${esc((v.claim || "").slice(0, 220))}</div>
         ${v.layout_note ? `<div><b>Layout.</b> ${esc(v.layout_note)}</div>` : ""}
@@ -631,6 +668,16 @@ async function storyboard(id, opts = {}) {
     return order.map((n) => byBeat[n]);
   }
 
+  // A developed scroll reads out paragraphs of its section, so it stands in their place.
+  function overlaid(k, f) {
+    const N = num(k);
+    for (const v of f.visuals) {
+      const d = v.continues || v.central ? null : devAt(k, f, v);
+      if (d?.covered.length) return { v, at: Object.fromEntries(d.covered.map((n, i) => [n, i ? "" : figureHTML(k, f, v, N[visKey(k, f, v)])])) };
+    }
+    return { at: {} };
+  }
+
   function articleAB(k) {
     const N = num(k);
     const out = [];
@@ -650,13 +697,15 @@ async function storyboard(id, opts = {}) {
       // headings: in A every heading stays in place; in B a heading goes with the first beat of its section
       const hParas = a.paragraphs.filter((x) => x.heading && x.n < f.paragraphs[0] && !a.paragraphs.some((y) => !y.heading && y.n > x.n && y.n < f.paragraphs[0]));
       for (const h of hParas) if (h.n !== lastHeading && !live) { out.push(paraHTML(h.n)); lastHeading = h.n; }
+      const over = overlaid(k, f);
       f.paragraphs.forEach((n, j) => {
+        if (over.at[n] !== undefined) return void out.push((j === 0 && live ? `<div class="plabel">Moved: ${esc(mv.m.why)}</div>` : "") + over.at[n]);
         let pre = "";
         const br = bridges.find((b) => b.before_paragraph === n && b.draft);
         if (br && j === 0 && live) pre = seg(br.draft + " ", "ins") + (mode === "changes" ? `<span class="num sm">${N[mv.key]}</span> ` : "");
         out.push(paraHTML(n, pre, j === 0 && live && mode !== "original" ? `Moved ${f.paragraphs[0] < (frames[frames.indexOf(f) + 1]?.paragraphs[0] ?? 0) ? "up" : "down"}: ${esc(mv.m.why)}` : ""));
       });
-      if (mode !== "original") for (const v of f.visuals) if (!v.continues) out.push(figureHTML(k, f, v, N[visKey(k, f, v)]));
+      if (mode !== "original") for (const v of f.visuals) if (!v.continues && v !== over.v) out.push(figureHTML(k, f, v, N[visKey(k, f, v)]));
       // where a moved beat used to be
       if (k === "B" && mode === "changes") {
         for (const x of moves) {
@@ -695,13 +744,15 @@ async function storyboard(id, opts = {}) {
     for (const f of C.frames) {
       const hParas = a.paragraphs.filter((x) => x.heading && x.n < f.paragraphs[0] && !a.paragraphs.some((y) => !y.heading && y.n > x.n && y.n < f.paragraphs[0]));
       for (const h of hParas) if (h.n !== lastHeading) { out.push(paraHTML(h.n)); lastHeading = h.n; }
+      const over = overlaid("C", f);
       f.paragraphs.forEach((n, j) => {
+        if (over.at[n] !== undefined) return void out.push(over.at[n]);
         const sg = signs[n];
         const pre = sg ? `<span class="mk" title="Marker ${sg.marker} on the summary">${sg.marker}</span>${seg(sg.signpost + " ", "ins")}${sg.signpost_status === "claude" && mode === "changes" ? `<span class="pill claude">Claude</span> ` : ""}` : "";
         out.push(paraHTML(n, pre, j === 0 && n === P.opening[0] && mode === "changes" ? "Your opening, kept as written" : ""));
         if (n === lastOpen) out.push(figureHTML("C", ck.f, ck.v, N[ck.key], { central: true }));
       });
-      for (const v of f.visuals) if (!v.continues && !v.central) out.push(figureHTML("C", f, v, N[visKey("C", f, v)]));
+      for (const v of f.visuals) if (!v.continues && !v.central && v !== over.v) out.push(figureHTML("C", f, v, N[visKey("C", f, v)]));
     }
     return out.join("");
   }
@@ -747,6 +798,7 @@ async function storyboard(id, opts = {}) {
   }
 
   function versionHTML(k) {
+    fits = fitsOf(k);
     const keys = suggestionKeys(k);
     const accN = keys.filter((x) => state(x) === "accepted").length, rejN = keys.filter((x) => state(x) === "rejected").length;
     return `<section class="version" data-var="${k}">
@@ -897,7 +949,7 @@ async function storyboard(id, opts = {}) {
         <div class="actions">
           ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
           ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a><a class="btn" href="/api/storyboards/${p.id}/export.node-cms.json" title="Versions A, B and C as a Node CMS project: open it there with Open project…">Node CMS</a><button id="cmsback" title="Open the project file you saved in Node CMS: what you built there becomes accepted, what you took out rejected">Read back from Node CMS…</button><input type="file" id="cmsfile" accept=".json,application/json" hidden>`}
-          <button id="pdf">PDF</button>
+          ${IN_CLAUDE ? "" : `<button id="pdf">PDF</button>`}
           ${ro ? "" : `<button id="del">Delete</button><button id="choose" class="primary">${chosen === cur ? `${cur} is the plan` : `Use ${cur} as the plan`}</button>`}
         </div>
       </div>
@@ -915,6 +967,7 @@ async function storyboard(id, opts = {}) {
     $$(".printonly").forEach((h) => (h.hidden = !opts.print));
     wire();
     queueSide();
+    syncDev();
   }
 
   function redraw() {
@@ -951,6 +1004,7 @@ async function storyboard(id, opts = {}) {
         redraw();
       })
     );
+    $$("[data-devsk]").forEach((b) => b.addEventListener("click", () => { b.dataset.on ? asSketch.delete(b.dataset.devsk) : asSketch.add(b.dataset.devsk); redraw(); }));
     $$("[data-lb]").forEach((b) => b.addEventListener("click", () => lightbox(lightboxSets[b.dataset.lb] || [], +b.dataset.i)));
     $("#choose")?.addEventListener("click", async () => {
       await decide("choice", "accepted", cur);
@@ -989,7 +1043,14 @@ async function storyboard(id, opts = {}) {
       } else location.hash = `#/sb/${p.id}/print`;
     });
     $("#del")?.addEventListener("click", async () => {
-      if (!confirm("Delete this storyboard?")) return;
+      // Two clicks, as in the list: a browser dialog does not open inside Claude.
+      const b = $("#del");
+      if (!b.classList.contains("confirm")) {
+        b.classList.add("confirm");
+        b.textContent = "Click again to delete";
+        setTimeout(() => { b.classList.remove("confirm"); b.textContent = "Delete"; }, 4000);
+        return;
+      }
       await api(`/api/storyboards/${p.id}/delete`, {});
       location.hash = "#/";
     });
@@ -1013,6 +1074,9 @@ async function storyboard(id, opts = {}) {
 
   draw();
   watchSide();
+  const came = sessionStorage.getItem("sb.goto"); // back from developing a visual: show it
+  sessionStorage.removeItem("sb.goto");
+  if (came) $$("#vars .fig").find((f) => f.dataset.key === came)?.scrollIntoView({ block: "start" });
   if (opts.print) setTimeout(() => window.print(), 400);
 }
 

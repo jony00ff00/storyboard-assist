@@ -16,6 +16,24 @@ Writers use https://jony00ff00.github.io/storyboard-assist/ and install nothing.
 
 `media/reference-media/<record>/` holds the screenshots and clips of reference visuals (copied from the project files) so the site can show them. Test: `node webapp/tests/e2e_pages.js` builds the site, serves it and drives it in headless Chromium (needs the Pyodide CDN).
 
+## Inside Claude, with no API key
+
+`python3 scripts/build_site.py --claude _claude` builds the same writer's app to publish as a private page (an artifact) in Claude. There the "Ask Claude" step runs on the reader's own Claude account through the page's `sample` capability, so there is no key to paste; Claude asks permission the first time and it counts towards that person's plan. `site/claude.js` holds the differences. Such a page may not load from other sites or hold archives, so the build carries Python itself: the Pyodide files are downloaded from the CDN and checked against the SHA-256 values in the script, and the standard library goes in as plain text. The page must declare the `sample` and `downloads` capabilities. It leaves out the PDF button (printing is blocked there; use the HTML export) and the kit. Test: `node webapp/tests/e2e_claude.js`.
+
+`python3 scripts/build_site.py --claude-visual _visual` does the same for the One visual app, as a page of its own with the clips its studies use. Add `--link URL` to either build to lead to the other app's page. Test: `node scripts/test_visual_claude.js`.
+
+## Developing one visual in detail
+
+"Develop this visual" on a suggested bar chart, line chart or map opens it as a detailed mock-up for the graphics desk. The other kinds are not ready yet.
+
+1. **Check the facts.** The figures or places come from the whole article (`storyboard/figures.py`), each beside its sentence. The writer corrects, adds or unticks them, and the drawing follows (`single_visual/develop.py`). It is there before Claude is asked.
+2. **Finish it with Claude.** Words, routes, step labels and the desk's list are drafted one part at a time (`single_visual/parts.py`). Each answer is checked and saved as it arrives, so a part that fails is left out, says why, and can be tried again.
+3. **Fit the text.** Version A never changes a word. In B and C, Claude proposes sentence changes only when the writer asks, and the writer decides on each one.
+
+"Use it" puts the drawing in the storyboard and its HTML export in place of the rough sketch; a scroll really scrolls there. "Download desk pack" saves the page, drawings, data, text and references. `webapp/develop.py` and `webapp/static/develop.js` hold the screen. `library/basemap/places.json` (Natural Earth, public domain) gives the positions; `scripts/make_places.py` makes it.
+
+Tests: `python3 scripts/test_develop.py` (`--captures FOLDER` adds the dev articles) and `node webapp/tests/e2e_develop.js` (`--claude` for the build that opens inside Claude). Claude is faked in both.
+
 ## Layout
 
 | Path | What it holds |
