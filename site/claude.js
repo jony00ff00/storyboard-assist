@@ -1,7 +1,7 @@
-// For the build that opens inside Claude as a private page (scripts/build_site.py --claude).
-// The app asks Claude through the page's `sample` capability: the reader's own
+// For the builds that open inside Claude as private pages (scripts/build_site.py --claude
+// and --claude-visual). The app asks Claude through the page's `sample` capability: the reader's own
 // Claude account answers, so there is no API key. Files are saved through `downloads`.
-// boot.js hands SB_CLAUDE to app.js as SB.claude.
+// boot.js hands SB_CLAUDE to app.js as SB.claude; the single-visual app uses it directly.
 (() => {
   try {
     localStorage.getItem("sb.settings");
@@ -57,19 +57,16 @@
 
   window.SB_CLAUDE = {
     async python() {
-      const [files, sqlite] = await Promise.all([
-        fetch("pyodide/python-files.json").then((r) => r.json()),
-        fetch("pyodide/sqlite3.wasm").then((r) => r.arrayBuffer()),
-      ]);
+      const files = await fetch("pyodide/python-files.json").then((r) => r.json());
+      const binaries = await Promise.all(Object.entries(files.binaries).map(async ([path, name]) => [path, new Uint8Array(await (await fetch(`pyodide/${name}`)).arrayBuffer())]));
       const stdLibURL = URL.createObjectURL(zip(files.stdlib));
       const py = await loadPyodide({ stdLibURL });
       URL.revokeObjectURL(stdLibURL);
-      const site = "/lib/python3.12/site-packages/";
-      for (const [path, text] of Object.entries(files.sqlite3)) {
-        py.FS.mkdirTree(site + path.slice(0, path.lastIndexOf("/") + 1));
-        py.FS.writeFile(site + path, text);
+      for (const [path, data] of [...Object.entries(files.packages), ...binaries]) {
+        const full = "/lib/python3.12/site-packages/" + path;
+        py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+        py.FS.writeFile(full, data);
       }
-      py.FS.writeFile(site + "_sqlite3.so", new Uint8Array(sqlite));
       return py;
     },
     // spec is what storyboard/hints.py makes for the API call: system, user, schema.
@@ -82,6 +79,27 @@
       } catch (e) {
         throw new Error(WHY[e.code] || "Claude did not answer, try again");
       }
+    },
+    // request is what single_visual/draft.py makes for the Messages API. Its rules
+    // and any answer format go in a first turn, because a page has no system prompt.
+    async chat(request, { onText, signal }) {
+      const sample = await use("sample");
+      if (!sample) throw new Error("Claude is not available in this view.");
+      const { format } = request.output_config;
+      const rules = request.system.map((s) => s.text).join("\n\n") + (format ? `\n\nReply with only one JSON object that fits this JSON schema:\n${JSON.stringify(format.schema)}` : "");
+      let answer;
+      try {
+        answer = await sample([{ role: "user", content: rules }, ...request.messages], { modelTier: "complex", signal, onText: ({ text }) => onText(text) });
+      } catch (e) {
+        if (e.code === "cancelled") throw new Error("Stopped.");
+        const why = WHY[e.code] || "Claude did not answer, try again";
+        throw new Error(why[0].toUpperCase() + why.slice(1) + ".");
+      }
+      if (answer.truncated) throw new Error("Claude’s answer was cut off. Try again, or pick a shorter passage.");
+      if (!format) return answer.text;
+      const json = answer.text.slice(answer.text.indexOf("{"), answer.text.lastIndexOf("}") + 1);
+      try { JSON.parse(json); } catch { throw new Error("Claude’s answer could not be read. Try again."); }
+      return json;
     },
     async save(filename, data) {
       const downloads = await use("downloads");

@@ -1,7 +1,9 @@
 // The single-visual app: pick a passage, choose an idea, then work on the text
 // and the visual together. The Python in single_visual/ runs in the browser
 // through Pyodide; Claude is called with the writer's own key. Nothing else
-// leaves this browser.
+// leaves this browser. In the build that opens inside Claude (site/claude.js),
+// Claude answers on the writer's own Claude account and there is no key.
+const IN_CLAUDE = window.SB_CLAUDE;
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -45,12 +47,13 @@ const KEY_STORE = "sb.anthropicKey"; // The same key as in Storyboard assist.
 let apiKey = localStorage.getItem(KEY_STORE) || "";
 let running = null; // The stream Claude is writing, so it can be stopped.
 
-const keyField = () => `<label for="key">Your Anthropic API key</label>
+const keyField = () => IN_CLAUDE ? `<p class="soft">Claude works on your own Claude account, with no API key. It asks your permission the first time, and it counts towards your plan’s usage.</p>` : `<label for="key">Your Anthropic API key</label>
   <input type="password" id="key" autocomplete="off" placeholder="sk-ant-..." value="${esc(apiKey)}">
   <label class="choice"><input type="checkbox" id="keep" ${localStorage.getItem(KEY_STORE) ? "checked" : ""}> Remember the key in this browser</label>
   <p class="soft">The key and your article go only to Anthropic, and use is billed to your key. Without a key you can still open the examples and work on saved pieces.</p>`;
 
 function readKey() {
+  if (IN_CLAUDE) return;
   apiKey = $("#key").value.trim();
   if (!apiKey) throw new Error("Add your Anthropic API key first.");
   if ($("#keep").checked) localStorage.setItem(KEY_STORE, apiKey); else localStorage.removeItem(KEY_STORE);
@@ -66,6 +69,15 @@ const loadSdk = () => (sdk ||= new Promise((ok, no) => {
 }));
 
 async function send(request, progress) {
+  if (IN_CLAUDE) {
+    running = new AbortController();
+    try {
+      const text = await IN_CLAUDE.chat(request, { signal: running.signal, onText: (t) => progress(`Claude is writing: ${t.length.toLocaleString("en")} characters so far.`) });
+      return { reply: { content: text }, text };
+    } finally {
+      running = null;
+    }
+  }
   await loadSdk();
   const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   let length = 0;
@@ -124,7 +136,7 @@ function home() {
     <label for="article">Your article, headline first</label><textarea id="article"></textarea>
     <p class="error" id="msg" role="alert"></p><button class="main" id="next">Pick a passage</button>
     ${saved.length ? `<h2>Your visuals</h2><ul class="list">${saved.map((p) => `<li><a href="#/v/${p.id}">${esc(p.title)}<small>Saved ${new Date(p.saved).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</small></a><button class="link" data-del="${p.id}" aria-label="Delete ${esc(p.title)}">Delete</button></li>`).join("")}</ul>` : ""}
-    <h2>Examples</h2><p class="soft">Finished pieces to look around in. No key needed.</p>
+    <h2>Examples</h2><p class="soft">Finished pieces to look around in. ${IN_CLAUDE ? "They open without asking Claude." : "No key needed."}</p>
     <ul class="list">${examples.map((e) => `<li><a href="#/example/${e.id}">${esc(e.title)}<small>${KINDS[e.kind]}, ${e.scroll ? "scrolling" : "still"}</small></a></li>`).join("")}</ul></div>`;
   $("#next").onclick = () => {
     const text = $("#article").value.trim();
@@ -225,7 +237,7 @@ function workspace(piece) {
     const trouble = [...V.notes, ...V.problems];
     app.innerHTML = `
       <div class="head"><div><h1>${esc(V.title)}</h1><p>${esc(V.point)}</p></div>
-        <div class="tools"><button id="read">Open the mock-up</button><button id="print">Print or save PDF</button><button class="main" id="pack">Download the pack</button></div></div>
+        <div class="tools"><button id="read">Open the mock-up</button>${IN_CLAUDE ? "" : '<button id="print">Print or save PDF</button>'}<button class="main" id="pack">Download the pack</button></div></div>
       <div class="head"><div class="seg" role="group" aria-label="Text view">${[["proposed", "Proposed"], ["changes", "Changes"], ["original", "My original"]].map(([k, name]) => `<button data-mode="${k}" aria-pressed="${mode === k}">${name}</button>`).join("")}</div>
         <div class="seg" role="group" aria-label="How far the text changes">${Object.entries(DEPTHS).map(([k, [name, what]]) => `<button data-depth="${k}" aria-pressed="${piece.depth === k}" title="${what}">${name}</button>`).join("")}</div></div>
       ${trouble.length ? `<div class="warn" role="status"><b>The text and the visual no longer agree.</b><ul>${trouble.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><button id="redraw">Ask Claude to redraw it</button></div>` : ""}
@@ -236,7 +248,7 @@ function workspace(piece) {
           ${V.steps.length > 1 ? `<div class="strip" role="group" aria-label="Steps">${V.steps.map((s) => `<button data-step="${s.n}">${s.thumb}Step ${s.n}</button>`).join("")}</div>` : ""}
           <aside class="ref"></aside></section></div>
       <section class="narrow"><h2>Ask Claude for a change</h2><label for="wish">What should be different?</label><textarea id="wish" placeholder="Make step 2 shorter"></textarea>
-        <details ${apiKey ? "" : "open"}><summary class="rowed">API key</summary>${keyField()}</details>
+        ${IN_CLAUDE ? keyField() : `<details ${apiKey ? "" : "open"}><summary class="rowed">API key</summary>${keyField()}</details>`}
         <div class="rowed"><button id="send">Ask Claude</button>${piece.before?.[piece.depth] ? '<button id="undo">Undo Claude’s last change</button>' : ""}</div><p id="status" role="status"></p></section>
       <h2>For the graphics desk</h2><p class="narrow"><b>On a phone:</b> ${esc(V.phone)}</p>
       <div class="pair"><table>${V.tables.desk}</table><div><h3>Still to be answered by you</h3><dl class="questions">${V.questions.map((q) => `<dt>${esc(q.title)}</dt><dd>${esc(q.ask)}</dd>`).join("")}</dl></div></div>
@@ -323,7 +335,7 @@ function workspace(piece) {
     };
     for (const b of $$("[data-depth]")) b.onclick = () => otherDepth(b.dataset.depth);
     $("#read").onclick = () => { $("#reader iframe").srcdoc = V.page; $("#reader").showModal(); };
-    $("#print").onclick = printed;
+    if ($("#print")) $("#print").onclick = printed;
     $("#pack").onclick = pack;
     $("#send").onclick = () => revise($("#wish").value.trim());
     if ($("#redraw")) $("#redraw").onclick = () => revise("I changed the text myself. Keep my words as they are now and change the visual, its steps and the list of facts to fit them.");
@@ -378,12 +390,18 @@ function workspace(piece) {
         media[`${r.clip}.${r.src ? "mp4" : "jpg"}`] = await base64(blob);
         if (r.src) media[`${r.clip}.jpg`] = await base64(await frame(blob, (r.start + r.end) / 2));
       }
-      const link = document.createElement("a");
-      link.href = `data:application/zip;base64,${ask("bundle", data({ media }))}`;
-      link.download = `${V.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-pack.zip`;
-      link.click();
+      const zip = ask("bundle", data({ media }));
+      const name = `${V.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-pack.zip`;
+      if (IN_CLAUDE) {
+        await IN_CLAUDE.save(name, new Blob([Uint8Array.from(atob(zip), (c) => c.charCodeAt(0))], { type: "application/zip" }));
+      } else {
+        const link = document.createElement("a");
+        link.href = `data:application/zip;base64,${zip}`;
+        link.download = name;
+        link.click();
+      }
     } catch (e) {
-      toast(e.message);
+      toast(e.message || "The pack was not saved.");
     }
     button.disabled = false;
   }
@@ -427,13 +445,14 @@ function route() {
 
 async function boot() {
   try {
-    const [pyodide, files] = await Promise.all([loadPyodide(), fetch("files.json").then((r) => r.json())]);
-    await pyodide.loadPackage("jsonschema");
+    const [pyodide, files] = await Promise.all([IN_CLAUDE ? IN_CLAUDE.python() : loadPyodide(), fetch("files.json").then((r) => r.json())]);
+    if (!IN_CLAUDE) await pyodide.loadPackage("jsonschema");
     for (const [path, text] of Object.entries(files)) {
       pyodide.FS.mkdirTree(`/repo/${path}`.replace(/\/[^/]*$/, ""));
       pyodide.FS.writeFile(`/repo/${path}`, text);
     }
     py = pyodide.runPython('import sys\nsys.path.insert(0, "/repo")\nfrom single_visual.screen import call\ncall');
+    if (IN_CLAUDE) pyodide.runPython('from single_visual import screen\nscreen.MEDIA = "media/reference-media"'); // This page has its own clips.
     addEventListener("hashchange", route);
     route();
   } catch (e) {
