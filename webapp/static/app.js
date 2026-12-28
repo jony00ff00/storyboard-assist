@@ -9,6 +9,9 @@ const view = () => $("#view");
 // The Pages build sets window.SB: the same API, answered in the browser by
 // the Python app running in Pyodide, with data kept in this browser only.
 const STATIC = !!window.SB;
+// The build that opens inside Claude (scripts/build_site.py --claude) sets
+// SB.claude: Claude is asked on the reader's own Claude account, with no API key.
+const IN_CLAUDE = STATIC && window.SB.claude;
 
 async function api(path, body) {
   if (STATIC) {
@@ -86,6 +89,14 @@ if (STATIC) {
     e.preventDefault();
     const r = await window.SB.call(a.getAttribute("href"));
     const name = (/filename=([^;]+)/.exec(r.headers["Content-Disposition"] || "") || [])[1] || "download";
+    if (IN_CLAUDE) {
+      try {
+        await IN_CLAUDE.save(name, new Blob([r.text], { type: r.ctype }));
+      } catch (err) {
+        toast(`Not saved: ${err.message || "the download was declined"}`);
+      }
+      return;
+    }
     const url = URL.createObjectURL(new Blob([r.text], { type: r.ctype }));
     const link = Object.assign(document.createElement("a"), { href: url, download: name });
     document.body.appendChild(link);
@@ -274,11 +285,12 @@ async function newStoryboard() {
       </div>
       <div class="row"><label>Platform priority <select id="platform"><option value="">No preference</option><option>mobile</option><option>desktop</option><option>print</option></select></label></div>
       <h3>4. Ask Claude to read it first (optional)</h3>
-      <p class="small muted">With your own Anthropic API key, Claude reads the article and suggests its story type and up to five visuals before the storyboards are made. The key stays in this browser and goes only to Anthropic; your article text is sent to Anthropic too. Without a key the storyboards are made by the rules alone.</p>
+      ${IN_CLAUDE ? `<p class="small muted">Claude reads the article on your own Claude account, with no API key, and suggests its story type and up to five visuals before the storyboards are made. Claude asks your permission the first time, and it counts towards your plan's usage. Turn it off to use the rules alone.</p>
+      <div class="row"><label><input type="checkbox" id="usemodel" checked> Use Claude for this article</label></div>` : `<p class="small muted">With your own Anthropic API key, Claude reads the article and suggests its story type and up to five visuals before the storyboards are made. The key stays in this browser and goes only to Anthropic; your article text is sent to Anthropic too. Without a key the storyboards are made by the rules alone.</p>
       <div class="row"><label><input type="checkbox" id="usemodel"> Use Claude for this article</label>
         <input type="password" id="apikey" size="40" placeholder="sk-ant-..." autocomplete="off">
         <label class="small"><input type="checkbox" id="keepkey"> Remember the key in this browser</label>
-        <button class="sm" id="forgetkey" type="button">Forget key</button></div>
+        <button class="sm" id="forgetkey" type="button">Forget key</button></div>`}
       <button class="primary" id="make">Make storyboards</button> <span id="makemsg"></span>
     </div>`;
   $$("#src button").forEach((b) =>
@@ -350,26 +362,30 @@ async function newStoryboard() {
       $("#parsemsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
     }
   });
-  const saved = localStorage.getItem(KEY_STORE) || "";
-  $("#apikey").value = saved;
-  $("#keepkey").checked = !!saved;
-  $("#usemodel").checked = !!saved;
-  $("#forgetkey").addEventListener("click", () => {
-    localStorage.removeItem(KEY_STORE);
-    $("#apikey").value = "";
-    $("#keepkey").checked = $("#usemodel").checked = false;
-    toast("Key removed from this browser");
-  });
-  $("#apikey").addEventListener("input", () => { if ($("#apikey").value.trim()) $("#usemodel").checked = true; });
+  if (!IN_CLAUDE) {
+    const saved = localStorage.getItem(KEY_STORE) || "";
+    $("#apikey").value = saved;
+    $("#keepkey").checked = !!saved;
+    $("#usemodel").checked = !!saved;
+    $("#forgetkey").addEventListener("click", () => {
+      localStorage.removeItem(KEY_STORE);
+      $("#apikey").value = "";
+      $("#keepkey").checked = $("#usemodel").checked = false;
+      toast("Key removed from this browser");
+    });
+    $("#apikey").addEventListener("input", () => { if ($("#apikey").value.trim()) $("#usemodel").checked = true; });
+  }
   $("#make").addEventListener("click", async () => {
     $("#make").disabled = true;
     $("#makemsg").innerHTML = `<span class="spinner"></span> Building storyboards…`;
     try {
       let hints, modelNote = "";
-      const key = $("#apikey").value.trim();
-      if ($("#keepkey").checked && key) localStorage.setItem(KEY_STORE, key);
-      else localStorage.removeItem(KEY_STORE);
-      if ($("#usemodel").checked && key) {
+      const key = IN_CLAUDE ? "" : $("#apikey").value.trim();
+      if (!IN_CLAUDE) {
+        if ($("#keepkey").checked && key) localStorage.setItem(KEY_STORE, key);
+        else localStorage.removeItem(KEY_STORE);
+      }
+      if ($("#usemodel").checked && (key || IN_CLAUDE)) {
         $("#makemsg").innerHTML = `<span class="spinner"></span> Claude is reading the article (this can take a minute)…`;
         try {
           hints = await modelHints(key, $("#title").value.trim() || st.parsed.title, st.parsed.paragraphs);
@@ -430,6 +446,7 @@ function loadSdk() {
 }
 
 async function claudeJSON(apiKey, spec) {
+  if (IN_CLAUDE) return IN_CLAUDE.ask(spec);
   await loadSdk();
   const client = new window.Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   // Streaming avoids request timeouts on long articles; server-side fallbacks
@@ -897,7 +914,7 @@ async function storyboard(id, opts = {}) {
         <div class="actions">
           ${ro || STATIC ? "" : `<button id="share">Share link</button>`}
           ${ro ? "" : `<a class="btn" href="/api/storyboards/${p.id}/export.json">JSON</a><a class="btn" href="/api/storyboards/${p.id}/export.html">HTML</a><a class="btn" href="/api/storyboards/${p.id}/export.node-cms.json" title="Versions A, B and C as a Node CMS project: open it there with Open project…">Node CMS</a><button id="cmsback" title="Open the project file you saved in Node CMS: what you built there becomes accepted, what you took out rejected">Read back from Node CMS…</button><input type="file" id="cmsfile" accept=".json,application/json" hidden>`}
-          <button id="pdf">PDF</button>
+          ${IN_CLAUDE ? "" : `<button id="pdf">PDF</button>`}
           ${ro ? "" : `<button id="del">Delete</button><button id="choose" class="primary">${chosen === cur ? `${cur} is the plan` : `Use ${cur} as the plan`}</button>`}
         </div>
       </div>
@@ -989,7 +1006,14 @@ async function storyboard(id, opts = {}) {
       } else location.hash = `#/sb/${p.id}/print`;
     });
     $("#del")?.addEventListener("click", async () => {
-      if (!confirm("Delete this storyboard?")) return;
+      // Two clicks, as in the list: a browser dialog does not open inside Claude.
+      const b = $("#del");
+      if (!b.classList.contains("confirm")) {
+        b.classList.add("confirm");
+        b.textContent = "Click again to delete";
+        setTimeout(() => { b.classList.remove("confirm"); b.textContent = "Delete"; }, 4000);
+        return;
+      }
       await api(`/api/storyboards/${p.id}/delete`, {});
       location.hash = "#/";
     });
