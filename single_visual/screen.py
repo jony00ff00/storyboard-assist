@@ -4,10 +4,7 @@ The screen (single_visual/app/) runs this in the browser, so nothing here
 opens a network connection. A piece of work is {"text": the pasted article,
 "desc": its visual description}; an example from docs/ has no text of its own.
 """
-import base64
-import io
 import json
-import zipfile
 
 from . import choices, draft, draw, pack
 from .check import check
@@ -136,22 +133,7 @@ def view(data):
 def bundle(data):
     """The handoff pack as a zip. The page plays moments of whole clips, which data["media"] holds as base64 by file name."""
     desc, _ = choices.settled(_with_clips(_desc(data)))
-    where, clips = _clips(desc), {}
-    for name, at in where.items():
-        have = {ext: f"refs/{name}.{ext}" for ext in ("mp4", "jpg") if f"{name}.{ext}" in data["media"]}
-        clips[name] = {**at, "src": have.get("mp4"), "image": have.get("jpg", "")}
-    files = {"index.html": pack.page(desc, clips), "print.html": pack.print_page(desc), "passage.md": pack.passage(desc), "data.csv": pack.data(desc)}
-    for s in desc["steps"]:
-        files |= {f"step-{s['n']}.svg": draw.still(desc, s["n"], "wide"), f"step-{s['n']}-phone.svg": draw.still(desc, s["n"], "phone")}
-    files["README.md"] = pack.readme(desc, list(files))
-    files["description.json"] = json.dumps(desc, ensure_ascii=False, indent=2) + "\n"
-    out = io.BytesIO()
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for name, text in files.items():
-            z.writestr(name, text)
-        for name, raw in data["media"].items():
-            z.writestr(f"refs/{name}", base64.b64decode(raw))
-    return base64.b64encode(out.getvalue()).decode()
+    return pack.zipped(desc, _clips(desc), data["media"])
 
 
 def printed(data):

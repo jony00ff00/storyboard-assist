@@ -9,6 +9,7 @@ left empty and the sketch falls back to a generic, clearly labelled shape.
 """
 import re
 
+MONTH = r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*"
 YEAR = r"(?:1[6-9]\d\d|20\d\d)"
 WORDS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
@@ -85,7 +86,9 @@ def _unit(raw):
     """What a number counts: the first plural noun after it ("23 such routes")."""
     if not raw:
         return ""
-    for w in raw.lower().split():
+    for w in raw.split():
+        if w[0].isupper():
+            return ""  # a name: "two at Miraflores"
         if w in SKIP_UNIT:
             continue
         if w in UNIT_WORDS or (w.endswith("s") and not w.endswith("ss") and len(w) > 3):
@@ -110,8 +113,12 @@ def _values(clause):
             continue
         if n.lower() in WORDS and not (_unit(m.group("unit")) or re.search(r"\b(?:carried|carries|carry|saw|sold|had|has|were)\s+" + n + r"\b", clause, re.I)):
             continue  # "one of the" and similar are not data
+        if re.match(r"0\d", n) or re.search(MONTH + r"\.?\s$", clause[:m.start()]) or re.match(r"\s" + MONTH, clause[m.end("n"):]):
+            continue  # a code or a date
+        if n.isdigit() and len(n) < 4 and not m.group("mult") and not m.group("cur") and not _unit(m.group("unit")) and re.search(r"[a-z,;] [A-Z][A-Za-z]*\s$", clause[:m.start()]):
+            continue  # part of a name: "the Geran 2"
         before = clause[max(0, m.start() - 3): m.start()]
-        if re.search(r",\s?$", before) and re.match(r"\s?\d{2},", clause[m.start():m.start() + 4]):
+        if re.search(r",\s?$", before) and re.match(r"\s?\d{2},(?!\d)", clause[m.start():m.start() + 5]):
             continue  # an age: "Aminah Rahman, 71,"
         v = _num(n)
         mult = (m.group("mult") or "").strip().lower()
@@ -141,36 +148,63 @@ def _label_before(clause, pos):
     return " ".join(words[-2:]) if words else ""
 
 
+def dated(sentence):
+    """The values in a sentence, each with the year it belongs to, or None.
+
+    A sentence can list several ("20,694 in 2021, 23,851 in 2022 and a record
+    26,434 in 2023"), so each value takes the nearest year, and a comma, an
+    "and" or another value in between counts as distance.
+    """
+    vals = _values(sentence)
+    years = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"\b(" + YEAR + r")\b", sentence)]
+    at = {v["pos"]: v["pos"] + len(v["text"]) for v in vals}
+    pairs = []
+    for i, v in enumerate(vals):
+        for start, end, y in years:
+            lo, hi = (at[v["pos"]], start) if start > v["pos"] else (end, v["pos"])
+            gap = sentence[lo:hi]
+            breaks = len(re.findall(r"[,;—–]|\b(?:and|but|while|from)\b", gap)) + 3 * len(re.findall(r"[,;—–]\s+(?:and|but|while)\s+(?!in\b|by\b)", gap))
+            between = sum(lo <= p < hi for p in at if p != v["pos"])
+            pairs.append((max(0, hi - lo) + 30 * breaks, between, i, y))
+    pairs = [(d + 200 * between, i, y) for d, between, i, y in pairs if d <= 130]
+    out = [dict(v, year=None) for v in vals]
+    taken = set()
+    for _, i, y in sorted(pairs):  # The closest pairs first; a year goes to one value while others are free.
+        if out[i]["year"] is None and y not in taken:
+            out[i]["year"] = y
+            taken.add(y)
+    for _, i, y in sorted(pairs):
+        if out[i]["year"] is None:
+            out[i]["year"] = y
+    return out
+
+
+def counted(sentences):
+    """[(sentence index, value)] for a run of sentences, with a unit for each
+    value that has none of its own: "the count fell to 13,213" goes on counting
+    the ships of the sentence before, not the days of the one between."""
+    seen, out = [], []
+    for i, s in enumerate(sentences):
+        for v in dated(s):
+            if not v["unit"] and not re.search(r"\d.*[a-z]$", v["text"]):
+                like = next((u for at, u, was in reversed(seen) if i - at <= 3 and u != "%" and was and v["value"] and 0.05 <= v["value"] / was <= 20), "")
+                v["unit"] = like
+            if v["unit"] == "%" and v["value"] > 100:
+                continue
+            if v["unit"]:
+                seen.append((i, v["unit"], v["value"]))
+            out.append((i, v))
+    return out
+
+
 def series(text):
     """Values tied to years, grouped by what they count; the longest group wins."""
-    points = []
-    last_unit = ""
-    for s in _sentences(text):
-        held_year = None  # "By 2025, ridership ... 41,000"
-        now = bool(NOW.search(s))
-        units_here = []
-        for c in _clauses(s):
-            ys = _years(c)
-            vals = _values(c)
-            if ys and not vals:
-                held_year = ys[-1]
-                continue
-            for v in vals:
-                unit = v["unit"] or ("" if re.search(r"\d.*[a-z]$", v["text"]) else (units_here[-1] if units_here else last_unit))
-                if unit == "%" and v["value"] > 100:
-                    continue
-                if v["unit"]:
-                    units_here.append(v["unit"])
-                y = ys[-1] if ys else held_year
-                label = y if y else ("now" if now and not ys else None)
-                if label:
-                    points.append({"label": label, "value": v["value"], "unit": unit, "text": v["text"]})
-        if units_here:
-            last_unit = units_here[-1]
+    sentences = _sentences(text)
     groups = {}
-    for p in points:
-        groups.setdefault(p["unit"], {})
-        groups[p["unit"]].setdefault(p["label"], p)
+    for i, v in counted(sentences):
+        label = v["year"] or ("now" if NOW.search(sentences[i]) else None)
+        if label:
+            groups.setdefault(v["unit"], {}).setdefault(label, dict(v, label=label))
     best = max(groups.items(), key=lambda kv: (len(kv[1]), kv[0] != ""), default=(None, {}))
     if len(best[1]) < 2:
         return None

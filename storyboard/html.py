@@ -61,11 +61,19 @@ figure.fig.central{border:2px solid %(hi)s}
 .about{max-width:760px;margin:0 auto 40px;padding:0 20px;font-size:13px}
 table{border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}
 .small{font-size:12px;color:%(muted)s}
+.dev{--ink:#17181a;--soft:#5b5e63;--hull:#e6e7e8;--empty:#a3a6ab;--hi:#1b62d1;--water:#cfe0f7;--bg:#fff;background:#fff;border-bottom:1px solid #eee;padding:14px}
+.dev h3{font-size:18px;margin:0 0 10px}.dev svg{display:block;width:100%%;max-width:560px;height:auto;margin:0 auto}
+.dev .layer{opacity:0;transition:opacity .6s ease}.dev .layer.on{opacity:1}.dev svg.phone,.printstep{display:none}.devcap{font-size:14px;margin:10px 0 0}
+.devstage{position:sticky;top:0;background:#fff;z-index:2;padding:10px 0 12px;border-bottom:1px solid #eee}
+.devstep{min-height:58vh;padding-top:24px}.devstep:last-child{min-height:34vh}.devstep p{font-family:%(body)s;font-size:17px;line-height:1.6;margin:0}
+.devstep small{display:block;font:600 13px/1.5 system-ui,sans-serif;color:var(--hi)}
+@media(max-width:699px){.dev svg.wide{display:none}.dev svg.phone{display:block}.devstage svg{max-height:46vh}}
+@media print{.devstage{position:static;border:0}.devscroll .devart{display:none}.printstep{display:block}.printstep svg{max-width:380px;margin:0}.devstep{min-height:0!important;break-inside:avoid}}
 @media print{body{background:#fff}nav.vers{display:none}.paper{border:0;padding:0}}
 """
 
 
-def render_html(result, tokens=None, decisions=None):
+def render_html(result, tokens=None, decisions=None, developed=None):
     tokens = tokens or load_tokens()
     dec = decisions or {}
     rc = role_colours(tokens)
@@ -83,8 +91,10 @@ def render_html(result, tokens=None, decisions=None):
     h.append("<div class='meta'>Roles: " + " ".join(f"<span class='tag' style='background:{c}'>{r}</span>" for r, c in rc.items()) + " · <span class='ins'>added text</span> <span class='del'>cut text</span> · Sketches are rough on purpose and invent no data.</div></header>")
     h.append("<nav class='vers'>" + "".join(f"<a href='#v{k}'>{escape(VAR_NAMES[k])}</a>" for k in "ABC") + "</nav>")
     for k in "ABC":
-        h.append(_Version(result, k, dec, tokens, rc).html())
+        h.append(_Version(result, k, dec, tokens, rc, developed or {}).html())
     h.append(_about(result))
+    if any(d["scroll"] for d in (developed or {}).values()):
+        h.append(f"<script>{SCROLL_JS}</script>")
     h.append("</body></html>")
     return "".join(h)
 
@@ -101,14 +111,47 @@ def _meta(result):
     return f"<div class='meta'>{a['words']} words · {len(a['paragraphs'])} paragraphs · {len(result['beats'])} sections · story type <b>{escape(st)}</b>, {escape(how)}</div>"
 
 
+SCROLL_JS = """
+const steps = () => { for (const el of document.querySelectorAll('.devscroll')) {
+  const line = el.querySelector('.devstage').getBoundingClientRect().bottom + innerHeight * .22;
+  let now = 1;
+  for (const s of el.querySelectorAll('.devstep')) if (s.querySelector('p').getBoundingClientRect().top < line) now = +s.dataset.step;
+  for (const g of el.querySelectorAll('.devart .layer')) g.classList.toggle('on', g.dataset.steps.split(' ').includes(String(now)));
+} };
+addEventListener('scroll', steps, {passive: true}); addEventListener('resize', steps); steps();
+"""
+
+
+def _marked(parts):
+    return "".join(escape(p) if isinstance(p, str) else f"<span class='ins'>{escape(p['add'])}</span>" if "add" in p else f"<span class='del'>{escape(p['cut'])}</span>" for p in parts)
+
+
+def _developed(d):
+    """A developed visual in place of its sketch. A scroll really scrolls; on paper it is a drawing for each step."""
+    art = f"<div class='devart'>{d['wide']}{d['phone']}</div>"
+    if not d["scroll"]:
+        return f"<div class='dev'><h3>{escape(d['title'])}</h3>{art}<p class='devcap'>{escape(d['caption'])}</p></div>"
+    steps = "".join(f"<div class='devstep' data-step='{s['n']}'><div class='printstep'>{s['drawing']}</div><p><small>Step {s['n']}. {escape(s['label'])}</small>{_marked(s['parts'])}</p></div>" for s in d["steps"])
+    return f"<div class='dev devscroll'><div class='devstage'><h3>{escape(d['title'])}</h3>{art}</div>{steps}</div>"
+
+
 class _Version:
-    def __init__(self, result, k, dec, tokens, rc):
+    def __init__(self, result, k, dec, tokens, rc, developed):
         self.R, self.k, self.dec, self.tokens, self.rc = result, k, dec, tokens, rc
         self.a = result["article"]
         self.V = result["variations"][k]
         self.paras = {p["n"]: p for p in self.a["paragraphs"]}
         self.beats = {b["n"]: b for b in result["beats"]}
         self.counter = 0
+        self.fits, self.over = {}, {}  # Text changes, and paragraphs a developed scroll reads out: {n: figure or ""}.
+        self.made = {}
+        for f in self.V["frames"]:
+            for v in f["visuals"]:
+                d = None if v["continues"] or self.state(f"{k}:v:{v['id']}@{f['beat']}") == "rejected" else developed.get(f"{k}:v:{v['id']}@{f['beat']}#{self.chosen(f, v)}")
+                if d:
+                    self.made[v["id"], f["beat"]] = d
+                    if k != "A":
+                        self.fits.update(d["fit"])
 
     def state(self, key):
         return (self.dec.get(key) or {}).get("state", "open")
@@ -127,7 +170,15 @@ class _Version:
         if x["heading"]:
             return f"<h3 class='ah'>{escape(x['text'])}</h3>"
         lab = f"<div class='plabel'>{label}</div>" if label else ""
-        return f"{lab}<p class='ap'>{pre}{escape(x['text'])}</p>"
+        return f"{lab}<p class='ap'>{pre}{_marked(self.fits.get(str(n), [x['text']]))}</p>"
+
+    def section(self, f):
+        """(a developed scroll that stands in place of some paragraphs, those paragraphs)"""
+        for v in f["visuals"]:
+            d = self.made.get((v["id"], f["beat"]))
+            if d and d["covered"] and not v["continues"] and not v.get("central"):
+                return v, d["covered"]
+        return None, []
 
     def figure(self, f, v, central=False):
         key = f"{self.k}:v:{v['id']}@{f['beat']}"
@@ -150,7 +201,8 @@ class _Version:
         if len(v.get("options") or []) > 1:
             names = [x["type"].replace("-", " ") + (" (chosen)" if i == oi else "") for i, x in enumerate(v["options"])]
             out.append(f"<div class='opts'>Options that fit here: {escape(', '.join(names))}</div>")
-        out.append(f"<div class='sk'>{render(vis, v.get('sketch_beat') or self.beats[f['beat']], self.tokens, self.a['title'])}</div><div class='figbody'>")
+        dev = self.made.get((v["id"], f["beat"]))
+        out.append((_developed(dev) + "<div class='figbody'>") if dev else f"<div class='sk'>{render(vis, v.get('sketch_beat') or self.beats[f['beat']], self.tokens, self.a['title'])}</div><div class='figbody'>")
         out.append(f"<p><b>Shows:</b> {escape(vis['shows'])}</p>")
         if central and self.V.get("plan", {}).get("summary"):
             P = self.V["plan"]
@@ -195,7 +247,11 @@ class _Version:
                 if hn != last_heading and not mv:
                     out.append(self.para(hn))
                     last_heading = hn
+            scroll, covered = self.section(f)
             for j, n in enumerate(f["paragraphs"]):
+                if n in covered:
+                    out += [self.figure(f, scroll)] if n == covered[0] else []
+                    continue
                 pre, label = "", ""
                 if mv and j == 0:
                     br = next((x for x in bridges if x.get("before_paragraph") == n and x.get("draft")), None)
@@ -204,7 +260,7 @@ class _Version:
                     label = f"Moved: {escape(mv[0]['why'])}"
                 out.append(self.para(n, pre, label))
             for v in f["visuals"]:
-                if not v["continues"]:
+                if not v["continues"] and v is not scroll:
                     out.append(self.figure(f, v))
             if k == "B":
                 for mb, m, key in moves:
@@ -235,14 +291,18 @@ class _Version:
                 if hn != last_heading:
                     out.append(self.para(hn))
                     last_heading = hn
+            scroll, covered = self.section(f)
             for n in f["paragraphs"]:
+                if n in covered:
+                    out += [self.figure(f, scroll)] if n == covered[0] else []
+                    continue
                 sg = signs.get(n)
                 pre = f"<span class='mk'>{sg['marker']}</span> <span class='ins'>{escape(sg['signpost'])}</span> " if sg else ""
                 out.append(self.para(n, pre))
                 if n == last_open:
                     out.append(self.figure(cf, cv, central=True))
             for v in f["visuals"]:
-                if not v["continues"] and v is not cv:
+                if not v["continues"] and v is not cv and v is not scroll:
                     out.append(self.figure(f, v))
         return "".join(out)
 

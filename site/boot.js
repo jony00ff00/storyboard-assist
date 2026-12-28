@@ -56,6 +56,13 @@ def sb_call(method, url, body_json):
       },
     };
     step(100);
+    await new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "develop.js";
+      s.onload = ok;
+      s.onerror = () => no(new Error("develop.js did not load"));
+      document.body.appendChild(s);
+    });
     const s = document.createElement("script");
     s.src = "app.js";
     s.onload = async () => {

@@ -1,10 +1,12 @@
 """Make the handoff pack from a visual description."""
+import base64
 import csv
 import io
 import json
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from html import escape
 from pathlib import Path
 from string import Template
@@ -66,6 +68,9 @@ def _tables(desc):
     }
 
 
+NO_WORDS = "<em>The visual sits here.</em>"
+
+
 def _full_text(desc):
     """The whole article, original beside proposed. Sentences that sit with the visual each get a line and its step."""
     rows = '<div class="row head"><b>My original</b><b>Proposed</b></div>'
@@ -73,8 +78,8 @@ def _full_text(desc):
         if block["heading"]:
             rows += f'<div class="row same"><h3>{escape(block["original"])}</h3><h3>{escape(block["original"])}</h3></div>'
             continue
-        lines = "".join(f'<p class="with-step"><small>{_spot(desc, step)}</small>{marked(parts)}</p>' if step else f"<p>{marked(parts)}</p>"
-                        for step, parts in block["lines"] if marked(parts))
+        lines = "".join(f'<p class="with-step"><small>{_spot(desc, step)}</small>{marked(parts) or NO_WORDS}</p>' if step else f"<p>{marked(parts)}</p>"
+                        for step, parts in block["lines"] if step or marked(parts))
         touched = any(step or parts != [block["original"]] for step, parts in block["lines"])
         rows += f'<div class="row{"" if touched else " same"}"><p>{escape(block["original"])}</p><div>{lines}</div></div>'
     return rows
@@ -116,13 +121,14 @@ def _still(desc, clips):
     r = next(iter(desc["references"]), None)
     aside = ""
     if r:
-        r = reference(r)
+        r, at = reference(r), clips[r["clip"]]
+        media = f'<img src="{escape(at["image"])}" alt="The published graphic">' if at["image"] else f'<video src="{escape(at["src"])}" muted loop autoplay playsinline></video>'
         aside = f"""<button class="text-button open-ref" data-ref="1">Reference</button>
-    <aside class="ref"><h3>Reference</h3><button class="clip" data-ref="1" aria-label="Enlarge the image from {escape(r["publisher"])}"><img src="{escape(clips[r["clip"]]["image"])}" alt="The published graphic"></button>
+    <aside class="ref"><h3>Reference</h3><button class="clip" data-ref="1" aria-label="Enlarge the image from {escape(r["publisher"])}">{media}</button>
       <p><b>Borrows:</b> {escape(r["lends"])} <a href="{escape(r["url"])}" target="_blank" rel="noopener">{escape(r["publisher"])}, “{escape(r["title"])}”</a></p></aside>"""
     return f"""  <section class="still">
     <figure><h3>{escape(desc["title"])}</h3><div class="art">{_art(desc, 1)}</div>
-      <figcaption>{_views(desc, 1)}</figcaption>
+      <figcaption>{f"<p>{escape(desc['caption'])}</p>" if desc.get("caption") else _views(desc, 1)}</figcaption>
       <div class="notes"><dl><dt>Shows</dt><dd>{escape(shows(desc))}</dd></dl></div></figure>
     {aside}
   </section>"""
@@ -185,7 +191,7 @@ def _body(desc, clips):
 def clip_files(desc):
     """Where each reference is beside the pack: {clip: {"src": clip or None, "image": still}}. A still has no src."""
     out = {}
-    for ref in filter(lambda r: "clip" in r, desc["references"]):
+    for ref in filter(lambda r: "clip" in r and "study" in r, desc["references"]):
         study = load(ROOT / f"library/studies/{ref['study']}.json")
         name = f"refs/{ref['clip']}"
         out[ref["clip"]] = {"src": f"{name}.mp4" if study["clip_moments"] else None, "image": f"{name}.jpg"}
@@ -219,7 +225,7 @@ def passage(desc):
     for block in full_text(desc):
         mark = "### " if block["heading"] else ""
         original.append(mark + block["original"])
-        proposed += [f"> **{_spot(desc, step)}**\\\n> {_markdown(parts)}" if step else mark + _markdown(parts) for step, parts in block["lines"]]
+        proposed += [f"> **{_spot(desc, step)}**\\\n> {_markdown(parts) or '*The visual sits here.*'}" if step else mark + _markdown(parts) for step, parts in block["lines"]]
     # A plain comment keeps neighbouring steps as separate blocks.
     joined = "\n\n".join(proposed).replace("\n\n> **Visual", "\n\n<!-- -->\n\n> **Visual")
     return "\n\n".join([
@@ -305,6 +311,26 @@ def make_pdf(html, out):
         source.write_text(html, encoding="utf-8")
         done = subprocess.run(["node", str(HERE / "pdf.js"), str(source), str(out)], capture_output=True, text=True)
     return done.returncode == 0
+
+
+def zipped(desc, where, media):
+    """The pack as a zip, in base64, for a browser to save. where says where each reference is; media holds them as base64 by file name."""
+    clips = {}
+    for name, at in where.items():
+        have = {file.rsplit(".", 1)[1]: f"refs/{file}" for file in media if file.rsplit(".", 1)[0] == name}
+        clips[name] = {**at, "src": have.get("mp4"), "image": next((have[e] for e in ("jpg", "png") if e in have), "")}
+    files = {"index.html": page(desc, clips), "print.html": print_page(desc), "passage.md": passage(desc), "data.csv": data(desc)}
+    for s in desc["steps"]:
+        files |= {f"step-{s['n']}.svg": draw.still(desc, s["n"], "wide"), f"step-{s['n']}-phone.svg": draw.still(desc, s["n"], "phone")}
+    files["README.md"] = readme(desc, list(files))
+    files["description.json"] = json.dumps(desc, ensure_ascii=False, indent=2) + "\n"
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, text in files.items():
+            z.writestr(name, text)
+        for name, raw in media.items():
+            z.writestr(f"refs/{name}", base64.b64decode(raw))
+    return base64.b64encode(out.getvalue()).decode()
 
 
 def write(desc, folder):

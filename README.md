@@ -22,6 +22,18 @@ Writers use https://jony00ff00.github.io/storyboard-assist/ and install nothing.
 
 `python3 scripts/build_site.py --claude-visual _visual` does the same for the One visual app, as a page of its own with the clips its studies use. Add `--link URL` to either build to lead to the other app's page. Test: `node scripts/test_visual_claude.js`.
 
+## Developing one visual in detail
+
+"Develop this visual" on a suggested bar chart, line chart or map opens it as a detailed mock-up for the graphics desk. The other kinds are not ready yet.
+
+1. **Check the facts.** The figures or places come from the whole article (`storyboard/figures.py`), each beside its sentence. The writer corrects, adds or unticks them, and the drawing follows (`single_visual/develop.py`). It is there before Claude is asked.
+2. **Finish it with Claude.** Words, routes, step labels and the desk's list are drafted one part at a time (`single_visual/parts.py`). Each answer is checked and saved as it arrives, so a part that fails is left out, says why, and can be tried again.
+3. **Fit the text.** Version A never changes a word. In B and C, Claude proposes sentence changes only when the writer asks, and the writer decides on each one.
+
+"Use it" puts the drawing in the storyboard and its HTML export in place of the rough sketch; a scroll really scrolls there. "Download desk pack" saves the page, drawings, data, text and references. `webapp/develop.py` and `webapp/static/develop.js` hold the screen. `library/basemap/places.json` (Natural Earth, public domain) gives the positions; `scripts/make_places.py` makes it.
+
+Tests: `python3 scripts/test_develop.py` (`--captures FOLDER` adds the dev articles) and `node webapp/tests/e2e_develop.js` (`--claude` for the build that opens inside Claude). Claude is faked in both.
+
 ## Layout
 
 | Path | What it holds |

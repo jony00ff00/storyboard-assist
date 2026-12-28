@@ -136,12 +136,13 @@ def main():
         out.mkdir(parents=True)
         return build_claude_visual(out, link)
     shutil.copytree(ROOT / "site", out)
-    for name in ("app.js", "app.css"):
+    for name in ("app.js", "develop.js", "app.css"):
         shutil.copy(ROOT / "webapp" / "static" / name, out / name)
     if not in_claude:
         shutil.copytree(ROOT / "webapp" / "static" / "vendor", out / "vendor")
     files = {}
-    for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json", "kit/*.json"):
+    for pattern in ("storyboard/*.py", "webapp/*.py", "library/records/*.json", "library/feedback/*.jsonl", "tokens/*.json", "schema/*.json", "kit/*.json",
+                    "single_visual/*.py", "single_visual/*.html", "single_visual/draw/*.py", "library/prose-moves.json", "library/basemap/*.json"):
         for p in sorted(ROOT.glob(pattern)):
             files[p.relative_to(ROOT).as_posix()] = p.read_text(encoding="utf-8")
     media = []

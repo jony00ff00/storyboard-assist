@@ -1,5 +1,7 @@
 # Single-visual storyboarding app: plan
 
+> Replaced on 2026-12-28 for how writers get to a visual: it is now developed from a suggestion in Storyboard assist (see "Developing one visual in detail" in the README). The rules for the mock-up below still hold.
+
 Status, 23 Dec 2026: Jon gave the go-ahead to build. Stages 1 to 3 are built; stage 4 is not. The output is a **detailed
 mock-up for a graphics desk**, not a publishable graphic (Jon's decision). The readable version, with the before and after picture, is the
 project's plan doc: https://claude.ai/artifact/2Nc8sK7RNbRSBksDJpk3M4. This copy adds what a builder needs.

@@ -9,10 +9,10 @@ view) and words(part, state). view is "wide" or "phone".
 """
 from html import escape
 
-from . import bars, diagram, dots, maps
+from . import bars, diagram, dots, lines, maps
 from .ink import COLOURS
 
-KINDS = {"dot-count": dots, "bar-chart": bars, "map": maps, "diagram": diagram}
+KINDS = {"dot-count": dots, "bar-chart": bars, "line-chart": lines, "map": maps, "diagram": diagram}
 
 
 def layers(desc, view):
